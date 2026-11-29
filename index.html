@@ -260,8 +260,13 @@
     </div>
   </div>
   <div id="spaceBook" hidden>
-    <div id="spaceStage" hidden>
-      <button type="button" class="phBack" id="spaceBack" aria-label="back">⬅️</button>
+    <!-- full-screen picture viewer: pinch, drag and double-tap to zoom, swipe or arrows for the next one -->
+    <div id="spaceStage" hidden role="dialog" aria-modal="true">
+      <div id="spaceView"><img id="spaceImg" alt="" draggable="false"></div>
+      <button type="button" class="phBack" id="spaceBack" aria-label="back">✖️</button>
+      <div id="spaceZoomBtns"><button type="button" id="spaceZoomOut" aria-label="zoom out">➖</button><button type="button" id="spaceZoomIn" aria-label="zoom in">➕</button></div>
+      <button type="button" class="spaceArrow" id="spacePrev" aria-label="previous">◀</button>
+      <button type="button" class="spaceArrow" id="spaceNext" aria-label="next">▶</button>
       <div id="spaceNow"></div>
     </div>
     <div id="spaceGrid" class="phGrid"></div>

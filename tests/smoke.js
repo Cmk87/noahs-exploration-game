@@ -147,25 +147,30 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
       const sky = document.getElementById('sky').getBoundingClientRect();
       const fact = document.getElementById('factBox').getBoundingClientRect();
       document.querySelector('#spaceTabs [data-space="planets"]').click();
-      document.querySelector('#spaceGrid [data-space-id="earth"]').click();
+      const thumb = document.querySelector('#spaceGrid [data-space-id="earth"]');
+      const cap = thumb.querySelector('.spaceCap').getBoundingClientRect();
+      const whole = cap.bottom <= thumb.getBoundingClientRect().bottom + 1 && cap.height > 10;
+      thumb.click();
       const stage = document.getElementById('spaceStage').getBoundingClientRect();
-      const grid = document.getElementById('spaceGrid').getBoundingClientRect();
+      const img = document.getElementById('spaceImg').getBoundingClientRect();
       const name = document.querySelector('#spaceNow .spaceName');
-      document.querySelector('#spaceTabs [data-space="pics"]').click();
-      document.querySelector('#spaceGrid [data-space-id="earthrise"]').click();
-      const pic = document.getElementById('spaceStage').getBoundingClientRect();
-      const pgrid = document.getElementById('spaceGrid').getBoundingClientRect();
+      document.getElementById('spaceNext').click();
+      const next = SPACEPICK;
+      document.getElementById('spaceZoomIn').click();
+      const zoomed = document.getElementById('spaceStage').classList.contains('zoomed');
+      document.getElementById('spaceBack').click();
       return {
         skyW: Math.round(sky.width), skyH: Math.round(sky.height),
         side: fact.left >= sky.right - 12,
-        split: grid.left >= stage.right - 12 && stage.height > 280 && grid.height > 280 && grid.top < stage.bottom,
+        whole,
+        full: stage.width >= innerWidth - 1 && stage.height >= innerHeight - 1 && img.height > 400,
         thumbs: document.querySelectorAll('#spaceGrid .phAn').length,
         name: name ? name.textContent : '',
-        picSplit: pgrid.left >= pic.right - 12 && pic.height > 280
+        next, zoomed, closed: document.getElementById('spaceStage').hidden && !SPACEPICK
       };
     });
-    check(lay.skyW >= 420 && lay.skyH >= 420 && lay.side && lay.split && lay.thumbs === 10 && /Erde|Earth|Tierra/.test(lay.name) && lay.picSplit,
-      'landscape universe uses the width, and a picture stays beside the grid ' + JSON.stringify(lay));
+    check(lay.skyW >= 420 && lay.skyH >= 420 && lay.side && lay.whole && lay.full && lay.thumbs === 10 && /Erde|Earth|Tierra/.test(lay.name) && lay.next === 'moon' && lay.zoomed && lay.closed,
+      'landscape universe uses the width, a picture opens full screen, zooms and steps to the next ' + JSON.stringify(lay));
     await land.close();
   }
   {const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -179,18 +184,16 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
       showTab('space');
       document.querySelector('#spaceTabs [data-space="planets"]').click();
       document.querySelector('#spaceGrid [data-space-id="sun"]').click();
-      const stage = document.getElementById('spaceStage').getBoundingClientRect();
-      const grid = document.getElementById('spaceGrid').getBoundingClientRect();
-      const view = document.getElementById('v-space').getBoundingClientRect();
+      const img = document.getElementById('spaceImg').getBoundingClientRect();
+      const now = document.getElementById('spaceNow').getBoundingClientRect();
       return {
-        stacked: grid.top >= stage.bottom - 8,
-        gridShown: grid.height > 140 && grid.top < view.bottom,
-        thumbs: document.querySelectorAll('#spaceGrid .spaceThumb').length,
-        big: stage.height > 120
+        big: img.width >= innerWidth - 2 && img.height > 300,
+        text: now.bottom <= innerHeight && now.top >= img.top,
+        thumbs: document.querySelectorAll('#spaceGrid .spaceThumb').length
       };
     });
-    check(port.stacked && port.gridShown && port.thumbs === 10 && port.big,
-      'portrait planets keeps the big picture and the grid on screen ' + JSON.stringify(port));
+    check(port.big && port.text && port.thumbs === 10,
+      'portrait planets opens the picture across the whole width with its words below ' + JSON.stringify(port));
     await phone.close();
   }
   await page.goBack();

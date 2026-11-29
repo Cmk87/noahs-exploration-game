@@ -510,7 +510,10 @@ const advSegD=(a,b,t1)=>{let d=`M ${a[0]} ${a[1]}`;for(let k=1;k<=24;k++){const 
 function renderAdv(){
   advEnsure();ADVDRAG=null;
   $('advTitle').textContent={es:'Tu aventura de hoy',en:"Today's adventure",de:'Dein Abenteuer heute'}[lang];
-  const m=$('advMap'),n=ADV.plan.length,X=[28,72,34,70,30,68,36,70,50],stepY=96,top=190,H=top+40+n*stepY;
+  /* the path shrinks to the screen height (a tablet on its side), so the ▶ button stays in view */
+  const vh=$('v-adv').clientHeight||0,room=vh?vh-170:0;
+  const m=$('advMap'),n=ADV.plan.length,X=[28,72,34,70,30,68,36,70,50];
+  const stepY=room?Math.round(Math.max(70,Math.min(96,(room-80)/(n+1.5)))):96,top=40+Math.round(stepY*1.55),H=top+40+n*stepY;
   m.style.height=H+'px';m.innerHTML='';
   ADVP=[[50,40]].concat(ADV.plan.map((p,i)=>[X[i],top+i*stepY])).concat([[50,top+n*stepY]]);
   const cur=ADV.done?ADVP.length-1:ADV.idx;                     // Rexi stands at ADVP[cur]; the next stretch is cur → cur+1
