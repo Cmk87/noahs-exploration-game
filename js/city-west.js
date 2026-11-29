@@ -227,11 +227,20 @@ S(-104,[-300,-170,-180,-100],()=>{const T=TT(),t=fx('polarbear'),x=-240,y=-104,s
   [-14,-8,8,14].forEach(lx=>rr(lx-3,-12,6,12,3,'#EEF0F2'));ell(0,-18,24,13,'#F6F7F9');
   g.save();g.translate(22,st?-30:-20);circ(0,0,9,'#F6F7F9');circ(-5,-7,3,'#F6F7F9');ell(7,2,5,4,'#F6F7F9');circ(10,1,1.6,'#222');circ(2,-2,1.2,'#222');if(st)ell(8,5,2,1.6,'#5A2A2A');g.restore();g.restore();
   hit('polarbear',x-28,y-42,x+34,y+2,{small:1});});
-S(-150,[-1030,-180,-970,-140],()=>{const T=TT(),t=fx('arcticfox'),out=t<6,x=-1000,y=-150;ell(x,y,24,8,'#E3ECF7');ell(x,y-2,14,5,'#C8D6E8');
-  if(out){const up=Math.min(1,t*2)*(t>5?6-t:1);g.save();g.beginPath();g.rect(x-30,y-50,60,48);g.clip();g.translate(x,y-up*12);
-    ell(0,-4,9,9,'#FFFFFF');circ(0,-14,6,'#FFFFFF');poly('#FFFFFF',-5,-17,-4,-24,-1,-19);poly('#FFFFFF',5,-17,4,-24,1,-19);circ(-2,-15,1,'#222');circ(2,-15,1,'#222');circ(0,-12,1.2,'#222');g.restore();}
-  else if((TT()%5)<0.8){circ(x-3,y-4,1,'#222');circ(x+3,y-4,1,'#222');}
-  hit('arcticfox',x-20,y-24,x+20,y+4,{small:1});});
+/* the arctic fox peeks out of its snow hole all the time (it used to be two blinking dots on white snow);
+   a grey-blue edge keeps the white fur visible, and a tap makes it jump right out, tail and all */
+S(-150,[-1040,-200,-960,-136],()=>{const T=TT(),t=fx('arcticfox'),out=t<6,x=-1000,y=-150,E='#93A9C6',F='#FFFFFF';
+  ell(x,y+1,30,9,'#C8D6E8');ell(x,y-1,22,6,'#7F95B4');
+  const up=out?Math.min(1,t*2)*(t>5?6-t:1):0,blink=(T%4)<0.15;
+  g.save();g.beginPath();g.rect(x-40,y-70,80,68);g.clip();g.translate(x,y-4-up*18);
+  if(up>0.3){ell(0,0,14,12,E);ell(0,0,12.5,10.5,F);ell(15,-2,10,6,E,-0.5);ell(15,-2,8.5,4.8,F,-0.5);circ(21,-6,3,'#DDE6F2');}
+  circ(0,-16,10,E);circ(0,-16,8.6,F);
+  poly(E,-8,-20,-7,-32,-1,-23);poly(F,-6.6,-21,-6,-29,-2,-23);poly(E,8,-20,7,-32,1,-23);poly(F,6.6,-21,6,-29,2,-23);
+  poly('#F3B9C4',-5.5,-22,-5.2,-27,-3,-23);poly('#F3B9C4',5.5,-22,5.2,-27,3,-23);
+  ell(0,-12,4.5,3.2,'#EEF3FA');circ(0,-13,1.8,'#222');
+  if(blink){ln('#222',1.2,-5,-17,-1.5,-17);ln('#222',1.2,1.5,-17,5,-17);}else{circ(-3.4,-17.5,1.7,'#222');circ(3.4,-17.5,1.7,'#222');circ(-2.9,-18.1,0.5,'#FFF');circ(3.9,-18.1,0.5,'#FFF');}
+  g.restore();ell(x,y+1,22,3,'#E3ECF7');
+  hit('arcticfox',x-28,y-44,x+28,y+8,{small:1});});
 S(-40,[-720,-150,-640,-36],()=>{const T=TT(),t=fx('snowyowl'),x=-680,y=-40;
   rr(x-3,y-14,6,14,2,'#7A4E33');for(let k=0;k<4;k++){const yy=y-10-k*16,w=24-k*5;poly('#2F7A55',x-w,yy,x+w,yy,x,yy-24);rr(x-w+3,yy-3,2*w-6,3,1,'#FFFFFF');}
   const fl=t<1.5?Math.sin(t*20)*0.5:0,ox=x+4,oy=y-56;g.save();g.translate(ox,oy);
@@ -319,10 +328,18 @@ function deadTree(x,y,s){g.strokeStyle='#2B2233';g.lineCap='round';g.lineWidth=7
   ell(x+4,y+1,16*s,4*s,'rgba(0,0,0,.2)');}
 const DEAD=[[-800,1000,1.2],[-260,980,1],[-1300,1300,1.1],[-860,1520,1.3],[-160,1560,1],[-700,1660,0.9],[-1360,960,0.9],[-560,1100,1]];
 DEAD.forEach(([x,y,s])=>S(y,[x-34,y-80,x+34,y+4],()=>{deadTree(x,y,s);hit('spooky',x-24,y-70*s,x+24,y);}));
-S(1101,[-590,1000,-530,1102],()=>{const T=TT(),t=fx('raven'),fly=t<3,x=-560+(fly?Math.sin(t/3*Math.PI)*50:0),y=1100-62-(fly?Math.sin(t/3*Math.PI)*60:0);
-  g.save();g.translate(x,y);if(fly){const f=Math.sin(T*14)*5;poly('#1E1A2A',0,0,-14,-6-f,-6,2);poly('#1E1A2A',0,0,14,-6-f,6,2);}
-  ell(0,0,6,4.6,'#1E1A2A');circ(5,-4,3.4,'#1E1A2A');poly('#3A3448',7,-4,12,-3,7,-2);circ(5.6,-4.6,0.8,'#FFD23F');poly('#1E1A2A',-5,0,-12,3,-5,3);g.restore();
-  hit('raven',x-12,y-10,x+12,y+6,{small:1});});
+/* the raven is twice the size it was, with a pale edge and a bright eye so it shows against the dark tree;
+   now and then it bobs and flaps, and a tap sends it on a loop round the tree */
+S(1101,[-620,960,-500,1102],()=>{const T=TT(),t=fx('raven'),fly=t<3,x=-560+(fly?Math.sin(t/3*Math.PI)*50:0),y=1100-62-(fly?Math.sin(t/3*Math.PI)*60:0);
+  const idle=(T%6)<0.6,bob=idle?Math.sin(T*20)*1.2:0,E='#9A8CBF',B='#1E1A2A';
+  g.save();g.translate(x,y);g.scale(1.9,1.9);
+  if(fly||idle){const f=fly?Math.sin(T*14)*5:Math.sin(T*24)*3;poly(E,0,-1,-15,-7-f,-7,2.5);poly(B,0,0,-14,-6-f,-6,2);if(fly){poly(E,0,-1,15,-7-f,7,2.5);poly(B,0,0,14,-6-f,6,2);}}
+  poly(E,-5,-0.5,-13.5,3,-5,4);poly(B,-5,0,-12,3,-5,3);
+  ell(0,0,7,5.6,E);ell(0,0,6,4.6,B);circ(5,-4+bob,4.3,E);circ(5,-4+bob,3.4,B);
+  poly('#C9B27A',7,-4.6+bob,12.5,-3.4+bob,7,-2.2+bob);circ(5.8,-4.8+bob,1.2,'#FFD23F');circ(6,-4.9+bob,0.5,'#222');
+  if(!fly){ln('#C9B27A',0.8,-1,4,-1.5,7);ln('#C9B27A',0.8,2,4,2.5,7);}
+  g.restore();
+  hit('raven',x-26,y-24,x+26,y+16,{small:1});});
 S(1001,[-290,920,-230,1002],()=>{const T=TT(),t=fx('spider'),drop=t<4?Math.sin(Math.min(1,t/1.2)*Math.PI/2)*40*(t>3?(4-t):1):6+Math.sin(T)*4,x=-252,y0=948;
   g.strokeStyle='rgba(240,240,255,.7)';g.lineWidth=0.8;for(let k=0;k<6;k++){g.beginPath();g.moveTo(-262,y0-12);g.lineTo(-262+Math.cos(k/6*Math.PI-Math.PI)*18,y0-12+Math.sin(k/6*Math.PI-Math.PI)*18);g.stroke();}
   for(let r=5;r<18;r+=5){g.beginPath();g.arc(-262,y0-12,r,Math.PI,TAU);g.stroke();}

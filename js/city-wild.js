@@ -571,10 +571,14 @@ S(1790,[1660,1700,1760,1794],()=>{const T=TT(),t=fx('gull'),fly=t<5,x=1700+(fly?
   g.save();g.translate(x,y);if(fly){const f=Math.sin(T*14)*6;poly('#9AA4B8',-2,-6,-22,-12-f,-10,-4);poly('#9AA4B8',2,-6,22,-12-f,10,-4);ell(0,-6,8,4,'#FFFFFF');circ(7,-9,3.4,'#FFFFFF');poly('#FFC928',9,-9,14,-8,9,-7);}
   else{ln('#F2A33A',1,-2,-4,-2,0);ln('#F2A33A',1,2,-4,2,0);ell(0,-9,8,5.5,'#FFFFFF');ell(-2,-10,6,3.4,'#9AA4B8');circ(6,-14,3.6,'#FFFFFF');poly('#FFC928',9,-14,14,-13,9,-12);circ(7,-15,0.8,'#222');}
   g.restore();hit('gull',x-14,y-22,x+16,y+2,{small:1});});
-S(1858,[2030,1838,2070,1862],()=>{const T=TT(),t=fx('starfish'),x=2050,y=1856,out=t<6;
-  if(out){g.save();g.translate(x,y-4);g.rotate(Math.sin(T*3)*0.15);star(0,0,13,'#FF8A3D');star(0,0,6,'#FFB06A');circ(-2,-2,1,'#222');circ(2,-2,1,'#222');g.restore();}
-  else{ell(x,y,12,4,'#E6CC88');poly('#FF8A3D',x-6,y-1,x-3,y-7,x,y-1);poly('#FF8A3D',x+2,y-1,x+6,y-6,x+7,y);}
-  hit('starfish',x-14,y-18,x+14,y+4,{small:1});});
+/* the starfish lies on the sand where a child can spot it (it used to hide under the sand); a tap makes it hop and spin */
+S(1858,[2024,1830,2076,1866],()=>{const T=TT(),t=fx('starfish'),x=2050,y=1856,hop=t<2?Math.sin(t/2*Math.PI):0;
+  ell(x,y+1,17,5,'rgba(120,90,40,.25)');
+  g.save();g.translate(x,y-6-hop*14);g.rotate(t<2?t*Math.PI:Math.sin(T*1.5)*0.08);
+  star(0,0,19,'#C4521C');star(0,0,17,'#FF7A2E');star(0,0,8,'#FFB06A');
+  for(let i=0;i<5;i++){const a=-Math.PI/2+i*Math.PI*2/5;circ(Math.cos(a)*11,Math.sin(a)*11,1.3,'#FFD9B0');}
+  circ(-3,-2,1.6,'#222');circ(3,-2,1.6,'#222');if(hop>0)ell(0,3,2.4,1.6,'#5A2A2A');g.restore();
+  hit('starfish',x-22,y-28,x+22,y+6,{small:1});});
 /* sea creatures */
 S(1992,[240,1950,370,2000],()=>{const T=TT(),t=fx('seal'),clap=t<2.5?Math.sin(t*16):0,x=300,y=1992;
   ell(305,1994,58,14,'#7E889C');ell(300,1988,50,11,'#9AA4B8');ell(330,1990,22,8,'#8E98AE');

@@ -306,11 +306,12 @@ K.DYN.push(L=>{if(VAN.t<0||!inV(4600,760,4900,1100))return;const t=VAN.t;let x=4
     rr(-14,-4,4,6,1,'#2B2D3A');rr(10,-4,4,6,1,'#2B2D3A');g.restore();if(on)LIGHTS.push(x,y-28,30,'#3B7BFF');
     if(t>3.5&&t<6){const u=(t-3.5)/2.5;robber(x+20,y-u*40,'stand',1.3,T,5);}
     hit('policevan',x-16,y-34,x+16,y+2,{moving:1,small:1});}});});
-S(880,[4860,840,4920,882],()=>{const T=TT(),t=fx('policedog'),x=4890,y=878,bark=t<2&&Math.sin(t*12)>0;
-  g.save();g.translate(x,y);ell(0,1,14,3,'rgba(0,0,0,.15)');[-8,-4,5,9].forEach(lx=>rr(lx-1.4,-10,2.8,10,1,'#5A3A2A'));ell(0,-13,12,6,'#8A5A3B');ell(-4,-15,6,4,'#3A2A20');
+/* the police dog sits on the grass in front of the jail, next to the guard booth (behind the wall it could not be seen) */
+S(822,[4838,770,4908,826],()=>{const T=TT(),t=fx('policedog'),x=4866,y=822,bark=t<2&&Math.sin(t*12)>0;
+  g.save();g.translate(x,y);g.scale(1.35,1.35);ell(0,1,14,3,'rgba(0,0,0,.15)');[-8,-4,5,9].forEach(lx=>rr(lx-1.4,-10,2.8,10,1,'#5A3A2A'));ell(0,-13,12,6,'#8A5A3B');ell(-4,-15,6,4,'#3A2A20');
   ln('#8A5A3B',2.4,-11,-14,-16,-20+Math.sin(T*8)*3);g.save();g.translate(11,-19);circ(0,0,6,'#8A5A3B');ell(6,2,5,3.4,'#8A5A3B');circ(10,1,1.4,'#222');circ(1,-1.6,1,'#222');
   poly('#3A2A20',-4,-3,-2,-11,2,-4);if(bark)ell(8,5,3,2,'#5A2A2A');g.restore();rr(-2,-18,10,3,1,'#2F5FD0');g.restore();
-  if(bark&&Math.random()<0.2)textP(x+24,y-30,'Wuff!','#FFFFFF',12);hit('policedog',x-16,y-30,x+22,y+2,{small:1});});
+  if(bark&&Math.random()<0.2)textP(x+30,y-40,'Wuff!','#FFFFFF',12);hit('policedog',x-22,y-40,x+30,y+4,{small:1});});
 
 /* =============================================================
    TAPS, ZONES
