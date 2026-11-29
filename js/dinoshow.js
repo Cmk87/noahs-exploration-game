@@ -7,17 +7,17 @@
    with emoji, because emoji leak clues through size and colour.
 ============================================================= */
 const ADJ=[
- {k:'big',   es:['grande','pequeño'],      en:['big','small'],       de:['groß','klein']},
- {k:'long',  es:['largo','corto'],         en:['long','short'],      de:['lang','kurz']},
- {k:'full',  es:['lleno','vacío'],         en:['full','empty'],      de:['voll','leer']},
- {k:'open',  es:['abierto','cerrado'],     en:['open','closed'],     de:['offen','zu']},
- {k:'up',    es:['arriba','abajo'],        en:['up','down'],         de:['oben','unten']},
- {k:'happy', es:['contento','triste'],     en:['happy','sad'],       de:['fröhlich','traurig']},
- {k:'dirty', es:['sucio','limpio'],        en:['dirty','clean'],     de:['schmutzig','sauber']},
- {k:'many',  es:['muchos','pocos'],        en:['many','few'],        de:['viele','wenige'], plural:1},
- {k:'hot',   es:['caliente','frío'],       en:['hot','cold'],        de:['heiß','kalt']},
- {k:'fast',  es:['rápido','lento'],        en:['fast','slow'],       de:['schnell','langsam'], anim:1},
- {k:'loud',  es:['fuerte','silencioso'],   en:['loud','quiet'],      de:['laut','leise'], sound:1}
+ {k:'big',   es:['grande','pequeño'],      en:['big','small'],       de:['groß','klein'],nb:['stor','liten']},
+ {k:'long',  es:['largo','corto'],         en:['long','short'],      de:['lang','kurz'],nb:['lang','kort']},
+ {k:'full',  es:['lleno','vacío'],         en:['full','empty'],      de:['voll','leer'],nb:['full','tom']},
+ {k:'open',  es:['abierto','cerrado'],     en:['open','closed'],     de:['offen','zu'],nb:['åpen','lukket']},
+ {k:'up',    es:['arriba','abajo'],        en:['up','down'],         de:['oben','unten'],nb:['oppe','nede']},
+ {k:'happy', es:['contento','triste'],     en:['happy','sad'],       de:['fröhlich','traurig'],nb:['glad','trist']},
+ {k:'dirty', es:['sucio','limpio'],        en:['dirty','clean'],     de:['schmutzig','sauber'],nb:['skitten','ren']},
+ {k:'many',  es:['muchos','pocos'],        en:['many','few'],        de:['viele','wenige'],nb:['mange','få'], plural:1},
+ {k:'hot',   es:['caliente','frío'],       en:['hot','cold'],        de:['heiß','kalt'],nb:['varm','kald']},
+ {k:'fast',  es:['rápido','lento'],        en:['fast','slow'],       de:['schnell','langsam'],nb:['rask','langsom'], anim:1},
+ {k:'loud',  es:['fuerte','silencioso'],   en:['loud','quiet'],      de:['laut','leise'],nb:['høy','stille'], sound:1}
 ];
 let actAnim=[];
 
@@ -144,43 +144,43 @@ requestAnimationFrame(animLoop);
    himself: pick how the dino looks, pick what it does, hear it.
 ============================================================= */
 const DVERBS=[
- {k:'jump',  ic:'🤸',easy:1,es:'saltando',          en:'jumping',          de:['springt','springt'],               imp:{es:'Salta',en:'Jump',de:'Spring'},dp:'springen'},
- {k:'run',   ic:'🏃',easy:1,es:'corriendo',         en:'running',          de:['rennt','rennt'],                   imp:{es:'Corre',en:'Run',de:'Renn'},dp:'rennen'},
- {k:'walk',  ic:'🚶',       es:'andando',           en:'walking',          de:['geht','geht'],                     imp:{es:'Anda',en:'Walk',de:'Geh'},dp:'gehen'},
- {k:'sleep', ic:'😴',easy:1,es:'durmiendo',         en:'sleeping',         de:['schläft','schläft'],               imp:{es:'Duerme',en:'Sleep',de:'Schlaf'},dp:'schlafen'},
- {k:'eat',   ic:'🍎',easy:1,es:'comiendo',          en:'eating',           de:['isst','isst'],dp:'essen'},
- {k:'drink', ic:'🥤',easy:1,es:'bebiendo',          en:'drinking',         de:['trinkt','trinkt'],dp:'trinken'},
- {k:'swim',  ic:'🏊',easy:1,es:'nadando',           en:'swimming',         de:['schwimmt','schwimmt'],             imp:{es:'Nada',en:'Swim',de:'Schwimm'},dp:'schwimmen'},
- {k:'dance', ic:'💃',easy:1,es:'bailando',          en:'dancing',          de:['tanzt','tanzt'],                   imp:{es:'Baila',en:'Dance',de:'Tanz'},dp:'tanzen'},
- {k:'sing',  ic:'🎤',       es:'cantando',          en:'singing',          de:['singt','singt'],                   imp:{es:'Canta',en:'Sing',de:'Sing'},dp:'singen'},
- {k:'laugh', ic:'😂',easy:1,es:'riendo',            en:'laughing',         de:['lacht','lacht'],                   imp:{es:'Ríete',en:'Laugh',de:'Lach'},dp:'lachen'},
- {k:'cry',   ic:'😭',easy:1,es:'llorando',          en:'crying',           de:['weint','weint'],dp:'weinen'},
- {k:'wave',  ic:'👋',easy:1,es:'saludando',         en:'waving',           de:['winkt','winkt'],                   imp:{es:'Saluda',en:'Wave',de:'Wink'},dp:'winken'},
- {k:'fly',   ic:'🕊️',      es:'volando',           en:'flying',           de:['fliegt','fliegt'],                 imp:{es:'Vuela',en:'Fly',de:'Flieg'},dp:'fliegen'},
- {k:'read',  ic:'📖',       es:'leyendo',           en:'reading',          de:['liest','liest'],dp:'lesen'},
- {k:'paint', ic:'🎨',       es:'pintando',          en:'painting',         de:['malt','malt'],dp:'malen'},
+ {k:'jump',  ic:'🤸',easy:1,es:'saltando',          en:'jumping',          de:['springt','springt'],nb:['hopper','hopper'],               imp:{es:'Salta',en:'Jump',de:'Spring'},dp:'springen'},
+ {k:'run',   ic:'🏃',easy:1,es:'corriendo',         en:'running',          de:['rennt','rennt'],nb:['løper','løper'],                   imp:{es:'Corre',en:'Run',de:'Renn'},dp:'rennen'},
+ {k:'walk',  ic:'🚶',       es:'andando',           en:'walking',          de:['geht','geht'],nb:['går','går'],                     imp:{es:'Anda',en:'Walk',de:'Geh'},dp:'gehen'},
+ {k:'sleep', ic:'😴',easy:1,es:'durmiendo',         en:'sleeping',         de:['schläft','schläft'],nb:['sover','sover'],               imp:{es:'Duerme',en:'Sleep',de:'Schlaf'},dp:'schlafen'},
+ {k:'eat',   ic:'🍎',easy:1,es:'comiendo',          en:'eating',           de:['isst','isst'],nb:['spiser','spiser'],dp:'essen'},
+ {k:'drink', ic:'🥤',easy:1,es:'bebiendo',          en:'drinking',         de:['trinkt','trinkt'],nb:['drikker','drikker'],dp:'trinken'},
+ {k:'swim',  ic:'🏊',easy:1,es:'nadando',           en:'swimming',         de:['schwimmt','schwimmt'],nb:['svømmer','svømmer'],             imp:{es:'Nada',en:'Swim',de:'Schwimm'},dp:'schwimmen'},
+ {k:'dance', ic:'💃',easy:1,es:'bailando',          en:'dancing',          de:['tanzt','tanzt'],nb:['danser','danser'],                   imp:{es:'Baila',en:'Dance',de:'Tanz'},dp:'tanzen'},
+ {k:'sing',  ic:'🎤',       es:'cantando',          en:'singing',          de:['singt','singt'],nb:['synger','synger'],                   imp:{es:'Canta',en:'Sing',de:'Sing'},dp:'singen'},
+ {k:'laugh', ic:'😂',easy:1,es:'riendo',            en:'laughing',         de:['lacht','lacht'],nb:['ler','ler'],                   imp:{es:'Ríete',en:'Laugh',de:'Lach'},dp:'lachen'},
+ {k:'cry',   ic:'😭',easy:1,es:'llorando',          en:'crying',           de:['weint','weint'],nb:['gråter','gråter'],dp:'weinen'},
+ {k:'wave',  ic:'👋',easy:1,es:'saludando',         en:'waving',           de:['winkt','winkt'],nb:['vinker','vinker'],                   imp:{es:'Saluda',en:'Wave',de:'Wink'},dp:'winken'},
+ {k:'fly',   ic:'🕊️',      es:'volando',           en:'flying',           de:['fliegt','fliegt'],nb:['flyr','flyr'],                 imp:{es:'Vuela',en:'Fly',de:'Flieg'},dp:'fliegen'},
+ {k:'read',  ic:'📖',       es:'leyendo',           en:'reading',          de:['liest','liest'],nb:['leser','leser'],dp:'lesen'},
+ {k:'paint', ic:'🎨',       es:'pintando',          en:'painting',         de:['malt','malt'],nb:['maler','maler'],dp:'malen'},
  {k:'throw', ic:'⚾',       es:'tirando la pelota', en:'throwing the ball',de:['wirft den Ball','den Ball wirft'],dp:'werfen den Ball',dn:'wirft den Ball nicht'},
  {k:'catch', ic:'🧤',       es:'atrapando la pelota',en:'catching the ball',de:['fängt den Ball','den Ball fängt'],dp:'fangen den Ball',dn:'fängt den Ball nicht'},
- {k:'climb', ic:'🪜',       es:'trepando',          en:'climbing',         de:['klettert','klettert'],             imp:{es:'Trepa',en:'Climb',de:'Klettere'},dp:'klettern'},
- {k:'sit',   ic:'🪑',       es:'sentado',           en:'sitting',          de:['sitzt','sitzt'],                   imp:{es:'Siéntate',en:'Sit down',de:'Setz dich'},dp:'sitzen',ep:'sentados'},
- {k:'shower',ic:'🚿',       es:'duchándose',        en:'having a shower',  de:['duscht','duscht'],dp:'duschen'},
- {k:'sneeze',ic:'🤧',       es:'estornudando',      en:'sneezing',         de:['niest','niest'],                   imp:{es:'Estornuda',en:'Sneeze',de:'Nies'},dp:'niesen'},
- {k:'yawn',  ic:'🥱',       es:'bostezando',        en:'yawning',          de:['gähnt','gähnt'],                   imp:{es:'Bosteza',en:'Yawn',de:'Gähn'},dp:'gähnen'},
- {k:'cook',  ic:'🍳',       es:'cocinando',         en:'cooking',          de:['kocht','kocht'],dp:'kochen'},
- {k:'drum',  ic:'🥁',       es:'tocando el tambor', en:'playing the drum', de:['trommelt','trommelt'],             imp:{es:'Toca el tambor',en:'Play the drum',de:'Trommle'},dp:'trommeln'},
- {k:'dig',   ic:'⛏️',      es:'cavando',           en:'digging',          de:['gräbt','gräbt'],dp:'graben'},
- {k:'fish',  ic:'🎣',       es:'pescando',          en:'fishing',          de:['angelt','angelt'],dp:'angeln'},
+ {k:'climb', ic:'🪜',       es:'trepando',          en:'climbing',         de:['klettert','klettert'],nb:['klatrer','klatrer'],             imp:{es:'Trepa',en:'Climb',de:'Klettere'},dp:'klettern'},
+ {k:'sit',   ic:'🪑',       es:'sentado',           en:'sitting',          de:['sitzt','sitzt'],nb:['sitter','sitter'],                   imp:{es:'Siéntate',en:'Sit down',de:'Setz dich'},dp:'sitzen',ep:'sentados'},
+ {k:'shower',ic:'🚿',       es:'duchándose',        en:'having a shower',  de:['duscht','duscht'],nb:['dusjer','dusjer'],dp:'duschen'},
+ {k:'sneeze',ic:'🤧',       es:'estornudando',      en:'sneezing',         de:['niest','niest'],nb:['nyser','nyser'],                   imp:{es:'Estornuda',en:'Sneeze',de:'Nies'},dp:'niesen'},
+ {k:'yawn',  ic:'🥱',       es:'bostezando',        en:'yawning',          de:['gähnt','gähnt'],nb:['gjesper','gjesper'],                   imp:{es:'Bosteza',en:'Yawn',de:'Gähn'},dp:'gähnen'},
+ {k:'cook',  ic:'🍳',       es:'cocinando',         en:'cooking',          de:['kocht','kocht'],nb:['lager mat','lager mat'],dp:'kochen'},
+ {k:'drum',  ic:'🥁',       es:'tocando el tambor', en:'playing the drum', de:['trommelt','trommelt'],nb:['trommer','trommer'],             imp:{es:'Toca el tambor',en:'Play the drum',de:'Trommle'},dp:'trommeln'},
+ {k:'dig',   ic:'⛏️',      es:'cavando',           en:'digging',          de:['gräbt','gräbt'],nb:['graver','graver'],dp:'graben'},
+ {k:'fish',  ic:'🎣',       es:'pescando',          en:'fishing',          de:['angelt','angelt'],nb:['fisker','fisker'],dp:'angeln'},
  {k:'bike',  ic:'🚲',       es:'montando en bici',  en:'riding a bike',    de:['fährt Fahrrad','Fahrrad fährt'],dp:'fahren Fahrrad',dn:'fährt nicht Fahrrad'},
  {k:'teeth', ic:'🪥',es:'lavándose los dientes',en:'brushing its teeth',enp:'brushing their teeth',de:['putzt sich die Zähne','sich die Zähne putzt'],dp:'putzen sich die Zähne',dn:'putzt sich nicht die Zähne',imp:{es:'Lávate los dientes',en:'Brush your teeth',de:'Putz dir die Zähne'}},
  {k:'bubbles',ic:'🧼',es:'haciendo pompas',   en:'blowing bubbles',  de:['macht Seifenblasen','Seifenblasen macht'],dp:'machen Seifenblasen',dn:'macht keine Seifenblasen'},
- {k:'swing', ic:'🪢',es:'columpiándose',     en:'swinging',         de:['schaukelt','schaukelt'],dp:'schaukeln'},
- {k:'slide', ic:'🛝',es:'tirándose por el tobogán',en:'going down the slide',de:['rutscht','rutscht'],dp:'rutschen'},
+ {k:'swing', ic:'🪢',es:'columpiándose',     en:'swinging',         de:['schaukelt','schaukelt'],nb:['husker','husker'],dp:'schaukeln'},
+ {k:'slide', ic:'🛝',es:'tirándose por el tobogán',en:'going down the slide',de:['rutscht','rutscht'],nb:['sklir','sklir'],dp:'rutschen'},
  {k:'skate', ic:'🛹',es:'patinando',         en:'skateboarding',    de:['fährt Skateboard','Skateboard fährt'],dp:'fahren Skateboard',dn:'fährt nicht Skateboard'},
  {k:'ski',   ic:'🎿',es:'esquiando',         en:'skiing',           de:['fährt Ski','Ski fährt'],dp:'fahren Ski',dn:'fährt nicht Ski'},
  {k:'kick',  ic:'⚽',es:'chutando la pelota',en:'kicking the ball', de:['schießt den Ball','den Ball schießt'],dp:'schießen den Ball',dn:'schießt den Ball nicht'},
  {k:'water', ic:'🌷',es:'regando las flores',en:'watering the flowers',de:['gießt die Blumen','die Blumen gießt'],dp:'gießen die Blumen',dn:'gießt die Blumen nicht'},
  {k:'carry', ic:'📦',es:'llevando una caja', en:'carrying a box',   de:['trägt eine Kiste','eine Kiste trägt'],dp:'tragen eine Kiste',dn:'trägt keine Kiste'},
- {k:'sweep', ic:'🧹',es:'barriendo',         en:'sweeping',         de:['fegt','fegt'],dp:'fegen',imp:{es:'Barre',en:'Sweep',de:'Feg'}},
+ {k:'sweep', ic:'🧹',es:'barriendo',         en:'sweeping',         de:['fegt','fegt'],nb:['feier','feier'],dp:'fegen',imp:{es:'Barre',en:'Sweep',de:'Feg'}},
  {k:'push',  ic:'🛒',es:'empujando el carro',en:'pushing the cart', de:['schiebt den Wagen','den Wagen schiebt'],dp:'schieben den Wagen',dn:'schiebt den Wagen nicht'},
  {k:'pull',  ic:'🛷',es:'tirando del carro', en:'pulling the cart', de:['zieht den Wagen','den Wagen zieht'],dp:'ziehen den Wagen',dn:'zieht den Wagen nicht'},
  {k:'spin',  ic:'🌀',es:'dando vueltas',     en:'spinning',         de:['dreht sich','sich dreht'],dp:'drehen sich',dn:'dreht sich nicht',imp:{es:'Da vueltas',en:'Spin around',de:'Dreh dich'}},
@@ -191,32 +191,32 @@ const DVERBS=[
 /* es: [word, copula] — ser for what it IS, estar for how it IS RIGHT NOW.
    de: the stem; endings are added for "der kleine" / "den kleinen". */
 const DADJ=[
- {k:'big',      dim:'size', es:['grande','es'],       en:'big',      de:'groß',      st:{size:1.1}},
- {k:'small',    dim:'size', es:['pequeño','es'],      en:'small',    de:'klein',     st:{size:0.62}},
- {k:'happy',    dim:'mood', es:['contento','está'],   en:'happy',    de:'fröhlich',  st:{mood:'happy'}},
- {k:'sad',      dim:'mood', es:['triste','está'],     en:'sad',      de:'traurig',   st:{mood:'sad'}},
- {k:'angry',    dim:'mood', es:['enfadado','está'],   en:'angry',    de:'wütend',    st:{mood:'angry'}},
- {k:'scared',   dim:'mood', es:['asustado','está'],   en:'scared',   de:'ängstlich', st:{mood:'scared'}},
- {k:'surprised',dim:'mood', es:['sorprendido','está'],en:'surprised',de:'überrascht',st:{mood:'surprised'}},
- {k:'tired',    dim:'mood', es:['cansado','está'],    en:'tired',    de:'müde',      st:{mood:'tired'}},
- {k:'wet',      dim:'wet',  es:['mojado','está'],     en:'wet',      de:'nass',      st:{wet:1}},
- {k:'dry',      dim:'wet',  es:['seco','está'],       en:'dry',      de:'trocken',   st:{wet:-1}},
- {k:'dirty',    dim:'dirt', es:['sucio','está'],      en:'dirty',    de:'schmutzig', st:{dirt:1}},
- {k:'clean',    dim:'dirt', es:['limpio','está'],     en:'clean',    de:'sauber',    st:{dirt:-1}},
- {k:'old',      dim:'age',  es:['viejo','es'],        en:'old',      de:'alt',       st:{age:1}},
- {k:'young',    dim:'age',  es:['joven','es'],        en:'young',    de:'jung',      st:{age:-1}},
- {k:'fast',     dim:'speed',es:['rápido','es'],       en:'fast',     de:'schnell',   st:{verb:'run',speed:2.3}},
- {k:'slow',     dim:'speed',es:['lento','es'],        en:'slow',     de:'langsam',   st:{verb:'walk',speed:0.3}},
- {k:'hungry',   dim:'mood', es:['hambriento','está'], en:'hungry',   de:'hungrig',   st:{mood:'hungry'}},
- {k:'sick',     dim:'mood', es:['enfermo','está'],    en:'sick',     de:'krank',     st:{mood:'sick'}},
- {k:'strong',   dim:'strength',es:['fuerte','es'],    en:'strong',   de:'stark',     st:{verb:'lift',strong:1}},
- {k:'weak',     dim:'strength',es:['débil','es'],     en:'weak',     de:'schwach',   st:{verb:'lift',strong:-1}},
- {k:'loud',     dim:'loud', es:['ruidoso','es'],      en:'loud',     de:'laut',      st:{verb:'roar'}},
- {k:'quiet',    dim:'loud', es:['silencioso','es'],   en:'quiet',    de:'leise',     st:{verb:'shh'}},
- {k:'red',      dim:'color',es:['rojo','es'],         en:'red',      de:'rot',       st:{color:'red'}},
- {k:'blue',     dim:'color',es:['azul','es'],         en:'blue',     de:'blau',      st:{color:'blue'}},
- {k:'yellow',   dim:'color',es:['amarillo','es'],     en:'yellow',   de:'gelb',      st:{color:'yellow'}},
- {k:'green',    dim:'color',es:['verde','es'],        en:'green',    de:'grün',      st:{color:'green'}}
+ {k:'big',      dim:'size', es:['grande','es'],       en:'big',      de:'groß',nb:'stor',      st:{size:1.1}},
+ {k:'small',    dim:'size', es:['pequeño','es'],      en:'small',    de:'klein',nb:'liten',     st:{size:0.62}},
+ {k:'happy',    dim:'mood', es:['contento','está'],   en:'happy',    de:'fröhlich',nb:'glad',  st:{mood:'happy'}},
+ {k:'sad',      dim:'mood', es:['triste','está'],     en:'sad',      de:'traurig',nb:'trist',   st:{mood:'sad'}},
+ {k:'angry',    dim:'mood', es:['enfadado','está'],   en:'angry',    de:'wütend',nb:'sint',    st:{mood:'angry'}},
+ {k:'scared',   dim:'mood', es:['asustado','está'],   en:'scared',   de:'ängstlich',nb:'redd', st:{mood:'scared'}},
+ {k:'surprised',dim:'mood', es:['sorprendido','está'],en:'surprised',de:'überrascht',nb:'overrasket',st:{mood:'surprised'}},
+ {k:'tired',    dim:'mood', es:['cansado','está'],    en:'tired',    de:'müde',nb:'trøtt',      st:{mood:'tired'}},
+ {k:'wet',      dim:'wet',  es:['mojado','está'],     en:'wet',      de:'nass',nb:'våt',      st:{wet:1}},
+ {k:'dry',      dim:'wet',  es:['seco','está'],       en:'dry',      de:'trocken',nb:'tørr',   st:{wet:-1}},
+ {k:'dirty',    dim:'dirt', es:['sucio','está'],      en:'dirty',    de:'schmutzig',nb:'skitten', st:{dirt:1}},
+ {k:'clean',    dim:'dirt', es:['limpio','está'],     en:'clean',    de:'sauber',nb:'ren',    st:{dirt:-1}},
+ {k:'old',      dim:'age',  es:['viejo','es'],        en:'old',      de:'alt',nb:'gammel',       st:{age:1}},
+ {k:'young',    dim:'age',  es:['joven','es'],        en:'young',    de:'jung',nb:'ung',      st:{age:-1}},
+ {k:'fast',     dim:'speed',es:['rápido','es'],       en:'fast',     de:'schnell',nb:'rask',   st:{verb:'run',speed:2.3}},
+ {k:'slow',     dim:'speed',es:['lento','es'],        en:'slow',     de:'langsam',nb:'langsom',   st:{verb:'walk',speed:0.3}},
+ {k:'hungry',   dim:'mood', es:['hambriento','está'], en:'hungry',   de:'hungrig',nb:'sulten',   st:{mood:'hungry'}},
+ {k:'sick',     dim:'mood', es:['enfermo','está'],    en:'sick',     de:'krank',nb:'syk',     st:{mood:'sick'}},
+ {k:'strong',   dim:'strength',es:['fuerte','es'],    en:'strong',   de:'stark',nb:'sterk',     st:{verb:'lift',strong:1}},
+ {k:'weak',     dim:'strength',es:['débil','es'],     en:'weak',     de:'schwach',nb:'svak',   st:{verb:'lift',strong:-1}},
+ {k:'loud',     dim:'loud', es:['ruidoso','es'],      en:'loud',     de:'laut',nb:'høy',      st:{verb:'roar'}},
+ {k:'quiet',    dim:'loud', es:['silencioso','es'],   en:'quiet',    de:'leise',nb:'stille',     st:{verb:'shh'}},
+ {k:'red',      dim:'color',es:['rojo','es'],         en:'red',      de:'rot',nb:'rød',       st:{color:'red'}},
+ {k:'blue',     dim:'color',es:['azul','es'],         en:'blue',     de:'blau',nb:'blå',      st:{color:'blue'}},
+ {k:'yellow',   dim:'color',es:['amarillo','es'],     en:'yellow',   de:'gelb',nb:'gul',      st:{color:'yellow'}},
+ {k:'green',    dim:'color',es:['verde','es'],        en:'green',    de:'grün',nb:'grønn',      st:{color:'green'}}
 ];
 const DA=k=>DADJ.find(a=>a.k===k);
 /* verbs whose own face or setting would fight a mood, wetness or dirt */
@@ -663,6 +663,7 @@ function nounPhrase(adjs,acc,hl,cap){
   const html=!!hl;hl=hl||(x=>x);adjs=adjs.slice().sort((a,b)=>ADJ_ORDER[a.dim]-ADJ_ORDER[b.dim]);
   const C=w=>cap?capFirst(w):w,T=w=>html&&lang!=='en'?`<span class="art g-m">${C(w)}</span>`:C(w);
   if(lang==='de')return T(acc?'den':'der')+' '+adjs.map(a=>hl(deAdj(a.de,acc))+' ').join('')+'Dino';
+  if(lang==='nb')return T('en')+' '+adjs.map(a=>hl(Array.isArray(a.nb)?a.nb[0]:(a.nb||a.en))+' ').join('')+'dino';
   if(lang==='en')return C('the')+' '+adjs.map(a=>hl(a.en)+' ').join('')+'dino';
   const w=adjs.map(a=>hl(a.es[0]));
   return T('el')+' dino'+(w.length?' '+(w.length>1?w.slice(0,-1).join(', ')+' y '+w[w.length-1]:w[0]):'');
@@ -672,6 +673,7 @@ function dSentence(adjs,v,hl){
   const np=nounPhrase(adjs,false,hl,true);hl=hl||(x=>x);
   if(!v)return '';
   if(lang==='de')return `${np} ${hl(v.de[0])}!`;
+  if(lang==='nb')return `${np} ${hl((v.nb&&v.nb[0])||v.en)}!`;
   if(lang==='en')return `${np} is ${hl(v.en)}!`;
   return `¡${np} está ${hl(v.es)}!`;
 }
@@ -679,6 +681,7 @@ function dSentence(adjs,v,hl){
 function dIs(a,hl){
   const html=!!hl;hl=hl||(x=>x);const T=w=>html?`<span class="art g-m">${w}</span>`:w;
   if(lang==='de')return `${T('Der')} Dino ist ${hl(a.de)}!`;
+  if(lang==='nb')return `${T('En')} dino er ${hl(a.nb||a.en)}!`;
   if(lang==='en')return `The dino is ${hl(a.en)}!`;
   return `¡${T('El')} dino ${a.es[1]} ${hl(a.es[0])}!`;
 }
@@ -891,8 +894,8 @@ $('playCv').onclick=()=>{ac();playSay();};
    verb-second order after "dann/danach": "Dann fährt Rexi Fahrrad." */
 const STORY_GROUPS=[['yawn','teeth','eat','drink'],['walk','run','bike','skate','swing','slide','kick','climb','swim'],
   ['paint','read','drum','guitar','cook','dig','water','sweep','dance','sing','fish','carry'],['shower','sleep']];
-const STORY_T={de:['Zuerst','Dann','Danach','Am Ende'],en:['First','Then','After that','In the end'],es:['Primero','Luego','Después','Al final']};
-const STORY_Q={de:['Was macht Rexi zuerst?','Was macht Rexi als Zweites?','Was macht Rexi als Drittes?','Was macht Rexi am Ende?'],
+const STORY_T={de:['Zuerst','Dann','Danach','Am Ende'],nb:['Først','Så','Etter det','Til slutt'],en:['First','Then','After that','In the end'],es:['Primero','Luego','Después','Al final']};
+const STORY_Q={de:['Was macht Rexi zuerst?','Was macht Rexi als Zweites?','Was macht Rexi als Drittes?','Was macht Rexi am Ende?'],nb:['Hva gjør Rexi først?','Hva gjør Rexi som nummer to?','Hva gjør Rexi som nummer tre?','Hva gjør Rexi til slutt?'],
   en:['What does Rexi do first?','What does Rexi do second?','What does Rexi do third?','What does Rexi do at the end?'],
   es:['¿Qué hace Rexi primero?','¿Qué hace Rexi en segundo lugar?','¿Qué hace Rexi en tercer lugar?','¿Qué hace Rexi al final?']};
 let STORY=null;

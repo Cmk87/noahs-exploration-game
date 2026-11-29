@@ -8,42 +8,48 @@
       "en": "On the road",
       "es": "En la carretera",
       "de": "Auf der Straße",
-      "emoji": "🚗"
+      "emoji": "🚗",
+      "nb": "Veien"
     },
     {
       "id": "buildingSite",
       "en": "Building site",
       "es": "La obra",
       "de": "Die Baustelle",
-      "emoji": "🏗️"
+      "emoji": "🏗️",
+      "nb": "Byggeplassen"
     },
     {
       "id": "helpers",
       "en": "Helpers",
       "es": "Los ayudantes",
       "de": "Die Helfer",
-      "emoji": "🚨"
+      "emoji": "🚨",
+      "nb": "Hjelpere"
     },
     {
       "id": "rails",
       "en": "On the rails",
       "es": "Sobre raíles",
       "de": "Auf Schienen",
-      "emoji": "🚆"
+      "emoji": "🚆",
+      "nb": "Skinner"
     },
     {
       "id": "air",
       "en": "In the air",
       "es": "En el aire",
       "de": "In der Luft",
-      "emoji": "✈️"
+      "emoji": "✈️",
+      "nb": "Lufta"
     },
     {
       "id": "water",
       "en": "On the water",
       "es": "En el agua",
       "de": "Auf dem Wasser",
-      "emoji": "⛵"
+      "emoji": "⛵",
+      "nb": "Vannet"
     }
   ],
   "vehicles": [
@@ -68,23 +74,32 @@
           "noun": "Feuerwehrauto",
           "full": "das Feuerwehrauto",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "brannbil",
+          "full": "en brannbil",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "nee-naw nee-naw",
         "es": "ni-no ni-no",
-        "de": "tatü-tata"
+        "de": "tatü-tata",
+        "nb": "Sirenen uler"
       },
       "facts": [
         {
           "en": "A fire truck carries its own big tank of water, and it can also suck up water from a fire hydrant in the street!",
           "es": "¡El camión de bomberos lleva su propio tanque de agua, y también puede coger agua de las bocas de riego de la calle!",
-          "de": "Das Feuerwehrauto hat einen eigenen großen Wassertank – und es kann auch Wasser aus einem Hydranten auf der Straße holen!"
+          "de": "Das Feuerwehrauto hat einen eigenen großen Wassertank – und es kann auch Wasser aus einem Hydranten auf der Straße holen!",
+          "nb": "En brannbil har sin egen store vanntank, og den kan også suge opp vann fra en brannhydrant i gata!"
         },
         {
           "en": "Some fire trucks have a long ladder that can reach the windows of a ten-floor building!",
           "es": "¡Algunos camiones de bomberos tienen una escalera tan larga que llega a las ventanas de un edificio de diez pisos!",
-          "de": "Manche Feuerwehrautos haben eine lange Leiter, die bis zu den Fenstern eines zehnstöckigen Hauses reicht!"
+          "de": "Manche Feuerwehrautos haben eine lange Leiter, die bis zu den Fenstern eines zehnstöckigen Hauses reicht!",
+          "nb": "Noen brannbiler har en lang stige som når opp til vinduene i et hus med ti etasjer!"
         }
       ]
     },
@@ -109,23 +124,32 @@
           "noun": "Polizeiauto",
           "full": "das Polizeiauto",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "politibil",
+          "full": "en politibil",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "nee-naw nee-naw",
         "es": "ni-no ni-no",
-        "de": "tatü-tata"
+        "de": "tatü-tata",
+        "nb": "Sirenen uler"
       },
       "facts": [
         {
           "en": "Police cars have flashing blue lights and a siren so other cars know to move out of the way.",
           "es": "Los coches de policía tienen luces azules que parpadean y una sirena para que los demás coches se aparten.",
-          "de": "Polizeiautos haben blinkendes Blaulicht und ein Martinshorn, damit die anderen Autos Platz machen."
+          "de": "Polizeiautos haben blinkendes Blaulicht und ein Martinshorn, damit die anderen Autos Platz machen.",
+          "nb": "Politibiler har blinkende blå lys og en sirene, så andre biler vet at de må kjøre til side."
         },
         {
           "en": "Police officers use a radio in the car to talk to each other and find out where help is needed.",
           "es": "Los policías usan una radio en el coche para hablar entre ellos y saber dónde hace falta ayuda.",
-          "de": "Polizisten sprechen im Auto über Funk miteinander und erfahren so, wo Hilfe gebraucht wird."
+          "de": "Polizisten sprechen im Auto über Funk miteinander und erfahren so, wo Hilfe gebraucht wird.",
+          "nb": "Politiet bruker en radio i bilen for å snakke sammen og finne ut hvor det trengs hjelp."
         }
       ]
     },
@@ -150,23 +174,32 @@
           "noun": "Krankenwagen",
           "full": "der Krankenwagen",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "ambulanse",
+          "full": "en ambulanse",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "nee-naw nee-naw",
         "es": "ni-no ni-no",
-        "de": "tatü-tata"
+        "de": "tatü-tata",
+        "nb": "Sirenen uler"
       },
       "facts": [
         {
           "en": "The word AMBULANCE is often written backwards on the front, so drivers can read it the right way in their mirror!",
           "es": "¡La palabra AMBULANCIA suele estar escrita al revés en la parte delantera, para que los conductores la lean bien en su espejo!",
-          "de": "Auf vielen Krankenwagen steht vorne ein Wort spiegelverkehrt – so können Autofahrer es im Rückspiegel richtig lesen!"
+          "de": "Auf vielen Krankenwagen steht vorne ein Wort spiegelverkehrt – so können Autofahrer es im Rückspiegel richtig lesen!",
+          "nb": "Ordet AMBULANSE står ofte speilvendt foran, så sjåførene kan lese det riktig i speilet!"
         },
         {
           "en": "Inside an ambulance there is a bed on wheels called a stretcher, so a poorly person can lie down on the way to hospital.",
           "es": "Dentro de la ambulancia hay una cama con ruedas llamada camilla, para que la persona enferma vaya tumbada al hospital.",
-          "de": "Im Krankenwagen gibt es ein Bett mit Rädern, die Trage – so kann ein kranker Mensch auf dem Weg ins Krankenhaus liegen."
+          "de": "Im Krankenwagen gibt es ein Bett mit Rädern, die Trage – so kann ein kranker Mensch auf dem Weg ins Krankenhaus liegen.",
+          "nb": "Inni en ambulanse er det en seng på hjul som heter en båre, så en som er syk kan ligge på vei til sykehuset."
         }
       ]
     },
@@ -191,6 +224,12 @@
           "noun": "Abschleppwagen",
           "full": "der Abschleppwagen",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "bergingsbil",
+          "full": "en bergingsbil",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -198,12 +237,14 @@
         {
           "en": "When a car breaks down, a tow truck carries it to the garage to be fixed.",
           "es": "Cuando un coche se estropea, la grúa lo lleva al taller para que lo arreglen.",
-          "de": "Wenn ein Auto kaputt ist, bringt der Abschleppwagen es in die Werkstatt."
+          "de": "Wenn ein Auto kaputt ist, bringt der Abschleppwagen es in die Werkstatt.",
+          "nb": "Når en bil går i stykker, kjører bergingsbilen den til verkstedet for å bli reparert."
         },
         {
           "en": "The back of this tow truck tilts down like a slide, and a strong rope called a winch pulls the car up on top.",
           "es": "La parte de atrás de esta grúa se inclina como un tobogán, y un cable fuerte con un torno sube el coche arriba.",
-          "de": "Die Ladefläche kippt nach hinten wie eine Rutsche, und eine Seilwinde zieht das Auto hinauf."
+          "de": "Die Ladefläche kippt nach hinten wie eine Rutsche, und eine Seilwinde zieht das Auto hinauf.",
+          "nb": "Bakenden på denne bergingsbilen tipper ned som en sklie, og et sterkt tau som kalles en vinsj drar bilen opp på toppen."
         }
       ],
       "note": "Flatbed (tilt-bed) tow truck carrying a car."
@@ -229,6 +270,12 @@
           "noun": "Schneepflug",
           "full": "der Schneepflug",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "brøytebil",
+          "full": "en brøytebil",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -236,12 +283,14 @@
         {
           "en": "A snowplow has a big blade at the front that pushes the snow off the road.",
           "es": "La quitanieves tiene una pala grande delante que empuja la nieve fuera de la carretera.",
-          "de": "Der Schneepflug hat vorne ein großes Schild, das den Schnee von der Straße schiebt."
+          "de": "Der Schneepflug hat vorne ein großes Schild, das den Schnee von der Straße schiebt.",
+          "nb": "En brøytebil har et stort skjær foran som skyver snøen av veien."
         },
         {
           "en": "Many snowplows also scatter salt, because salt helps melt the ice so cars don't slip.",
           "es": "Muchas quitanieves también echan sal, porque la sal ayuda a derretir el hielo para que los coches no resbalen.",
-          "de": "Viele Schneepflüge streuen auch Salz, denn Salz lässt das Eis schmelzen, damit die Autos nicht rutschen."
+          "de": "Viele Schneepflüge streuen auch Salz, denn Salz lässt das Eis schmelzen, damit die Autos nicht rutschen.",
+          "nb": "Mange brøytebiler strør også salt, for salt får isen til å smelte så bilene ikke sklir."
         }
       ]
     },
@@ -266,6 +315,12 @@
           "noun": "Müllauto",
           "full": "das Müllauto",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "søppelbil",
+          "full": "en søppelbil",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -273,12 +328,14 @@
         {
           "en": "A garbage truck has a strong press inside that squashes the rubbish so lots more fits in.",
           "es": "El camión de la basura tiene una prensa dentro que aplasta la basura para que quepa mucha más.",
-          "de": "Im Müllauto gibt es eine starke Presse, die den Müll zusammendrückt, damit viel mehr hineinpasst."
+          "de": "Im Müllauto gibt es eine starke Presse, die den Müll zusammendrückt, damit viel mehr hineinpasst.",
+          "nb": "En søppelbil har en sterk presse inni som klemmer søppelet sammen, så det får plass til mye mer."
         },
         {
           "en": "In Madrid, lots of garbage trucks work at night while most people are asleep!",
           "es": "¡En Madrid, muchos camiones de la basura trabajan por la noche, mientras casi todos duermen!",
-          "de": "In Madrid fahren viele Müllautos nachts, während die meisten Menschen schlafen!"
+          "de": "In Madrid fahren viele Müllautos nachts, während die meisten Menschen schlafen!",
+          "nb": "I Madrid jobber mange søppelbiler om natta, mens de fleste sover!"
         }
       ]
     },
@@ -303,23 +360,32 @@
           "noun": "Bagger",
           "full": "der Bagger",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "gravemaskin",
+          "full": "en gravemaskin",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "brum brum",
         "es": "brum brum",
-        "de": "brumm brumm"
+        "de": "brumm brumm",
+        "nb": "Motoren durer"
       },
       "facts": [
         {
           "en": "The top part of a digger, with the driver's cabin and the arm, can spin all the way round in a circle!",
           "es": "¡La parte de arriba de la excavadora, con la cabina y el brazo, puede girar una vuelta entera!",
-          "de": "Der obere Teil vom Bagger mit Fahrerkabine und Arm kann sich einmal ganz im Kreis drehen!"
+          "de": "Der obere Teil vom Bagger mit Fahrerkabine und Arm kann sich einmal ganz im Kreis drehen!",
+          "nb": "Den øverste delen av en gravemaskin, med førerhuset og armen, kan snurre helt rundt!"
         },
         {
           "en": "Diggers often drive on tracks instead of wheels, so they don't sink into soft mud.",
           "es": "Las excavadoras a menudo van sobre orugas en vez de ruedas, para no hundirse en el barro.",
-          "de": "Bagger fahren oft auf Ketten statt auf Rädern, damit sie im weichen Matsch nicht einsinken."
+          "de": "Bagger fahren oft auf Ketten statt auf Rädern, damit sie im weichen Matsch nicht einsinken.",
+          "nb": "Gravemaskiner kjører ofte på belter i stedet for hjul, så de ikke synker i bløt gjørme."
         }
       ],
       "note": "English noun is 'digger' (what kids say); id kept as excavator."
@@ -345,23 +411,32 @@
           "noun": "Planierraupe",
           "full": "die Planierraupe",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "bulldoser",
+          "full": "en bulldoser",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "brum brum",
         "es": "brum brum",
-        "de": "brumm brumm"
+        "de": "brumm brumm",
+        "nb": "Motoren durer"
       },
       "facts": [
         {
           "en": "A bulldozer has a huge flat blade at the front to push dirt and rocks and make the ground flat.",
           "es": "El bulldozer tiene una pala enorme y plana delante para empujar tierra y piedras y dejar el suelo llano.",
-          "de": "Die Planierraupe hat vorne ein riesiges flaches Schild, das Erde und Steine schiebt und den Boden eben macht."
+          "de": "Die Planierraupe hat vorne ein riesiges flaches Schild, das Erde und Steine schiebt und den Boden eben macht.",
+          "nb": "En bulldoser har et digert flatt skjær foran som skyver jord og stein og gjør bakken flat."
         },
         {
           "en": "Bulldozers move on metal tracks, like a tank, so they can drive over bumpy, muddy ground.",
           "es": "El bulldozer se mueve sobre orugas de metal, como un tanque, para avanzar por suelo con baches y barro.",
-          "de": "Planierraupen fahren auf Metallketten – so kommen sie über holprigen, matschigen Boden."
+          "de": "Planierraupen fahren auf Metallketten – so kommen sie über holprigen, matschigen Boden.",
+          "nb": "Bulldosere kjører på metallbelter, som en tanks, så de kan kjøre på ujevn, gjørmete bakke."
         }
       ]
     },
@@ -386,23 +461,32 @@
           "noun": "Kipplaster",
           "full": "der Kipplaster",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "dumper",
+          "full": "en dumper",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "beep beep beep",
         "es": "pi pi pi",
-        "de": "piep piep piep"
+        "de": "piep piep piep",
+        "nb": "Den piper når den rygger"
       },
       "facts": [
         {
           "en": "The big box on the back tips up to pour out sand, dirt or stones all at once.",
           "es": "La caja grande de atrás se levanta para soltar arena, tierra o piedras de una vez.",
-          "de": "Die große Mulde hinten kippt hoch und schüttet Sand, Erde oder Steine auf einmal aus."
+          "de": "Die große Mulde hinten kippt hoch und schüttet Sand, Erde oder Steine auf einmal aus.",
+          "nb": "Den store kassa bak tipper opp og heller ut sand, jord eller stein på en gang."
         },
         {
           "en": "The biggest dump trucks in the world have tyres much taller than a grown-up!",
           "es": "¡Los camiones volquete más grandes del mundo tienen ruedas mucho más altas que una persona mayor!",
-          "de": "Die größten Kipplaster der Welt haben Reifen, die viel höher sind als ein Erwachsener!"
+          "de": "Die größten Kipplaster der Welt haben Reifen, die viel höher sind als ein Erwachsener!",
+          "nb": "De største dumperne i verden har dekk som er mye høyere enn en voksen!"
         }
       ]
     },
@@ -427,6 +511,12 @@
           "noun": "Kran",
           "full": "der Kran",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "kran",
+          "full": "en kran",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -434,12 +524,14 @@
         {
           "en": "A tower crane can grow taller: workers add new pieces to the tower as the building gets higher.",
           "es": "La grúa torre puede crecer: los trabajadores le añaden piezas a medida que el edificio sube.",
-          "de": "Ein Turmkran kann wachsen: Arbeiter setzen neue Teile in den Turm ein, wenn das Haus höher wird."
+          "de": "Ein Turmkran kann wachsen: Arbeiter setzen neue Teile in den Turm ein, wenn das Haus höher wird.",
+          "nb": "En tårnkran kan bli høyere: arbeiderne setter nye deler på tårnet når bygningen blir høyere."
         },
         {
           "en": "Heavy concrete blocks on the short arm balance the crane so it doesn't tip over.",
           "es": "Unos bloques de hormigón muy pesados en el brazo corto equilibran la grúa para que no se caiga.",
-          "de": "Schwere Betonklötze am kurzen Arm halten den Kran im Gleichgewicht, damit er nicht umkippt."
+          "de": "Schwere Betonklötze am kurzen Arm halten den Kran im Gleichgewicht, damit er nicht umkippt.",
+          "nb": "Tunge betongklosser på den korte armen holder kranen i balanse, så den ikke velter."
         }
       ]
     },
@@ -464,6 +556,12 @@
           "noun": "Betonmischer",
           "full": "der Betonmischer",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "betongbil",
+          "full": "en betongbil",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -471,12 +569,14 @@
         {
           "en": "The big drum keeps turning round and round so the concrete inside stays soft and doesn't go hard.",
           "es": "El tambor grande gira y gira para que el hormigón de dentro siga blando y no se endurezca.",
-          "de": "Die große Trommel dreht sich immer weiter, damit der Beton darin weich bleibt und nicht hart wird."
+          "de": "Die große Trommel dreht sich immer weiter, damit der Beton darin weich bleibt und nicht hart wird.",
+          "nb": "Den store trommelen snurrer og snurrer, så betongen inni holder seg myk og ikke blir hard."
         },
         {
           "en": "Concrete is made by mixing cement, sand, little stones and water.",
           "es": "El hormigón se hace mezclando cemento, arena, piedrecitas y agua.",
-          "de": "Beton macht man, indem man Zement, Sand, kleine Steine und Wasser mischt."
+          "de": "Beton macht man, indem man Zement, Sand, kleine Steine und Wasser mischt.",
+          "nb": "Betong lages ved å blande sement, sand, småstein og vann."
         }
       ]
     },
@@ -501,23 +601,32 @@
           "noun": "Auto",
           "full": "das Auto",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "bil",
+          "full": "en bil",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "beep beep",
         "es": "pi pi",
-        "de": "tüt tüt"
+        "de": "tüt tüt",
+        "nb": "Bilen tuter"
       },
       "facts": [
         {
           "en": "One of the very first cars was built by Carl Benz in Germany in 1886. It had only three wheels!",
           "es": "Uno de los primeros coches lo construyó Carl Benz en Alemania en 1886. ¡Solo tenía tres ruedas!",
-          "de": "Eines der allerersten Autos baute Carl Benz 1886 in Deutschland. Es hatte nur drei Räder!"
+          "de": "Eines der allerersten Autos baute Carl Benz 1886 in Deutschland. Es hatte nur drei Räder!",
+          "nb": "En av de aller første bilene ble bygd av Carl Benz i Tyskland i 1886. Den hadde bare tre hjul!"
         },
         {
           "en": "Electric cars don't need petrol: they plug in to charge, a bit like a phone.",
           "es": "Los coches eléctricos no necesitan gasolina: se enchufan para cargarse, como un móvil.",
-          "de": "Elektroautos brauchen kein Benzin: Man steckt sie zum Laden ein, ein bisschen wie ein Handy."
+          "de": "Elektroautos brauchen kein Benzin: Man steckt sie zum Laden ein, ein bisschen wie ein Handy.",
+          "nb": "Elbiler trenger ikke bensin. De plugges inn for å lade, litt som en telefon."
         }
       ]
     },
@@ -542,6 +651,12 @@
           "noun": "Taxi",
           "full": "das Taxi",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "taxi",
+          "full": "en taxi",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -549,12 +664,14 @@
         {
           "en": "Taxis in Madrid are white with a red stripe on the front door.",
           "es": "Los taxis de Madrid son blancos con una franja roja en la puerta de delante.",
-          "de": "Die Taxis in Madrid sind weiß mit einem roten Streifen an der Vordertür."
+          "de": "Die Taxis in Madrid sind weiß mit einem roten Streifen an der Vordertür.",
+          "nb": "Taxiene i Madrid er hvite med en rød stripe på framdøra."
         },
         {
           "en": "When the green light on the roof of a Madrid taxi is on, it means the taxi is free!",
           "es": "¡Cuando la luz verde del techo de un taxi de Madrid está encendida, significa que está libre!",
-          "de": "Wenn das grüne Licht auf dem Dach eines Madrider Taxis leuchtet, ist das Taxi frei!"
+          "de": "Wenn das grüne Licht auf dem Dach eines Madrider Taxis leuchtet, ist das Taxi frei!",
+          "nb": "Når det grønne lyset på taket av en taxi i Madrid lyser, er taxien ledig!"
         }
       ],
       "note": "Pictured as a Madrid taxi (white, red diagonal door stripe, green roof light); no text or licence plate."
@@ -580,6 +697,12 @@
           "noun": "Schulbus",
           "full": "der Schulbus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "skolebuss",
+          "full": "en skolebuss",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -587,12 +710,14 @@
         {
           "en": "In America, school buses are painted bright yellow so everyone can see them easily.",
           "es": "En Estados Unidos, los autobuses escolares son amarillo brillante para que todo el mundo los vea bien.",
-          "de": "In Amerika sind Schulbusse knallgelb, damit alle sie gut sehen können."
+          "de": "In Amerika sind Schulbusse knallgelb, damit alle sie gut sehen können.",
+          "nb": "I Amerika er skolebusser malt knallgule, så alle kan se dem lett."
         },
         {
           "en": "When an American school bus stops, a little STOP sign swings out from its side, and all the cars must wait.",
           "es": "Cuando un autobús escolar americano para, saca una señal de STOP por un lado y todos los coches tienen que esperar.",
-          "de": "Wenn ein amerikanischer Schulbus hält, klappt seitlich ein kleines STOPP-Schild heraus, und alle Autos müssen warten."
+          "de": "Wenn ein amerikanischer Schulbus hält, klappt seitlich ein kleines STOPP-Schild heraus, und alle Autos müssen warten.",
+          "nb": "Når en amerikansk skolebuss stopper, svinger et lite STOPP-skilt ut fra siden, og alle bilene må vente."
         }
       ],
       "note": "American-style yellow school bus; facts say 'In America'."
@@ -618,6 +743,12 @@
           "noun": "Bus",
           "full": "der Bus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "buss",
+          "full": "en buss",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -625,12 +756,14 @@
         {
           "en": "Many city buses can 'kneel': they tilt down at the door so it's easier to climb on with a pushchair.",
           "es": "Muchos autobuses de ciudad se pueden 'arrodillar': se inclinan en la puerta para que sea más fácil subir con un carrito.",
-          "de": "Viele Stadtbusse können sich 'hinknien': Sie senken sich an der Tür, damit man mit dem Kinderwagen leichter einsteigt."
+          "de": "Viele Stadtbusse können sich 'hinknien': Sie senken sich an der Tür, damit man mit dem Kinderwagen leichter einsteigt.",
+          "nb": "Mange bybusser kan «knele»: de senker seg ved døra, så det er lettere å gå på med barnevogn."
         },
         {
           "en": "One bus can carry as many people as lots and lots of cars, so it keeps the streets less busy.",
           "es": "Un autobús lleva a tanta gente como muchísimos coches, y así hay menos tráfico en las calles.",
-          "de": "Ein Bus fährt so viele Menschen wie ganz viele Autos – so sind die Straßen weniger voll."
+          "de": "Ein Bus fährt so viele Menschen wie ganz viele Autos – so sind die Straßen weniger voll.",
+          "nb": "Én buss kan ta like mange mennesker som veldig mange biler, så gatene blir mindre fulle."
         }
       ]
     },
@@ -655,23 +788,32 @@
           "noun": "Fahrrad",
           "full": "das Fahrrad",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "sykkel",
+          "full": "en sykkel",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "ring ring",
         "es": "ring ring",
-        "de": "kling kling"
+        "de": "kling kling",
+        "nb": "Bjella ringer"
       },
       "facts": [
         {
           "en": "A bicycle has no engine: your legs make it go!",
           "es": "La bicicleta no tiene motor: ¡tus piernas la hacen andar!",
-          "de": "Ein Fahrrad hat keinen Motor: Deine Beine bringen es zum Fahren!"
+          "de": "Ein Fahrrad hat keinen Motor: Deine Beine bringen es zum Fahren!",
+          "nb": "En sykkel har ingen motor. Beina dine får den til å gå!"
         },
         {
           "en": "The first bicycle, made by Karl Drais in Germany in 1817, had no pedals – you pushed it along with your feet, like a balance bike!",
           "es": "La primera bicicleta, de Karl Drais en Alemania en 1817, no tenía pedales: ¡se empujaba con los pies, como una bici sin pedales!",
-          "de": "Das erste Fahrrad, 1817 von Karl Drais in Deutschland gebaut, hatte keine Pedale – man stieß sich mit den Füßen ab, wie beim Laufrad!"
+          "de": "Das erste Fahrrad, 1817 von Karl Drais in Deutschland gebaut, hatte keine Pedale – man stieß sich mit den Füßen ab, wie beim Laufrad!",
+          "nb": "Den første sykkelen, laget av Karl Drais i Tyskland i 1817, hadde ingen pedaler. Du sparket deg fram med føttene, som på en balansesykkel!"
         }
       ]
     },
@@ -696,23 +838,32 @@
           "noun": "Motorrad",
           "full": "das Motorrad",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "motorsykkel",
+          "full": "en motorsykkel",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "vroom vroom",
         "es": "brum brum",
-        "de": "brumm brumm"
+        "de": "brumm brumm",
+        "nb": "Motoren durer høyt"
       },
       "facts": [
         {
           "en": "A motorcycle has two wheels, and the rider leans to the side to go round a bend.",
           "es": "La moto tiene dos ruedas, y el piloto se inclina hacia un lado para tomar las curvas.",
-          "de": "Ein Motorrad hat zwei Räder, und der Fahrer legt sich in die Kurve."
+          "de": "Ein Motorrad hat zwei Räder, und der Fahrer legt sich in die Kurve.",
+          "nb": "En motorsykkel har to hjul, og føreren lener seg til siden for å svinge."
         },
         {
           "en": "Motorcycle riders always wear a helmet to keep their heads safe.",
           "es": "Los que van en moto siempre llevan casco para proteger la cabeza.",
-          "de": "Motorradfahrer tragen immer einen Helm, damit ihr Kopf geschützt ist."
+          "de": "Motorradfahrer tragen immer einen Helm, damit ihr Kopf geschützt ist.",
+          "nb": "De som kjører motorsykkel, har alltid hjelm for å beskytte hodet."
         }
       ]
     },
@@ -737,23 +888,32 @@
           "noun": "Traktor",
           "full": "der Traktor",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "traktor",
+          "full": "en traktor",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "chug chug",
         "es": "brum brum",
-        "de": "tuck tuck"
+        "de": "tuck tuck",
+        "nb": "Motoren går tungt"
       },
       "facts": [
         {
           "en": "Tractors have giant back wheels with deep bumps so they don't get stuck in muddy fields.",
           "es": "Los tractores tienen ruedas traseras enormes con tacos para no quedarse atascados en el barro.",
-          "de": "Traktoren haben riesige Hinterräder mit dickem Profil, damit sie auf dem matschigen Feld nicht stecken bleiben."
+          "de": "Traktoren haben riesige Hinterräder mit dickem Profil, damit sie auf dem matschigen Feld nicht stecken bleiben.",
+          "nb": "Traktorer har digre bakhjul med dype knotter, så de ikke setter seg fast i gjørmete åkrer."
         },
         {
           "en": "Farmers use tractors to pull a plough, which turns over the soil before planting seeds.",
           "es": "Los agricultores usan el tractor para tirar del arado, que remueve la tierra antes de sembrar.",
-          "de": "Bauern ziehen mit dem Traktor einen Pflug, der die Erde umgräbt, bevor gesät wird."
+          "de": "Bauern ziehen mit dem Traktor einen Pflug, der die Erde umgräbt, bevor gesät wird.",
+          "nb": "Bønder bruker traktoren til å dra en plog som snur jorda før de sår frø."
         }
       ]
     },
@@ -778,23 +938,32 @@
           "noun": "Eiswagen",
           "full": "der Eiswagen",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "isbil",
+          "full": "en isbil",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "ding-a-ling",
         "es": "tilín tilín",
-        "de": "bimmel bimmel"
+        "de": "bimmel bimmel",
+        "nb": "Bjella klinger"
       },
       "facts": [
         {
           "en": "Ice-cream vans play a happy tune so children know they are coming!",
           "es": "¡Las furgonetas de helados tocan una musiquita alegre para que los niños sepan que llegan!",
-          "de": "Eiswagen spielen eine fröhliche Melodie, damit die Kinder wissen, dass sie kommen!"
+          "de": "Eiswagen spielen eine fröhliche Melodie, damit die Kinder wissen, dass sie kommen!",
+          "nb": "Isbiler spiller en glad melodi, så barna hører at de kommer!"
         },
         {
           "en": "Inside there is a freezer to keep the ice cream cold, and often a machine for soft ice cream.",
           "es": "Dentro hay un congelador para que los helados estén fríos, y muchas veces una máquina de helado suave.",
-          "de": "Drinnen gibt es eine Tiefkühltruhe für das Eis und oft eine Maschine für Softeis."
+          "de": "Drinnen gibt es eine Tiefkühltruhe für das Eis und oft eine Maschine für Softeis.",
+          "nb": "Inni er det en fryser som holder isen kald, og ofte en maskin for softis."
         }
       ],
       "note": "Vintage-style pink/cream van, no brand or text."
@@ -820,23 +989,32 @@
           "noun": "Hochgeschwindigkeitszug",
           "full": "der Hochgeschwindigkeitszug",
           "gender": "m"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "hurtigtog",
+          "full": "et hurtigtog",
+          "gender": "n"
         }
       },
       "sound": {
         "en": "whoosh",
         "es": "fiuuu",
-        "de": "wusch"
+        "de": "wusch",
+        "nb": "Det suser fort forbi"
       },
       "facts": [
         {
           "en": "High-speed trains can zoom along at about 300 kilometres an hour!",
           "es": "¡Los trenes de alta velocidad pueden ir a unos 300 kilómetros por hora!",
-          "de": "Hochgeschwindigkeitszüge können etwa 300 Kilometer pro Stunde schnell fahren!"
+          "de": "Hochgeschwindigkeitszüge können etwa 300 Kilometer pro Stunde schnell fahren!",
+          "nb": "Hurtigtog kan fare av gårde i omtrent 300 kilometer i timen!"
         },
         {
           "en": "Spain has the longest high-speed railway in Europe!",
           "es": "¡España tiene la red de tren de alta velocidad más larga de Europa!",
-          "de": "Spanien hat das längste Schnellzugnetz in Europa!"
+          "de": "Spanien hat das längste Schnellzugnetz in Europa!",
+          "nb": "Spania har den lengste hurtigtogbanen i Europa!"
         }
       ]
     },
@@ -861,23 +1039,32 @@
           "noun": "Dampflok",
           "full": "die Dampflok",
           "gender": "f"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "damptog",
+          "full": "et damptog",
+          "gender": "n"
         }
       },
       "sound": {
         "en": "choo-choo",
         "es": "chu-chu",
-        "de": "tschu-tschu"
+        "de": "tschu-tschu",
+        "nb": "Fløyta piper"
       },
       "facts": [
         {
           "en": "A steam train burns coal to boil water, and the hot steam pushes the wheels round.",
           "es": "El tren de vapor quema carbón para hervir agua, y el vapor caliente hace girar las ruedas.",
-          "de": "Die Dampflok verbrennt Kohle, um Wasser zu kochen, und der heiße Dampf treibt die Räder an."
+          "de": "Die Dampflok verbrennt Kohle, um Wasser zu kochen, und der heiße Dampf treibt die Räder an.",
+          "nb": "Et damptog brenner kull for å koke vann, og den varme dampen skyver hjulene rundt."
         },
         {
           "en": "The wagon right behind the engine, called the tender, carries the coal and water.",
           "es": "El vagón que va justo detrás de la locomotora, el ténder, lleva el carbón y el agua.",
-          "de": "Der Wagen direkt hinter der Lok, der Tender, transportiert Kohle und Wasser."
+          "de": "Der Wagen direkt hinter der Lok, der Tender, transportiert Kohle und Wasser.",
+          "nb": "Vogna rett bak lokomotivet, som heter tenderen, frakter kullet og vannet."
         }
       ]
     },
@@ -902,23 +1089,32 @@
           "noun": "Straßenbahn",
           "full": "die Straßenbahn",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "trikk",
+          "full": "en trikk",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "ding ding",
         "es": "tilín tilín",
-        "de": "bimm bimm"
+        "de": "bimm bimm",
+        "nb": "Klokka ringer"
       },
       "facts": [
         {
           "en": "A tram gets its electricity from wires above the street, through an arm on its roof.",
           "es": "El tranvía coge la electricidad de unos cables encima de la calle, con un brazo que tiene en el techo.",
-          "de": "Die Straßenbahn bekommt ihren Strom aus Leitungen über der Straße – über einen Bügel auf dem Dach."
+          "de": "Die Straßenbahn bekommt ihren Strom aus Leitungen über der Straße – über einen Bügel auf dem Dach.",
+          "nb": "En trikk får strøm fra ledninger over gata, gjennom en arm på taket."
         },
         {
           "en": "Trams run on rails right in the middle of the city streets.",
           "es": "Los tranvías van sobre raíles en medio de las calles de la ciudad.",
-          "de": "Straßenbahnen fahren auf Schienen mitten durch die Straßen der Stadt."
+          "de": "Straßenbahnen fahren auf Schienen mitten durch die Straßen der Stadt.",
+          "nb": "Trikker kjører på skinner midt i bygatene."
         }
       ]
     },
@@ -943,23 +1139,32 @@
           "noun": "Flugzeug",
           "full": "das Flugzeug",
           "gender": "n"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "fly",
+          "full": "et fly",
+          "gender": "n"
         }
       },
       "sound": {
         "en": "whoosh",
         "es": "fiuuum",
-        "de": "wuuusch"
+        "de": "wuuusch",
+        "nb": "Det suser i lufta"
       },
       "facts": [
         {
           "en": "Big planes fly about 10 kilometres up in the sky – higher than the tallest mountain in the world!",
           "es": "Los aviones grandes vuelan a unos 10 kilómetros de altura, ¡más alto que la montaña más alta del mundo!",
-          "de": "Große Flugzeuge fliegen etwa 10 Kilometer hoch – höher als der höchste Berg der Welt!"
+          "de": "Große Flugzeuge fliegen etwa 10 Kilometer hoch – höher als der höchste Berg der Welt!",
+          "nb": "Store fly flyr omtrent 10 kilometer opp i himmelen, høyere enn det høyeste fjellet i verden!"
         },
         {
           "en": "A plane's wings are made to bend a little up and down in the wind, so they don't break.",
           "es": "Las alas del avión están hechas para doblarse un poquito con el viento, y así no se rompen.",
-          "de": "Die Flügel eines Flugzeugs biegen sich im Wind ein bisschen auf und ab – so brechen sie nicht."
+          "de": "Die Flügel eines Flugzeugs biegen sich im Wind ein bisschen auf und ab – so brechen sie nicht.",
+          "nb": "Vingene på et fly er laget for å bøye seg litt opp og ned i vinden, så de ikke knekker."
         }
       ]
     },
@@ -984,23 +1189,32 @@
           "noun": "Hubschrauber",
           "full": "der Hubschrauber",
           "gender": "m"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "helikopter",
+          "full": "et helikopter",
+          "gender": "n"
         }
       },
       "sound": {
         "en": "chop-chop-chop",
         "es": "taca-taca-taca",
-        "de": "wupp-wupp-wupp"
+        "de": "wupp-wupp-wupp",
+        "nb": "Propellene suser"
       },
       "facts": [
         {
           "en": "A helicopter can hover in one place, and even fly backwards and sideways!",
           "es": "¡El helicóptero puede quedarse quieto en el aire, y hasta volar hacia atrás y de lado!",
-          "de": "Ein Hubschrauber kann in der Luft stehen bleiben und sogar rückwärts und seitwärts fliegen!"
+          "de": "Ein Hubschrauber kann in der Luft stehen bleiben und sogar rückwärts und seitwärts fliegen!",
+          "nb": "Et helikopter kan stå stille i lufta, og til og med fly bakover og sidelengs!"
         },
         {
           "en": "The little propeller on the tail stops the helicopter from spinning round and round.",
           "es": "La hélice pequeña de la cola evita que el helicóptero dé vueltas sin parar.",
-          "de": "Der kleine Propeller am Heck sorgt dafür, dass sich der Hubschrauber nicht im Kreis dreht."
+          "de": "Der kleine Propeller am Heck sorgt dafür, dass sich der Hubschrauber nicht im Kreis dreht.",
+          "nb": "Den lille propellen på halen hindrer helikopteret i å snurre rundt og rundt."
         }
       ]
     },
@@ -1025,6 +1239,12 @@
           "noun": "Heißluftballon",
           "full": "der Heißluftballon",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "varmluftballong",
+          "full": "en varmluftballong",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1032,12 +1252,14 @@
         {
           "en": "A burner heats the air inside the balloon, and hot air is lighter than cold air, so the balloon floats up!",
           "es": "Un quemador calienta el aire del globo, y el aire caliente pesa menos que el frío, ¡así que el globo sube!",
-          "de": "Ein Brenner macht die Luft im Ballon heiß, und heiße Luft ist leichter als kalte – darum steigt der Ballon!"
+          "de": "Ein Brenner macht die Luft im Ballon heiß, und heiße Luft ist leichter als kalte – darum steigt der Ballon!",
+          "nb": "En brenner varmer lufta inni ballongen, og varm luft er lettere enn kald luft, så ballongen stiger!"
         },
         {
           "en": "The very first passengers in a hot-air balloon, in 1783, were a sheep, a duck and a rooster!",
           "es": "¡Los primeros pasajeros de un globo, en 1783, fueron una oveja, un pato y un gallo!",
-          "de": "Die allerersten Passagiere eines Heißluftballons waren 1783 ein Schaf, eine Ente und ein Hahn!"
+          "de": "Die allerersten Passagiere eines Heißluftballons waren 1783 ein Schaf, eine Ente und ein Hahn!",
+          "nb": "De aller første passasjerene i en varmluftballong, i 1783, var en sau, en and og en hane!"
         }
       ]
     },
@@ -1062,23 +1284,32 @@
           "noun": "Rakete",
           "full": "die Rakete",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "rakett",
+          "full": "en rakett",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "3, 2, 1… liftoff!",
         "es": "3, 2, 1… ¡despegue!",
-        "de": "3, 2, 1… Start!"
+        "de": "3, 2, 1… Start!",
+        "nb": "3, 2, 1… avgang!"
       },
       "facts": [
         {
           "en": "To get into space, a rocket has to go super fast – about 28,000 kilometres an hour!",
           "es": "Para llegar al espacio, un cohete tiene que ir rapidísimo: ¡unos 28.000 kilómetros por hora!",
-          "de": "Um ins All zu kommen, muss eine Rakete superschnell sein – etwa 28.000 Kilometer pro Stunde!"
+          "de": "Um ins All zu kommen, muss eine Rakete superschnell sein – etwa 28.000 Kilometer pro Stunde!",
+          "nb": "For å komme ut i verdensrommet må en rakett gå kjempefort, omtrent 28 000 kilometer i timen!"
         },
         {
           "en": "There's no air in space, so a rocket carries its own oxygen to make its fuel burn.",
           "es": "En el espacio no hay aire, así que el cohete lleva su propio oxígeno para quemar el combustible.",
-          "de": "Im All gibt es keine Luft, darum hat die Rakete ihren eigenen Sauerstoff dabei, damit der Treibstoff brennt."
+          "de": "Im All gibt es keine Luft, darum hat die Rakete ihren eigenen Sauerstoff dabei, damit der Treibstoff brennt.",
+          "nb": "Det er ingen luft i verdensrommet, så raketten har med sitt eget oksygen for at drivstoffet skal brenne."
         }
       ]
     },
@@ -1103,6 +1334,12 @@
           "noun": "Segelboot",
           "full": "das Segelboot",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "seilbåt",
+          "full": "en seilbåt",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1110,12 +1347,14 @@
         {
           "en": "A sailboat has no engine to go: the wind pushes its sails.",
           "es": "El velero no necesita motor: el viento empuja sus velas.",
-          "de": "Ein Segelboot braucht keinen Motor: Der Wind bläst in die Segel."
+          "de": "Ein Segelboot braucht keinen Motor: Der Wind bläst in die Segel.",
+          "nb": "En seilbåt har ingen motor for å komme fram. Vinden skyver seilene."
         },
         {
           "en": "To sail towards the wind, a sailboat goes in a zigzag!",
           "es": "¡Para navegar contra el viento, el velero va en zigzag!",
-          "de": "Um gegen den Wind zu segeln, fährt das Segelboot im Zickzack!"
+          "de": "Um gegen den Wind zu segeln, fährt das Segelboot im Zickzack!",
+          "nb": "For å seile mot vinden går seilbåten i sikksakk!"
         }
       ]
     },
@@ -1140,23 +1379,32 @@
           "noun": "Containerschiff",
           "full": "das Containerschiff",
           "gender": "n"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "lasteskip",
+          "full": "et lasteskip",
+          "gender": "n"
         }
       },
       "sound": {
         "en": "toot toot",
         "es": "tuuu tuuu",
-        "de": "tuut tuut"
+        "de": "tuut tuut",
+        "nb": "Skipet tuter"
       },
       "facts": [
         {
           "en": "The biggest container ships can carry more than 20,000 giant metal boxes at once!",
           "es": "¡Los barcos portacontenedores más grandes pueden llevar más de 20.000 contenedores a la vez!",
-          "de": "Die größten Containerschiffe können über 20.000 riesige Metallkisten auf einmal tragen!"
+          "de": "Die größten Containerschiffe können über 20.000 riesige Metallkisten auf einmal tragen!",
+          "nb": "De største containerskipene kan frakte mer enn 20 000 digre metallkasser på en gang!"
         },
         {
           "en": "The longest cargo ships are about 400 metres long – as long as four football pitches in a row!",
           "es": "Los barcos de carga más largos miden unos 400 metros, ¡como cuatro campos de fútbol seguidos!",
-          "de": "Die längsten Containerschiffe sind etwa 400 Meter lang – so lang wie vier Fußballfelder hintereinander!"
+          "de": "Die längsten Containerschiffe sind etwa 400 Meter lang – so lang wie vier Fußballfelder hintereinander!",
+          "nb": "De lengste lasteskipene er omtrent 400 meter lange, like lange som fire fotballbaner etter hverandre!"
         }
       ]
     },
@@ -1181,23 +1429,32 @@
           "noun": "U-Boot",
           "full": "das U-Boot",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "ubåt",
+          "full": "en ubåt",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "ping",
         "es": "ping",
-        "de": "ping"
+        "de": "ping",
+        "nb": "Den sender lyd under vann"
       },
       "facts": [
         {
           "en": "To dive, a submarine fills special tanks with water; to come up, it blows the water out with air.",
           "es": "Para bajar, el submarino llena unos tanques con agua; para subir, saca el agua soplando aire.",
-          "de": "Zum Tauchen füllt ein U-Boot spezielle Tanks mit Wasser; zum Auftauchen drückt es das Wasser mit Luft wieder hinaus."
+          "de": "Zum Tauchen füllt ein U-Boot spezielle Tanks mit Wasser; zum Auftauchen drückt es das Wasser mit Luft wieder hinaus.",
+          "nb": "For å dykke fyller en ubåt spesielle tanker med vann. For å komme opp blåser den vannet ut med luft."
         },
         {
           "en": "Some little submarines are used by scientists to explore the sea and look at fish and coral.",
           "es": "Algunos submarinos pequeños los usan los científicos para explorar el mar y ver peces y corales.",
-          "de": "Manche kleinen U-Boote benutzen Forscher, um das Meer zu erkunden und Fische und Korallen anzuschauen."
+          "de": "Manche kleinen U-Boote benutzen Forscher, um das Meer zu erkunden und Fische und Korallen anzuschauen.",
+          "nb": "Noen små ubåter brukes av forskere til å utforske havet og se på fisk og koraller."
         }
       ],
       "note": "Small yellow research submarine over a reef (friendlier than a military sub)."
@@ -1223,23 +1480,32 @@
           "noun": "Motorboot",
           "full": "das Motorboot",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "fartsbåt",
+          "full": "en fartsbåt",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "vroom",
         "es": "brum",
-        "de": "brumm"
+        "de": "brumm",
+        "nb": "Motoren durer"
       },
       "facts": [
         {
           "en": "When a speedboat goes fast, its front lifts up and it skims across the top of the water.",
           "es": "Cuando la lancha va rápido, la parte delantera se levanta y se desliza por encima del agua.",
-          "de": "Wenn ein Motorboot schnell fährt, hebt sich der Bug und es gleitet über das Wasser."
+          "de": "Wenn ein Motorboot schnell fährt, hebt sich der Bug und es gleitet über das Wasser.",
+          "nb": "Når en fartsbåt kjører fort, løfter fronten seg, og den glir oppå vannet."
         },
         {
           "en": "Everyone on a boat wears a life jacket, which helps you float if you fall in.",
           "es": "Todos en el barco llevan chaleco salvavidas, que te ayuda a flotar si te caes al agua.",
-          "de": "Alle auf dem Boot tragen eine Schwimmweste – die hält dich über Wasser, wenn du hineinfällst."
+          "de": "Alle auf dem Boot tragen eine Schwimmweste – die hält dich über Wasser, wenn du hineinfällst.",
+          "nb": "Alle i båten har på redningsvest, som hjelper deg å flyte hvis du faller i."
         }
       ]
     },
@@ -1264,23 +1530,32 @@
           "noun": "Kajak",
           "full": "das Kajak",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "kajakk",
+          "full": "en kajakk",
+          "gender": "m"
         }
       },
       "sound": {
         "en": "splish splash",
         "es": "chof chof",
-        "de": "platsch platsch"
+        "de": "platsch platsch",
+        "nb": "Vannet skvetter"
       },
       "facts": [
         {
           "en": "Kayaks were invented long ago by the Inuit and other Arctic peoples, who made them from animal skins stretched over a frame.",
           "es": "Los kayaks los inventaron hace mucho los inuit y otros pueblos del Ártico, con pieles de animales sobre un armazón.",
-          "de": "Kajaks wurden vor langer Zeit von den Inuit und anderen Völkern der Arktis erfunden – aus Tierhäuten über einem Gestell."
+          "de": "Kajaks wurden vor langer Zeit von den Inuit und anderen Völkern der Arktis erfunden – aus Tierhäuten über einem Gestell.",
+          "nb": "Kajakker ble funnet opp for lenge siden av inuittene og andre folk i Arktis, som laget dem av dyreskinn strukket over en ramme."
         },
         {
           "en": "A kayak paddle has a blade at each end, so you dip one side, then the other.",
           "es": "El remo del kayak tiene una pala en cada punta: metes un lado y luego el otro.",
-          "de": "Ein Kajakpaddel hat an jedem Ende ein Blatt – man taucht erst die eine, dann die andere Seite ein."
+          "de": "Ein Kajakpaddel hat an jedem Ende ein Blatt – man taucht erst die eine, dann die andere Seite ein.",
+          "nb": "En kajakkåre har et blad i hver ende, så du dypper den ene siden og så den andre."
         }
       ]
     },
@@ -1305,6 +1580,12 @@
           "noun": "Wohnmobil",
           "full": "das Wohnmobil",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "bobil",
+          "full": "en bobil",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1312,12 +1593,14 @@
         {
           "en": "A camper van is a little home on wheels, with a bed inside.",
           "es": "La autocaravana es una casita con ruedas y una cama dentro.",
-          "de": "Ein Wohnmobil ist ein kleines Zuhause auf Rädern, mit einem Bett darin."
+          "de": "Ein Wohnmobil ist ein kleines Zuhause auf Rädern, mit einem Bett darin.",
+          "nb": "En bobil er et lite hjem på hjul, med en seng inni."
         },
         {
           "en": "You can cook and sleep in it while you travel.",
           "es": "Se puede cocinar y dormir dentro mientras se viaja.",
-          "de": "Man kann darin kochen und schlafen, während man unterwegs ist."
+          "de": "Man kann darin kochen und schlafen, während man unterwegs ist.",
+          "nb": "Du kan lage mat og sove i den mens du reiser."
         }
       ]
     },
@@ -1342,6 +1625,12 @@
           "noun": "Rennwagen",
           "full": "der Rennwagen",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "racerbil",
+          "full": "en racerbil",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1349,12 +1638,14 @@
         {
           "en": "A racing car is built low and wide so it can go very fast.",
           "es": "El coche de carreras es bajito y ancho para poder ir muy rápido.",
-          "de": "Ein Rennwagen ist niedrig und breit gebaut, damit er sehr schnell fahren kann."
+          "de": "Ein Rennwagen ist niedrig und breit gebaut, damit er sehr schnell fahren kann.",
+          "nb": "En racerbil er bygd lav og bred, så den kan kjøre veldig fort."
         },
         {
           "en": "The driver wears a helmet and a seatbelt.",
           "es": "El piloto lleva casco y cinturón.",
-          "de": "Der Fahrer trägt einen Helm und einen Gurt."
+          "de": "Der Fahrer trägt einen Helm und einen Gurt.",
+          "nb": "Føreren har på hjelm og setebelte."
         }
       ]
     },
@@ -1379,6 +1670,12 @@
           "noun": "Roller",
           "full": "der Roller",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "sparkesykkel",
+          "full": "en sparkesykkel",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1386,12 +1683,14 @@
         {
           "en": "A scooter has a board for your feet and a tall handle.",
           "es": "El patinete tiene una tabla para los pies y un manillar alto.",
-          "de": "Ein Roller hat ein Brett für die Füße und einen hohen Lenker."
+          "de": "Ein Roller hat ein Brett für die Füße und einen hohen Lenker.",
+          "nb": "En sparkesykkel har et brett til føttene og et høyt styre."
         },
         {
           "en": "You push with one foot, and then you glide.",
           "es": "Se impulsa con un pie y luego se desliza.",
-          "de": "Man stößt sich mit einem Fuß ab und rollt dann."
+          "de": "Man stößt sich mit einem Fuß ab und rollt dann.",
+          "nb": "Du sparker fra med én fot, og så glir du."
         }
       ]
     },
@@ -1416,6 +1715,12 @@
           "noun": "Quad",
           "full": "das Quad",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "firhjuling",
+          "full": "en firhjuling",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1423,12 +1728,14 @@
         {
           "en": "A quad bike has four wheels and big tyres for bumpy ground.",
           "es": "El quad tiene cuatro ruedas y neumáticos grandes para el terreno irregular.",
-          "de": "Ein Quad hat vier Räder und große Reifen für holprigen Boden."
+          "de": "Ein Quad hat vier Räder und große Reifen für holprigen Boden.",
+          "nb": "En firhjuling har fire hjul og store dekk til ujevn bakke."
         },
         {
           "en": "A grown-up drives it, and the rider wears a helmet.",
           "es": "Lo conduce una persona mayor, y quien monta lleva casco.",
-          "de": "Ein Erwachsener fährt es, und der Fahrer trägt einen Helm."
+          "de": "Ein Erwachsener fährt es, und der Fahrer trägt einen Helm.",
+          "nb": "En voksen kjører den, og føreren har på hjelm."
         }
       ]
     },
@@ -1453,6 +1760,12 @@
           "noun": "Gabelstapler",
           "full": "der Gabelstapler",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "gaffeltruck",
+          "full": "en gaffeltruck",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1460,12 +1773,14 @@
         {
           "en": "A forklift picks up heavy loads with two metal forks.",
           "es": "La carretilla elevadora levanta cargas pesadas con dos horquillas de metal.",
-          "de": "Ein Gabelstapler hebt schwere Lasten mit zwei Metallgabeln."
+          "de": "Ein Gabelstapler hebt schwere Lasten mit zwei Metallgabeln.",
+          "nb": "En gaffeltruck løfter tunge lass med to metallgafler."
         },
         {
           "en": "A trained driver uses it in a warehouse.",
           "es": "La usa un conductor preparado, en un almacén.",
-          "de": "Ein ausgebildeter Fahrer benutzt ihn in einem Lager."
+          "de": "Ein ausgebildeter Fahrer benutzt ihn in einem Lager.",
+          "nb": "En opplært fører bruker den på et lager."
         }
       ]
     },
@@ -1490,6 +1805,12 @@
           "noun": "Walze",
           "full": "die Walze",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "veivals",
+          "full": "en veivals",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1497,12 +1818,14 @@
         {
           "en": "A road roller is very heavy and has a big smooth drum.",
           "es": "La apisonadora es muy pesada y tiene un rodillo grande y liso.",
-          "de": "Eine Walze ist sehr schwer und hat eine große glatte Trommel."
+          "de": "Eine Walze ist sehr schwer und hat eine große glatte Trommel.",
+          "nb": "En veivals er veldig tung og har en stor, glatt trommel."
         },
         {
           "en": "It presses a new road flat.",
           "es": "Aplana la carretera nueva.",
-          "de": "Sie drückt eine neue Straße glatt."
+          "de": "Sie drückt eine neue Straße glatt.",
+          "nb": "Den presser en ny vei flat."
         }
       ]
     },
@@ -1527,6 +1850,12 @@
           "noun": "Hebebühne",
           "full": "die Hebebühne",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "kurvlift",
+          "full": "en kurvlift",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1534,12 +1863,14 @@
         {
           "en": "A cherry picker lifts a person up to a high window or a tree.",
           "es": "La plataforma elevadora sube a una persona hasta una ventana alta o un árbol.",
-          "de": "Eine Hebebühne hebt einen Menschen zu einem hohen Fenster oder einem Baum."
+          "de": "Eine Hebebühne hebt einen Menschen zu einem hohen Fenster oder einem Baum.",
+          "nb": "En kurvlift løfter en person opp til et høyt vindu eller et tre."
         },
         {
           "en": "The basket keeps the person safe while they work up high.",
           "es": "La cesta mantiene a la persona segura mientras trabaja arriba.",
-          "de": "Der Korb hält die Person sicher, während sie oben arbeitet."
+          "de": "Der Korb hält die Person sicher, während sie oben arbeitet.",
+          "nb": "Kurven holder personen trygg mens personen jobber høyt oppe."
         }
       ]
     },
@@ -1564,6 +1895,12 @@
           "noun": "U-Bahn",
           "full": "die U-Bahn",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "T-bane",
+          "full": "en T-bane",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1571,12 +1908,14 @@
         {
           "en": "An underground train travels through tunnels under the city.",
           "es": "El metro viaja por túneles debajo de la ciudad.",
-          "de": "Eine U-Bahn fährt durch Tunnel unter der Stadt."
+          "de": "Eine U-Bahn fährt durch Tunnel unter der Stadt.",
+          "nb": "En T-bane kjører gjennom tunneler under byen."
         },
         {
           "en": "The doors open at each station so people can get on.",
           "es": "Las puertas se abren en cada estación para que la gente pueda subir.",
-          "de": "An jeder Station gehen die Türen auf, damit die Leute einsteigen können."
+          "de": "An jeder Station gehen die Türen auf, damit die Leute einsteigen können.",
+          "nb": "Dørene åpnes på hver stasjon, så folk kan gå på."
         }
       ]
     },
@@ -1601,6 +1940,12 @@
           "noun": "Güterzug",
           "full": "der Güterzug",
           "gender": "m"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "godstog",
+          "full": "et godstog",
+          "gender": "n"
         }
       },
       "sound": null,
@@ -1608,12 +1953,14 @@
         {
           "en": "A freight train pulls many wagons full of goods.",
           "es": "El tren de mercancías arrastra muchos vagones llenos de cosas.",
-          "de": "Ein Güterzug zieht viele Wagen voller Waren."
+          "de": "Ein Güterzug zieht viele Wagen voller Waren.",
+          "nb": "Et godstog drar mange vogner fulle av varer."
         },
         {
           "en": "One train can carry as much as lots of trucks.",
           "es": "Un solo tren puede llevar tanto como muchos camiones.",
-          "de": "Ein Zug kann so viel tragen wie viele Lastwagen."
+          "de": "Ein Zug kann so viel tragen wie viele Lastwagen.",
+          "nb": "Ett tog kan frakte like mye som mange lastebiler."
         }
       ]
     },
@@ -1638,6 +1985,12 @@
           "noun": "Jet",
           "full": "der Jet",
           "gender": "m"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "jetfly",
+          "full": "et jetfly",
+          "gender": "n"
         }
       },
       "sound": null,
@@ -1645,12 +1998,14 @@
         {
           "en": "A jet has swept-back wings and flies very fast.",
           "es": "El jet tiene las alas inclinadas hacia atrás y vuela muy rápido.",
-          "de": "Ein Jet hat gepfeilte Flügel und fliegt sehr schnell."
+          "de": "Ein Jet hat gepfeilte Flügel und fliegt sehr schnell.",
+          "nb": "Et jetfly har vinger som peker bakover, og det flyr veldig fort."
         },
         {
           "en": "Hot air rushes out of the engines and pushes it forward.",
           "es": "El aire caliente sale de los motores y lo empuja hacia delante.",
-          "de": "Heiße Luft strömt aus den Triebwerken und schiebt ihn nach vorn."
+          "de": "Heiße Luft strömt aus den Triebwerken und schiebt ihn nach vorn.",
+          "nb": "Varm luft suser ut av motorene og skyver det framover."
         }
       ]
     },
@@ -1675,6 +2030,12 @@
           "noun": "Segelflugzeug",
           "full": "das Segelflugzeug",
           "gender": "n"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "seilfly",
+          "full": "et seilfly",
+          "gender": "n"
         }
       },
       "sound": null,
@@ -1682,12 +2043,14 @@
         {
           "en": "A glider has long thin wings and no engine.",
           "es": "El planeador tiene las alas largas y finas, y no tiene motor.",
-          "de": "Ein Segelflugzeug hat lange dünne Flügel und keinen Motor."
+          "de": "Ein Segelflugzeug hat lange dünne Flügel und keinen Motor.",
+          "nb": "Et seilfly har lange, tynne vinger og ingen motor."
         },
         {
           "en": "It stays up by riding air that is rising.",
           "es": "Se mantiene en el aire montado en el aire que sube.",
-          "de": "Es bleibt oben, indem es auf steigender Luft reitet."
+          "de": "Es bleibt oben, indem es auf steigender Luft reitet.",
+          "nb": "Det holder seg oppe ved å ri på luft som stiger."
         }
       ]
     },
@@ -1712,6 +2075,12 @@
           "noun": "Luftschiff",
           "full": "das Luftschiff",
           "gender": "n"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "luftskip",
+          "full": "et luftskip",
+          "gender": "n"
         }
       },
       "sound": null,
@@ -1719,12 +2088,14 @@
         {
           "en": "An airship is a big balloon with a cabin underneath.",
           "es": "El dirigible es un globo grande con una cabina debajo.",
-          "de": "Ein Luftschiff ist ein großer Ballon mit einer Kabine darunter."
+          "de": "Ein Luftschiff ist ein großer Ballon mit einer Kabine darunter.",
+          "nb": "Et luftskip er en stor ballong med en kabin under."
         },
         {
           "en": "It floats because the balloon is full of a gas lighter than air.",
           "es": "Flota porque el globo está lleno de un gas más ligero que el aire.",
-          "de": "Es schwebt, weil der Ballon mit einem Gas gefüllt ist, das leichter ist als Luft."
+          "de": "Es schwebt, weil der Ballon mit einem Gas gefüllt ist, das leichter ist als Luft.",
+          "nb": "Det svever fordi ballongen er full av en gass som er lettere enn luft."
         }
       ]
     },
@@ -1749,6 +2120,12 @@
           "noun": "Drohne",
           "full": "die Drohne",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "drone",
+          "full": "en drone",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1756,12 +2133,14 @@
         {
           "en": "A drone is a small flying machine with spinning propellers.",
           "es": "El dron es una máquina pequeña que vuela con hélices que giran.",
-          "de": "Eine Drohne ist eine kleine Flugmaschine mit drehenden Propellern."
+          "de": "Eine Drohne ist eine kleine Flugmaschine mit drehenden Propellern.",
+          "nb": "En drone er en liten flymaskin med propeller som snurrer."
         },
         {
           "en": "A grown-up flies it from the ground with a controller.",
           "es": "Una persona mayor lo hace volar desde el suelo con un mando.",
-          "de": "Ein Erwachsener steuert sie vom Boden aus mit einer Fernbedienung."
+          "de": "Ein Erwachsener steuert sie vom Boden aus mit einer Fernbedienung.",
+          "nb": "En voksen flyr den fra bakken med en fjernkontroll."
         }
       ]
     },
@@ -1786,6 +2165,12 @@
           "noun": "Fähre",
           "full": "die Fähre",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "ferge",
+          "full": "en ferge",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1793,12 +2178,14 @@
         {
           "en": "A ferry carries people and cars across the water.",
           "es": "El ferry lleva personas y coches al otro lado del agua.",
-          "de": "Eine Fähre bringt Menschen und Autos über das Wasser."
+          "de": "Eine Fähre bringt Menschen und Autos über das Wasser.",
+          "nb": "En ferge frakter folk og biler over vannet."
         },
         {
           "en": "It has a big door so cars can drive on and off.",
           "es": "Tiene una puerta grande para que los coches entren y salgan.",
-          "de": "Sie hat ein großes Tor, damit Autos hinein- und herausfahren können."
+          "de": "Sie hat ein großes Tor, damit Autos hinein- und herausfahren können.",
+          "nb": "Den har en stor dør, så bilene kan kjøre på og av."
         }
       ]
     },
@@ -1823,6 +2210,12 @@
           "noun": "Fischerboot",
           "full": "das Fischerboot",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "fiskebåt",
+          "full": "en fiskebåt",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1830,12 +2223,14 @@
         {
           "en": "A fishing boat goes out to sea to catch fish.",
           "es": "El barco pesquero sale al mar a pescar.",
-          "de": "Ein Fischerboot fährt aufs Meer, um Fische zu fangen."
+          "de": "Ein Fischerboot fährt aufs Meer, um Fische zu fangen.",
+          "nb": "En fiskebåt drar ut på havet for å fange fisk."
         },
         {
           "en": "Nets or lines bring the fish onto the boat.",
           "es": "Las redes o los sedales suben los peces al barco.",
-          "de": "Netze oder Angeln holen die Fische an Bord."
+          "de": "Netze oder Angeln holen die Fische an Bord.",
+          "nb": "Garn eller snører tar fisken opp i båten."
         }
       ]
     },
@@ -1860,6 +2255,12 @@
           "noun": "Kreuzfahrtschiff",
           "full": "das Kreuzfahrtschiff",
           "gender": "n"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "cruiseskip",
+          "full": "et cruiseskip",
+          "gender": "n"
         }
       },
       "sound": null,
@@ -1867,12 +2268,14 @@
         {
           "en": "A cruise ship is a huge ship with many windows and bedrooms.",
           "es": "El crucero es un barco enorme, con muchas ventanas y dormitorios.",
-          "de": "Ein Kreuzfahrtschiff ist ein riesiges Schiff mit vielen Fenstern und Schlafzimmern."
+          "de": "Ein Kreuzfahrtschiff ist ein riesiges Schiff mit vielen Fenstern und Schlafzimmern.",
+          "nb": "Et cruiseskip er et digert skip med mange vinduer og soverom."
         },
         {
           "en": "People travel on it for a holiday and visit different ports.",
           "es": "La gente viaja en él de vacaciones y visita puertos distintos.",
-          "de": "Menschen machen damit Urlaub und besuchen verschiedene Häfen."
+          "de": "Menschen machen damit Urlaub und besuchen verschiedene Häfen.",
+          "nb": "Folk reiser med det på ferie og besøker ulike havner."
         }
       ]
     },
@@ -1897,6 +2300,12 @@
           "noun": "Luftkissenboot",
           "full": "das Luftkissenboot",
           "gender": "n"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "luftputebåt",
+          "full": "en luftputebåt",
+          "gender": "m"
         }
       },
       "sound": null,
@@ -1904,12 +2313,14 @@
         {
           "en": "A hovercraft floats on a cushion of air, over water or flat land.",
           "es": "El aerodeslizador flota sobre un colchón de aire, por el agua o por tierra llana.",
-          "de": "Ein Luftkissenboot schwebt auf einem Luftkissen über Wasser oder flaches Land."
+          "de": "Ein Luftkissenboot schwebt auf einem Luftkissen über Wasser oder flaches Land.",
+          "nb": "En luftputebåt svever på en pute av luft, over vann eller flatt land."
         },
         {
           "en": "A big skirt around the bottom holds the air in.",
           "es": "Una falda grande alrededor de la base mantiene el aire dentro.",
-          "de": "Eine große Schürze unten hält die Luft fest."
+          "de": "Eine große Schürze unten hält die Luft fest.",
+          "nb": "Et stort skjørt nederst holder lufta inne."
         }
       ]
     }

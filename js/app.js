@@ -2,25 +2,25 @@
    9. TABS / LANGUAGE / PARENT
 ============================================================= */
 const TABS=[
-  {id:'adv',   icon:'🗺️', es:'Aventura',en:'Adventure',de:'Abenteuer'},
-  {id:'trace', icon:'✍️', es:'Escribir',en:'Write',   de:'Schreiben'},
-  {id:'read',  icon:'📚', es:'Leer',    en:'Reading', de:'Lesen'},
-  {id:'words', icon:'🖼️', es:'Palabras',en:'Words',   de:'Wörter'},
-  {id:'ear',   icon:'👂', es:'Escucha', en:'Listen',  de:'Hören'},
-  {id:'act',   icon:'🦖', es:'Dino Show',en:'Dino Show',de:'Dino-Show'},
-  {id:'jobs',  icon:'👷', es:'Oficios', en:'Jobs',    de:'Berufe'},
-  {id:'space', icon:'🪐', es:'Espacio', en:'Space',   de:'Weltall'},
-  {id:'city',  icon:'🏙️', es:'Ciudad',  en:'Town',    de:'Stadt'},
-  {id:'geo',   icon:'🌍', es:'Mundo',   en:'World',   de:'Welt'},
-  {id:'stickers',icon:'📒',es:'Álbum',  en:'Stickers',de:'Stickerbuch'},
-  {id:'king',  icon:'🦁', es:'Animales',en:'Animals', de:'Tiere'},
-  {id:'dinos', icon:'🦕', es:'Dinosaurios',en:'Dinosaurs',de:'Dinosaurier'},
-  {id:'folk',  icon:'👥', es:'Gente',   en:'People',  de:'Menschen'},
-  {id:'ride',  icon:'🚗', es:'Vehículos',en:'Vehicles',de:'Fahrzeuge'},
-  {id:'things',icon:'🧰', es:'Cosas',  en:'Things',  de:'Dinge'},
-  {id:'baby',  icon:'🐣', es:'Grande y pequeño',en:'Big and little',de:'Groß und klein'},
-  {id:'body',  icon:'🧒', es:'Mi cuerpo',en:'My body', de:'Mein Körper'},
-  {id:'dig',   icon:'🎁', es:'Premios', en:'Prizes',  de:'Preise'}
+  {id:'adv',   icon:'🗺️', es:'Aventura',en:'Adventure',de:'Abenteuer',nb:"Eventyr"},
+  {id:'trace', icon:'✍️', es:'Escribir',en:'Write',   de:'Schreiben',nb:"Skrive"},
+  {id:'read',  icon:'📚', es:'Leer',    en:'Reading', de:'Lesen',nb:"Lese"},
+  {id:'words', icon:'🖼️', es:'Palabras',en:'Words',   de:'Wörter',nb:"Ord"},
+  {id:'ear',   icon:'👂', es:'Escucha', en:'Listen',  de:'Hören',nb:"Lytt"},
+  {id:'act',   icon:'🦖', es:'Dino Show',en:'Dino Show',de:'Dino-Show',nb:"Dinoshow"},
+  {id:'jobs',  icon:'👷', es:'Oficios', en:'Jobs',    de:'Berufe',nb:"Jobber"},
+  {id:'space', icon:'🪐', es:'Espacio', en:'Space',   de:'Weltall',nb:"Verdensrommet"},
+  {id:'city',  icon:'🏙️', es:'Ciudad',  en:'Town',    de:'Stadt',nb:"By"},
+  {id:'geo',   icon:'🌍', es:'Mundo',   en:'World',   de:'Welt',nb:"Verden"},
+  {id:'stickers',icon:'📒',es:'Álbum',  en:'Stickers',de:'Stickerbuch',nb:"Klistremerker"},
+  {id:'king',  icon:'🦁', es:'Animales',en:'Animals', de:'Tiere',nb:"Dyr"},
+  {id:'dinos', icon:'🦕', es:'Dinosaurios',en:'Dinosaurs',de:'Dinosaurier',nb:"Dinosaurer"},
+  {id:'folk',  icon:'👥', es:'Gente',   en:'People',  de:'Menschen',nb:"Folk"},
+  {id:'ride',  icon:'🚗', es:'Vehículos',en:'Vehicles',de:'Fahrzeuge',nb:"Kjøretøy"},
+  {id:'things',icon:'🧰', es:'Cosas',  en:'Things',  de:'Dinge',nb:"Ting"},
+  {id:'baby',  icon:'🐣', es:'Grande y pequeño',en:'Big and little',de:'Groß und klein',nb:"Stor og liten"},
+  {id:'body',  icon:'🧒', es:'Mi cuerpo',en:'My body', de:'Mein Körper',nb:"Kroppen min"},
+  {id:'dig',   icon:'🎁', es:'Premios', en:'Prizes',  de:'Preise',nb:"Premier"}
 ];
 const ALLVIEWS=['home','adv','trace','read','jobs','words','ear','act','city','space','geo','stickers','king','dinos','folk','ride','things','baby','body','dig','parent'];
 activeTab='home';                  // declared in core.js; the app always starts on the home screen
@@ -30,7 +30,7 @@ const CARD_COL={adv:['#FFB938','#FF8A3D'],trace:['#FF7A7A','#E8445A'],read:['#FF
   king:['#8FD46A','#2E8B57'],dinos:['#8FBF6A','#3E7A45'],folk:['#F0B07A','#C46B3A'],ride:['#5EB0FF','#2A6FD0'],things:['#F0C36A','#C4842A'],baby:['#F7A8C8','#E06A9A'],body:['#F7A8B8','#E2557A'],dig:['#FF8FC8','#E0559A']};
 function buildHome(){
   const box=$('homeGrid');box.innerHTML='';
-  $('homeHello').textContent=kidName?{es:'¡Hola, ',en:'Hi, ',de:'Hallo, '}[lang]+kidName+'!':{es:'¿Qué jugamos?',en:'What shall we play?',de:'Was spielen wir?'}[lang];
+  $('homeHello').textContent=kidName?{es:'¡Hola, ',en:'Hi, ',de:'Hallo, ',nb:'Hei, '}[lang]+kidName+'!':{es:'¿Qué jugamos?',en:'What shall we play?',de:'Was spielen wir?',nb:'Hva skal vi leke?'}[lang];
   TABS.forEach(t=>{
     const b=document.createElement('button'),c=CARD_COL[t.id];
     b.className='hcard'+(t.id==='adv'?' wide':'')+(t.id==='dig'?' last':'')+(t.id==='dig'&&power>=DIG_COST?' ready':'');b.dataset.id=t.id;
@@ -114,17 +114,22 @@ function setLang(code,btn){
   else if(activeTab==='adv')renderAdv();
   else renderParent();
 }
-['es','en','de'].forEach(c=>document.getElementById(c).onclick=e=>setLang(c,e.currentTarget));
+ALL_LANGS.forEach(c=>document.getElementById(c).onclick=e=>setLang(c,e.currentTarget));
 /* Parents choose which languages the child may switch to. Switched-off flags
    disappear from the header; with only one language left the switch is hidden. */
-let LANGS_ON=['de','en','es'];
-try{const v=(localStorage.getItem('sl_langs')||'').split(',').filter(c=>['de','en','es'].includes(c));if(v.length)LANGS_ON=v;}catch(e){}
+let LANGS_ON=LEARN_LANGS.slice();
+try{const v=(localStorage.getItem('sl_langs')||'').split(',').filter(c=>ALL_LANGS.includes(c));if(v.length)LANGS_ON=v;}catch(e){}
 /* Word bridge is its own list. A brand-new install starts from the learning
    languages plus the phone's language. A phone that already has saved
    progress, but no bridge choice yet, starts with all three on. */
-function deviceLang(){const t=((navigator.language||'')+'').toLowerCase();return t.startsWith('de')?'de':t.startsWith('es')?'es':t.startsWith('en')?'en':'';}
+function deviceLang(){const t=((navigator.language||'')+'').toLowerCase();
+  if(t.startsWith('de'))return 'de';
+  if(t.startsWith('es'))return 'es';
+  if(t.startsWith('en'))return 'en';
+  if(t.startsWith('nb')||t.startsWith('no')||t.startsWith('nn'))return 'nb';
+  return '';}
 function loadBridge(){
-  const all=['de','en','es'];
+  const all=ALL_LANGS;
   try{
     const raw=localStorage.getItem('sl_bridge');
     if(raw!==null){BRIDGE=raw.split(',').filter(c=>all.includes(c));return;}
@@ -137,7 +142,7 @@ function loadBridge(){
 }
 loadBridge();
 function applyLangs(){
-  ['es','en','de'].forEach(c=>{$(c).style.display=LANGS_ON.includes(c)?'':'none';});
+  ALL_LANGS.forEach(c=>{$(c).style.display=LANGS_ON.includes(c)?'':'none';});
   document.querySelector('header .lang').style.display=LANGS_ON.length>1?'':'none';
   if(!LANGS_ON.includes(lang)){const c=LANGS_ON.includes('de')?'de':LANGS_ON[0];setLang(c,$(c));}
 }
@@ -154,8 +159,11 @@ function renderNote(recs){
         acc:'right on the first try',prev:'week before',time:'min played'},
      de:{title:'📝 Notiz der Woche',none:'Noch nichts: Die Notiz füllt sich, während er spielt.',tricky:'🔁 Fällt ihm noch schwer',trickyI:'in den letzten 7 Tagen verfehlt und noch nicht zweimal hintereinander richtig; kommt bald wieder dran',
         learned:'🌟 Kann er jetzt',learnedI:'vorher verfehlt, jetzt beim ersten Versuch richtig',fresh:'🆕 Neu kennengelernt',coll:'🐾 Neue Sticker',dino:'🦴 Neue Dinos',
-        acc:'beim ersten Versuch richtig',prev:'Vorwoche',time:'Min. gespielt'}}[lang];
-  const F={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪'},esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+        acc:'beim ersten Versuch richtig',prev:'Vorwoche',time:'Min. gespielt'},
+     nb:{title:'📝 Notatet denne uka',none:'Ingenting ennå: notatet fylles mens han leker.',tricky:'🔁 Fortsatt vanskelig',trickyI:'bommet de siste 7 dagene og ikke riktig to ganger på rad ennå; de kommer snart igjen',
+        learned:'🌟 Kan han nå',learnedI:'bommet før, nå riktig på første forsøk',fresh:'🆕 Nye ting',coll:'🐾 Nye klistremerker',dino:'🦴 Nye dinosaurer',
+        acc:'riktig på første forsøk',prev:'uka før',time:'min lekt'}}[lang];
+  const F={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪',nb:"🇳🇴"},esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const chip=(r,n)=>`<span class="nChip">${PJ_ICON[r.m]||''} ${F[r.l]||''} ${esc(r.t)}${n?` <b>${n}×</b>`:''}</span>`;
   const W=typeof pjWeek==='function'?pjWeek():{tricky:[],learned:[],fresh:[]};
   // this week and the one before, from the day log
@@ -201,20 +209,20 @@ function renderParent(){
   renderNote(recs);
   $('pLangTitle').textContent={es:'🗣️ Idiomas disponibles',en:'🗣️ Languages to choose from',de:'🗣️ Sprachen zur Auswahl'}[lang];
   const lgb=$('langBtns');lgb.innerHTML='';
-  [['de','🇩🇪',{es:'Alemán',en:'German',de:'Deutsch'}],['en','🇬🇧',{es:'Inglés',en:'English',de:'Englisch'}],['es','🇪🇸',{es:'Español',en:'Spanish',de:'Spanisch'}]].forEach(([c,f,n])=>{
+  [['de','🇩🇪',{es:'Alemán',en:'German',de:'Deutsch',nb:'Tysk'}],['en','🇬🇧',{es:'Inglés',en:'English',de:'Englisch',nb:'Engelsk'}],['nb','🇳🇴',{es:'Noruego',en:'Norwegian',de:'Norwegisch',nb:'Norsk'}],['es','🇪🇸',{es:'Español',en:'Spanish',de:'Spanisch',nb:'Spansk'}]].forEach(([c,f,n])=>{
     const b=document.createElement('button'),on=LANGS_ON.includes(c);b.className='seg'+(on?' on':'');b.textContent=(on?'✅ ':'⛔ ')+f+' '+n[lang];
     b.onclick=()=>{ac();if(on&&LANGS_ON.length===1){$('langInfo').textContent={es:'Al menos un idioma tiene que quedar activo.',en:'At least one language has to stay on.',de:'Mindestens eine Sprache muss an bleiben.'}[lang];return;}
-      LANGS_ON=on?LANGS_ON.filter(x=>x!==c):['de','en','es'].filter(x=>x===c||LANGS_ON.includes(x));
+      LANGS_ON=on?LANGS_ON.filter(x=>x!==c):ALL_LANGS.filter(x=>x===c||LANGS_ON.includes(x));
       try{localStorage.setItem('sl_langs',LANGS_ON.join(','));}catch(e){}applyLangs();renderParent();};
     lgb.appendChild(b);});
   $('langInfo').textContent={es:'Los idiomas apagados desaparecen de arriba.',en:'Languages switched off disappear from the top bar.',de:'Ausgeschaltete Sprachen verschwinden oben aus der Leiste.'}[lang];
   $('pBridgeTitle').textContent={es:'🌉 Banderitas: otros idiomas',en:'🌉 Little flags: other languages',de:'🌉 Fähnchen: andere Sprachen'}[lang];
   const bgb=$('bridgeBtns');bgb.innerHTML='';
-  [['de','🇩🇪',{es:'Alemán',en:'German',de:'Deutsch'}],['en','🇬🇧',{es:'Inglés',en:'English',de:'Englisch'}],['es','🇪🇸',{es:'Español',en:'Spanish',de:'Spanisch'}]].forEach(([c,f,n])=>{
+  [['de','🇩🇪',{es:'Alemán',en:'German',de:'Deutsch',nb:'Tysk'}],['en','🇬🇧',{es:'Inglés',en:'English',de:'Englisch',nb:'Engelsk'}],['nb','🇳🇴',{es:'Noruego',en:'Norwegian',de:'Norwegisch',nb:'Norsk'}],['es','🇪🇸',{es:'Español',en:'Spanish',de:'Spanisch',nb:'Spansk'}]].forEach(([c,f,n])=>{
     const b=document.createElement('button'),on=BRIDGE.includes(c);b.className='seg'+(on?' on':'');b.dataset.l=c;b.textContent=(on?'✅ ':'⛔ ')+f+' '+n[lang];
     b.onclick=()=>{ac();
       if(on&&BRIDGE.length===1){$('bridgeInfo').textContent={es:'Al menos un idioma tiene que quedar en el puente.',en:'At least one language has to stay in the bridge.',de:'Mindestens eine Sprache muss in der Brücke bleiben.'}[lang];return;}
-      const next=on?BRIDGE.filter(x=>x!==c):['de','en','es'].filter(x=>x===c||BRIDGE.includes(x));
+      const next=on?BRIDGE.filter(x=>x!==c):ALL_LANGS.filter(x=>x===c||BRIDGE.includes(x));
       BRIDGE=next;try{localStorage.setItem('sl_bridge',BRIDGE.join(','));}catch(e){}renderParent();};
     bgb.appendChild(b);});
   $('bridgeInfo').textContent={es:'La voz habla en el idioma elegido arriba. En las fotos, las pegatinas y la ciudad, una banderita de cada idioma marcado aquí repite la palabra en ese idioma cuando él la toca. Es independiente de los idiomas de arriba.',en:'The voice speaks the language chosen at the top. On photos, stickers and in the town, a little flag for each language ticked here says the word in that language when he taps it. This is separate from the languages above.',de:'Die Stimme spricht die oben gewählte Sprache. Bei Fotos, Stickern und in der Stadt sagt ein Fähnchen für jede hier angehakte Sprache das Wort in dieser Sprache, wenn er es antippt. Unabhängig von den Sprachen oben.'}[lang];
@@ -254,7 +262,7 @@ function renderParent(){
   const rows=Object.entries(stats).sort((a,b)=>b[1]-a[1]).slice(0,12);
   const mr=document.getElementById('missRows');
   mr.innerHTML=rows.length?rows.map(([k,v])=>{
-    const [lc,w]=k.split('|');const f={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪'}[lc]||'';
+    const [lc,w]=k.split('|');const f={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪',nb:"🇳🇴"}[lc]||'';
     return `<div class="row"><span>${f} ${w}</span><span>${v}×</span></div>`;
   }).join(''):'<div class="row"><span>—</span><span>0</span></div>';
 }
@@ -267,8 +275,8 @@ $('pPlus').onclick=()=>{power+=10;savePower();renderPower(true);renderParent();}
 $('pZero').onclick=()=>{power=0;savePower();renderPower(true);renderParent();};
 /* Voice check: which of the switched-on languages has a voice on this device?
    A web app cannot change the system speech engine, so it checks and shows the way. */
-const VC_NAME={de:'🇩🇪 Deutsch',en:'🇬🇧 English',es:'🇪🇸 Español'};
-const VC_SAMPLE={de:'Hallo! Ich spreche Deutsch.',en:'Hello! I speak English.',es:'¡Hola! Hablo español.'};
+const VC_NAME={de:'🇩🇪 Deutsch',nb:"🇳🇴 Norsk",en:'🇬🇧 English',es:'🇪🇸 Español'};
+const VC_SAMPLE={de:'Hallo! Ich spreche Deutsch.',nb:"Hei! Jeg snakker norsk.",en:'Hello! I speak English.',es:'¡Hola! Hablo español.'};
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function voiceGaps(){if(!('speechSynthesis' in window))return LANGS_ON.slice();if(!voices.length)return null;   // null: not known yet
   return LANGS_ON.filter(L=>!langVoices(L).length);}
@@ -303,7 +311,7 @@ function renderVoiceCheck(){
 function renderVoices(){
   renderVoiceCheck();
   const sel=$('voiceSel'),list=langVoices(),cur=pickVoice();
-  $('pVoiceTitle').textContent={es:'🔊 Voz (español)',en:'🔊 Voice (English)',de:'🔊 Stimme (Deutsch)'}[lang];
+  $('pVoiceTitle').textContent={es:'🔊 Voz (español)',en:'🔊 Voice (English)',de:'🔊 Stimme (Deutsch)',nb:"🔊 Stemme (norsk)"}[lang];
   sel.innerHTML=list.length?list.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}">${v.name} (${v.lang})${v.localService?'':' ☁'}</option>`).join('')
     :'<option>—</option>';
   if(cur)sel.value=cur.voiceURI;
@@ -412,7 +420,8 @@ document.getElementById('spaceSayBtn').onclick=()=>{ac();
 function gateText(){
   const T={es:['¡Toca para empezar!','Activa el sonido y la voz'],
            en:['Tap to start!','Turns on sound and voice'],
-           de:['Tippe zum Starten!','Schaltet Ton und Stimme ein']}[lang];
+           de:['Tippe zum Starten!','Schaltet Ton und Stimme ein'],
+           nb:['Trykk for å starte!','Slår på lyd og stemme']}[lang];
   document.getElementById('gateText').textContent=T[0];
   document.getElementById('gateSub').textContent=T[1];
 }
@@ -592,11 +601,11 @@ function advArrive(tab){
 function advFinish(){
   fanfare();rainEmoji(['🏆','⭐','🦖','🎉','✨'],34);
   if(!ADV.bonus){ADV.bonus=true;advSave();flyBolt(10,'+10⚡');addPowerQuiet(10);}
-  say({es:'¡Aventura completada! ¡Eres un campeón!',en:'Adventure complete! You are a champion!',de:'Abenteuer geschafft! Du bist ein Champion!'}[lang]);
+  say({es:'¡Aventura completada! ¡Eres un campeón!',en:'Adventure complete! You are a champion!',de:'Abenteuer geschafft! Du bist ein Champion!',nb:"Eventyret er ferdig! Du er en mester!"}[lang]);
   logDay().adv++;logSave();
 }
 $('advGo').onclick=()=>{ac();advGo();};
-$('advAgain').onclick=()=>{ac();advEnsure(true);renderAdv();say({es:'¡Una nueva aventura!',en:'A new adventure!',de:'Ein neues Abenteuer!'}[lang]);};
+$('advAgain').onclick=()=>{ac();advEnsure(true);renderAdv();say({es:'¡Una nueva aventura!',en:'A new adventure!',de:'Ein neues Abenteuer!',nb:"Et nytt eventyr!"}[lang]);};
 $('advBar').onclick=()=>{ac();showTab('adv');};
 
 /* =============================================================
@@ -633,7 +642,7 @@ function goToSleep(){
   $('sleepTitle').textContent={es:'¡Buenas noches!',en:'Good night!',de:'Gute Nacht!'}[lang];
   $('sleepSub').textContent={es:'Rexi está cansado. ¡Hasta mañana!',en:'Rexi is tired. See you tomorrow!',de:'Rexi ist müde. Bis morgen!'}[lang];
   $('sleepMore').textContent={es:'⚙ Padres: mantener 2 s para +15 min',en:'⚙ Parents: hold 2 s for +15 min',de:'⚙ Eltern: 2 s halten für +15 Min.'}[lang];
-  say({es:'¡Buenas noches! Rexi está cansado. ¡Hasta mañana!',en:'Good night! Rexi is tired. See you tomorrow!',de:'Gute Nacht! Rexi ist müde. Bis morgen!'}[lang]);
+  say({es:'¡Buenas noches! Rexi está cansado. ¡Hasta mañana!',en:'Good night! Rexi is tired. See you tomorrow!',de:'Gute Nacht! Rexi ist müde. Bis morgen!',nb:"God natt! Rexi er trøtt. Vi ses i morgen!"}[lang]);
   [523,440,392,330].forEach((f,i)=>beep(f,i*0.45,0.6,'sine',0.12));
   const cn=$('sleepCv');(function loop(){if(!$('sleep').classList.contains('on'))return;
     const r=cn.getBoundingClientRect(),dpr=DPRX(2.5),w=Math.round(r.width*dpr);
@@ -675,7 +684,7 @@ requestAnimationFrame(mascotLoop);
 mascotCv.addEventListener('pointerdown',e=>{e.preventDefault();ac();mascot('wave',2200);
   say(pick({es:['¡Hola! Soy Rexi.','¡Tú puedes!','¡Sigue así!','¡Qué bien lo haces!'],
             en:['Hi! I am Rexi!','You can do it!','Keep going!','You are doing great!'],
-            de:['Hallo! Ich bin Rexi!','Du schaffst das!','Weiter so!','Das machst du toll!']}[lang]));});
+            de:['Hallo! Ich bin Rexi!','Du schaffst das!','Weiter so!','Das machst du toll!'],nb:['Hei! Jeg er Rexi!','Du klarer det!','Fortsett sånn!','Så flink du er!']}[lang]));});
 
 /* ---- installable app: offline cache + auto-update (only when served over http/https) ---- */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))

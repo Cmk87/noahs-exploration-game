@@ -5,20 +5,20 @@
    New stickers carry a "neu" badge until the book has been opened.
 ============================================================= */
 const STK_AREAS=[
-  ['town','🏙️',{es:'La ciudad',en:'The town',de:'Die Stadt'},[600,800],['cat','duck','frog']],
-  ['forest','🌲',{es:'El bosque',en:'The forest',de:'Der Wald'},[1250,400],['bear','fox','owl','deer','squirrel','hedgehog','wolf','boar','badger','woodpecker','stag','beaver','snail','butterfly']],
-  ['farm','🚜',{es:'La granja',en:'The farm',de:'Der Bauernhof'},[1040,1050],['rabbit','cow','pig','sheep','chicken']],
-  ['mountains','🏔️',{es:'Las montañas',en:'The mountains',de:'Die Berge'},[800,-400],['ibex','marmot','eagle','chamois']],
-  ['dino','🦕',{es:'El valle de los dinosaurios',en:'Dinosaur valley',de:'Das Dino-Tal'},[2200,200],['brachio','trex','trike','stego','ptera','babydino']],
-  ['castle','🏰',{es:'El castillo',en:'The castle',de:'Die Burg'},[2000,1480],['dragon','horse']],
-  ['sea','🏖️',{es:'La playa y el mar',en:'Beach and sea',de:'Strand und Meer'},[1200,2000],['crab','gull','starfish','seal','octopus','turtle','dolphin','whale','shark','parrot']],
-  ['north','🎅',{es:'El Polo Norte',en:'The North Pole',de:'Der Nordpol'},[-700,250],['reindeer','polarbear','arcticfox','snowyowl','penguin']],
-  ['spooky','🎃',{es:'El rincón del miedo',en:'The spooky corner',de:'Die Gruselecke'},[-700,1250],['bat','raven','spider','blackcat']],
-  ['west','🤠',{es:'El Lejano Oeste',en:'The Wild West',de:'Der Wilde Westen'},[3400,1200],['bison','coyote','snake','roadrunner','vulture','lizard']],
-  ['deep','🤿',{es:'Las profundidades del mar',en:'The deep sea',de:'Die Tiefsee'},[2000,3400],['manta','spermwhale','jellyfish','squid','anglerfish']],
-  ['egypt','🏺',{es:'Egipto',en:'Egypt',de:'Ägypten'},[3450,630],['camel']],
-  ['space','🚀',{es:'El centro espacial',en:'The space centre',de:'Das Raumfahrtzentrum'},[3500,100],['alien']],
-  ['industry','🏭',{es:'La zona industrial',en:'The industrial area',de:'Das Industriegebiet'},[4700,800],['rat','policedog','elephant']]];
+  ['town','🏙️',{es:'La ciudad',en:'The town',de:'Die Stadt',nb:"Byen"},[600,800],['cat','duck','frog']],
+  ['forest','🌲',{es:'El bosque',en:'The forest',de:'Der Wald',nb:"Skogen"},[1250,400],['bear','fox','owl','deer','squirrel','hedgehog','wolf','boar','badger','woodpecker','stag','beaver','snail','butterfly']],
+  ['farm','🚜',{es:'La granja',en:'The farm',de:'Der Bauernhof',nb:"Gården"},[1040,1050],['rabbit','cow','pig','sheep','chicken']],
+  ['mountains','🏔️',{es:'Las montañas',en:'The mountains',de:'Die Berge',nb:"Fjellene"},[800,-400],['ibex','marmot','eagle','chamois']],
+  ['dino','🦕',{es:'El valle de los dinosaurios',en:'Dinosaur valley',de:'Das Dino-Tal',nb:"Dinosaurdalen"},[2200,200],['brachio','trex','trike','stego','ptera','babydino']],
+  ['castle','🏰',{es:'El castillo',en:'The castle',de:'Die Burg',nb:"Slottet"},[2000,1480],['dragon','horse']],
+  ['sea','🏖️',{es:'La playa y el mar',en:'Beach and sea',de:'Strand und Meer',nb:"Strand og hav"},[1200,2000],['crab','gull','starfish','seal','octopus','turtle','dolphin','whale','shark','parrot']],
+  ['north','🎅',{es:'El Polo Norte',en:'The North Pole',de:'Der Nordpol',nb:"Nordpolen"},[-700,250],['reindeer','polarbear','arcticfox','snowyowl','penguin']],
+  ['spooky','🎃',{es:'El rincón del miedo',en:'The spooky corner',de:'Die Gruselecke',nb:"Det skumle hjørnet"},[-700,1250],['bat','raven','spider','blackcat']],
+  ['west','🤠',{es:'El Lejano Oeste',en:'The Wild West',de:'Der Wilde Westen',nb:"Det ville vesten"},[3400,1200],['bison','coyote','snake','roadrunner','vulture','lizard']],
+  ['deep','🤿',{es:'Las profundidades del mar',en:'The deep sea',de:'Die Tiefsee',nb:"Dyphavet"},[2000,3400],['manta','spermwhale','jellyfish','squid','anglerfish']],
+  ['egypt','🏺',{es:'Egipto',en:'Egypt',de:'Ägypten',nb:"Egypt"},[3450,630],['camel']],
+  ['space','🚀',{es:'El centro espacial',en:'The space centre',de:'Das Raumfahrtzentrum',nb:"Romfartssenteret"},[3500,100],['alien']],
+  ['industry','🏭',{es:'La zona industrial',en:'The industrial area',de:'Das Industriegebiet',nb:"Industriområdet"},[4700,800],['rat','policedog','elephant']]];
 const STK_FALLBACK={jellyfish:'🎐',policedog:'🐩',beaver:'🦫',ptera:'🦅',raven:'🐦',blackcat:'🐈',polarbear:'🐻'};
 let STK_SEEN=new Set();try{STK_SEEN=new Set(JSON.parse(localStorage.getItem('sl_stkseen')||'[]'));}catch(e){}
 const stickersNew=()=>window.CITY?[...CITY.FOUND].filter(id=>!STK_SEEN.has(id)).length:0;
@@ -68,11 +68,11 @@ function showStickers(){
   say(left===0?{es:'¡Tu álbum está completo! ¿Quieres buscarlos todos otra vez?',en:'Your sticker book is complete! Do you want to find them all again?',de:'Dein Stickerbuch ist voll! Willst du alle nochmal suchen?'}[lang]
     :F.size&&left<=10?{es:`¡Tienes ${F.size} pegatinas! Solo faltan ${left}.`,en:`You have ${F.size} stickers! Only ${left} left.`,de:`Du hast schon ${F.size} Sticker! Nur noch ${left} fehlen.`}[lang]
     :F.size?{es:`¡Tienes ${F.size} pegatinas!`,en:`You have ${F.size} stickers!`,de:`Du hast schon ${F.size} Sticker!`}[lang]
-    :{es:'Tu álbum está vacío. ¡Busca animales en la ciudad!',en:'Your book is empty. Look for animals in the town!',de:'Dein Stickerbuch ist noch leer. Suche Tiere in der Stadt!'}[lang]);
+    :{es:'Tu álbum está vacío. ¡Busca animales en la ciudad!',en:'Your book is empty. Look for animals in the town!',de:'Dein Stickerbuch ist noch leer. Suche Tiere in der Stadt!',nb:"Boka di er tom. Let etter dyr i byen!"}[lang]);
 }
 /* one language at a time: the card speaks the app language; small flags say the same in another */
 const stkLangs=()=>flagLangs();
-const STK_FLAG={de:'🇩🇪',en:'🇬🇧',es:'🇪🇸'};
+const STK_FLAG={de:'🇩🇪',nb:"🇳🇴",en:'🇬🇧',es:'🇪🇸'};
 function stkFlags(text){   // text: {de,en,es} → flag buttons that speak it
   return stkLangs().map(L=>{const b=document.createElement('button');b.type='button';b.className='stkFlag';b.textContent=STK_FLAG[L];
     b.onclick=()=>{ac();speakFresh(text[L],L,0.8);};return b;});
@@ -100,7 +100,7 @@ function stkOpen(id,center,ic,area){
   c.classList.add('on');
   const words={},IX={de:0,en:1,es:2};['de','en','es'].forEach(c=>{const i=IX[c];words[c]=e.l&&e.l[i]?e.l[i]:e.n[i].charAt(0).toUpperCase()+e.n[i].slice(1)+'!';});
   if(got){say(words[lang]);const btns=c.querySelector('.stkBtns');stkFlags(words).forEach(f=>btns.insertBefore(f,$('stkGo')));}
-  else say({es:'Todavía no lo has encontrado. Búscalo en: ',en:'You have not found this one yet. Look in: ',de:'Den hast du noch nicht gefunden. Suche hier: '}[lang]+area[lang]);
+  else say({es:'Todavía no lo has encontrado. Búscalo en: ',en:'You have not found this one yet. Look in: ',de:'Den hast du noch nicht gefunden. Suche hier: ',nb:"Denne har du ikke funnet ennå. Se i: "}[lang]+area[lang]);
   const s=$('stkSay');if(s)s.onclick=()=>{ac();say(words[lang]);};
   $('stkX').onclick=()=>{ac();c.classList.remove('on');};
   $('stkGo').onclick=()=>{ac();c.classList.remove('on');CITY.showAt(id,center,(STK_AREAS.find(A=>A[4].includes(id))||[])[4]);showTab('city');};
@@ -110,7 +110,7 @@ function stkOpen(id,center,ic,area){
 function stkMuseum(book){
   const have=DINOS.filter(d=>found.includes(d.k)).length;
   const sec=document.createElement('div');sec.className='stkArea'+(have===DINOS.length?' full':'');
-  const title={es:'Museo de dinosaurios',en:'Dinosaur museum',de:'Dino-Museum'}[lang];
+  const title={es:'Museo de dinosaurios',en:'Dinosaur museum',de:'Dino-Museum',nb:"Dinosaurmuseet"}[lang];
   const rd=typeof dinoRound!=='undefined'?dinoRound:1;
   sec.innerHTML=`<div class="stkTitle"><span>🏛️ ${title}${rd>1?` · ${{es:'Ronda',en:'Round',de:'Runde'}[lang]} ${rd}`:''}</span><span class="stkCount">${have===DINOS.length?'🏆 ':''}${have}/${DINOS.length}</span></div>`
     +(have===DINOS.length?`<div class="stkLine2">${{es:'¡Museo completo! La próxima excavación empieza una nueva ronda.',en:'Museum complete! The next dig starts a new round.',de:'Museum voll! Beim nächsten Graben beginnt eine neue Runde.'}[lang]}</div>`

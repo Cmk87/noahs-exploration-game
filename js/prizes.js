@@ -119,7 +119,7 @@ function showReward(){
   rewardOpen=true;
   const T={es:['¡Has ganado un premio!','¡Ya puedes elegir un juego!','¡Vamos!','Luego'],
            en:['You won a prize!','Now you can pick a game!',"Let's go!",'Later'],
-           de:['Du hast einen Preis gewonnen!','Jetzt darfst du ein Spiel aussuchen!','Los geht\'s!','Später']}[lang];
+           de:['Du hast einen Preis gewonnen!','Jetzt darfst du ein Spiel aussuchen!','Los geht\'s!','Später'],nb:['Du vant en premie!','Nå kan du velge et spill!','I vei!','Senere']}[lang];
   $('rwTitle').textContent=T[0];$('rwSub').textContent=T[1];
   $('rwGo').textContent='🎁 '+T[2];$('rwLater').textContent=T[3];
   const box=$('rwConf');box.innerHTML='';
@@ -146,16 +146,16 @@ $('rwLater').onclick=()=>{ac();closeReward(false);};
    PRIZE HUB
 ============================================================= */
 const GAMES=[
- {k:'dig',icon:'🦖',bg:'linear-gradient(160deg,#FFD25E,#FF9A1F)',es:'Excavar',en:'Dig',     de:'Graben'},
- {k:'mem',icon:'🃏',bg:'linear-gradient(160deg,#7DF0FF,#1FA8FF)',es:'Parejas',en:'Pairs',   de:'Paare'},
- {k:'bal',icon:'🎈',bg:'linear-gradient(160deg,#FFA3D1,#FF4F9A)',es:'Globos', en:'Balloons',de:'Ballons'},
- {k:'fw', icon:'🎆',bg:'linear-gradient(160deg,#A68BFF,#5B3DF5)',es:'Fuegos', en:'Fireworks',de:'Feuerwerk'},
- {k:'bag',icon:'🚜',bg:'linear-gradient(160deg,#FFE066,#E0A21A)',es:'Excavadora',en:'Digger',de:'Bagger'},
- {k:'aq', icon:'🐠',bg:'linear-gradient(160deg,#5AD7FF,#1F7FE0)',es:'Acuario',en:'Aquarium',de:'Aquarium'},
- {k:'fed',icon:'🥕',bg:'linear-gradient(160deg,#9BE56A,#2EA84F)',es:'Comer',  en:'Feed',    de:'Füttern'},
- {k:'rp',  icon:'🐛',bg:'linear-gradient(160deg,#C6F57A,#3FAE3A)',es:'Oruga',en:'Caterpillar',de:'Raupe'},
- {k:'sup', icon:'🦸',bg:'linear-gradient(160deg,#5EB0FF,#2040C8)',es:'Lanzar a Superman',en:'Superman Launch',de:'Superman-Schleuder'},
- {k:'road',icon:'🛣️',bg:'linear-gradient(160deg,#5EB0FF,#2A6FD0)',es:'Camino',en:'Road',de:'Straße'}
+ {k:'dig',icon:'🦖',bg:'linear-gradient(160deg,#FFD25E,#FF9A1F)',es:'Excavar',en:'Dig',     de:'Graben',nb:"Grav"},
+ {k:'mem',icon:'🃏',bg:'linear-gradient(160deg,#7DF0FF,#1FA8FF)',es:'Parejas',en:'Pairs',   de:'Paare',nb:"Par"},
+ {k:'bal',icon:'🎈',bg:'linear-gradient(160deg,#FFA3D1,#FF4F9A)',es:'Globos', en:'Balloons',de:'Ballons',nb:"Ballonger"},
+ {k:'fw', icon:'🎆',bg:'linear-gradient(160deg,#A68BFF,#5B3DF5)',es:'Fuegos', en:'Fireworks',de:'Feuerwerk',nb:"Fyrverkeri"},
+ {k:'bag',icon:'🚜',bg:'linear-gradient(160deg,#FFE066,#E0A21A)',es:'Excavadora',en:'Digger',de:'Bagger',nb:"Gravemaskin"},
+ {k:'aq', icon:'🐠',bg:'linear-gradient(160deg,#5AD7FF,#1F7FE0)',es:'Acuario',en:'Aquarium',de:'Aquarium',nb:"Akvarium"},
+ {k:'fed',icon:'🥕',bg:'linear-gradient(160deg,#9BE56A,#2EA84F)',es:'Comer',  en:'Feed',    de:'Füttern',nb:"Mate"},
+ {k:'rp',  icon:'🐛',bg:'linear-gradient(160deg,#C6F57A,#3FAE3A)',es:'Oruga',en:'Caterpillar',de:'Raupe',nb:"Larve"},
+ {k:'sup', icon:'🦸',bg:'linear-gradient(160deg,#5EB0FF,#2040C8)',es:'Lanzar a Superman',en:'Superman Launch',de:'Superman-Schleuder',nb:"Skyte Superman"},
+ {k:'road',icon:'🛣️',bg:'linear-gradient(160deg,#5EB0FF,#2A6FD0)',es:'Camino',en:'Road',de:'Straße',nb:"Vei"}
 ];
 const PANES=['digLock','digPlay','memPlay','balPlay','fwPlay','bagPlay','aqPlay','fedPlay','rpPlay','supPlay','roadPlay'];
 let pane='digLock';
@@ -172,7 +172,7 @@ function showDigLock(){
   showPane('digLock');
   const T={es:['¡Juegos de premio!','Te faltan','¡Elige tu premio!'],
            en:['Prize games!','You still need','Pick your prize!'],
-           de:['Preisspiele!','Dir fehlen noch','Such dir einen Preis aus!']}[lang];
+           de:['Preisspiele!','Dir fehlen noch','Such dir einen Preis aus!'],nb:['Premiespill!','Du mangler ennå','Velg premien din!']}[lang];
   const ready=power>=DIG_COST;
   $('lockText').textContent=ready?T[2]:`${T[1]} ${DIG_COST-power} ⚡`;
   $('meterFill').style.width=Math.min(100,power/DIG_COST*100).toFixed(0)+'%';
@@ -248,7 +248,7 @@ function quitGuard(btn){
     $('qsStay').onclick=()=>{ac();sh.classList.remove('on');};
     $('qsLeave').onclick=()=>{ac();sh.classList.remove('on');pgClear();
       if(refund){power+=DIG_COST;savePower();flyBolt(DIG_COST,'+'+DIG_COST+'⚡');setTimeout(()=>renderPower(true),800);
-        say({es:'¡Te devuelvo tus puntos! Elige otro juego.',en:'Here are your points back! Pick another game.',de:'Du bekommst deine Punkte zurück! Such dir ein anderes Spiel aus.'}[lang]);}
+        say({es:'¡Te devuelvo tus puntos! Elige otro juego.',en:'Here are your points back! Pick another game.',de:'Du bekommst deine Punkte zurück! Such dir ein anderes Spiel aus.',nb:"Her er poengene dine tilbake! Velg et annet spill."}[lang]);}
       showDigLock();};
   };
 }
@@ -847,7 +847,7 @@ function goAlive(){
   $('dinoName').textContent=nm[0];$('dinoFact').textContent=nm[1];$('dinoCard').classList.add('on');
   $('digPrompt').textContent=D.sp.k==='ptera'
     ?{es:'¡Tócalo para que chille!',en:'Tap it to make it screech!',de:'Tippe, damit er kreischt!'}[lang]
-    :{es:'¡Tócalo para que ruja!',en:'Tap it to make it roar!',de:'Tippe, damit er brüllt!'}[lang];
+    :{es:'¡Tócalo para que ruja!',en:'Tap it to make it roar!',de:'Tippe, damit er brüllt!',nb:"Trykk på den så den brøler!"}[lang];
   const isNew=!found.includes(D.sp.k);
   if(isNew){found.push(D.sp.k);{const d=logDay();d.dino=(d.dino||0)+1;logSave();}try{localStorage.setItem('sl_dinos',JSON.stringify(found));}catch(e){}}
   const have=dinoHave(),left=DINOS.length-have;

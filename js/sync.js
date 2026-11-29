@@ -46,6 +46,21 @@ const SYNC_TEXT = {
     offline: 'Guardado en este aparato. Se enviará cuando vuelva internet.',
     ok: 'Sincronizado.',
     working: 'Sincronizando…'
+  },
+  nb: {
+    title: '🔁 Synk enheter',
+    notSet: 'Ikke satt opp ennå. Skriv Supabase-adressen og anon-nøkkelen i js/sync-config.js, og publiser siden på nytt.',
+    help: 'Én enhet lager en kode. Den andre skriver den samme koden én gang. Stjerner, poeng og klistremerker blir da sammen. Ingen navn blir sendt.',
+    create: 'Lag familie-kode',
+    join: 'Bli med',
+    placeholder: 'TIGER-4821-XXXXXXXX',
+    active: 'Denne enheten synker',
+    stop: 'Stopp synk',
+    stopAsk: 'Stoppe synk på denne enheten? Den andre enheten beholder sin kopi.',
+    bad: 'Den koden ser ikke riktig ut.',
+    offline: 'Lagret på denne enheten. Den sender når internett er tilbake.',
+    ok: 'Synket.',
+    working: 'Synker…'
   }
 };
 function syncT() { return SYNC_TEXT[typeof lang === 'string' && SYNC_TEXT[lang] ? lang : 'en']; }

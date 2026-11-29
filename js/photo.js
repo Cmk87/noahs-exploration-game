@@ -41,7 +41,7 @@ function bodyItems(gid){
 }
 /* a sense card ("smelling") is shown and spoken as the sense; games that point at the body use the part ("the nose") */
 function partNames(item){return item.part||item.names;}
-function photoNames(item){return {en:item.names.en.full,es:item.names.es.full,de:item.names.de.full};}
+function photoNames(item){return {en:item.names.en.full,es:item.names.es.full,de:item.names.de.full,nb:item.names.nb.full};}
 function photoEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function photoFact(item){
   const n=(item.facts||[]).length;if(!n)return null;
@@ -79,11 +79,11 @@ function photoAfter(text,L,done){
   speakChained(text,L||lang,0.82,done||function(){},bridgeGen);
 }
 function photoYay(){
-  const a={es:['¡Muy bien!','¡Genial!','¡Sí!','¡Bravo!'],en:['Well done!','Great!','Yes!','Bravo!'],de:['Sehr gut!','Super!','Ja!','Bravo!']}[lang];
+  const a={es:['¡Muy bien!','¡Genial!','¡Sí!','¡Bravo!'],en:['Well done!','Great!','Yes!','Bravo!'],de:['Sehr gut!','Super!','Ja!','Bravo!'],nb:['Så bra!','Supert!','Ja!','Bravo!']}[lang];
   return a[Math.floor(Math.random()*a.length)];
 }
-function photoLook(){return {es:'Mira otra vez',en:'Look again',de:'Schau noch mal'}[lang];}
-function photoDoneLine(){return {es:'¡Lo has conseguido!',en:'You did it!',de:'Geschafft!'}[lang];}
+function photoLook(){return {es:'Mira otra vez',en:'Look again',de:'Schau noch mal',nb:'Se en gang til'}[lang];}
+function photoDoneLine(){return {es:'¡Lo has conseguido!',en:'You did it!',de:'Geschafft!',nb:'Du klarte det!'}[lang];}
 
 /* Lines one after the other in one language: the first stops whatever was talking,
    the rest wait their turn. */
@@ -121,7 +121,7 @@ function photoAgain(){
 }
 /* the other languages, as small flags: tap one to hear it all in that language */
 function otherLangs(){return flagLangs();}
-const LANG_NAME={es:'español',en:'English',de:'Deutsch'};
+const LANG_NAME={es:'español',en:'English',de:'Deutsch',nb:'norsk'};
 function langsHTML(item){
   const ls=otherLangs();if(!ls.length)return '';
   return `<div class="phLangs">${ls.map(c=>{
@@ -570,12 +570,14 @@ function findPlural(item){
 function findQ(item){
   const n=partNames(item)[lang].full,pl=findPlural(item);
   if(lang==='de')return (pl?'Wo sind ':'Wo ist ')+n+'?';
+  if(lang==='nb')return 'Hvor er '+n+'?';
   if(lang==='es')return (pl?'¿Dónde están ':'¿Dónde está ')+n+'?';
   return 'Where '+(pl?'are ':'is ')+n+'?';
 }
 function findThat(item){
   const n=partNames(item)[lang].full,pl=findPlural(item);
   if(lang==='de')return (pl?'Das sind ':'Das ist ')+n+'.';
+  if(lang==='nb')return 'Det er '+n+'.';
   if(lang==='es')return (pl?'Esos son ':'Eso es ')+n+'.';
   return (pl?'Those are ':'That is ')+n+'.';
 }
@@ -707,6 +709,7 @@ function touchPrompt(item){
   const full=partNames(item)[lang].full,noun=partNames(item).en.noun;
   if(lang==='es')return '¡Toca '+full+'!';
   if(lang==='de')return 'Fass '+full+' an!';
+  if(lang==='nb')return 'Ta på '+full+'!';
   return 'Touch your '+noun+'!';
 }
 function startTouch(){

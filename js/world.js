@@ -9,26 +9,26 @@
 ============================================================= */
 const CONTINENTS=[
  {k:'AF',col:'#F2A93B',lab:[20,6],view:[-20,-36,52,38],
-  es:['África','Aquí viven los leones y los elefantes.'],en:['Africa','Lions and elephants live here.'],de:['Afrika','Hier leben Löwen und Elefanten.']},
+  es:['África','Aquí viven los leones y los elefantes.'],en:['Africa','Lions and elephants live here.'],de:['Afrika','Hier leben Löwen und Elefanten.'],nb:['Afrika','Her lever løver og elefanter.']},
  {k:'EU',col:'#6FD08C',lab:[15,53],view:[-25,35,45,71],
-  es:['Europa','Aquí están España y Alemania.'],en:['Europe','Spain and Germany are here.'],de:['Europa','Hier sind Spanien und Deutschland.']},
+  es:['Europa','Aquí están España y Alemania.'],en:['Europe','Spain and Germany are here.'],de:['Europa','Hier sind Spanien und Deutschland.'],nb:['Europa','Her er Spania og Tyskland.']},
  {k:'AS',col:'#F07B7B',lab:[90,45],view:[25,-11,150,62],
-  es:['Asia','Es el continente más grande de todos.'],en:['Asia','It is the biggest continent of all.'],de:['Asien','Es ist der größte Kontinent von allen.']},
+  es:['Asia','Es el continente más grande de todos.'],en:['Asia','It is the biggest continent of all.'],de:['Asien','Es ist der größte Kontinent von allen.'],nb:['Asia','Det er det største kontinentet av alle.']},
  {k:'NA',col:'#64B8F0',lab:[-100,47],view:[-170,7,-52,83],
-  es:['América del Norte','Aquí están Canadá y Estados Unidos.'],en:['North America','Canada and the United States are here.'],de:['Nordamerika','Hier sind Kanada und die USA.']},
+  es:['América del Norte','Aquí están Canadá y Estados Unidos.'],en:['North America','Canada and the United States are here.'],de:['Nordamerika','Hier sind Kanada und die USA.'],nb:['Nord-Amerika','Her er Canada og USA.']},
  {k:'SA',col:'#C890F0',lab:[-60,-15],view:[-84,-56,-33,13],
-  es:['América del Sur','Aquí está la selva del Amazonas.'],en:['South America','The Amazon rainforest is here.'],de:['Südamerika','Hier ist der Amazonas-Regenwald.']},
+  es:['América del Sur','Aquí está la selva del Amazonas.'],en:['South America','The Amazon rainforest is here.'],de:['Südamerika','Hier ist der Amazonas-Regenwald.'],nb:['Sør-Amerika','Her er Amazonas-regnskogen.']},
  {k:'OC',col:'#F0D85A',lab:[134,-25],view:[110,-48,180,-5],
-  es:['Oceanía','Aquí están Australia y los canguros.'],en:['Oceania','Australia and the kangaroos are here.'],de:['Ozeanien','Hier sind Australien und die Kängurus.']},
+  es:['Oceanía','Aquí están Australia y los canguros.'],en:['Oceania','Australia and the kangaroos are here.'],de:['Ozeanien','Hier sind Australien und die Kängurus.'],nb:['Oseania','Her er Australia og kenguruene.']},
  {k:'AN',col:'#E4F0F6',lab:[0,-75],view:[-180,-85,180,-60],
-  es:['la Antártida','Es el lugar más frío, lleno de pingüinos.'],en:['Antarctica','It is the coldest place, full of penguins.'],de:['die Antarktis','Der kälteste Ort, voller Pinguine.']}
+  es:['la Antártida','Es el lugar más frío, lleno de pingüinos.'],en:['Antarctica','It is the coldest place, full of penguins.'],de:['die Antarktis','Der kälteste Ort, voller Pinguine.'],nb:['Antarktis','Det er det kaldeste stedet, fullt av pingviner.']}
 ];
 const OCEANS=[
- {k:'atl',lab:[[-37,28],[-14,-30]],de:['der Atlantik','Atlantik'],en:['the Atlantic Ocean','Atlantic'],es:['el océano Atlántico','Atlántico']},
- {k:'pac',lab:[[-140,8],[168,18]],de:['der Pazifik','Pazifik'],en:['the Pacific Ocean','Pacific'],es:['el océano Pacífico','Pacífico']},
- {k:'ind',lab:[[78,-22]],de:['der Indische Ozean','Indischer Ozean'],en:['the Indian Ocean','Indian Ocean'],es:['el océano Índico','Índico']},
- {k:'arc',lab:[[-10,79]],de:['das Nordpolarmeer','Nordpolarmeer'],en:['the Arctic Ocean','Arctic Ocean'],es:['el océano Ártico','Ártico']},
- {k:'sou',lab:[[40,-62]],de:['das Südpolarmeer','Südpolarmeer'],en:['the Southern Ocean','Southern Ocean'],es:['el océano Antártico','Antártico']}
+ {k:'atl',lab:[[-37,28],[-14,-30]],de:['der Atlantik','Atlantik'],nb:['Atlanterhavet','Atlanteren'],en:['the Atlantic Ocean','Atlantic'],es:['el océano Atlántico','Atlántico']},
+ {k:'pac',lab:[[-140,8],[168,18]],de:['der Pazifik','Pazifik'],nb:['Stillehavet','Stillehavet'],en:['the Pacific Ocean','Pacific'],es:['el océano Pacífico','Pacífico']},
+ {k:'ind',lab:[[78,-22]],de:['der Indische Ozean','Indischer Ozean'],nb:['Det indiske hav','Indiske hav'],en:['the Indian Ocean','Indian Ocean'],es:['el océano Índico','Índico']},
+ {k:'arc',lab:[[-10,79]],de:['das Nordpolarmeer','Nordpolarmeer'],nb:['Nordishavet','Nordishavet'],en:['the Arctic Ocean','Arctic Ocean'],es:['el océano Ártico','Ártico']},
+ {k:'sou',lab:[[40,-62]],de:['das Südpolarmeer','Südpolarmeer'],nb:['Sørishavet','Sørishavet'],en:['the Southern Ocean','Southern Ocean'],es:['el océano Antártico','Antártico']}
 ];
 /* Countries in tiers by how well known they are (big, famous, close to home,
    distinctive flags first). Level 1 asks only tier 1; each level adds a tier;
@@ -40,15 +40,15 @@ const TIERS=[
 const FAMOUS1=TIERS[0],FAMOUS2=TIERS[0].concat(TIERS[1]);
 /* fact questions: always say that the answer is a continent */
 const GEO_Q=[
- {a:'OC',es:'¿En qué continente viven los canguros?',en:'On which continent do kangaroos live?',de:'Auf welchem Kontinent leben Kängurus?'},
- {a:'SA',es:'¿En qué continente está la selva del Amazonas?',en:'On which continent is the Amazon rainforest?',de:'Auf welchem Kontinent ist der Amazonas-Regenwald?'},
- {a:'AS',es:'¿En qué continente viven los pandas?',en:'On which continent do pandas live?',de:'Auf welchem Kontinent leben Pandas?'},
- {a:'AF',es:'¿En qué continente viven las cebras?',en:'On which continent do zebras live?',de:'Auf welchem Kontinent leben Zebras?'},
- {a:'AF',es:'¿En qué continente están las pirámides de Egipto?',en:'On which continent are the pyramids of Egypt?',de:'Auf welchem Kontinent sind die Pyramiden von Ägypten?'},
- {a:'AN',es:'¿Qué continente es el más frío, con hielo y pingüinos?',en:'Which continent is the coldest, with ice and penguins?',de:'Welcher Kontinent ist ganz kalt, mit Eis und Pinguinen?'},
- {a:'AS',es:'¿Cuál es el continente más grande?',en:'Which is the biggest continent?',de:'Welcher ist der größte Kontinent?'},
- {a:'EU',es:'¿En qué continente vivimos nosotros?',en:'Which continent do we live on?',de:'Auf welchem Kontinent wohnen wir?'},
- {a:'NA',es:'¿En qué continente viven los bisontes?',en:'On which continent do bison live?',de:'Auf welchem Kontinent leben Bisons?'}
+ {a:'OC',es:'¿En qué continente viven los canguros?',en:'On which continent do kangaroos live?',de:'Auf welchem Kontinent leben Kängurus?',nb:"På hvilket kontinent lever kenguruer?"},
+ {a:'SA',es:'¿En qué continente está la selva del Amazonas?',en:'On which continent is the Amazon rainforest?',de:'Auf welchem Kontinent ist der Amazonas-Regenwald?',nb:"På hvilket kontinent er Amazonas-regnskogen?"},
+ {a:'AS',es:'¿En qué continente viven los pandas?',en:'On which continent do pandas live?',de:'Auf welchem Kontinent leben Pandas?',nb:"På hvilket kontinent lever pandaer?"},
+ {a:'AF',es:'¿En qué continente viven las cebras?',en:'On which continent do zebras live?',de:'Auf welchem Kontinent leben Zebras?',nb:"På hvilket kontinent lever sebraer?"},
+ {a:'AF',es:'¿En qué continente están las pirámides de Egipto?',en:'On which continent are the pyramids of Egypt?',de:'Auf welchem Kontinent sind die Pyramiden von Ägypten?',nb:"På hvilket kontinent er pyramidene i Egypt?"},
+ {a:'AN',es:'¿Qué continente es el más frío, con hielo y pingüinos?',en:'Which continent is the coldest, with ice and penguins?',de:'Welcher Kontinent ist ganz kalt, mit Eis und Pinguinen?',nb:"Hvilket kontinent er kaldest, med is og pingviner?"},
+ {a:'AS',es:'¿Cuál es el continente más grande?',en:'Which is the biggest continent?',de:'Welcher ist der größte Kontinent?',nb:"Hvilket er det største kontinentet?"},
+ {a:'EU',es:'¿En qué continente vivimos nosotros?',en:'Which continent do we live on?',de:'Auf welchem Kontinent wohnen wir?',nb:"Hvilket kontinent bor vi på?"},
+ {a:'NA',es:'¿En qué continente viven los bisontes?',en:'On which continent do bison live?',de:'Auf welchem Kontinent leben Bisons?',nb:"På hvilket kontinent lever bisoner?"}
 ];
 
 /* ---------- projection + data ---------- */
@@ -77,7 +77,8 @@ const C_ART={
  de:{NL:['die',1],US:['die',1],AE:['die',1],PH:['die',1],BS:['die',1],SB:['die',1],CH:['die'],TR:['die'],UA:['die'],MN:['die'],SK:['die'],
      DO:['die'],CG:['die'],GM:['die'],CF:['die'],CI:['die'],EH:['die'],AQ:['die'],IR:['der'],IQ:['der'],SD:['der'],SS:['der'],TD:['der'],LB:['der'],YE:['der'],CD:['der'],VA:['der'],NE:['der']},
  en:{NL:['the',1],CF:['the'],US:['the'],GB:['the'],PH:['the',1],BS:['the',1],SB:['the',1],AE:['the'],DO:['the'],VA:['the'],CD:['the'],CG:['the']},
- es:{NL:['los',1],GB:['el'],AE:['los',1],AQ:['la'],CF:['la'],DO:['la'],CD:['la']}};
+ es:{NL:['los',1],GB:['el'],AE:['los',1],AQ:['la'],CF:['la'],DO:['la'],CD:['la']},
+ nb:{}};
 function cNP(c){const a=(C_ART[lang]||{})[c.a2];return {np:(a?a[0]+' ':'')+cName(c),pl:!!(a&&a[1])};}
 const deDel=t=>t.replace(/\bde el\b/g,'del');
 const contOf=k=>CONTINENTS.find(c=>c.k===k);
@@ -289,7 +290,7 @@ function geoTap(sx,sy){
 function geoInfo(o){
   const N=$('geoName'),T=$('geoText');
   if(!o&&GEO.mode==='oceans'){N.textContent='🌊';T.textContent={es:'Cada océano tiene su color. Toca el agua.',en:'Each ocean has its own colour. Tap the water.',de:'Jedes Meer hat seine eigene Farbe. Tippe aufs Wasser.'}[lang];return;}
-  if(!o){N.textContent='🌍';T.textContent={es:'Toca un continente. Pellizca con dos dedos para el zoom.',en:'Tap a continent. Pinch with two fingers to zoom.',de:'Tippe auf einen Kontinent. Mit zwei Fingern zoomen.'}[lang];return;}
+  if(!o){N.textContent='🌍';T.textContent={es:'Toca un continente. Pellizca con dos dedos para el zoom.',en:'Tap a continent. Pinch with two fingers to zoom.',de:'Tippe auf einen Kontinent. Mit zwei Fingern zoomen.',nb:"Trykk på et kontinent. Klyp med to fingre for å zoome."}[lang];return;}
   if(o.cont){N.textContent=o.cont[lang][0];T.textContent=o.cont[lang][1];return;}
   if(o.ocean){N.textContent='🌊 '+o.ocean[lang][1];T.textContent=capFirst(o.ocean[lang][0]);return;}
   if(o.country){const c=o.country;N.innerHTML=`<span class="geoFlag">${FLAGS_OK?flagOf(c.a2):''}</span> ${cName(c)}`;T.textContent=contOf(c.cont)[lang][0].replace(/^(la|die|the)\s+/i,'');}
@@ -308,7 +309,7 @@ function setGeoMode(m){
   $('v-geo').classList.toggle('flagsOn',m==='flags');clearTimeout(geoT);GEO.hint=null;GEO.mode=m;GEO.target=null;GEO.sel=null;GEO.glow=null;GEO.selCont=null;buildGeoModes();$('geoFlags').innerHTML='';$('geoFlags').classList.remove('on');
   $('geoLevel').style.visibility=m==='explore'?'hidden':'visible';
   if(m==='explore'){$('geoQ').textContent='';$('geoQ').classList.remove('on');flyTo(worldView());geoInfo(null);
-    say({es:'¡Explora el mundo!',en:'Explore the world!',de:'Entdecke die Welt!'}[lang]);return;}
+    say({es:'¡Explora el mundo!',en:'Explore the world!',de:'Entdecke die Welt!',nb:"Utforsk verden!"}[lang]);return;}
   geoAsk();
 }
 function geoQSet(q){GEO.q=q;$('geoQ').textContent=q;$('geoQ').classList.add('on');say(q);}
@@ -324,7 +325,7 @@ function pickCountry(L,avoid){const all=countryPool(L).filter(a=>a!==avoid),fres
 const GEO_KEY={continents:'geoC',countries:'geoK',flags:'geoF',oceans:'geoO'};
 function geoAsk(){
   const key=GEO_KEY[GEO.mode]||'geoK',L=level(key,SKILL_MAX[key]);GEO.miss=0;GEO.sel=null;GEO.glow=null;GEO.hint=null;GEO.selCont=null;$('geoLevel').textContent='🎯 '+L;GEO.pj=null;
-  const W=(n,de)=>lang==='es'?`¿Dónde está ${n}?`:lang==='de'?`Wo ist ${n}?`:`Where is ${n}?`;
+  const W=(n,de)=>lang==='es'?`¿Dónde está ${n}?`:lang==='de'?`Wo ist ${n}?`:lang==='nb'?`Hvor er ${n}?`:`Where is ${n}?`;
   if(GEO.mode==='continents'){
     if(L>=2&&Math.random()<0.5){const q=pick(GEO_Q.filter(q=>q.a!==GEO.target));GEO.target=q.a;flyTo(worldView());geoInfo(null);geoQSet(q[lang]);return;}
     const cb=comeBack('geoC',k=>CONTINENTS.some(c=>c.k===k)),ct=cb?CONTINENTS.find(c=>c.k===cb):pick(CONTINENTS.filter(c=>c.k!==GEO.target));GEO.target=ct.k;GEO.pj=[ct.k,ct[lang][0]];flyTo(worldView());geoInfo(null);geoQSet(W(ct[lang][0]));return;
@@ -335,7 +336,7 @@ function geoAsk(){
   const ct=contOf(c.cont);flyTo(viewLL(...ct.view));
   if(GEO.mode==='countries'){geoInfo(null);$('geoName').innerHTML=L===1&&FLAGS_OK?`<span class="geoFlag">${flagOf(c.a2)}</span>`:'📍';
     $('geoText').textContent=ct[lang][0].replace(/^(la|die|the)\s+/i,'');const n=cNP(c);
-    geoQSet(n.pl?(lang==='es'?`¿Dónde están ${n.np}?`:lang==='de'?`Wo sind ${n.np}?`:`Where are ${n.np}?`):W(n.np));return;}
+    geoQSet(n.pl?(lang==='es'?`¿Dónde están ${n.np}?`:lang==='de'?`Wo sind ${n.np}?`:lang==='nb'?`Hvor er ${n.np}?`:`Where are ${n.np}?`):W(n.np));return;}
   /* flags: the country glows on the map; pick its flag */
   GEO.glow=c.a2;redraw();geoInfo({country:c});$('geoName').innerHTML=cName(c);
   const n=L<=2?3:4,same=L>=4;
@@ -344,9 +345,9 @@ function geoAsk(){
   const box=$('geoFlags');box.innerHTML='';box.classList.add('on');
   opts.forEach(a=>{const b=document.createElement('button');b.className='flagBtn';b.dataset.a=a;b.textContent=FLAGS_OK?flagOf(a):a;b.onclick=()=>answerFlag(a,b);box.appendChild(b);});
   const fn=cNP(c);
-  geoQSet(lang==='es'?deDel(`¿Cuál es la bandera de ${fn.np}?`):lang==='de'?`Welche Flagge ${fn.pl?'haben':'hat'} ${fn.np}?`:`Which flag belongs to ${fn.np}?`);
+  geoQSet(lang==='es'?deDel(`¿Cuál es la bandera de ${fn.np}?`):lang==='de'?`Welche Flagge ${fn.pl?'haben':'hat'} ${fn.np}?`:lang==='nb'?`Hvilket flagg har ${fn.np}?`:`Which flag belongs to ${fn.np}?`);
 }
-const isNow=(lg,pl)=>pl?{es:'Estos son ',en:'These are ',de:'Das sind '}[lg]:{es:'Esto es ',en:'This is ',de:'Das ist '}[lg];
+const isNow=(lg,pl)=>pl?{es:'Estos son ',en:'These are ',de:'Das sind ',nb:"Disse er "}[lg]:{es:'Esto es ',en:'This is ',de:'Das ist ',nb:"Dette er "}[lg];
 let geoT=null;
 function geoRight(){const key=GEO_KEY[GEO.mode]||'geoK',m=GEO.mode;GEO.hint=null;bigWin();award(GEO.miss);if(GEO.pj)practice(key,GEO.pj[0],GEO.pj[1],GEO.miss===0);levelFx($('geoLevel'),adapt(key,SKILL_MAX[key],GEO.miss===0));
   clearTimeout(geoT);geoT=setTimeout(()=>{if(activeTab==='geo'&&GEO.mode===m&&m!=='explore')geoAsk();},2600);}
@@ -382,7 +383,7 @@ function answerFlag(a,b){
     const bs=[...$('geoFlags').children];
     if(GEO.miss===1){const other=bs.find(x=>x!==b&&!x.classList.contains('gone')&&x.dataset.a!==GEO.glow);if(other&&bs.filter(x=>!x.classList.contains('gone')).length>2)other.classList.add('gone');}
     if(GEO.miss>=2){const r=bs.find(x=>x.dataset.a===GEO.glow);if(r)r.classList.add('hint');}
-    say(deDel(isNow(lang)+({es:'la bandera de ',en:'the flag of ',de:'die Flagge von '}[lang])+cNP(C_BY[a]).np)+'. '+GEO.q);}
+    say(deDel(isNow(lang)+({es:'la bandera de ',en:'the flag of ',de:'die Flagge von ',nb:"flagget til "}[lang])+cNP(C_BY[a]).np)+'. '+GEO.q);}
 }
 $('geoSay').onclick=()=>{ac();if(GEO.mode!=='explore'&&GEO.q)say(GEO.q);else{const t=$('geoName').textContent+'. '+$('geoText').textContent;say(t);}};
 function showGeo(quiz){clearTimeout(geoT);

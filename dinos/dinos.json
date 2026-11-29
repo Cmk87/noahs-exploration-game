@@ -24,13 +24,20 @@
           "noun": "Tyrannosaurus rex",
           "full": "der Tyrannosaurus rex",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Tyrannosaurus rex",
+          "full": "en Tyrannosaurus rex",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had teeth as big as bananas and tiny little arms.",
           "es": "Tenía dientes tan grandes como plátanos y unos brazos pequeñitos.",
-          "de": "Er hatte Zähne so groß wie Bananen und winzige Ärmchen."
+          "de": "Er hatte Zähne so groß wie Bananen und winzige Ärmchen.",
+          "nb": "Den hadde tenner like store som bananer og bittesmå armer."
         }
       ]
     },
@@ -54,13 +61,20 @@
           "noun": "Velociraptor",
           "full": "der Velociraptor",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Velociraptor",
+          "full": "en Velociraptor",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It was about as big as a turkey, had feathers, and a curved claw on each foot.",
           "es": "Era más o menos del tamaño de un pavo, tenía plumas y una garra curva en cada pie.",
-          "de": "Er war ungefähr so groß wie ein Truthahn, hatte Federn und eine gebogene Kralle an jedem Fuß."
+          "de": "Er war ungefähr so groß wie ein Truthahn, hatte Federn und eine gebogene Kralle an jedem Fuß.",
+          "nb": "Den var omtrent så stor som en kalkun, hadde fjær og en buet klo på hver fot."
         }
       ]
     },
@@ -84,13 +98,20 @@
           "noun": "Triceratops",
           "full": "der Triceratops",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Triceratops",
+          "full": "en Triceratops",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had three horns and a big shield behind its head.",
           "es": "Tenía tres cuernos y un gran escudo detrás de la cabeza.",
-          "de": "Er hatte drei Hörner und einen großen Schild hinter dem Kopf."
+          "de": "Er hatte drei Hörner und einen großen Schild hinter dem Kopf.",
+          "nb": "Den hadde tre horn og et stort skjold bak hodet."
         }
       ]
     },
@@ -114,13 +135,20 @@
           "noun": "Stegosaurus",
           "full": "der Stegosaurus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Stegosaurus",
+          "full": "en Stegosaurus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had plates on its back and spikes on its tail.",
           "es": "Tenía placas en la espalda y pinchos en la cola.",
-          "de": "Er hatte Platten auf dem Rücken und Stacheln am Schwanz."
+          "de": "Er hatte Platten auf dem Rücken und Stacheln am Schwanz.",
+          "nb": "Den hadde plater på ryggen og pigger på halen."
         }
       ]
     },
@@ -144,13 +172,20 @@
           "noun": "Brachiosaurus",
           "full": "der Brachiosaurus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Brachiosaurus",
+          "full": "en Brachiosaurus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It was taller than a house and ate leaves from tall trees.",
           "es": "Era más alto que una casa y comía hojas de los árboles altos.",
-          "de": "Er war größer als ein Haus und fraß Blätter von hohen Bäumen."
+          "de": "Er war größer als ein Haus und fraß Blätter von hohen Bäumen.",
+          "nb": "Den var høyere enn et hus og spiste blader fra høye trær."
         }
       ]
     },
@@ -174,13 +209,20 @@
           "noun": "Diplodocus",
           "full": "der Diplodocus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Diplodocus",
+          "full": "en Diplodocus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It was as long as two buses, and its tail was like a whip.",
           "es": "Era tan largo como dos autobuses, y su cola era como un látigo.",
-          "de": "Er war so lang wie zwei Busse, und sein Schwanz war wie eine Peitsche."
+          "de": "Er war so lang wie zwei Busse, und sein Schwanz war wie eine Peitsche.",
+          "nb": "Den var like lang som to busser, og halen var som en pisk."
         }
       ]
     },
@@ -204,13 +246,20 @@
           "noun": "Ankylosaurus",
           "full": "der Ankylosaurus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Ankylosaurus",
+          "full": "en Ankylosaurus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had armour on its back and a club at the end of its tail.",
           "es": "Tenía una armadura en la espalda y un mazo en la punta de la cola.",
-          "de": "Er hatte einen Panzer auf dem Rücken und eine Keule am Schwanzende."
+          "de": "Er hatte einen Panzer auf dem Rücken und eine Keule am Schwanzende.",
+          "nb": "Den hadde panser på ryggen og en klubbe ytterst på halen."
         }
       ]
     },
@@ -234,13 +283,20 @@
           "noun": "Parasaurolophus",
           "full": "der Parasaurolophus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Parasaurolophus",
+          "full": "en Parasaurolophus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had a long hollow crest on its head.",
           "es": "Tenía una cresta larga y hueca en la cabeza.",
-          "de": "Er hatte einen langen hohlen Kamm auf dem Kopf."
+          "de": "Er hatte einen langen hohlen Kamm auf dem Kopf.",
+          "nb": "Den hadde en lang, hul kam på hodet."
         }
       ]
     },
@@ -264,13 +320,20 @@
           "noun": "Spinosaurus",
           "full": "der Spinosaurus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Spinosaurus",
+          "full": "en Spinosaurus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had a huge sail on its back and ate fish.",
           "es": "Tenía una vela enorme en la espalda y comía peces.",
-          "de": "Er hatte ein riesiges Segel auf dem Rücken und fraß Fische."
+          "de": "Er hatte ein riesiges Segel auf dem Rücken und fraß Fische.",
+          "nb": "Den hadde et digert seil på ryggen og spiste fisk."
         }
       ]
     },
@@ -294,13 +357,20 @@
           "noun": "Pachycephalosaurus",
           "full": "der Pachycephalosaurus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Pachycephalosaurus",
+          "full": "en Pachycephalosaurus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had a very hard, round head, like a helmet.",
           "es": "Tenía la cabeza redonda y muy dura, como un casco.",
-          "de": "Er hatte einen sehr harten, runden Kopf, wie ein Helm."
+          "de": "Er hatte einen sehr harten, runden Kopf, wie ein Helm.",
+          "nb": "Den hadde et veldig hardt, rundt hode, som en hjelm."
         }
       ]
     },
@@ -324,13 +394,20 @@
           "noun": "Carnotaurus",
           "full": "der Carnotaurus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Carnotaurus",
+          "full": "en Carnotaurus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had two horns over its eyes and even tinier arms than Tyrannosaurus.",
           "es": "Tenía dos cuernos sobre los ojos y unos brazos aún más pequeños que el tiranosaurio.",
-          "de": "Er hatte zwei Hörner über den Augen und noch kleinere Ärmchen als der Tyrannosaurus."
+          "de": "Er hatte zwei Hörner über den Augen und noch kleinere Ärmchen als der Tyrannosaurus.",
+          "nb": "Den hadde to horn over øynene og enda mindre armer enn Tyrannosaurus."
         }
       ]
     },
@@ -354,13 +431,20 @@
           "noun": "Dilophosaurus",
           "full": "der Dilophosaurus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Dilophosaurus",
+          "full": "en Dilophosaurus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had two thin crests on its head, like two fans.",
           "es": "Tenía dos crestas finas en la cabeza, como dos abanicos.",
-          "de": "Er hatte zwei dünne Kämme auf dem Kopf, wie zwei Fächer."
+          "de": "Er hatte zwei dünne Kämme auf dem Kopf, wie zwei Fächer.",
+          "nb": "Den hadde to tynne kammer på hodet, som to vifter."
         }
       ]
     },
@@ -384,13 +468,20 @@
           "noun": "Styracosaurus",
           "full": "der Styracosaurus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Styracosaurus",
+          "full": "en Styracosaurus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had a long horn on its nose and a shield with lots of spikes.",
           "es": "Tenía un cuerno largo en la nariz y un escudo con muchos pinchos.",
-          "de": "Er hatte ein langes Horn auf der Nase und einen Schild mit vielen Stacheln."
+          "de": "Er hatte ein langes Horn auf der Nase und einen Schild mit vielen Stacheln.",
+          "nb": "Den hadde et langt horn på nesen og et skjold med mange pigger."
         }
       ]
     },
@@ -414,13 +505,20 @@
           "noun": "Iguanodon",
           "full": "der Iguanodon",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Iguanodon",
+          "full": "en Iguanodon",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had a spike on each thumb.",
           "es": "Tenía un pincho en cada pulgar.",
-          "de": "Er hatte einen Stachel an jedem Daumen."
+          "de": "Er hatte einen Stachel an jedem Daumen.",
+          "nb": "Den hadde en pigg på hver tommel."
         }
       ]
     },
@@ -444,13 +542,20 @@
           "noun": "Therizinosaurus",
           "full": "der Therizinosaurus",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "Therizinosaurus",
+          "full": "en Therizinosaurus",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "It had giant claws, longer than your arm, and it ate plants.",
           "es": "Tenía unas garras enormes, más largas que tu brazo, y comía plantas.",
-          "de": "Er hatte riesige Krallen, länger als dein Arm, und er fraß Pflanzen."
+          "de": "Er hatte riesige Krallen, länger als dein Arm, und er fraß Pflanzen.",
+          "nb": "Den hadde digre klør, lengre enn armen din, og den spiste planter."
         }
       ]
     }

@@ -1,7 +1,7 @@
 /* =============================================================
    3. VOICE
 ============================================================= */
-const LANGTAG={es:'es-ES',en:'en-US',de:'de-DE'};
+const LANGTAG={es:'es-ES',en:'en-US',de:'de-DE',nb:'nb-NO'};
 const IS_ANDROID=/Android/i.test(navigator.userAgent);
 let voices=[],speechReady=false,keepAlive=null,lang='de';
 function loadVoices(){try{voices=speechSynthesis.getVoices()||[];}catch(e){}}
@@ -18,9 +18,17 @@ function voiceScore(v,L){
   if(l===LANGTAG[L||lang].toLowerCase())s+=3; if(/compact|espeak|pico/.test(n))s-=10; if(NOVELTY.test(n))s-=30;
   return s;
 }
+function voiceLang(v){return (v.lang||'').replace('_','-').toLowerCase();}
+/* Norwegian: a nb-NO voice first, then a generic no voice, then Nynorsk. */
 function langVoices(L){L=L||lang;
   if(!voices.length) loadVoices();
-  return voices.filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(L)).sort((a,b)=>voiceScore(b,L)-voiceScore(a,L));
+  const pref=L==='nb'?['nb','no','nn']:[L];
+  let hit=[];
+  for(const p of pref){
+    hit=voices.filter(v=>v.lang&&(voiceLang(v)===p||voiceLang(v).startsWith(p+'-')));
+    if(hit.length)break;
+  }
+  return hit.sort((a,b)=>voiceScore(b,L)-voiceScore(a,L));
 }
 function pickVoice(L){L=L||lang;
   const list=langVoices(L);let want='';try{want=localStorage.getItem('sl_voice_'+L)||'';}catch(e){}
@@ -29,8 +37,9 @@ function pickVoice(L){L=L||lang;
 function utter(text,isRetry,rate,L,done){
   const synth=speechSynthesis;
   const u=new SpeechSynthesisUtterance(text);
-  u.lang=LANGTAG[L||lang]; u.rate=rate||0.72; u.pitch=1.0; u.volume=1;
-  const v=pickVoice(L); if(v) u.voice=v;
+  const v=pickVoice(L);
+  u.lang=(v&&v.lang)||LANGTAG[L||lang]||'nb-NO'; u.rate=rate||0.72; u.pitch=1.0; u.volume=1;
+  if(v) u.voice=v;
   u.onstart=()=>{speechReady=true;hideWarn();clearInterval(keepAlive);
     keepAlive=setInterval(()=>{try{synth.resume();}catch(e){}},4000);
     if(typeof done==='function')done('start');};
@@ -69,7 +78,7 @@ function say(text){ sayAt(text,0.72); }
 var BRIDGE=['de','en','es'];
 /* the flags offered next to a word: the bridge languages (set by a parent), minus the one being spoken */
 function flagLangs(){return ['de','en','es'].filter(c=>c!==lang&&(BRIDGE||[]).includes(c));}
-const BRIDGE_MARK={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪'};
+const BRIDGE_MARK={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪',nb:'🇳🇴'};
 let bridgeGen=0,bridgeTimer=0,chainWatch=0;
 function bridgeStop(){bridgeGen++;clearTimeout(bridgeTimer);clearTimeout(chainWatch);const el=document.getElementById('bridgeTag');if(el)el.classList.remove('on');}
 /* How long a line may take. Generous on purpose: a new language voice on

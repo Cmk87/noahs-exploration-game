@@ -36,7 +36,7 @@ const RT={
   buildSyl:{de:'Schieb die Buchstaben zusammen!',en:'Push the letters together!',es:'¡Junta las letras!'},
   hear:{de:'Welche Silbe hörst du?',en:'Which word do you hear?',es:'¿Qué sílaba oyes?'},
   read:{de:'Lies das Wort! Welches Bild passt?',en:'Read the word! Which picture is it?',es:'¡Lee la palabra! ¿Qué dibujo es?'}};
-SKILL_START.read={de:1,en:1,es:1};SKILL_MAX.read=4;
+SKILL_START.read={de:1,en:1,es:1,nb:1};SKILL_MAX.read=4;
 const piece=s=>{const k=s.indexOf('=');return k<0?{t:s,say:s}:{t:s.slice(0,k),say:s.slice(k+1)};};
 const rword=w=>({pic:w[0],parts:w.slice(1).map(piece),get text(){return this.parts.map(p=>p.t).join('');}});
 let RD=null,readRecent=[],readSayT=null,readNextT=null,readPromptT=null,readBuiltT=null;

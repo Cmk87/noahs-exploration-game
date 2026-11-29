@@ -272,14 +272,14 @@ function setMode(m){
 
 /* The writing menu: four equal cards, same idea as the home screen. */
 const TRACE_MODES=[
-  {id:'words',icon:'✏️',es:'Palabras',en:'Words',de:'Wörter',bg:['#FFB938','#FF8A3D'],ex:'🐱🐶☀️'},
-  {id:'abc',icon:'abc',es:'Minúsculas',en:'Lowercase',de:'Kleinbuchstaben',bg:['#FF8A8A','#E8455C']},
-  {id:'ABC',icon:'ABC',es:'Mayúsculas',en:'Uppercase',de:'Großbuchstaben',bg:['#7EB6FF','#3A6FE0']},
-  {id:'123',icon:'123',es:'Números',en:'Numbers',de:'Zahlen',bg:['#6FD86A','#2EA84F']}
+  {id:'words',icon:'✏️',es:'Palabras',en:'Words',de:'Wörter',nb:"Ord",bg:['#FFB938','#FF8A3D'],ex:'🐱🐶☀️'},
+  {id:'abc',icon:'abc',es:'Minúsculas',en:'Lowercase',de:'Kleinbuchstaben',nb:"Små bokstaver",bg:['#FF8A8A','#E8455C']},
+  {id:'ABC',icon:'ABC',es:'Mayúsculas',en:'Uppercase',de:'Großbuchstaben',nb:"Store bokstaver",bg:['#7EB6FF','#3A6FE0']},
+  {id:'123',icon:'123',es:'Números',en:'Numbers',de:'Zahlen',nb:"Tall",bg:['#6FD86A','#2EA84F']}
 ];
-const TRACE_ASK={es:'¿Qué escribimos?',en:'What shall we write?',de:'Was schreibst du?'};
-const TRACE_BACK={es:'Volver',en:'Back',de:'Zurück'};
-const FLAG_NAME={es:'Español',en:'English',de:'Deutsch'};
+const TRACE_ASK={es:'¿Qué escribimos?',en:'What shall we write?',de:'Was schreibst du?',nb:"Hva skal vi skrive?"};
+const TRACE_BACK={es:'Volver',en:'Back',de:'Zurück',nb:"Tilbake"};
+const FLAG_NAME={es:'Español',en:'English',de:'Deutsch',nb:"Norsk"};
 function letterIcon(icon){return icon.length<=3&&/[a-z0-9]/i.test(icon);}
 function setTraceIcon(m){
   const t=TRACE_MODES.find(x=>x.id===m),el=document.getElementById('traceModeIcon');
@@ -336,7 +336,7 @@ function renderWordFlags(){
   const box=document.getElementById('wordFlags');if(!box)return;
   box.innerHTML='';
   if(mode!=='words')return;
-  ['es','en','de'].filter(c=>LANGS_ON.includes(c)).forEach(c=>{
+  ['es','en','de','nb'].filter(c=>LANGS_ON.includes(c)).forEach(c=>{
     const b=document.createElement('button');
     b.type='button';b.className='wflag'+(c===lang?' on':'');b.dataset.lang=c;
     b.textContent=BRIDGE_MARK[c];

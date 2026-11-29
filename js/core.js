@@ -1,6 +1,11 @@
 /* Tiny helpers shared by every file. All scripts are classic (non-module)
    scripts loaded in order, so top-level names are shared between them. */
 const $=id=>document.getElementById(id);
+/* es is Noah's own language and stays off as a learning language until a parent turns it on.
+   de, en and nb are the learning languages. */
+const ALL_LANGS=['es','en','de','nb'];
+const LEARN_LANGS=['de','en','nb'];
+const LANG_FLAG={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪',nb:'🇳🇴'};
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp01=v=>v<0?0:v>1?1:v;
 let activeTab='home';               // the visible tab; read by animation loops in every file

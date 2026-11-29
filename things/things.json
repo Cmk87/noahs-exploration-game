@@ -8,35 +8,40 @@
       "en": "Building",
       "es": "Construir",
       "de": "Bauen",
-      "emoji": "🔨"
+      "emoji": "🔨",
+      "nb": "Bygging"
     },
     {
       "id": "garden",
       "en": "Garden",
       "es": "El jardín",
       "de": "Der Garten",
-      "emoji": "🌱"
+      "emoji": "🌱",
+      "nb": "Hagen"
     },
     {
       "id": "kitchen",
       "en": "Kitchen",
       "es": "La cocina",
       "de": "Die Küche",
-      "emoji": "🍳"
+      "emoji": "🍳",
+      "nb": "Kjøkkenet"
     },
     {
       "id": "explore",
       "en": "Exploring and making",
       "es": "Mirar y crear",
       "de": "Schauen und basteln",
-      "emoji": "🔎"
+      "emoji": "🔎",
+      "nb": "Utforske og lage"
     },
     {
       "id": "home",
       "en": "At home",
       "es": "En casa",
       "de": "Zu Hause",
-      "emoji": "🏠"
+      "emoji": "🏠",
+      "nb": "Hjemme"
     }
   ],
   "things": [
@@ -61,18 +66,26 @@
           "noun": "Hammer",
           "full": "der Hammer",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "hammer",
+          "full": "en hammer",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A hammer knocks nails into wood.",
           "es": "El martillo clava los clavos en la madera.",
-          "de": "Ein Hammer schlägt Nägel ins Holz."
+          "de": "Ein Hammer schlägt Nägel ins Holz.",
+          "nb": "En hammer slår spiker inn i tre."
         },
         {
           "en": "The heavy head does the hitting, and a grown-up holds the handle.",
           "es": "La cabeza pesada es la que golpea, y una persona mayor sujeta el mango.",
-          "de": "Der schwere Kopf schlägt, und ein Erwachsener hält den Stiel."
+          "de": "Der schwere Kopf schlägt, und ein Erwachsener hält den Stiel.",
+          "nb": "Det tunge hodet slår, og en voksen holder i skaftet."
         }
       ]
     },
@@ -97,18 +110,26 @@
           "noun": "Schraubendreher",
           "full": "der Schraubendreher",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "skrutrekker",
+          "full": "en skrutrekker",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A screwdriver turns screws.",
           "es": "El destornillador gira los tornillos.",
-          "de": "Ein Schraubendreher dreht Schrauben."
+          "de": "Ein Schraubendreher dreht Schrauben.",
+          "nb": "En skrutrekker skrur skruer."
         },
         {
           "en": "The tip fits the top of the screw, and a grown-up uses it.",
           "es": "La punta encaja en la cabeza del tornillo, y lo usa una persona mayor.",
-          "de": "Die Spitze passt auf den Schraubenkopf, und ein Erwachsener benutzt ihn."
+          "de": "Die Spitze passt auf den Schraubenkopf, und ein Erwachsener benutzt ihn.",
+          "nb": "Spissen passer i toppen av skruen, og en voksen bruker den."
         }
       ]
     },
@@ -133,18 +154,26 @@
           "noun": "Säge",
           "full": "die Säge",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "sag",
+          "full": "en sag",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A saw has a row of sharp teeth for cutting wood.",
           "es": "El serrucho tiene una fila de dientes afilados para cortar madera.",
-          "de": "Eine Säge hat eine Reihe scharfer Zähne zum Holzschneiden."
+          "de": "Eine Säge hat eine Reihe scharfer Zähne zum Holzschneiden.",
+          "nb": "En sag har en rekke skarpe tenner til å skjære i tre."
         },
         {
           "en": "Only a grown-up uses a saw.",
           "es": "El serrucho solo lo usa una persona mayor.",
-          "de": "Eine Säge benutzt nur ein Erwachsener."
+          "de": "Eine Säge benutzt nur ein Erwachsener.",
+          "nb": "Bare en voksen bruker en sag."
         }
       ]
     },
@@ -169,18 +198,26 @@
           "noun": "Bohrmaschine",
           "full": "die Bohrmaschine",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "boremaskin",
+          "full": "en boremaskin",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A drill makes holes by spinning a metal bit.",
           "es": "El taladro hace agujeros girando una punta de metal.",
-          "de": "Eine Bohrmaschine macht Löcher, indem sich ein Metallbohrer dreht."
+          "de": "Eine Bohrmaschine macht Löcher, indem sich ein Metallbohrer dreht.",
+          "nb": "En boremaskin lager hull ved å snurre et metallbor."
         },
         {
           "en": "It is loud, and only a grown-up switches it on.",
           "es": "Hace ruido, y solo una persona mayor lo enciende.",
-          "de": "Sie ist laut, und nur ein Erwachsener schaltet sie ein."
+          "de": "Sie ist laut, und nur ein Erwachsener schaltet sie ein.",
+          "nb": "Den bråker, og bare en voksen slår den på."
         }
       ]
     },
@@ -205,18 +242,26 @@
           "noun": "Schraubenschlüssel",
           "full": "der Schraubenschlüssel",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "skiftenøkkel",
+          "full": "en skiftenøkkel",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A wrench turns nuts and bolts.",
           "es": "La llave inglesa gira las tuercas y los tornillos.",
-          "de": "Ein Schraubenschlüssel dreht Muttern und Bolzen."
+          "de": "Ein Schraubenschlüssel dreht Muttern und Bolzen.",
+          "nb": "En skiftenøkkel skrur muttere og bolter."
         },
         {
           "en": "The opening fits around the bolt, and a grown-up uses it.",
           "es": "La boca encaja alrededor del tornillo, y la usa una persona mayor.",
-          "de": "Die Öffnung passt um den Bolzen, und ein Erwachsener benutzt ihn."
+          "de": "Die Öffnung passt um den Bolzen, und ein Erwachsener benutzt ihn.",
+          "nb": "Åpningen passer rundt bolten, og en voksen bruker den."
         }
       ]
     },
@@ -241,18 +286,26 @@
           "noun": "Maßband",
           "full": "das Maßband",
           "gender": "n"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "målebånd",
+          "full": "et målebånd",
+          "gender": "n"
         }
       },
       "facts": [
         {
           "en": "A tape measure shows how long something is.",
           "es": "La cinta métrica dice lo largo que es algo.",
-          "de": "Ein Maßband zeigt, wie lang etwas ist."
+          "de": "Ein Maßband zeigt, wie lang etwas ist.",
+          "nb": "Et målebånd viser hvor langt noe er."
         },
         {
           "en": "The metal tape rolls back into the case.",
           "es": "La cinta de metal se enrolla otra vez dentro de la caja.",
-          "de": "Das Metallband rollt zurück in das Gehäuse."
+          "de": "Das Metallband rollt zurück in das Gehäuse.",
+          "nb": "Metallbåndet ruller tilbake inn i esken."
         }
       ]
     },
@@ -277,18 +330,26 @@
           "noun": "Leiter",
           "full": "die Leiter",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "stige",
+          "full": "en stige",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A ladder helps a grown-up reach a high place.",
           "es": "La escalera de mano ayuda a una persona mayor a llegar a un sitio alto.",
-          "de": "Eine Leiter hilft einem Erwachsenen, eine hohe Stelle zu erreichen."
+          "de": "Eine Leiter hilft einem Erwachsenen, eine hohe Stelle zu erreichen.",
+          "nb": "En stige hjelper en voksen å nå høyt opp."
         },
         {
           "en": "It stands on firm ground, and a grown-up is the one who climbs it.",
           "es": "Se apoya en suelo firme, y quien sube es una persona mayor.",
-          "de": "Sie steht auf festem Boden, und ein Erwachsener steigt hinauf."
+          "de": "Sie steht auf festem Boden, und ein Erwachsener steigt hinauf.",
+          "nb": "Den står på fast bakke, og en voksen er den som klatrer."
         }
       ]
     },
@@ -313,18 +374,26 @@
           "noun": "Schutzhelm",
           "full": "der Schutzhelm",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "vernehjelm",
+          "full": "en vernehjelm",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A hard hat protects a builder’s head.",
           "es": "El casco de obra protege la cabeza de quien construye.",
-          "de": "Ein Schutzhelm schützt den Kopf eines Bauarbeiters."
+          "de": "Ein Schutzhelm schützt den Kopf eines Bauarbeiters.",
+          "nb": "En vernehjelm beskytter hodet til en som bygger."
         },
         {
           "en": "The strong shell takes the bump instead of the head.",
           "es": "La cáscara dura recibe el golpe en lugar de la cabeza.",
-          "de": "Die feste Schale fängt den Stoß ab, nicht der Kopf."
+          "de": "Die feste Schale fängt den Stoß ab, nicht der Kopf.",
+          "nb": "Det sterke skallet tar støtet i stedet for hodet."
         }
       ]
     },
@@ -349,18 +418,26 @@
           "noun": "Schubkarre",
           "full": "die Schubkarre",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "trillebår",
+          "full": "en trillebår",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A wheelbarrow has one wheel and two handles.",
           "es": "La carretilla tiene una rueda y dos asas.",
-          "de": "Eine Schubkarre hat ein Rad und zwei Griffe."
+          "de": "Eine Schubkarre hat ein Rad und zwei Griffe.",
+          "nb": "En trillebår har ett hjul og to håndtak."
         },
         {
           "en": "It carries soil, bricks or tools.",
           "es": "Lleva tierra, ladrillos o herramientas.",
-          "de": "Sie trägt Erde, Ziegel oder Werkzeug."
+          "de": "Sie trägt Erde, Ziegel oder Werkzeug.",
+          "nb": "Den frakter jord, murstein eller verktøy."
         }
       ]
     },
@@ -385,18 +462,26 @@
           "noun": "Leitkegel",
           "full": "der Leitkegel",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "trafikkjegle",
+          "full": "en trafikkjegle",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "An orange cone shows where not to walk or drive.",
           "es": "Un cono naranja indica por dónde no se camina ni se conduce.",
-          "de": "Ein oranger Kegel zeigt, wo man nicht gehen oder fahren soll."
+          "de": "Ein oranger Kegel zeigt, wo man nicht gehen oder fahren soll.",
+          "nb": "En oransje kjegle viser hvor man ikke skal gå eller kjøre."
         },
         {
           "en": "The bright colour makes it easy to see.",
           "es": "El color vivo hace que se vea enseguida.",
-          "de": "Die leuchtende Farbe macht ihn leicht zu sehen."
+          "de": "Die leuchtende Farbe macht ihn leicht zu sehen.",
+          "nb": "Den lysende fargen gjør den lett å se."
         }
       ]
     },
@@ -421,18 +506,26 @@
           "noun": "Gießkanne",
           "full": "die Gießkanne",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "vannkanne",
+          "full": "en vannkanne",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A watering can holds water for plants.",
           "es": "La regadera guarda agua para las plantas.",
-          "de": "Eine Gießkanne hält Wasser für die Pflanzen."
+          "de": "Eine Gießkanne hält Wasser für die Pflanzen.",
+          "nb": "En vannkanne holder vann til plantene."
         },
         {
           "en": "The spout has little holes, so the water comes out gently.",
           "es": "El pico tiene agujeritos, y el agua sale con suavidad.",
-          "de": "Die Tülle hat kleine Löcher, darum kommt das Wasser sanft heraus."
+          "de": "Die Tülle hat kleine Löcher, darum kommt das Wasser sanft heraus.",
+          "nb": "Tuten har små hull, så vannet kommer rolig ut."
         }
       ]
     },
@@ -457,18 +550,26 @@
           "noun": "Spaten",
           "full": "der Spaten",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "spade",
+          "full": "en spade",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A spade is for digging soil.",
           "es": "La pala sirve para cavar la tierra.",
-          "de": "Ein Spaten ist zum Umgraben der Erde."
+          "de": "Ein Spaten ist zum Umgraben der Erde.",
+          "nb": "En spade er til å grave i jorda."
         },
         {
           "en": "A grown-up pushes it into the ground.",
           "es": "Una persona mayor la clava en el suelo.",
-          "de": "Ein Erwachsener drückt ihn in den Boden."
+          "de": "Ein Erwachsener drückt ihn in den Boden.",
+          "nb": "En voksen presser den ned i bakken."
         }
       ]
     },
@@ -493,18 +594,26 @@
           "noun": "Rechen",
           "full": "der Rechen",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "rive",
+          "full": "en rive",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A rake gathers leaves and smooths the soil.",
           "es": "El rastrillo junta las hojas y allana la tierra.",
-          "de": "Ein Rechen sammelt Blätter und glättet die Erde."
+          "de": "Ein Rechen sammelt Blätter und glättet die Erde.",
+          "nb": "En rive samler løv og jevner jorda."
         },
         {
           "en": "The long handle reaches the ground.",
           "es": "El mango largo llega hasta el suelo.",
-          "de": "Der lange Stiel reicht bis zum Boden."
+          "de": "Der lange Stiel reicht bis zum Boden.",
+          "nb": "Det lange skaftet rekker ned til bakken."
         }
       ]
     },
@@ -529,18 +638,26 @@
           "noun": "Blumentopf",
           "full": "der Blumentopf",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "blomsterpotte",
+          "full": "en blomsterpotte",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A flowerpot holds soil and a plant.",
           "es": "La maceta contiene tierra y una planta.",
-          "de": "Ein Blumentopf hält Erde und eine Pflanze."
+          "de": "Ein Blumentopf hält Erde und eine Pflanze.",
+          "nb": "En blomsterpotte holder jord og en plante."
         },
         {
           "en": "A hole in the bottom lets extra water run out.",
           "es": "Un agujero en el fondo deja salir el agua que sobra.",
-          "de": "Ein Loch unten lässt überschüssiges Wasser ablaufen."
+          "de": "Ein Loch unten lässt überschüssiges Wasser ablaufen.",
+          "nb": "Et hull i bunnen lar ekstra vann renne ut."
         }
       ]
     },
@@ -565,18 +682,26 @@
           "noun": "Gartenschlauch",
           "full": "der Gartenschlauch",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "hageslange",
+          "full": "en hageslange",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A hose brings water from the tap to the garden.",
           "es": "La manguera lleva el agua del grifo al jardín.",
-          "de": "Ein Gartenschlauch bringt Wasser vom Hahn in den Garten."
+          "de": "Ein Gartenschlauch bringt Wasser vom Hahn in den Garten.",
+          "nb": "En hageslange fører vann fra kranen til hagen."
         },
         {
           "en": "The water comes out of the end so the plants can drink.",
           "es": "El agua sale por el extremo para que las plantas beban.",
-          "de": "Das Wasser kommt am Ende heraus, damit die Pflanzen trinken können."
+          "de": "Das Wasser kommt am Ende heraus, damit die Pflanzen trinken können.",
+          "nb": "Vannet kommer ut i enden, så plantene kan drikke."
         }
       ]
     },
@@ -601,18 +726,26 @@
           "noun": "Holzlöffel",
           "full": "der Holzlöffel",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "tresleiv",
+          "full": "en tresleiv",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A wooden spoon stirs food in a pot.",
           "es": "La cuchara de madera remueve la comida en la olla.",
-          "de": "Ein Holzlöffel rührt das Essen im Topf um."
+          "de": "Ein Holzlöffel rührt das Essen im Topf um.",
+          "nb": "En tresleiv rører maten i gryta."
         },
         {
           "en": "Wood stays cooler in the hand than a metal spoon.",
           "es": "La madera se queda más fresca en la mano que una cuchara de metal.",
-          "de": "Holz bleibt in der Hand kühler als ein Metalllöffel."
+          "de": "Holz bleibt in der Hand kühler als ein Metalllöffel.",
+          "nb": "Tre holder seg kjøligere i hånda enn en metallskje."
         }
       ]
     },
@@ -637,18 +770,26 @@
           "noun": "Schneebesen",
           "full": "der Schneebesen",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "visp",
+          "full": "en visp",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A whisk mixes eggs or cream and puts air into them.",
           "es": "El batidor mezcla los huevos o la nata y les mete aire.",
-          "de": "Ein Schneebesen mischt Eier oder Sahne und bringt Luft hinein."
+          "de": "Ein Schneebesen mischt Eier oder Sahne und bringt Luft hinein.",
+          "nb": "En visp blander egg eller fløte og får luft inn i dem."
         },
         {
           "en": "The wire loops move through the food.",
           "es": "Los aros de alambre se mueven por la comida.",
-          "de": "Die Drahtschlaufen bewegen sich durch das Essen."
+          "de": "Die Drahtschlaufen bewegen sich durch das Essen.",
+          "nb": "Trådløkkene går gjennom maten."
         }
       ]
     },
@@ -673,18 +814,26 @@
           "noun": "Nudelholz",
           "full": "das Nudelholz",
           "gender": "n"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "kjevle",
+          "full": "et kjevle",
+          "gender": "n"
         }
       },
       "facts": [
         {
           "en": "A rolling pin flattens dough for bread or biscuits.",
           "es": "El rodillo aplana la masa del pan o de las galletas.",
-          "de": "Ein Nudelholz macht Teig für Brot oder Kekse flach."
+          "de": "Ein Nudelholz macht Teig für Brot oder Kekse flach.",
+          "nb": "Et kjevle flater ut deig til brød eller kjeks."
         },
         {
           "en": "It rolls back and forth over the dough.",
           "es": "Se pasa adelante y atrás por encima de la masa.",
-          "de": "Man rollt es vor und zurück über den Teig."
+          "de": "Man rollt es vor und zurück über den Teig.",
+          "nb": "Det ruller fram og tilbake over deigen."
         }
       ]
     },
@@ -709,18 +858,26 @@
           "noun": "Kochtopf",
           "full": "der Kochtopf",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "kasserolle",
+          "full": "en kasserolle",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A saucepan holds food on the cooker.",
           "es": "La cacerola contiene la comida sobre la cocina.",
-          "de": "Ein Kochtopf hält das Essen auf dem Herd."
+          "de": "Ein Kochtopf hält das Essen auf dem Herd.",
+          "nb": "En kasserolle holder maten på komfyren."
         },
         {
           "en": "The cooker is hot, so a grown-up does the cooking.",
           "es": "La cocina quema, así que cocina una persona mayor.",
-          "de": "Der Herd ist heiß, darum kocht ein Erwachsener."
+          "de": "Der Herd ist heiß, darum kocht ein Erwachsener.",
+          "nb": "Komfyren er varm, så en voksen lager maten."
         }
       ]
     },
@@ -745,18 +902,26 @@
           "noun": "Topfhandschuh",
           "full": "der Topfhandschuh",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "grytevott",
+          "full": "en grytevott",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "An oven mitt is a thick glove for hot pans.",
           "es": "El guante de horno es un guante grueso para las ollas calientes.",
-          "de": "Ein Topfhandschuh ist ein dicker Handschuh für heiße Töpfe."
+          "de": "Ein Topfhandschuh ist ein dicker Handschuh für heiße Töpfe.",
+          "nb": "En grytevott er en tykk vott til varme panner."
         },
         {
           "en": "It keeps a grown-up’s hand safe when food comes out of the oven.",
           "es": "Protege la mano de una persona mayor cuando la comida sale del horno.",
-          "de": "Er schützt die Hand eines Erwachsenen, wenn das Essen aus dem Ofen kommt."
+          "de": "Er schützt die Hand eines Erwachsenen, wenn das Essen aus dem Ofen kommt.",
+          "nb": "Den holder hånda til en voksen trygg når maten kommer ut av ovnen."
         }
       ]
     },
@@ -781,18 +946,26 @@
           "noun": "Lupe",
           "full": "die Lupe",
           "gender": "f"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "forstørrelsesglass",
+          "full": "et forstørrelsesglass",
+          "gender": "n"
         }
       },
       "facts": [
         {
           "en": "A magnifying glass makes small things look bigger.",
           "es": "La lupa hace que las cosas pequeñas se vean más grandes.",
-          "de": "Eine Lupe lässt kleine Dinge größer aussehen."
+          "de": "Eine Lupe lässt kleine Dinge größer aussehen.",
+          "nb": "Et forstørrelsesglass får små ting til å se større ut."
         },
         {
           "en": "The curved glass bends the light.",
           "es": "El cristal curvado desvía la luz.",
-          "de": "Das gewölbte Glas biegt das Licht."
+          "de": "Das gewölbte Glas biegt das Licht.",
+          "nb": "Det buede glasset bøyer lyset."
         }
       ]
     },
@@ -820,18 +993,26 @@
           "full": "das Fernglas",
           "gender": "n",
           "number": "sg"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "kikkert",
+          "full": "en kikkert",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "Binoculars make far-away birds and animals look closer.",
           "es": "Los prismáticos hacen que los pájaros y los animales lejanos se vean más cerca.",
-          "de": "Ein Fernglas lässt weit entfernte Vögel und Tiere näher aussehen."
+          "de": "Ein Fernglas lässt weit entfernte Vögel und Tiere näher aussehen.",
+          "nb": "En kikkert får fugler og dyr langt borte til å se nærmere ut."
         },
         {
           "en": "You hold them up to both eyes.",
           "es": "Se sujetan delante de los dos ojos.",
-          "de": "Man hält es vor beide Augen."
+          "de": "Man hält es vor beide Augen.",
+          "nb": "Du holder den opp foran begge øynene."
         }
       ]
     },
@@ -856,18 +1037,26 @@
           "noun": "Kompass",
           "full": "der Kompass",
           "gender": "m"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "kompass",
+          "full": "et kompass",
+          "gender": "n"
         }
       },
       "facts": [
         {
           "en": "A compass shows which way is north.",
           "es": "La brújula indica dónde está el norte.",
-          "de": "Ein Kompass zeigt, wo Norden ist."
+          "de": "Ein Kompass zeigt, wo Norden ist.",
+          "nb": "Et kompass viser hvilken vei som er nord."
         },
         {
           "en": "The needle always swings to point the same way.",
           "es": "La aguja siempre gira para señalar el mismo lado.",
-          "de": "Die Nadel dreht sich immer so, dass sie in dieselbe Richtung zeigt."
+          "de": "Die Nadel dreht sich immer so, dass sie in dieselbe Richtung zeigt.",
+          "nb": "Nåla svinger alltid så den peker samme vei."
         }
       ]
     },
@@ -892,18 +1081,26 @@
           "noun": "Buntstift",
           "full": "der Buntstift",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "voksstift",
+          "full": "en voksstift",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A crayon draws and colours on paper.",
           "es": "El crayón dibuja y colorea en el papel.",
-          "de": "Ein Buntstift zeichnet und malt auf Papier."
+          "de": "Ein Buntstift zeichnet und malt auf Papier.",
+          "nb": "En voksstift tegner og farger på papir."
         },
         {
           "en": "Each crayon is a different colour.",
           "es": "Cada crayón es de un color distinto.",
-          "de": "Jeder Buntstift hat eine andere Farbe."
+          "de": "Jeder Buntstift hat eine andere Farbe.",
+          "nb": "Hver voksstift har sin egen farge."
         }
       ]
     },
@@ -928,18 +1125,26 @@
           "noun": "Zange",
           "full": "die Zange",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "tang",
+          "full": "en tang",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "Pliers grip and bend things.",
           "es": "Los alicates agarran y doblan cosas.",
-          "de": "Eine Zange greift und biegt Dinge."
+          "de": "Eine Zange greift und biegt Dinge.",
+          "nb": "En tang griper og bøyer ting."
         },
         {
           "en": "A grown-up uses them to hold a small part tight.",
           "es": "Una persona mayor los usa para sujetar bien una pieza pequeña.",
-          "de": "Ein Erwachsener hält damit ein kleines Teil fest."
+          "de": "Ein Erwachsener hält damit ein kleines Teil fest.",
+          "nb": "En voksen bruker den til å holde en liten del fast."
         }
       ]
     },
@@ -964,18 +1169,26 @@
           "noun": "Nagel",
           "full": "der Nagel",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "spiker",
+          "full": "en spiker",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A nail holds two pieces of wood together.",
           "es": "El clavo sujeta dos trozos de madera.",
-          "de": "Ein Nagel hält zwei Holzstücke zusammen."
+          "de": "Ein Nagel hält zwei Holzstücke zusammen.",
+          "nb": "En spiker holder to trebiter sammen."
         },
         {
           "en": "A grown-up knocks it in with a hammer.",
           "es": "Una persona mayor lo clava con un martillo.",
-          "de": "Ein Erwachsener schlägt ihn mit einem Hammer hinein."
+          "de": "Ein Erwachsener schlägt ihn mit einem Hammer hinein.",
+          "nb": "En voksen slår den inn med en hammer."
         }
       ]
     },
@@ -1000,18 +1213,26 @@
           "noun": "Schraube",
           "full": "die Schraube",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "skrue",
+          "full": "en skrue",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A screw holds things together by turning into them.",
           "es": "El tornillo sujeta las cosas al girar dentro de ellas.",
-          "de": "Eine Schraube hält Dinge fest, indem sie sich hineindreht."
+          "de": "Eine Schraube hält Dinge fest, indem sie sich hineindreht.",
+          "nb": "En skrue holder ting sammen ved å skru seg inn i dem."
         },
         {
           "en": "A grown-up turns it with a screwdriver.",
           "es": "Una persona mayor lo gira con un destornillador.",
-          "de": "Ein Erwachsener dreht sie mit einem Schraubendreher."
+          "de": "Ein Erwachsener dreht sie mit einem Schraubendreher.",
+          "nb": "En voksen skrur den med en skrutrekker."
         }
       ]
     },
@@ -1036,18 +1257,26 @@
           "noun": "Werkzeugkasten",
           "full": "der Werkzeugkasten",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "verktøykasse",
+          "full": "en verktøykasse",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A toolbox keeps the tools in one place.",
           "es": "La caja de herramientas guarda las herramientas juntas.",
-          "de": "Ein Werkzeugkasten hält das Werkzeug an einem Ort."
+          "de": "Ein Werkzeugkasten hält das Werkzeug an einem Ort.",
+          "nb": "En verktøykasse holder verktøyet på ett sted."
         },
         {
           "en": "The handle makes it easy to carry.",
           "es": "El asa hace que sea fácil de llevar.",
-          "de": "Am Griff lässt er sich gut tragen."
+          "de": "Am Griff lässt er sich gut tragen.",
+          "nb": "Håndtaket gjør den lett å bære."
         }
       ]
     },
@@ -1072,18 +1301,26 @@
           "noun": "Farbrolle",
           "full": "die Farbrolle",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "malerull",
+          "full": "en malerull",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A paint roller spreads paint on a wall.",
           "es": "El rodillo de pintura extiende la pintura en la pared.",
-          "de": "Eine Farbrolle verteilt Farbe an der Wand."
+          "de": "Eine Farbrolle verteilt Farbe an der Wand.",
+          "nb": "En malerull sprer maling på en vegg."
         },
         {
           "en": "A grown-up rolls it up and down.",
           "es": "Una persona mayor lo pasa arriba y abajo.",
-          "de": "Ein Erwachsener rollt sie auf und ab."
+          "de": "Ein Erwachsener rollt sie auf und ab.",
+          "nb": "En voksen ruller den opp og ned."
         }
       ]
     },
@@ -1108,18 +1345,26 @@
           "noun": "Schutzbrille",
           "full": "die Schutzbrille",
           "gender": "f"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "par vernebriller",
+          "full": "et par vernebriller",
+          "gender": "n"
         }
       },
       "facts": [
         {
           "en": "Safety goggles keep dust and splashes out of the eyes.",
           "es": "Las gafas de seguridad evitan que el polvo y las salpicaduras entren en los ojos.",
-          "de": "Eine Schutzbrille hält Staub und Spritzer von den Augen fern."
+          "de": "Eine Schutzbrille hält Staub und Spritzer von den Augen fern.",
+          "nb": "Vernebriller holder støv og sprut borte fra øynene."
         },
         {
           "en": "A grown-up wears them for messy jobs.",
           "es": "Una persona mayor las lleva en los trabajos que manchan.",
-          "de": "Ein Erwachsener setzt sie bei schmutzigen Arbeiten auf."
+          "de": "Ein Erwachsener setzt sie bei schmutzigen Arbeiten auf.",
+          "nb": "En voksen har dem på når arbeidet er grisete."
         }
       ]
     },
@@ -1144,18 +1389,26 @@
           "noun": "Handschaufel",
           "full": "die Handschaufel",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "plantespade",
+          "full": "en plantespade",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A trowel is a small spade for flowerpots.",
           "es": "La paleta de jardín es una pala pequeña para las macetas.",
-          "de": "Eine Handschaufel ist ein kleiner Spaten für Blumentöpfe."
+          "de": "Eine Handschaufel ist ein kleiner Spaten für Blumentöpfe.",
+          "nb": "En plantespade er en liten spade til blomsterpotter."
         },
         {
           "en": "It scoops soil around a little plant.",
           "es": "Recoge tierra alrededor de una plantita.",
-          "de": "Sie schöpft Erde um eine kleine Pflanze."
+          "de": "Sie schöpft Erde um eine kleine Pflanze.",
+          "nb": "Den øser jord rundt en liten plante."
         }
       ]
     },
@@ -1180,18 +1433,26 @@
           "noun": "Eimer",
           "full": "der Eimer",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "bøtte",
+          "full": "en bøtte",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A bucket holds water, sand or soil.",
           "es": "El cubo guarda agua, arena o tierra.",
-          "de": "Ein Eimer hält Wasser, Sand oder Erde."
+          "de": "Ein Eimer hält Wasser, Sand oder Erde.",
+          "nb": "En bøtte rommer vann, sand eller jord."
         },
         {
           "en": "The handle lets you carry it.",
           "es": "El asa permite llevarlo.",
-          "de": "Am Griff kann man ihn tragen."
+          "de": "Am Griff kann man ihn tragen.",
+          "nb": "Håndtaket gjør at du kan bære den."
         }
       ]
     },
@@ -1216,18 +1477,26 @@
           "noun": "Grabegabel",
           "full": "die Grabegabel",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "greip",
+          "full": "en greip",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A garden fork loosens the soil.",
           "es": "La horca afloja la tierra.",
-          "de": "Eine Grabegabel lockert die Erde."
+          "de": "Eine Grabegabel lockert die Erde.",
+          "nb": "En greip løsner jorda."
         },
         {
           "en": "The metal points go into the ground.",
           "es": "Las puntas de metal entran en el suelo.",
-          "de": "Die Metallzinken gehen in den Boden."
+          "de": "Die Metallzinken gehen in den Boden.",
+          "nb": "Metallspissene går ned i bakken."
         }
       ]
     },
@@ -1252,18 +1521,26 @@
           "noun": "Gummistiefel",
           "full": "der Gummistiefel",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "gummistøvel",
+          "full": "en gummistøvel",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A wellington boot keeps a foot dry in puddles.",
           "es": "La bota de agua mantiene el pie seco en los charcos.",
-          "de": "Ein Gummistiefel hält den Fuß in Pfützen trocken."
+          "de": "Ein Gummistiefel hält den Fuß in Pfützen trocken.",
+          "nb": "En gummistøvel holder foten tørr i pytter."
         },
         {
           "en": "It is made of rubber, so the water stays outside.",
           "es": "Está hecha de goma, y el agua se queda fuera.",
-          "de": "Er ist aus Gummi, darum bleibt das Wasser draußen."
+          "de": "Er ist aus Gummi, darum bleibt das Wasser draußen.",
+          "nb": "Den er laget av gummi, så vannet blir utenfor."
         }
       ]
     },
@@ -1288,18 +1565,26 @@
           "noun": "Gartenhandschuh",
           "full": "der Gartenhandschuh",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "hagehanske",
+          "full": "en hagehanske",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A gardening glove keeps a hand clean.",
           "es": "El guante de jardín mantiene la mano limpia.",
-          "de": "Ein Gartenhandschuh hält die Hand sauber."
+          "de": "Ein Gartenhandschuh hält die Hand sauber.",
+          "nb": "En hagehanske holder hånda ren."
         },
         {
           "en": "The thick cloth protects the skin from thorns.",
           "es": "La tela gruesa protege la piel de las espinas.",
-          "de": "Der dicke Stoff schützt die Haut vor Dornen."
+          "de": "Der dicke Stoff schützt die Haut vor Dornen.",
+          "nb": "Det tykke stoffet beskytter huden mot torner."
         }
       ]
     },
@@ -1324,18 +1609,26 @@
           "noun": "Samentüte",
           "full": "die Samentüte",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "frøpose",
+          "full": "en frøpose",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A seed packet holds the tiny starts of plants.",
           "es": "El sobre de semillas guarda los comienzos diminutos de las plantas.",
-          "de": "Eine Samentüte enthält die winzigen Anfänge von Pflanzen."
+          "de": "Eine Samentüte enthält die winzigen Anfänge von Pflanzen.",
+          "nb": "En frøpose har de bitte små begynnelsene til planter."
         },
         {
           "en": "Each seed can grow into a flower or a vegetable.",
           "es": "De cada semilla puede salir una flor o una verdura.",
-          "de": "Aus jedem Samen kann eine Blume oder ein Gemüse wachsen."
+          "de": "Aus jedem Samen kann eine Blume oder ein Gemüse wachsen.",
+          "nb": "Hvert frø kan bli en blomst eller en grønnsak."
         }
       ]
     },
@@ -1360,18 +1653,26 @@
           "noun": "Teller",
           "full": "der Teller",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "tallerken",
+          "full": "en tallerken",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A plate holds the food at a meal.",
           "es": "El plato sostiene la comida en la mesa.",
-          "de": "Ein Teller hält das Essen bei einer Mahlzeit."
+          "de": "Ein Teller hält das Essen bei einer Mahlzeit.",
+          "nb": "En tallerken holder maten i måltidet."
         },
         {
           "en": "It is round and a little bit raised at the edge.",
           "es": "Es redondo y un poco elevado por el borde.",
-          "de": "Er ist rund und am Rand ein wenig hoch."
+          "de": "Er ist rund und am Rand ein wenig hoch.",
+          "nb": "Den er rund og litt høy i kanten."
         }
       ]
     },
@@ -1396,18 +1697,26 @@
           "noun": "Tasse",
           "full": "die Tasse",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "kopp",
+          "full": "en kopp",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A cup holds a drink.",
           "es": "La taza contiene una bebida.",
-          "de": "Eine Tasse hält ein Getränk."
+          "de": "Eine Tasse hält ein Getränk.",
+          "nb": "En kopp rommer en drikk."
         },
         {
           "en": "The handle stays cool so you can hold it.",
           "es": "El asa se queda fresca para poder sujetarla.",
-          "de": "Der Henkel bleibt kühl, damit man sie halten kann."
+          "de": "Der Henkel bleibt kühl, damit man sie halten kann.",
+          "nb": "Hanken holder seg kjølig, så du kan holde i den."
         }
       ]
     },
@@ -1432,18 +1741,26 @@
           "noun": "Schüssel",
           "full": "die Schüssel",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "skål",
+          "full": "en skål",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A bowl is deep, so soup stays inside.",
           "es": "El cuenco es hondo, y la sopa se queda dentro.",
-          "de": "Eine Schüssel ist tief, darum bleibt die Suppe darin."
+          "de": "Eine Schüssel ist tief, darum bleibt die Suppe darin.",
+          "nb": "En skål er dyp, så suppen holder seg inni."
         },
         {
           "en": "Cereal and fruit sit in a bowl too.",
           "es": "Los cereales y la fruta también van en un cuenco.",
-          "de": "Müsli und Obst kommen auch in eine Schüssel."
+          "de": "Müsli und Obst kommen auch in eine Schüssel.",
+          "nb": "Frokostblanding og frukt ligger også i en skål."
         }
       ]
     },
@@ -1468,18 +1785,26 @@
           "noun": "Gabel",
           "full": "die Gabel",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "gaffel",
+          "full": "en gaffel",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A fork picks up food.",
           "es": "El tenedor pincha la comida.",
-          "de": "Eine Gabel nimmt das Essen auf."
+          "de": "Eine Gabel nimmt das Essen auf.",
+          "nb": "En gaffel tar opp mat."
         },
         {
           "en": "The points are called tines.",
           "es": "Las puntas se llaman púas.",
-          "de": "Die Spitzen heißen Zinken."
+          "de": "Die Spitzen heißen Zinken.",
+          "nb": "Spissene kalles tinder."
         }
       ]
     },
@@ -1504,18 +1829,26 @@
           "noun": "Wasserkocher",
           "full": "der Wasserkocher",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "vannkoker",
+          "full": "en vannkoker",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A kettle heats water for a drink.",
           "es": "El hervidor calienta el agua para una bebida.",
-          "de": "Ein Wasserkocher erhitzt Wasser für ein Getränk."
+          "de": "Ein Wasserkocher erhitzt Wasser für ein Getränk.",
+          "nb": "En vannkoker varmer vann til en drikk."
         },
         {
           "en": "A grown-up switches it on, because the water gets very hot.",
           "es": "Lo enciende una persona mayor, porque el agua se pone muy caliente.",
-          "de": "Ein Erwachsener schaltet ihn ein, denn das Wasser wird sehr heiß."
+          "de": "Ein Erwachsener schaltet ihn ein, denn das Wasser wird sehr heiß.",
+          "nb": "En voksen slår den på, for vannet blir veldig varmt."
         }
       ]
     },
@@ -1540,18 +1873,26 @@
           "noun": "Pfannenwender",
           "full": "der Pfannenwender",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "stekespade",
+          "full": "en stekespade",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A spatula slides under food in a pan.",
           "es": "La espátula se desliza debajo de la comida en la sartén.",
-          "de": "Ein Pfannenwender schiebt sich unter das Essen in der Pfanne."
+          "de": "Ein Pfannenwender schiebt sich unter das Essen in der Pfanne.",
+          "nb": "En stekespade glir inn under maten i panna."
         },
         {
           "en": "A grown-up uses it to turn a pancake.",
           "es": "Una persona mayor la usa para dar la vuelta a una tortita.",
-          "de": "Ein Erwachsener wendet damit einen Pfannkuchen."
+          "de": "Ein Erwachsener wendet damit einen Pfannkuchen.",
+          "nb": "En voksen bruker den til å snu en pannekake."
         }
       ]
     },
@@ -1576,18 +1917,26 @@
           "noun": "Bleistift",
           "full": "der Bleistift",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "blyant",
+          "full": "en blyant",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A pencil draws lines on paper.",
           "es": "El lápiz dibuja líneas en el papel.",
-          "de": "Ein Bleistift zeichnet Linien auf Papier."
+          "de": "Ein Bleistift zeichnet Linien auf Papier.",
+          "nb": "En blyant tegner streker på papir."
         },
         {
           "en": "The grey tip is graphite, and it can be sharpened.",
           "es": "La punta gris es grafito, y se puede sacar punta.",
-          "de": "Die graue Spitze ist Grafit, und man kann sie spitzen."
+          "de": "Die graue Spitze ist Grafit, und man kann sie spitzen.",
+          "nb": "Den grå spissen er grafitt, og den kan spisses."
         }
       ]
     },
@@ -1612,18 +1961,26 @@
           "noun": "Pinsel",
           "full": "der Pinsel",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "pensel",
+          "full": "en pensel",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A paintbrush spreads paint on paper.",
           "es": "El pincel extiende la pintura sobre el papel.",
-          "de": "Ein Pinsel verteilt Farbe auf Papier."
+          "de": "Ein Pinsel verteilt Farbe auf Papier.",
+          "nb": "En pensel sprer maling på papir."
         },
         {
           "en": "The soft hairs hold the paint.",
           "es": "Los pelos suaves retienen la pintura.",
-          "de": "Die weichen Haare halten die Farbe fest."
+          "de": "Die weichen Haare halten die Farbe fest.",
+          "nb": "De myke hårene holder på malingen."
         }
       ]
     },
@@ -1648,18 +2005,26 @@
           "noun": "Schere",
           "full": "die Schere",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "saks",
+          "full": "en saks",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "Scissors cut paper.",
           "es": "Las tijeras cortan papel.",
-          "de": "Eine Schere schneidet Papier."
+          "de": "Eine Schere schneidet Papier.",
+          "nb": "En saks klipper papir."
         },
         {
           "en": "The two blades cross when the handles close.",
           "es": "Las dos hojas se cruzan cuando se cierran las asas.",
-          "de": "Die zwei Klingen kreuzen sich, wenn die Griffe zugehen."
+          "de": "Die zwei Klingen kreuzen sich, wenn die Griffe zugehen.",
+          "nb": "De to bladene krysser hverandre når håndtakene lukkes."
         }
       ]
     },
@@ -1684,18 +2049,26 @@
           "noun": "Klebestift",
           "full": "der Klebestift",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "limstift",
+          "full": "en limstift",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A glue stick sticks paper together.",
           "es": "La barra de pegamento pega papeles.",
-          "de": "Ein Klebestift klebt Papier zusammen."
+          "de": "Ein Klebestift klebt Papier zusammen.",
+          "nb": "En limstift limer papir sammen."
         },
         {
           "en": "You twist the bottom and the glue comes up.",
           "es": "Se gira la base y el pegamento sube.",
-          "de": "Man dreht unten, und der Kleber kommt heraus."
+          "de": "Man dreht unten, und der Kleber kommt heraus.",
+          "nb": "Du vrir på bunnen, og limet kommer opp."
         }
       ]
     },
@@ -1720,18 +2093,26 @@
           "noun": "Taschenlampe",
           "full": "die Taschenlampe",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "lommelykt",
+          "full": "en lommelykt",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A torch makes a bright light in the dark.",
           "es": "La linterna hace una luz fuerte en la oscuridad.",
-          "de": "Eine Taschenlampe macht im Dunkeln ein helles Licht."
+          "de": "Eine Taschenlampe macht im Dunkeln ein helles Licht.",
+          "nb": "En lommelykt lager et sterkt lys i mørket."
         },
         {
           "en": "A battery inside gives it power.",
           "es": "Una pila dentro le da energía.",
-          "de": "Eine Batterie darin gibt ihr Kraft."
+          "de": "Eine Batterie darin gibt ihr Kraft.",
+          "nb": "Et batteri inni gir den kraft."
         }
       ]
     },
@@ -1756,18 +2137,26 @@
           "noun": "Regenschirm",
           "full": "der Regenschirm",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "paraply",
+          "full": "en paraply",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "An umbrella keeps the rain off.",
           "es": "El paraguas protege de la lluvia.",
-          "de": "Ein Regenschirm hält den Regen ab."
+          "de": "Ein Regenschirm hält den Regen ab.",
+          "nb": "En paraply holder regnet borte."
         },
         {
           "en": "It opens wide above your head.",
           "es": "Se abre bien ancho sobre la cabeza.",
-          "de": "Er spannt sich weit über dem Kopf auf."
+          "de": "Er spannt sich weit über dem Kopf auf.",
+          "nb": "Den åpner seg vidt over hodet ditt."
         }
       ]
     },
@@ -1792,18 +2181,26 @@
           "noun": "Zahnbürste",
           "full": "die Zahnbürste",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "tannbørste",
+          "full": "en tannbørste",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A toothbrush cleans teeth.",
           "es": "El cepillo de dientes limpia los dientes.",
-          "de": "Eine Zahnbürste putzt die Zähne."
+          "de": "Eine Zahnbürste putzt die Zähne.",
+          "nb": "En tannbørste pusser tenner."
         },
         {
           "en": "The little bristles reach along each tooth.",
           "es": "Las cerdas pequeñas llegan a lo largo de cada diente.",
-          "de": "Die kleinen Borsten kommen an jedem Zahn entlang."
+          "de": "Die kleinen Borsten kommen an jedem Zahn entlang.",
+          "nb": "De små bustene når bortover hver tann."
         }
       ]
     },
@@ -1828,18 +2225,26 @@
           "noun": "Seife",
           "full": "die Seife",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "såpe",
+          "full": "en såpe",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "Soap and water wash dirt off hands.",
           "es": "El jabón y el agua quitan la suciedad de las manos.",
-          "de": "Seife und Wasser waschen Schmutz von den Händen."
+          "de": "Seife und Wasser waschen Schmutz von den Händen.",
+          "nb": "Såpe og vann vasker skitt av hendene."
         },
         {
           "en": "Rubbing makes a little foam.",
           "es": "Al frotar sale un poco de espuma.",
-          "de": "Beim Reiben entsteht ein wenig Schaum."
+          "de": "Beim Reiben entsteht ein wenig Schaum.",
+          "nb": "Når du gnir, kommer det litt skum."
         }
       ]
     },
@@ -1864,18 +2269,26 @@
           "noun": "Handtuch",
           "full": "das Handtuch",
           "gender": "n"
+        },
+        "nb": {
+          "article": "et",
+          "noun": "håndkle",
+          "full": "et håndkle",
+          "gender": "n"
         }
       },
       "facts": [
         {
           "en": "A towel dries wet hands and faces.",
           "es": "La toalla seca las manos y la cara mojadas.",
-          "de": "Ein Handtuch trocknet nasse Hände und Gesichter."
+          "de": "Ein Handtuch trocknet nasse Hände und Gesichter.",
+          "nb": "Et håndkle tørker våte hender og ansikter."
         },
         {
           "en": "The soft cloth soaks the water up.",
           "es": "La tela suave absorbe el agua.",
-          "de": "Der weiche Stoff saugt das Wasser auf."
+          "de": "Der weiche Stoff saugt das Wasser auf.",
+          "nb": "Det myke stoffet suger opp vannet."
         }
       ]
     },
@@ -1900,18 +2313,26 @@
           "noun": "Schlüssel",
           "full": "der Schlüssel",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "nøkkel",
+          "full": "en nøkkel",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A key opens a lock.",
           "es": "La llave abre una cerradura.",
-          "de": "Ein Schlüssel öffnet ein Schloss."
+          "de": "Ein Schlüssel öffnet ein Schloss.",
+          "nb": "En nøkkel åpner en lås."
         },
         {
           "en": "Its shape fits only one door.",
           "es": "Su forma encaja solo en una puerta.",
-          "de": "Seine Form passt nur zu einer Tür."
+          "de": "Seine Form passt nur zu einer Tür.",
+          "nb": "Formen passer bare til én dør."
         }
       ]
     },
@@ -1936,18 +2357,26 @@
           "noun": "Uhr",
           "full": "die Uhr",
           "gender": "f"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "klokke",
+          "full": "en klokke",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A clock shows what time it is.",
           "es": "El reloj dice qué hora es.",
-          "de": "Eine Uhr zeigt, wie spät es ist."
+          "de": "Eine Uhr zeigt, wie spät es ist.",
+          "nb": "En klokke viser hva klokka er."
         },
         {
           "en": "The long hand and the short hand move slowly around.",
           "es": "La manecilla larga y la corta se mueven despacio.",
-          "de": "Der lange und der kurze Zeiger wandern langsam herum."
+          "de": "Der lange und der kurze Zeiger wandern langsam herum.",
+          "nb": "Den lange viseren og den korte viseren går sakte rundt."
         }
       ]
     },
@@ -1972,18 +2401,26 @@
           "noun": "Kamm",
           "full": "der Kamm",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "kam",
+          "full": "en kam",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A comb tidies hair.",
           "es": "El peine arregla el pelo.",
-          "de": "Ein Kamm bringt die Haare in Ordnung."
+          "de": "Ein Kamm bringt die Haare in Ordnung.",
+          "nb": "En kam ordner håret."
         },
         {
           "en": "The teeth slide through the hair.",
           "es": "Las púas se deslizan por el pelo.",
-          "de": "Die Zinken gleiten durch die Haare."
+          "de": "Die Zinken gleiten durch die Haare.",
+          "nb": "Tennene glir gjennom håret."
         }
       ]
     },
@@ -2008,18 +2445,26 @@
           "noun": "Rucksack",
           "full": "der Rucksack",
           "gender": "m"
+        },
+        "nb": {
+          "article": "en",
+          "noun": "ryggsekk",
+          "full": "en ryggsekk",
+          "gender": "m"
         }
       },
       "facts": [
         {
           "en": "A backpack carries things on your back.",
           "es": "La mochila lleva cosas a la espalda.",
-          "de": "Ein Rucksack trägt Dinge auf dem Rücken."
+          "de": "Ein Rucksack trägt Dinge auf dem Rücken.",
+          "nb": "En ryggsekk bærer ting på ryggen din."
         },
         {
           "en": "The two straps go over the shoulders.",
           "es": "Las dos correas pasan por los hombros.",
-          "de": "Die zwei Träger gehen über die Schultern."
+          "de": "Die zwei Träger gehen über die Schultern.",
+          "nb": "De to stroppene går over skuldrene."
         }
       ]
     }

@@ -1135,7 +1135,7 @@ function trigger(id,b,x,y,ref){
 /* name bubble that follows its object */
 let BUB=null;
 /* the voice speaks the app language only; small flags in the bubble say the name (and its line) in another language */
-const LIDX={de:0,en:1,es:2},FLAG={de:'🇩🇪',en:'🇬🇧',es:'🇪🇸'};
+const LIDX={de:0,en:1,es:2},FLAG={de:'🇩🇪',nb:"🇳🇴",en:'🇬🇧',es:'🇪🇸'};
 const bubLangs=()=>flagLangs();
 function bubble(e,b,label){
   const el=$('cityBub'),flags=!label&&e.n?bubLangs():[];

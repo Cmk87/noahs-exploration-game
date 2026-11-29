@@ -199,7 +199,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await page.goBack();
   const geoOpen = await page.evaluate(() => {
     showTab('home'); showTab('geo');
-    const opened = GEO.mode === 'countries' && /^Wo ist /.test(GEO.q) && document.querySelectorAll('#geoModes .modeBtn').length === 5;
+    const opened = GEO.mode === 'countries' && /^Wo (ist|sind) /.test(GEO.q) && document.querySelectorAll('#geoModes .modeBtn').length === 5;
     const gaps = geoQuizGaps();
     setGeoMode('continents');
     GEO.target = 'AN';
@@ -326,8 +326,9 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await page.evaluate(() => showTab('parent'));
   check(await page.evaluate(() => $('repBars').children.length === 7), 'weekly report shows 7 days');
   check(await page.evaluate(() => !!$('syncCreate') && !!$('syncJoin') && /Familiencode|family code|código familiar/.test($('syncBody').textContent)), 'sync is ready in parent settings');
-  await page.evaluate(() => { [...$('langBtns').children].find(b => b.textContent.includes('🇪🇸')).click(); });
-  check(await page.evaluate(() => $('es').style.display === 'none' && localStorage.getItem('sl_langs') === 'de,en'), 'parent can switch Spanish off');
+  check(await page.evaluate(() => $('es').style.display === 'none' && $('nb').style.display !== 'none'), 'Spanish stays off and Norwegian is a learning language');
+  await page.evaluate(() => { [...$('langBtns').children].find(b => b.textContent.includes('🇳🇴')).click(); });
+  check(await page.evaluate(() => $('nb').style.display === 'none' && localStorage.getItem('sl_langs') === 'de,en'), 'parent can switch Norwegian off');
   await page.evaluate(() => { setLang('en', $('en')); [...$('langBtns').children].find(b => b.textContent.includes('🇬🇧')).click(); });
   check(await page.evaluate(() => lang === 'de' && document.querySelector('header .lang').style.display === 'none'), 'switching off the current language moves to one still on; one left hides the switch');
   await page.evaluate(() => { [...$('langBtns').children].find(b => b.textContent.includes('🇩🇪')).click(); });
@@ -853,9 +854,9 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
       'back from a letter returns to the writing menu');
     const words = await page.evaluate(() => {
       const bad = [];
-      WRITE_WORDS.forEach(w => ['en', 'de', 'es'].forEach(L => {
+      WRITE_WORDS.forEach(w => ['en', 'de', 'es', 'nb'].forEach(L => {
         const cs = [...w[L]];
-        if (cs.length < 2 || cs.length > 5 || cs.some(ch => !SHAPES[ch])) bad.push(L + ':' + w[L]);
+        if (cs.length < 2 || cs.length > 6 || cs.some(ch => !SHAPES[ch])) bad.push(L + ':' + w[L]);
       }));
       document.querySelector('#traceGrid [data-mode="words"]').click();
       const spelled = [...document.querySelectorAll('#wordSpell button')].map(b => b.textContent).join('');
@@ -867,7 +868,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
         letterbar: getComputedStyle(document.getElementById('letterbar')).display
       };
     });
-    check(words.bad.length === 0, 'every writing word is 2–5 traceable letters in English, German and Spanish' + (words.bad.length ? ': ' + words.bad.slice(0, 4).join(', ') : ''));
+    check(words.bad.length === 0, 'every writing word is 2–6 traceable letters in English, German, Spanish and Norwegian' + (words.bad.length ? ': ' + words.bad.slice(0, 4).join(', ') : ''));
     check(words.wordsClass && words.spelled === words.word && words.emoji === words.shown && words.emoji.length > 0 && words.letterbar === 'none',
       'words mode shows the picture and the spelling, letter by letter');
     check(words.flags === 'es,en,de' && words.on === 'de', 'words mode shows a big flag for each language, with German on');

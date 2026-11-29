@@ -54,6 +54,15 @@ check(syncIsProgress('sl_power') && syncIsProgress('sl_write') && syncIsProgress
   const city = JSON.parse(r.keys.sl_city.v);
   check(r.keys.sl_langs.v === 'de,en' && city.stars === 3 && city.round === 2 && city.done === 1 && city.found.sort().join() === 'fox,owl', 'newer language choice wins, city stars and finds combine');
 }
+{
+  const r = syncMergeDoc(
+    { sl_langs: 'de,en,nb' },
+    { sl_langs: 30 },
+    { sl_langs: { t: 10, v: 'de,en' } },
+    40
+  );
+  check(r.keys.sl_langs.v === 'de,en,nb', 'a newer choice that includes Norwegian is kept');
+}
 
 {
   const r = syncMergeDoc(

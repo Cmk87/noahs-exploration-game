@@ -1,7 +1,7 @@
 /* =============================================================
    WORDS TO TRACE
    One line per picture. en / de / es is exactly what he writes:
-   2–5 letters, and only letters the tracing canvas knows
+   2–6 letters, and only letters the tracing canvas knows
    (a–z, A–Z, ä ö ü Ä Ö Ü — see SHAPES in shapes.js).
    German nouns keep their capital letter. Spanish and English
    stay lowercase, so no accents: "leon" is not a word here,
@@ -11,70 +11,70 @@
    so a typo is caught immediately.
 ============================================================= */
 const WRITE_WORDS=[
-  {e:'🐱', en:'cat',   de:'Katze', es:'gato'},
-  {e:'🐶', en:'dog',   de:'Hund',  es:'perro'},
-  {e:'☀️', en:'sun',   de:'Sonne', es:'sol'},
-  {e:'🏠', en:'house', de:'Haus',  es:'casa'},
-  {e:'⚽', en:'ball',  de:'Ball',  es:'bola'},
-  {e:'🌕', en:'moon',  de:'Mond',  es:'luna'},
-  {e:'🐟', en:'fish',  de:'Fisch', es:'pez'},
-  {e:'🦆', en:'duck',  de:'Ente',  es:'pato'},
-  {e:'🐮', en:'cow',   de:'Kuh',   es:'vaca'},
-  {e:'🐻', en:'bear',  de:'Bär',   es:'oso'},
-  {e:'🦊', en:'fox',   de:'Fuchs', es:'zorro'},
-  {e:'🐺', en:'wolf',  de:'Wolf',  es:'lobo'},
-  {e:'🐝', en:'bee',   de:'Biene', es:'abeja'},
-  {e:'🚗', en:'car',   de:'Auto',  es:'coche'},
-  {e:'🚂', en:'train', de:'Zug',   es:'tren'},
-  {e:'⛵', en:'boat',  de:'Boot',  es:'barco'},
-  {e:'📖', en:'book',  de:'Buch',  es:'libro'},
-  {e:'✋', en:'hand',  de:'Hand',  es:'mano'},
-  {e:'👃', en:'nose',  de:'Nase',  es:'nariz'},
-  {e:'👀', en:'eye',   de:'Auge',  es:'ojo'},
-  {e:'🧢', en:'hat',   de:'Hut',   es:'gorro'},
-  {e:'🛏️', en:'bed',   de:'Bett',  es:'cama'},
-  {e:'🥚', en:'egg',   de:'Ei',    es:'huevo'},
-  {e:'🥛', en:'milk',  de:'Milch', es:'leche'},
-  {e:'🍞', en:'bread', de:'Brot',  es:'pan'},
-  {e:'🔥', en:'fire',  de:'Feuer', es:'fuego'},
-  {e:'👑', en:'king',  de:'König', es:'rey'},
-  {e:'👩', en:'mom',   de:'Mama',  es:'mama'},
-  {e:'👨', en:'dad',   de:'Papa',  es:'papa'},
-  {e:'☕', en:'cup',   de:'Tasse', es:'taza'},
-  {e:'🌹', en:'rose',  de:'Rose',  es:'rosa'},
-  {e:'🍃', en:'leaf',  de:'Blatt', es:'hoja'},
-  {e:'🏖️', en:'sand',  de:'Sand',  es:'arena'},
-  {e:'🌊', en:'sea',   de:'Meer',  es:'mar'},
-  {e:'🪨', en:'rock',  de:'Stein', es:'roca'},
-  {e:'🪺', en:'nest',  de:'Nest',  es:'nido'},
-  {e:'💪', en:'arm',   de:'Arm',   es:'brazo'},
-  {e:'👂', en:'ear',   de:'Ohr',   es:'oreja'},
-  {e:'💇', en:'hair',  de:'Haar',  es:'pelo'},
-  {e:'🐞', en:'bug',   de:'Käfer', es:'bicho'},
-  {e:'☁️', en:'cloud', de:'Wolke', es:'nube'},
-  {e:'🏞️', en:'lake',  de:'See',   es:'lago'},
-  {e:'⛰️', en:'hill',  de:'Berg',  es:'monte'},
-  {e:'🥜', en:'nut',   de:'Nuss',  es:'nuez'},
-  {e:'🥣', en:'soup',  de:'Suppe', es:'sopa'},
-  {e:'🍚', en:'rice',  de:'Reis',  es:'arroz'},
-  {e:'🍐', en:'pear',  de:'Birne', es:'pera'},
-  {e:'🥝', en:'kiwi',  de:'Kiwi',  es:'kiwi'},
-  {e:'🥷', en:'ninja', de:'Ninja', es:'ninja'},
-  {e:'🍕', en:'pizza', de:'Pizza', es:'pizza'},
-  {e:'🌮', en:'taco',  de:'Taco',  es:'taco'},
-  {e:'🐴', en:'pony',  de:'Pony',  es:'poni'},
-  {e:'🚲', en:'bike',  de:'Rad',   es:'bici'},
-  {e:'🎮', en:'game',  de:'Spiel', es:'juego'},
-  {e:'🌱', en:'grass', de:'Gras',  es:'pasto'},
-  {e:'🚌', en:'bus',   de:'Bus',   es:'bus'},
-  {e:'🧊', en:'ice',   de:'Eis',   es:'hielo'},
-  {e:'🐦', en:'bird',  de:'Vogel', es:'ave'}
+  {e:'🐱', en:'cat',   de:'Katze',nb:"katt", es:'gato'},
+  {e:'🐶', en:'dog',   de:'Hund',nb:"hund",  es:'perro'},
+  {e:'☀️', en:'sun',   de:'Sonne',nb:"sol", es:'sol'},
+  {e:'🏠', en:'house', de:'Haus',nb:"hus",  es:'casa'},
+  {e:'⚽', en:'ball',  de:'Ball',nb:"ball",  es:'bola'},
+  {e:'🌕', en:'moon',  de:'Mond',nb:"måne",  es:'luna'},
+  {e:'🐟', en:'fish',  de:'Fisch',nb:"fisk", es:'pez'},
+  {e:'🦆', en:'duck',  de:'Ente',nb:"and",  es:'pato'},
+  {e:'🐮', en:'cow',   de:'Kuh',nb:"ku",   es:'vaca'},
+  {e:'🐻', en:'bear',  de:'Bär',nb:"bjørn",   es:'oso'},
+  {e:'🦊', en:'fox',   de:'Fuchs',nb:"rev", es:'zorro'},
+  {e:'🐺', en:'wolf',  de:'Wolf',nb:"ulv",  es:'lobo'},
+  {e:'🐝', en:'bee',   de:'Biene',nb:"bie", es:'abeja'},
+  {e:'🚗', en:'car',   de:'Auto',nb:"bil",  es:'coche'},
+  {e:'🚂', en:'train', de:'Zug',nb:"tog",   es:'tren'},
+  {e:'⛵', en:'boat',  de:'Boot',nb:"båt",  es:'barco'},
+  {e:'📖', en:'book',  de:'Buch',nb:"bok",  es:'libro'},
+  {e:'✋', en:'hand',  de:'Hand',nb:"hånd",  es:'mano'},
+  {e:'👃', en:'nose',  de:'Nase',nb:"nese",  es:'nariz'},
+  {e:'👀', en:'eye',   de:'Auge',nb:"øye",  es:'ojo'},
+  {e:'🧢', en:'hat',   de:'Hut',nb:"hatt",   es:'gorro'},
+  {e:'🛏️', en:'bed',   de:'Bett',nb:"seng",  es:'cama'},
+  {e:'🥚', en:'egg',   de:'Ei',nb:"egg",    es:'huevo'},
+  {e:'🥛', en:'milk',  de:'Milch',nb:"melk", es:'leche'},
+  {e:'🍞', en:'bread', de:'Brot',nb:"brød",  es:'pan'},
+  {e:'🔥', en:'fire',  de:'Feuer',nb:"ild", es:'fuego'},
+  {e:'👑', en:'king',  de:'König',nb:"konge", es:'rey'},
+  {e:'👩', en:'mom',   de:'Mama',nb:"mamma",  es:'mama'},
+  {e:'👨', en:'dad',   de:'Papa',nb:"pappa",  es:'papa'},
+  {e:'☕', en:'cup',   de:'Tasse',nb:"kopp", es:'taza'},
+  {e:'🌹', en:'rose',  de:'Rose',nb:"rose",  es:'rosa'},
+  {e:'🍃', en:'leaf',  de:'Blatt',nb:"blad", es:'hoja'},
+  {e:'🏖️', en:'sand',  de:'Sand',nb:"sand",  es:'arena'},
+  {e:'🌊', en:'sea',   de:'Meer',nb:"hav",  es:'mar'},
+  {e:'🪨', en:'rock',  de:'Stein',nb:"stein", es:'roca'},
+  {e:'🪺', en:'nest',  de:'Nest',nb:"reir",  es:'nido'},
+  {e:'💪', en:'arm',   de:'Arm',nb:"arm",   es:'brazo'},
+  {e:'👂', en:'ear',   de:'Ohr',nb:"øre",   es:'oreja'},
+  {e:'💇', en:'hair',  de:'Haar',nb:"hår",  es:'pelo'},
+  {e:'🐞', en:'bug',   de:'Käfer',nb:"kryp", es:'bicho'},
+  {e:'☁️', en:'cloud', de:'Wolke',nb:"sky", es:'nube'},
+  {e:'🏞️', en:'lake',  de:'See',nb:"sjø",   es:'lago'},
+  {e:'⛰️', en:'hill',  de:'Berg',nb:"bakke",  es:'monte'},
+  {e:'🥜', en:'nut',   de:'Nuss',nb:"nøtt",  es:'nuez'},
+  {e:'🥣', en:'soup',  de:'Suppe',nb:"suppe", es:'sopa'},
+  {e:'🍚', en:'rice',  de:'Reis',nb:"ris",  es:'arroz'},
+  {e:'🍐', en:'pear',  de:'Birne',nb:"pære", es:'pera'},
+  {e:'🥝', en:'kiwi',  de:'Kiwi',nb:"kiwi",  es:'kiwi'},
+  {e:'🥷', en:'ninja', de:'Ninja',nb:"ninja", es:'ninja'},
+  {e:'🍕', en:'pizza', de:'Pizza',nb:"pizza", es:'pizza'},
+  {e:'🌮', en:'taco',  de:'Taco',nb:"taco",  es:'taco'},
+  {e:'🐴', en:'pony',  de:'Pony',nb:"ponni",  es:'poni'},
+  {e:'🚲', en:'bike',  de:'Rad',nb:"sykkel",   es:'bici'},
+  {e:'🎮', en:'game',  de:'Spiel',nb:"spill", es:'juego'},
+  {e:'🌱', en:'grass', de:'Gras',nb:"gress",  es:'pasto'},
+  {e:'🚌', en:'bus',   de:'Bus',nb:"buss",   es:'bus'},
+  {e:'🧊', en:'ice',   de:'Eis',nb:"is",   es:'hielo'},
+  {e:'🐦', en:'bird',  de:'Vogel',nb:"fugl", es:'ave'}
 ];
 
 /* true when every letter of this spelling can be traced */
 function writeWordOk(text){
   const cs=[...String(text||'')];
-  return cs.length>=2&&cs.length<=5&&cs.every(ch=>SHAPES[ch]);
+  return cs.length>=2&&cs.length<=6&&cs.every(ch=>SHAPES[ch]);
 }
 let writeCur=null,writeBag=[];
 /* a fresh word, not the one he just finished, until the bag runs out */
@@ -91,7 +91,7 @@ function nextWriteWord(prev){
 }
 
 WRITE_WORDS.forEach(w=>{
-  ['en','de','es'].forEach(L=>{
+  ['en','de','es','nb'].forEach(L=>{
     if(!writeWordOk(w[L])) throw new Error('Writing word needs 2–5 traceable letters: '+L+' '+w[L]);
   });
 });
@@ -110,7 +110,7 @@ if(!WRITE_TRACK||typeof WRITE_TRACK!=='object')WRITE_TRACK={};
 function writeTrackSave(){try{localStorage.setItem('sl_write',JSON.stringify(WRITE_TRACK));}catch(e){}}
 function writeTrackClear(){WRITE_TRACK={};writeTrackSave();}
 function writeLangsOn(){
-  const all=['de','en','es'];
+  const all=['de','en','es','nb'];
   const on=(typeof LANGS_ON!=='undefined'&&Array.isArray(LANGS_ON)?LANGS_ON:all).filter(c=>all.includes(c));
   return on.length?on:all;
 }

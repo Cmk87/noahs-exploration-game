@@ -70,8 +70,8 @@ const TRACK_IDS=[
   {id:'tractor',fx:'chug',emoji:'🚜',scene:'field'}
 ];
 const TRACK_MAX=2400;
-const TRACK_SAY={es:'¡Dibuja un camino!',en:'Draw a road!',de:'Mal eine Straße!'};
-const TRACK_YAY={es:'¡Lo lograste!',en:'You did it!',de:'Geschafft!'};
+const TRACK_SAY={es:'¡Dibuja un camino!',en:'Draw a road!',de:'Mal eine Straße!',nb:"Tegn en vei!"};
+const TRACK_YAY={es:'¡Lo lograste!',en:'You did it!',de:'Geschafft!',nb:"Du klarte det!"};
 const TRACK={veh:'car',raw:[],road:null,phase:'draw',t:0,dur:2,celebrated:false,ptr:null,clock:0,fxAt:0,full:false,trips:0};
 const trackCv=$('trackCv'),trackG=trackCv.getContext('2d');
 const trackImgs={};
@@ -367,7 +367,7 @@ function startRoad(){
 ============================================================= */
 const WL=pumpMake(1.7,1.5);
 WL.on=false;
-const WL_YAY={es:'¡Bien!',en:'Yay!',de:'Juhu!'};
+const WL_YAY={es:'¡Bien!',en:'Yay!',de:'Juhu!',nb:"Jippi!"};
 function wordLaunchOffer(){
   const box=document.getElementById('wordLaunch');if(!box)return;
   WL.on=true;WL.fill=0;WL.holding=false;WL.phase='idle';WL.celebrated=false;

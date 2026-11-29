@@ -8,39 +8,48 @@ const PLANETS=[
  {sun:1,orb:0,   size:0.62,per:0,   col:'#FFB612',col2:'#FFF3B0',
   es:['el Sol','El Sol es una estrella gigante.'],
   en:['the Sun','The Sun is a giant star.'],
-  de:['die Sonne','Die Sonne ist ein riesiger Stern.']},
+  de:['die Sonne','Die Sonne ist ein riesiger Stern.'],
+  nb:['sola','Sola er en diger stjerne.']},
  {orb:1.30, size:0.13,per:0.24,col:'#9E9188',col2:'#D3C9C0',
   es:['Mercurio','Es el más pequeño y el más rápido.'],
   en:['Mercury','It is the smallest and the fastest.'],
-  de:['Merkur','Er ist der kleinste und der schnellste.']},
+  de:['Merkur','Er ist der kleinste und der schnellste.'],
+  nb:['Merkur','Den er den minste og den raskeste.']},
  {orb:1.95, size:0.20,per:0.62,col:'#D9954A',col2:'#F7DCA9',
   es:['Venus','Es el planeta más caliente.'],
   en:['Venus','It is the hottest planet.'],
-  de:['Venus','Sie ist der heißeste Planet.']},
+  de:['Venus','Sie ist der heißeste Planet.'],
+  nb:['Venus','Den er den varmeste planeten.']},
  {orb:2.65, size:0.21,per:1.00,col:'#2E6FC4',col2:'#84CDEA',earth:1,moon:1,
   es:['la Tierra','Aquí vivimos nosotros.'],
   en:['Earth','This is where we live.'],
-  de:['die Erde','Hier leben wir.']},
+  de:['die Erde','Hier leben wir.'],
+  nb:['jorda','Her bor vi.']},
  {orb:3.40, size:0.17,per:1.88,col:'#B24328',col2:'#EB8A62',
   es:['Marte','Es el planeta rojo.'],
   en:['Mars','It is the red planet.'],
-  de:['der Mars','Er ist der rote Planet.']},
+  de:['der Mars','Er ist der rote Planet.'],
+  nb:['Mars','Den er den røde planeten.']},
  {orb:4.60, size:0.44,per:11.9,col:'#C68A52',col2:'#EFCC9E',bands:1,
   es:['Júpiter','Es el planeta más grande.'],
   en:['Jupiter','It is the biggest planet.'],
-  de:['der Jupiter','Er ist der größte Planet.']},
+  de:['der Jupiter','Er ist der größte Planet.'],
+  nb:['Jupiter','Den er den største planeten.']},
  {orb:5.80, size:0.38,per:29.5,col:'#D4B978',col2:'#F5E7BE',ring:1,bands:1,
   es:['Saturno','Tiene anillos de hielo.'],
   en:['Saturn','It has rings made of ice.'],
-  de:['der Saturn','Er hat Ringe aus Eis.']},
+  de:['der Saturn','Er hat Ringe aus Eis.'],
+  nb:['Saturn','Den har ringer av is.']},
  {orb:6.90, size:0.29,per:84,  col:'#79C6CE',col2:'#C6EFF2',
   es:['Urano','Gira tumbado de lado.'],
   en:['Uranus','It spins on its side.'],
-  de:['der Uranus','Er dreht sich auf der Seite.']},
+  de:['der Uranus','Er dreht sich auf der Seite.'],
+  nb:['Uranus','Den snurrer på siden.']},
  {orb:7.95, size:0.28,per:165, col:'#2F55B8',col2:'#87A3EC',
   es:['Neptuno','Es el más lejano y muy ventoso.'],
   en:['Neptune','It is the farthest away and very windy.'],
-  de:['der Neptun','Er ist am weitesten weg und sehr windig.']}
+  de:['der Neptun','Er ist am weitesten weg und sehr windig.'],
+  nb:['Neptun','Den er lengst unna og veldig vindfull.']}
 ];
 const BELT={inner:3.85,outer:4.20};
 
@@ -158,7 +167,7 @@ function drawBody(i,now){
     sx.strokeStyle='#FFD400';sx.lineWidth=2.5;
     sx.beginPath();sx.arc(q.x,q.y,r+8+Math.sin(now/250)*2,0,7);sx.stroke();
   }
-  const name=p[lang][0].replace(/^(el|la|the|der|die|das)\s+/i,'');
+  const name=(p[lang]||p.en)[0].replace(/^(el|la|the|der|die|das|en|ei|et)\s+/i,'');
   sx.font='600 '+Math.max(9,Math.min(14,SS*0.032))+'px Trebuchet MS, sans-serif';
   sx.textAlign='center';sx.textBaseline='top';
   sx.fillStyle=i===selected?'#FFD400':'rgba(255,255,255,.85)';
@@ -226,20 +235,20 @@ function selectPlanet(i){
 /* Space quiz levels: 1 the easy planets by name, 2 every planet by name,
    3 "which is the hottest / has rings / …", 4 order from the Sun. */
 const SPACE_Q=[
- {L:3,a:5,es:'¿Cuál es el planeta más grande?',en:'Which is the biggest planet?',de:'Welcher ist der größte Planet?'},
- {L:3,a:1,es:'¿Cuál es el planeta más pequeño?',en:'Which is the smallest planet?',de:'Welcher ist der kleinste Planet?'},
- {L:3,a:2,es:'¿Cuál es el planeta más caliente?',en:'Which is the hottest planet?',de:'Welcher ist der heißeste Planet?'},
- {L:3,a:6,es:'¿Qué planeta tiene anillos grandes?',en:'Which planet has big rings?',de:'Welcher Planet hat große Ringe?'},
- {L:3,a:4,es:'¿Cuál es el planeta rojo?',en:'Which is the red planet?',de:'Welcher ist der rote Planet?'},
- {L:3,a:3,es:'¿Dónde vivimos nosotros?',en:'Where do we live?',de:'Wo leben wir?'},
- {L:3,a:0,es:'¿Cuál es una estrella?',en:'Which one is a star?',de:'Welches ist ein Stern?'},
- {L:3,a:8,es:'¿Cuál es el planeta más lejano?',en:'Which planet is the farthest away?',de:'Welcher Planet ist am weitesten weg?'},
- {L:3,a:7,es:'¿Qué planeta gira tumbado?',en:'Which planet spins on its side?',de:'Welcher Planet dreht sich auf der Seite?'},
- {L:4,a:1,es:'¿Cuál es el planeta más cercano al Sol?',en:'Which planet is closest to the Sun?',de:'Welcher Planet ist der Sonne am nächsten?'},
- {L:4,a:4,es:'¿Qué planeta viene después de la Tierra?',en:'Which planet comes after Earth?',de:'Welcher Planet kommt nach der Erde?'},
- {L:4,a:2,es:'¿Qué planeta viene antes de la Tierra?',en:'Which planet comes before Earth?',de:'Welcher Planet kommt vor der Erde?'},
- {L:4,a:5,es:'¿Qué planeta está entre Marte y Saturno?',en:'Which planet is between Mars and Saturn?',de:'Welcher Planet ist zwischen Mars und Saturn?'},
- {L:4,a:7,es:'¿Qué planeta viene después de Saturno?',en:'Which planet comes after Saturn?',de:'Welcher Planet kommt nach dem Saturn?'}
+ {L:3,a:5,es:'¿Cuál es el planeta más grande?',en:'Which is the biggest planet?',de:'Welcher ist der größte Planet?',nb:"Hvilken er den største planeten?"},
+ {L:3,a:1,es:'¿Cuál es el planeta más pequeño?',en:'Which is the smallest planet?',de:'Welcher ist der kleinste Planet?',nb:"Hvilken er den minste planeten?"},
+ {L:3,a:2,es:'¿Cuál es el planeta más caliente?',en:'Which is the hottest planet?',de:'Welcher ist der heißeste Planet?',nb:"Hvilken er den varmeste planeten?"},
+ {L:3,a:6,es:'¿Qué planeta tiene anillos grandes?',en:'Which planet has big rings?',de:'Welcher Planet hat große Ringe?',nb:"Hvilken planet har store ringer?"},
+ {L:3,a:4,es:'¿Cuál es el planeta rojo?',en:'Which is the red planet?',de:'Welcher ist der rote Planet?',nb:"Hvilken er den røde planeten?"},
+ {L:3,a:3,es:'¿Dónde vivimos nosotros?',en:'Where do we live?',de:'Wo leben wir?',nb:"Hvor bor vi?"},
+ {L:3,a:0,es:'¿Cuál es una estrella?',en:'Which one is a star?',de:'Welches ist ein Stern?',nb:"Hvilken er en stjerne?"},
+ {L:3,a:8,es:'¿Cuál es el planeta más lejano?',en:'Which planet is the farthest away?',de:'Welcher Planet ist am weitesten weg?',nb:"Hvilken planet er lengst unna?"},
+ {L:3,a:7,es:'¿Qué planeta gira tumbado?',en:'Which planet spins on its side?',de:'Welcher Planet dreht sich auf der Seite?',nb:"Hvilken planet snurrer på siden?"},
+ {L:4,a:1,es:'¿Cuál es el planeta más cercano al Sol?',en:'Which planet is closest to the Sun?',de:'Welcher Planet ist der Sonne am nächsten?',nb:"Hvilken planet er nærmest sola?"},
+ {L:4,a:4,es:'¿Qué planeta viene después de la Tierra?',en:'Which planet comes after Earth?',de:'Welcher Planet kommt nach der Erde?',nb:"Hvilken planet kommer etter jorda?"},
+ {L:4,a:2,es:'¿Qué planeta viene antes de la Tierra?',en:'Which planet comes before Earth?',de:'Welcher Planet kommt vor der Erde?',nb:"Hvilken planet kommer før jorda?"},
+ {L:4,a:5,es:'¿Qué planeta está entre Marte y Saturno?',en:'Which planet is between Mars and Saturn?',de:'Welcher Planet ist zwischen Mars und Saturn?',nb:"Hvilken planet er mellom Mars og Saturn?"},
+ {L:4,a:7,es:'¿Qué planeta viene después de Saturno?',en:'Which planet comes after Saturn?',de:'Welcher Planet kommt nach dem Saturn?',nb:"Hvilken planet kommer etter Saturn?"}
 ];
 let spaceQText='',spaceMiss=0,spacePlanetQ=false;
 function spaceAsk(){
@@ -252,7 +261,7 @@ function spaceAsk(){
     const cb=comeBack('space',k=>pool.includes(+k)&&+k!==spaceTargetIdx);   // a planet he missed comes back soon
     spaceTargetIdx=cb!=null?+cb:pick(pool.filter(i=>i!==spaceTargetIdx));spacePlanetQ=true;
     const name=PLANETS[spaceTargetIdx][lang][0];
-    spaceQText=lang==='es'?`¿Dónde está ${name}?`:lang==='de'?`Wo ist ${name}?`:`Where is ${name}?`;
+    spaceQText=lang==='es'?`¿Dónde está ${name}?`:lang==='de'?`Wo ist ${name}?`:lang==='nb'?`Hvor er ${name}?`:`Where is ${name}?`;
   }
   document.getElementById('factName').textContent='🎯 '+L;
   document.getElementById('factText').textContent=spaceQText;

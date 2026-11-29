@@ -2,22 +2,22 @@
    6. WORDS QUIZ  (adaptive)
 ============================================================= */
 const CATS=[
- {k:'*',    icon:'🌈', es:'Todo',    en:'All',      de:'Alles'},
- {k:'animal',icon:'🦁',es:'Animales',en:'Animals',  de:'Tiere'},
- {k:'anat', icon:'🫀', es:'Cuerpo',  en:'Body',     de:'Körper'},
- {k:'food', icon:'🍎', es:'Comida',  en:'Food',     de:'Essen'},
- {k:'vehic',icon:'🚗', es:'Vehículos',en:'Vehicles',de:'Fahrzeuge'},
- {k:'space',icon:'🪐', es:'Espacio', en:'Space',    de:'Weltall'},
- {k:'nature',icon:'🌳',es:'Naturaleza',en:'Nature', de:'Natur'},
- {k:'home', icon:'🛋️', es:'Casa',    en:'Home',     de:'Zuhause'},
- {k:'cloth',icon:'🧥', es:'Ropa',    en:'Clothes',  de:'Kleidung'},
- {k:'thing',icon:'🔑', es:'Cosas',   en:'Things',   de:'Dinge'},
- {k:'toy',  icon:'🧩', es:'Juguetes',en:'Toys',     de:'Spielzeug'},
- {k:'job',  icon:'👮', es:'Oficios', en:'Jobs',     de:'Berufe'},
- {k:'people',icon:'👪',es:'Personas',en:'People',  de:'Menschen'},
- {k:'music',icon:'🎵', es:'Música',  en:'Music',    de:'Musik'},
- {k:'place',icon:'🏙️', es:'Lugares', en:'Places',   de:'Orte'},
- {k:'form', icon:'🔵', es:'Colores', en:'Colours',  de:'Farben'}
+ {k:'*',    icon:'🌈', es:'Todo',    en:'All',      de:'Alles',nb:"Alle"},
+ {k:'animal',icon:'🦁',es:'Animales',en:'Animals',  de:'Tiere',nb:"Dyr"},
+ {k:'anat', icon:'🫀', es:'Cuerpo',  en:'Body',     de:'Körper',nb:"Kropp"},
+ {k:'food', icon:'🍎', es:'Comida',  en:'Food',     de:'Essen',nb:"Mat"},
+ {k:'vehic',icon:'🚗', es:'Vehículos',en:'Vehicles',de:'Fahrzeuge',nb:"Kjøretøy"},
+ {k:'space',icon:'🪐', es:'Espacio', en:'Space',    de:'Weltall',nb:"Verdensrommet"},
+ {k:'nature',icon:'🌳',es:'Naturaleza',en:'Nature', de:'Natur',nb:"Natur"},
+ {k:'home', icon:'🛋️', es:'Casa',    en:'Home',     de:'Zuhause',nb:"Hjemme"},
+ {k:'cloth',icon:'🧥', es:'Ropa',    en:'Clothes',  de:'Kleidung',nb:"Klær"},
+ {k:'thing',icon:'🔑', es:'Cosas',   en:'Things',   de:'Dinge',nb:"Ting"},
+ {k:'toy',  icon:'🧩', es:'Juguetes',en:'Toys',     de:'Spielzeug',nb:"Leker"},
+ {k:'job',  icon:'👮', es:'Oficios', en:'Jobs',     de:'Berufe',nb:"Jobber"},
+ {k:'people',icon:'👪',es:'Personas',en:'People',  de:'Menschen',nb:"Folk"},
+ {k:'music',icon:'🎵', es:'Música',  en:'Music',    de:'Musik',nb:"Musikk"},
+ {k:'place',icon:'🏙️', es:'Lugares', en:'Places',   de:'Orte',nb:"Steder"},
+ {k:'form', icon:'🔵', es:'Colores', en:'Colours',  de:'Farben',nb:"Farger"}
 ];
 let activeCat='*';
 const catPool=()=>activeCat==='*'?VOCAB:VOCAB.filter(v=>v.c===activeCat);
@@ -41,10 +41,10 @@ function buildChips(){
    whole level per answer so it finds his level quickly. Levels are
    saved per mode and per language, so they survive a reload.
 ============================================================= */
-const SKILL_START={words:{es:4,en:2,de:2},ear:{es:2,en:1,de:1},act:{es:2,en:1,de:1},space:{es:1,en:1,de:1},geo:{es:1,en:1,de:1},
-  geoC:{es:1,en:1,de:1},geoK:{es:1,en:1,de:1},geoF:{es:1,en:1,de:1},geoO:{es:1,en:1,de:1}};
+const SKILL_START={words:{es:4,en:2,de:2,nb:2},ear:{es:2,en:1,de:1,nb:1},act:{es:2,en:1,de:1,nb:1},space:{es:1,en:1,de:1,nb:1},geo:{es:1,en:1,de:1,nb:1},
+  geoC:{es:1,en:1,de:1,nb:1},geoK:{es:1,en:1,de:1,nb:1},geoF:{es:1,en:1,de:1,nb:1},geoO:{es:1,en:1,de:1,nb:1}};
 const SKILL_MAX={words:8,ear:6,act:6,space:4,geo:3,geoC:2,geoK:5,geoF:5,geoO:2};
-SKILL_START.art={es:1,en:1,de:1};SKILL_START.plural={es:1,en:1,de:1};SKILL_START.find={es:2,en:2,de:2};
+SKILL_START.art={es:1,en:1,de:1,nb:1};SKILL_START.plural={es:1,en:1,de:1,nb:1};SKILL_START.find={es:2,en:2,de:2,nb:2};
 SKILL_MAX.art=3;SKILL_MAX.plural=3;SKILL_MAX.find=3;
 let SKILL={};try{SKILL=JSON.parse(localStorage.getItem('sl_skill')||'{}');}catch(e){}
 function skillRec(mode,lg){const k=mode+'|'+(lg||lang);
@@ -172,14 +172,14 @@ function noteMiss(item){
   const k=lang+'|'+item[lang][1];
   stats[k]=(stats[k]||0)+1;saveStats();
 }
-const AND={es:'y',en:'and',de:'und'};
+const AND={es:'y',en:'and',de:'und',nb:'og'};
 /* Grammatical gender in colour, always the same: der blue, die red, das
    green, plural orange (Spanish el/la get the same colours). Seeing the
    colour every time a noun appears is how the article gets remembered. */
 function artClass(art,plural){
   const a=(art||'').split(' ')[0].toLowerCase();
   if(plural&&(a==='die'||a==='los'||a==='las'))return 'g-pl';
-  return {der:'g-m',den:'g-m',dem:'g-m',die:'g-f',das:'g-n',el:'g-m',la:'g-f',los:'g-pl',las:'g-pl'}[a]||'';
+  return {der:'g-m',den:'g-m',dem:'g-m',die:'g-f',das:'g-n',el:'g-m',la:'g-f',los:'g-pl',las:'g-pl',en:'g-m',ei:'g-f',et:'g-n'}[a]||'';
 }
 function artTag(art,plural){
   const c=artClass(art,plural);if(!c)return art;
@@ -196,10 +196,12 @@ function promptText(html){
   if(targets.length>1){const [a,b]=targets;
     if(lang==='es')return `¿Dónde están ${A(a)} ${a.es[1]} y ${A(b)} ${b.es[1]}?`;
     if(lang==='de')return `Wo sind ${A(a)} ${a.de[1]} und ${A(b)} ${b.de[1]}?`;
+    if(lang==='nb')return `Hvor er ${A(a)} ${a.nb[1]} og ${A(b)} ${b.nb[1]}?`;
     return `Where are ${a.en.join(' ')} and ${b.en.join(' ')}?`;}
   const word=target[lang][1],art=A(target),pl=plOf(target);
   if(lang==='es')return `¿Dónde ${pl?'están':'está'} ${art} ${word}?`;
   if(lang==='de')return `Wo ${pl?'sind':'ist'} ${art} ${word}?`;
+  if(lang==='nb')return `Hvor er ${art} ${word}?`;
   return `Where ${pl?'are':'is'} ${art} ${word}?`;
 }
 function sayPrompt(){if(plMode){say(plQuestion());return;}if(!target)return;say(artMode?`Der, die oder das… ${target.de[1]}?`:promptText());}
@@ -278,6 +280,7 @@ function plPhrase(it,n,hl){
 function plQuestion(){const {it,n}=plMode;
   if(lang==='de')return n===1?`Wo ist ${plPhrase(it,1)}?`:`Wo sind ${plPhrase(it,n)}?`;
   if(lang==='en')return n===1?`Where is ${plPhrase(it,1)}?`:`Where are ${plPhrase(it,n)}?`;
+  if(lang==='nb')return `Hvor er ${plPhrase(it,n)}?`;
   return `¿Dónde hay ${plPhrase(it,n)}?`;}
 function pluralRound(L){
   const it=pick(PLURALS),max=L>=5?4:3,counts=shuffle([1,2,3,4].slice(0,max)),n=counts[0];
