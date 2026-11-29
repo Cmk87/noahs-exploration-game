@@ -2,11 +2,11 @@
    These two screens are grids: the pictures stay put, and the one he
    taps grows above them and is spoken in the language he is learning. */
 const SPACE_PLANETS=[
- {id:'sun',img:'space/sun.webp',
+ {id:'sun',img:'space/sun.webp',hd:'space/hd/sun.webp',
   en:['the Sun','The Sun is a star. It is a huge ball of hot gas, and its light keeps Earth warm.'],
   de:['die Sonne','Die Sonne ist ein Stern. Sie ist eine riesige Kugel aus heißem Gas, und ihr Licht wärmt die Erde.'],
   es:['el Sol','El Sol es una estrella. Es una bola enorme de gas caliente, y su luz calienta la Tierra.']},
- {id:'mercury',img:'space/mercury.webp',
+ {id:'mercury',img:'space/mercury.webp',hd:'space/hd/mercury.webp',
   en:['Mercury','Mercury is the closest planet to the Sun. It is a small rocky world, burning hot in the day and freezing at night.'],
   de:['Merkur','Merkur ist der Sonne am nächsten. Er ist eine kleine Felswelt, tagsüber sehr heiß und nachts eiskalt.'],
   es:['Mercurio','Mercurio es el planeta más cercano al Sol. Es un mundo pequeño y rocoso, muy caliente de día y helado de noche.']},
@@ -14,73 +14,73 @@ const SPACE_PLANETS=[
   en:['Venus','Venus is wrapped in thick clouds. It is the hottest planet, even hotter than Mercury.'],
   de:['Venus','Venus ist in dicke Wolken gehüllt. Sie ist der heißeste Planet, noch heißer als Merkur.'],
   es:['Venus','Venus está envuelto en nubes espesas. Es el planeta más caliente, incluso más que Mercurio.']},
- {id:'earth',img:'space/earth.webp',
+ {id:'earth',img:'space/earth.webp',hd:'space/hd/earth.webp',
   en:['Earth','Earth is our home. It has air, oceans, and life.'],
   de:['die Erde','Die Erde ist unser Zuhause. Sie hat Luft, Meere und Leben.'],
   es:['la Tierra','La Tierra es nuestro hogar. Tiene aire, mares y vida.']},
- {id:'moon',img:'space/moon.webp',
+ {id:'moon',img:'space/moon.webp',hd:'space/hd/moon.webp',
   en:['the Moon','The Moon goes around Earth. It is a rocky ball with no air, and we see it shine with sunlight.'],
   de:['der Mond','Der Mond kreist um die Erde. Er ist eine Felskugel ohne Luft, und wir sehen ihn im Sonnenlicht leuchten.'],
   es:['la Luna','La Luna da vueltas alrededor de la Tierra. Es una bola de roca sin aire, y la vemos brillar con la luz del Sol.']},
- {id:'mars',img:'space/mars.webp',
+ {id:'mars',img:'space/mars.webp',hd:'space/hd/mars.webp',
   en:['Mars','Mars is a cold rocky planet. Its dust makes it look red.'],
   de:['der Mars','Der Mars ist ein kalter Felsplanet. Sein Staub lässt ihn rot aussehen.'],
   es:['Marte','Marte es un planeta rocoso y frío. Su polvo lo hace ver rojo.']},
- {id:'jupiter',img:'space/jupiter.webp',
+ {id:'jupiter',img:'space/jupiter.webp',hd:'space/hd/jupiter.webp',
   en:['Jupiter','Jupiter is the biggest planet. It is a giant ball of gas, with a storm bigger than Earth.'],
   de:['der Jupiter','Jupiter ist der größte Planet. Er ist eine riesige Gaskugel, mit einem Sturm, der größer ist als die Erde.'],
   es:['Júpiter','Júpiter es el planeta más grande. Es una bola gigante de gas, con una tormenta más grande que la Tierra.']},
- {id:'saturn',img:'space/saturn.webp',
+ {id:'saturn',img:'space/saturn.webp',hd:'space/hd/saturn.webp',
   en:['Saturn','Saturn is a gas giant. Its wide rings are made of pieces of ice.'],
   de:['der Saturn','Saturn ist ein Gasriese. Seine breiten Ringe bestehen aus Eisstücken.'],
   es:['Saturno','Saturno es un gigante de gas. Sus anillos anchos están hechos de trozos de hielo.']},
- {id:'uranus',img:'space/uranus.webp',
+ {id:'uranus',img:'space/uranus.webp',hd:'space/hd/uranus.webp',
   en:['Uranus','Uranus is an ice giant far from the Sun. It spins tipped over on its side.'],
   de:['der Uranus','Uranus ist ein Eisriese weit weg von der Sonne. Er dreht sich auf der Seite.'],
   es:['Urano','Urano es un gigante de hielo lejos del Sol. Gira tumbado de lado.']},
- {id:'neptune',img:'space/neptune.webp',
+ {id:'neptune',img:'space/neptune.webp',hd:'space/hd/neptune.webp',
   en:['Neptune','Neptune is the farthest planet from the Sun. It is cold, dark blue, and very windy.'],
   de:['der Neptun','Neptun ist der Sonne am fernsten. Er ist kalt, dunkelblau und sehr windig.'],
   es:['Neptuno','Neptuno es el planeta más lejano al Sol. Es frío, azul oscuro y muy ventoso.']}
 ];
 const SPACE_PICS=[
- {id:'andromeda',img:'space/andromeda.webp',
+ {id:'andromeda',img:'space/andromeda.webp',hd:'space/hd/andromeda.webp',
   en:['Andromeda','Andromeda is another galaxy, a huge family of stars, like our Milky Way but very far away.'],
   de:['Andromeda','Andromeda ist eine andere Galaxie, eine riesige Familie von Sternen, wie unsere Milchstraße, aber sehr weit weg.'],
   es:['Andrómeda','Andrómeda es otra galaxia, una familia enorme de estrellas, como nuestra Vía Láctea, pero muy lejos.']},
- {id:'m87',img:'space/m87.webp',
+ {id:'m87',img:'space/m87.webp',hd:'space/hd/m87.webp',
   en:['a black hole','This is a real picture of a black hole. The bright ring is hot gas around a dark middle that light cannot leave.'],
   de:['ein schwarzes Loch','Das ist ein echtes Bild von einem schwarzen Loch. Der helle Ring ist heißes Gas um eine dunkle Mitte, aus der kein Licht herauskommt.'],
   es:['un agujero negro','Esta es una foto de verdad de un agujero negro. El anillo brillante es gas caliente alrededor de un centro oscuro del que no sale la luz.']},
- {id:'pillars',img:'space/pillars.webp',
+ {id:'pillars',img:'space/pillars.webp',hd:'space/hd/pillars.webp',
   en:['the Pillars of Creation','These tall clouds are gas and dust. New stars are being born inside them.'],
   de:['die Säulen der Schöpfung','Diese hohen Wolken sind Gas und Staub. Darin werden neue Sterne geboren.'],
   es:['los Pilares de la Creación','Estas nubes altas son gas y polvo. Dentro nacen estrellas nuevas.']},
- {id:'milky',img:'space/milky.webp',
+ {id:'milky',img:'space/milky.webp',hd:'space/hd/milky.webp',
   en:['the Milky Way','This is our own galaxy, seen from inside it. Earth lives on a planet around one of these stars.'],
   de:['die Milchstraße','Das ist unsere eigene Galaxie, von innen gesehen. Die Erde kreist um einen dieser Sterne.'],
   es:['la Vía Láctea','Esta es nuestra propia galaxia, vista desde dentro. La Tierra gira alrededor de una de estas estrellas.']},
- {id:'orion',img:'space/orion.webp',
+ {id:'orion',img:'space/orion.webp',hd:'space/hd/orion.webp',
   en:['the Orion Nebula','The Orion Nebula is a bright cloud where baby stars are switching on.'],
   de:['der Orionnebel','Der Orionnebel ist eine helle Wolke, in der junge Sterne angehen.'],
   es:['la nebulosa de Orión','La nebulosa de Orión es una nube brillante donde se encienden estrellas bebés.']},
- {id:'rings',img:'space/rings.webp',
+ {id:'rings',img:'space/rings.webp',hd:'space/hd/rings.webp',
   en:['Saturn\'s rings','A spacecraft called Cassini looked down on Saturn. The rings are billions of pieces of ice.'],
   de:['Saturns Ringe','Eine Sonde namens Cassini hat von oben auf den Saturn geschaut. Die Ringe sind Milliarden Eisstücke.'],
   es:['los anillos de Saturno','Una nave llamada Cassini miró Saturno desde arriba. Los anillos son miles de millones de trozos de hielo.']},
- {id:'earthrise',img:'space/earthrise.webp',
+ {id:'earthrise',img:'space/earthrise.webp',hd:'space/hd/earthrise.webp',
   en:['Earthrise','Astronauts on Apollo 8 saw Earth rise over the Moon. Our whole world is that blue ball.'],
   de:['Erdaufgang','Astronauten von Apollo 8 sahen die Erde über dem Mond aufgehen. Unsere ganze Welt ist diese blaue Kugel.'],
   es:['el amanecer de la Tierra','Los astronautas del Apolo 8 vieron la Tierra salir sobre la Luna. Todo nuestro mundo es esa bola azul.']},
- {id:'crab',img:'space/crab.webp',
+ {id:'crab',img:'space/crab.webp',hd:'space/hd/crab.webp',
   en:['the Crab Nebula','The Crab Nebula is the cloud left after a star exploded long ago.'],
   de:['der Krebsnebel','Der Krebsnebel ist die Wolke, die blieb, nachdem vor langer Zeit ein Stern explodiert ist.'],
   es:['la nebulosa del Cangrejo','La nebulosa del Cangrejo es la nube que quedó cuando una estrella explotó hace mucho tiempo.']},
- {id:'carina',img:'space/carina.webp',
+ {id:'carina',img:'space/carina.webp',hd:'space/hd/carina.webp',
   en:['the Carina Nebula','The James Webb telescope saw these cliffs of gas. Stars are being born along the edge.'],
   de:['der Carinanebel','Das James-Webb-Teleskop hat diese Klippen aus Gas gesehen. Am Rand werden Sterne geboren.'],
   es:['la nebulosa de Carina','El telescopio James Webb vio estos acantilados de gas. En el borde nacen estrellas.']},
- {id:'deep',img:'space/deep.webp',
+ {id:'deep',img:'space/deep.webp',hd:'space/hd/deep.webp',
   en:['the Hubble Deep Field','Hubble stared at a tiny dark patch of sky and found thousands of galaxies.'],
   de:['das Hubble Deep Field','Hubble hat lange auf ein winziges dunkles Fleckchen Himmel geschaut und Tausende Galaxien gefunden.'],
   es:['el campo profundo del Hubble','Hubble miró mucho tiempo un trocito oscuro del cielo y encontró miles de galaxias.']}
@@ -135,9 +135,13 @@ function spaceRender(){
   grid.scrollTop=top;
   const stage=$('spaceStage'),now=$('spaceNow'),img=$('spaceImg');
   const i=book.items.findIndex(it=>it.id===SPACEPICK),item=book.items[i];
-  if(!item){stage.hidden=true;now.innerHTML='';img.removeAttribute('src');spaceZoomReset(true);return;}
+  if(!item){stage.hidden=true;now.innerHTML='';img.removeAttribute('src');delete img.dataset.id;spaceZoomReset(true);return;}
   stage.hidden=false;
-  if(img.getAttribute('src')!==item.img){img.src=item.img;spaceZoomReset(true);}
+  if(img.dataset.id!==item.id){
+    /* the small picture shows at once (it is already on the device); the sharp one replaces it when it has loaded */
+    img.dataset.id=item.id;img.src=item.img;spaceZoomReset(true);
+    if(item.hd){const pre=new Image();pre.onload=()=>{if(img.dataset.id===item.id)img.src=item.hd;};pre.src=item.hd;}
+  }
   img.alt=item[lang][0];
   now.innerHTML=`<div class="spaceCopy"><div class="spaceName">${spaceEsc(item[lang][0])}</div><p>${spaceEsc(item[lang][1])}</p></div><button type="button" class="spaceAgain" aria-label="again">🔊</button><span class="spaceCount">${i+1} / ${book.items.length}</span>`;
 }

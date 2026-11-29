@@ -1,6 +1,6 @@
 # Space pictures
 
-These photographs are the real pictures in the Universe section. Each one is stored in `space/` at about 400 pixels wide so the app stays small and works offline.
+These photographs are the real pictures in the Universe section. Each one is stored in `space/` at about 400 pixels wide for the grids, so the app stays small and works offline. A sharper copy (up to 1600 pixels, the same framing) is in `space/hd/` for the full-screen viewer. It is fetched only when a picture is opened, then kept on the device. Venus has no sharp copy because its source is only 480 pixels wide.
 
 ## sun
 - File: `The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg`
