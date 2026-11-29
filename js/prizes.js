@@ -1000,7 +1000,7 @@ function balLoop(now){
   bx.fillStyle='#4DBA45';bx.beginPath();bx.ellipse(W*0.8,H*1.04,W*0.55,H*0.12,0,0,7);bx.fill();
   if(!BAL.done&&now>BAL.next&&BAL.b.length<4){
     BAL.next=now+rnd(900,1400);const r=W*rnd(0.085,0.11);
-    const pace=1.35*(1+0.18*BAL.pops/BAL.goal);   // about a third quicker, and a little faster as the round goes on
+    const pace=1.9*(1+0.18*BAL.pops/BAL.goal);   // brisk (he pops fast), and a little faster as the round goes on
     BAL.b.push({x:rnd(r,W-r),y:H+r*1.6,r,vy:H*rnd(0.085,0.14)*pace,ph:rnd(0,6),c:pick(BCOL),
       it:pick(VOCAB.filter(v=>v.c!=='form')),gold:Math.random()<0.08});
   }
@@ -1017,10 +1017,12 @@ function balLoop(now){
     bx.font=`${r*0.95}px serif`;bx.textAlign='center';bx.textBaseline='middle';bx.fillText(b.gold?'⭐':b.it.e,x,y+r*0.05);
   });
   if(BAL.queue&&BAL.queue.length){let busy=true;try{busy=speechSynthesis.speaking||speechSynthesis.pending;}catch(e){busy=false;}
-    if(!busy&&now>(BAL.qt||0)){BAL.qt=now+400;say(BAL.queue.shift());}}
+    BAL.queue=BAL.queue.filter(q=>now-q.t<1200);   // a word that waited too long is dropped: the voice never trails far behind
+    if(!busy&&BAL.queue.length&&now>(BAL.qt||0)){BAL.qt=now+250;say(BAL.queue.shift().w);}}
   BAL.fx=BAL.fx.filter(f=>now-f.t<900);
   BAL.fx.forEach(f=>{const life=(now-f.t)/900;bx.globalAlpha=1-life;
-    if(f.txt){f.y+=f.vy*dt;bx.font=`${W*0.12*(1+life*0.4)}px serif`;bx.fillText(f.txt,f.x,f.y);}
+    if(f.word){f.y+=f.vy*dt;bx.font=`800 ${Math.max(18,W*0.055)}px "Baloo 2",system-ui,sans-serif`;bx.lineWidth=5;bx.strokeStyle='rgba(5,6,15,.75)';bx.strokeText(f.word,f.x,f.y);bx.fillStyle='#FFFFFF';bx.fillText(f.word,f.x,f.y);}
+    else if(f.txt){f.y+=f.vy*dt;bx.font=`${W*0.12*(1+life*0.4)}px serif`;bx.fillText(f.txt,f.x,f.y);}
     else{f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=500*dt;bx.fillStyle=f.c;bx.save();bx.translate(f.x,f.y);bx.rotate(life*8+f.r);
       bx.fillRect(-f.r,-f.r*0.5,f.r*2,f.r);bx.restore();}});
   bx.globalAlpha=1;
@@ -1032,10 +1034,11 @@ bc.addEventListener('pointerdown',e=>{
   for(let i=BAL.b.length-1;i>=0;i--){const b=BAL.b[i],u=(x-b.dx)/(b.r*0.95),v=(y-b.y)/(b.r*1.05);
     if(u*u+v*v<=1.35){balPop(b,i);return;}}
 });
-/* words wait their turn: a new pop never cuts off the word still being spoken */
+/* a new pop never cuts off the word still being spoken: only the newest word waits, and only briefly
+   (fast popping used to pile words up, so the voice lagged far behind the balloons) */
 function balSay(w){
   let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending;}catch(e){}
-  if(busy){BAL.queue=(BAL.queue||[]).concat(w).slice(-2);}else say(w);
+  if(busy){BAL.queue=[{w,t:performance.now()}];}else say(w);
 }
 function balPop(b,i){
   BAL.b.splice(i,1);popFx();const now=performance.now();
@@ -1043,7 +1046,7 @@ function balPop(b,i){
     BAL.fx.push({x:b.dx,y:b.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c:b.gold?pick(BCOL):b.c,t:now,r:rnd(3,7)});}
   BAL.fx.push({x:b.dx,y:b.y,txt:b.gold?'⭐':b.it.e,t:now,vy:-60});
   if(b.gold){BAL.pops+=3;chime();say({es:'¡Estrella de oro!',en:'Gold star!',de:'Goldstern!'}[lang]);}
-  else{BAL.pops++;balSay(b.it[lang][1]);}
+  else{BAL.pops++;balSay(b.it[lang][1]);BAL.fx.push({x:b.dx,y:b.y-b.r*1.1,word:b.it[lang][1],t:now,vy:-45});}   // the word also shows, in case the voice skips it
   if(!BAL.done&&BAL.pops>=BAL.goal){BAL.done=true;pgClear();BAL.pops=BAL.goal;
     const bl=BAL;setTimeout(()=>{if(BAL!==bl||pane!=='balPlay'||activeTab!=='dig')return;BAL.queue=[];bigWin();rainEmoji(['🎈','🎉','⭐'],28);
       say({es:'¡Genial! ¡Todos los globos!',en:'Great! All the balloons!',de:'Super! Alle Ballons!'}[lang]);},1600);}
@@ -1308,47 +1311,141 @@ aqC.addEventListener('pointerdown',e=>{
 });
 
 /* =============================================================
-   FEED — three big animals, one name spoken. Tap that animal,
-   or drag the food onto it. A wrong animal just says its own name.
+   FEED — feeding time. A hungry animal comes in ("The rabbit is
+   hungry! What does the rabbit eat?") and a tray holds a few foods.
+   Drag the right food to the animal (or just tap it): it munches,
+   and the voice says the whole sentence ("The rabbit eats a carrot").
+   The wrong food is turned down ("A bone? No, thank you!") and goes
+   back on the tray; after two misses the right food glows. Later the
+   tray gets a fourth food, and then two animals are hungry at once.
+   Eight animals fed: a picnic where everybody is full.
 ============================================================= */
+const FED_FOOD={
+  carrot:{e:'🥕',de:['eine Karotte','eine Karotte'],en:['a carrot','a carrot'],es:['una zanahoria','una zanahoria']},
+  bone:{e:'🦴',de:['ein Knochen','einen Knochen'],en:['a bone','a bone'],es:['un hueso','un hueso']},
+  fish:{e:'🐟',de:['ein Fisch','einen Fisch'],en:['a fish','a fish'],es:['un pescado','un pescado']},
+  grass:{e:'🌿',de:['Gras','Gras'],en:['grass','grass'],es:['hierba','hierba']},
+  banana:{e:'🍌',de:['eine Banane','eine Banane'],en:['a banana','a banana'],es:['un plátano','un plátano']},
+  honey:{e:'🍯',de:['Honig','Honig'],en:['honey','honey'],es:['miel','miel']},
+  cheese:{e:'🧀',de:['Käse','Käse'],en:['cheese','cheese'],es:['queso','queso']},
+  nut:{e:'🌰',de:['eine Nuss','eine Nuss'],en:['a nut','a nut'],es:['una nuez','una nuez']},
+  corn:{e:'🌽',de:['Mais','Mais'],en:['corn','corn'],es:['maíz','maíz']},
+  bamboo:{e:'🎋',de:['Bambus','Bambus'],en:['bamboo','bamboo'],es:['bambú','bambú']},
+  mosquito:{e:'🦟',de:['eine Mücke','eine Mücke'],en:['a mosquito','a mosquito'],es:['un mosquito','un mosquito']},
+  shrimp:{e:'🦐',de:['eine Garnele','eine Garnele'],en:['a shrimp','a shrimp'],es:['una gamba','una gamba']},
+  apple:{e:'🍎',de:['ein Apfel','einen Apfel'],en:['an apple','an apple'],es:['una manzana','una manzana']},
+  caterpillar:{e:'🐛',de:['eine Raupe','eine Raupe'],en:['a caterpillar','a caterpillar'],es:['una oruga','una oruga']},
+  leaves:{e:'🍃',de:['Blätter','Blätter'],en:['leaves','leaves'],es:['hojas','hojas']}
+};
+/* fav is what it asks for; eats is everything it would really eat, so a food it likes is never offered as the wrong one */
+const FED_ANI=[
+  {e:'🐰',de:'der Hase',en:'the rabbit',es:'el conejo',fav:'carrot',eats:['carrot','apple','grass','leaves']},
+  {e:'🐶',de:'der Hund',en:'the dog',es:'el perro',fav:'bone',eats:['bone','fish','cheese']},
+  {e:'🐱',de:'die Katze',en:'the cat',es:'el gato',fav:'fish',eats:['fish','shrimp']},
+  {e:'🐮',de:'die Kuh',en:'the cow',es:'la vaca',fav:'grass',eats:['grass','corn','leaves','carrot','apple']},
+  {e:'🐵',de:'der Affe',en:'the monkey',es:'el mono',fav:'banana',eats:['banana','apple','nut','carrot','corn','leaves']},
+  {e:'🐻',de:'der Bär',en:'the bear',es:'el oso',fav:'honey',eats:['honey','fish','apple','nut','corn','caterpillar']},
+  {e:'🐭',de:'die Maus',en:'the mouse',es:'el ratón',fav:'cheese',eats:['cheese','corn','nut','apple','carrot']},
+  {e:'🐿️',de:'das Eichhörnchen',en:'the squirrel',es:'la ardilla',fav:'nut',eats:['nut','corn','apple']},
+  {e:'🐔',de:'das Huhn',en:'the chicken',es:'la gallina',fav:'corn',eats:['corn','caterpillar','mosquito','nut']},
+  {e:'🐼',de:'der Panda',en:'the panda',es:'el panda',fav:'bamboo',eats:['bamboo','leaves']},
+  {e:'🐸',de:'der Frosch',en:'the frog',es:'la rana',fav:'mosquito',eats:['mosquito','caterpillar']},
+  {e:'🐧',de:'der Pinguin',en:'the penguin',es:'el pingüino',fav:'shrimp',eats:['shrimp','fish']},
+  {e:'🐴',de:'das Pferd',en:'the horse',es:'el caballo',fav:'apple',eats:['apple','carrot','grass','corn','leaves']},
+  {e:'🐦',de:'der Vogel',en:'the bird',es:'el pájaro',fav:'caterpillar',eats:['caterpillar','mosquito','corn','nut']},
+  {e:'🐨',de:'der Koala',en:'the koala',es:'el koala',fav:'leaves',eats:['leaves']}
+];
+const fedCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const FED_SAY={
+  hungry:a=>({de:`${fedCap(a.de)} hat Hunger! Was frisst ${a.de}?`,en:`${fedCap(a.en)} is hungry! What does ${a.en} eat?`,es:`¡${fedCap(a.es)} tiene hambre! ¿Qué come ${a.es}?`}[lang]),
+  two:(a,b)=>({de:`${fedCap(a.de)} und ${b.de} haben Hunger!`,en:`${fedCap(a.en)} and ${b.en} are hungry!`,es:`¡${fedCap(a.es)} y ${b.es} tienen hambre!`}[lang]),
+  yum:(a,f)=>({de:`Mmm! ${fedCap(a.de)} frisst ${f.de[1]}.`,en:`Yum! ${fedCap(a.en)} eats ${f.en[1]}.`,es:`¡Ñam! ${fedCap(a.es)} come ${f.es[1]}.`}[lang]),
+  no:f=>({de:`${fedCap(f.de[0])}? Nein, danke!`,en:`${fedCap(f.en[0])}? No, thank you!`,es:`¿${fedCap(f.es[0])}? ¡No, gracias!`}[lang]),
+  full:{de:'Alle sind satt! Picknick!',en:'Everybody is full! Picnic time!',es:'¡Todos están llenos! ¡Hora del pícnic!'}
+};
+const fedOK=e=>typeof emojiOK!=='function'||emojiOK(e);
 let FED=null;
-function startFed(){FED={n:0,goal:8,done:false,lock:false,opts:[],want:null,food:'🥕'};showPane('fedPlay');fedRound();}
+function startFed(){
+  const pool=FED_ANI.filter(a=>fedOK(a.e)&&fedOK(FED_FOOD[a.fav].e));
+  FED={n:0,goal:8,done:false,lock:false,queue:shuffle(pool.slice()),pool,beasts:[],fedList:[],timer:0};
+  showPane('fedPlay');fedRound();
+}
+function fedTake(ok){   // next animal from the shuffled queue that fits ok()
+  if(!FED.queue.length)FED.queue=shuffle(FED.pool.slice());
+  const i=FED.queue.findIndex(ok);if(i<0)return null;return FED.queue.splice(i,1)[0];
+}
 function fedRound(){
-  if(!FED||FED.done)return;FED.lock=false;
-  const pool=prizePool(['🐶','🐱','🐰','🐴','🐮','🐷','🐑','🐔','🐻','🐸']);
-  FED.opts=shuffle(pool).slice(0,3);if(FED.opts.length<3)FED.opts=pool.slice(0,3);
-  FED.want=pick(FED.opts);FED.food=pick(['🥕','🍎','🍞','🧀','🍪']);
-  const box=$('fedAnimals');box.innerHTML='';
-  FED.opts.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='fedAn';b.textContent=it.e;
-    b.onclick=()=>fedGive(it,b);box.appendChild(b);});
-  const f=$('fedFood');f.textContent=FED.food;f.style.transform='';
-  $('fedPrompt').textContent=(FED.done?'🏆 ':'🥕 ')+FED.n+' / '+FED.goal;
-  say(FED.want[lang][1]);
+  if(!FED||FED.done)return;FED.lock=false;clearTimeout(FED.timer);
+  const left=FED.goal-FED.n,two=FED.n>=4&&left>=2;
+  const a=fedTake(()=>true);let list=[a];
+  if(two){   // two at once: neither may like the other's food, or one food would please both
+    const b=fedTake(x=>x!==a&&!a.eats.includes(x.fav)&&!x.eats.includes(a.fav)&&x.fav!==a.fav)||fedTake(x=>x!==a&&x.fav!==a.fav);
+    if(b)list.push(b);}
+  FED.beasts=list.map(x=>({a:x,full:false,miss:0}));
+  const want=list.map(x=>x.fav),size=FED.n>=2?4:3;
+  const wrong=shuffle(Object.keys(FED_FOOD).filter(k=>fedOK(FED_FOOD[k].e)&&!list.some(x=>x.eats.includes(k)))).slice(0,Math.max(1,size-want.length));
+  FED.tray=shuffle(want.concat(wrong));
+  const st=$('fedStage');st.innerHTML='';st.classList.toggle('two',list.length>1);
+  FED.beasts.forEach((B,i)=>{const d=document.createElement('div');d.className='fedBeast';d.dataset.i=i;
+    d.innerHTML=`<span class="fedFace">${B.a.e}</span><span class="fedAsk">?</span>`;st.appendChild(d);B.el=d;});
+  const tr=$('fedTray');tr.innerHTML='';
+  FED.tray.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='fedDish';b.dataset.k=k;b.textContent=FED_FOOD[k].e;
+    b.setAttribute('aria-label',FED_FOOD[k][lang][0]);tr.appendChild(b);fedDrag(b);});
+  fedText();
+  say(list.length>1?FED_SAY.two(list[0],list[1]):FED_SAY.hungry(a));
 }
-function fedGive(it,el){
-  ac();if(!FED||FED.done||FED.lock)return;
-  if(it!==FED.want){say(it[lang][1]);el.classList.remove('wiggle');void el.offsetWidth;el.classList.add('wiggle');
-    setTimeout(()=>{if(FED&&!FED.done&&!FED.lock)say(FED.want[lang][1]);},650);return;}
-  FED.lock=true;FED.n++;el.classList.add('yum');chime();say(it[lang].join(' '));
-  $('fedPrompt').textContent='🥕 '+FED.n+' / '+FED.goal;
-  if(FED.n>=FED.goal){FED.done=true;pgClear();
-    setTimeout(()=>{if(!FED||pane!=='fedPlay')return;bigWin();rainEmoji(['🥕','🐶','⭐','🎉'],24);
-      const w={es:'¡Todos han comido!',en:'Everybody has eaten!',de:'Alle haben gegessen!'}[lang];
-      $('fedPrompt').textContent='🏆 '+w;say(w);},600);}
-  else setTimeout(()=>{if(FED&&!FED.done)fedRound();},850);
+function fedText(){$('fedPrompt').textContent=(FED.done?'🏆 ':'🍽️ ')+FED.n+' / '+FED.goal;}
+/* a food was given: to a chosen animal (dragged onto it) or to whoever wants it (a tap) */
+function fedGive(k,dish,B){
+  if(!FED||FED.done||FED.lock)return;ac();
+  const hungry=FED.beasts.filter(x=>!x.full);if(!hungry.length)return;
+  if(!B)B=hungry.find(x=>x.a.eats.includes(k))||hungry[0];
+  if(B.full)return;
+  const f=FED_FOOD[k];
+  if(!B.a.eats.includes(k)){   // turned down: head shake, the food goes back on the tray
+    B.miss++;nope();B.el.classList.remove('no');void B.el.offsetWidth;B.el.classList.add('no');
+    dish.classList.remove('back');void dish.offsetWidth;dish.classList.add('back');
+    say(FED_SAY.no(f));
+    if(B.miss>=2){const r=[...$('fedTray').children].find(d=>d.dataset.k===B.a.fav);if(r)r.classList.add('hint');}
+    clearTimeout(FED.timer);FED.timer=setTimeout(()=>{if(FED&&!FED.done&&!B.full)say(FED_SAY.hungry(B.a));},1900);
+    return;}
+  // eaten: the food flies into the animal, it munches, hearts
+  FED.lock=true;clearTimeout(FED.timer);
+  const r1=dish.getBoundingClientRect(),r2=B.el.getBoundingClientRect();
+  dish.classList.remove('hint');dish.style.transition='transform .45s ease-in,opacity .45s ease-in';
+  dish.style.transform=`translate(${r2.left+r2.width/2-(r1.left+r1.width/2)}px,${r2.top+r2.height*0.55-(r1.top+r1.height/2)}px) scale(.3)`;dish.style.opacity='0';
+  setTimeout(()=>{dish.remove();},460);
+  setTimeout(()=>{if(!FED)return;B.full=true;FED.n++;FED.fedList.push(B.a);B.el.classList.add('chomp','full');B.el.querySelector('.fedAsk').textContent='💕';
+    chime();say(FED_SAY.yum(B.a,f));rainEmoji(['💖','✨'],6);fedText();
+    const rest=FED.beasts.filter(x=>!x.full);
+    if(FED.n>=FED.goal){FED.done=true;pgClear();setTimeout(fedWin,1800);return;}
+    if(rest.length){FED.lock=false;FED.timer=setTimeout(()=>{if(FED&&!FED.done&&!rest[0].full)say(FED_SAY.hungry(rest[0].a));},2600);return;}
+    setTimeout(()=>{if(FED&&!FED.done&&pane==='fedPlay'){$('fedStage').classList.add('bye');setTimeout(()=>{if(FED&&!FED.done){$('fedStage').classList.remove('bye');fedRound();}},450);}},2300);},470);
 }
-(function(){
-  const f=$('fedFood');let pid=null,sx=0,sy=0,moved=false;
-  f.addEventListener('pointerdown',e=>{if(!FED||FED.done||FED.lock)return;e.preventDefault();pid=e.pointerId;moved=false;sx=e.clientX;sy=e.clientY;
-    try{f.setPointerCapture(e.pointerId);}catch(_){}f.style.zIndex='5';});
-  f.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>10)moved=true;
-    f.style.transform=`translate(${dx}px,${dy}px)`;});
-  const up=e=>{if(e.pointerId!==pid)return;pid=null;
-    if(moved&&FED&&!FED.done){f.style.visibility='hidden';const hit=document.elementFromPoint(e.clientX,e.clientY);f.style.visibility='';
-      const btn=hit&&hit.closest&&hit.closest('.fedAn');if(btn){const i=[...$('fedAnimals').children].indexOf(btn);if(i>=0)fedGive(FED.opts[i],btn);}}
-    f.style.transform='';f.style.zIndex='';};
-  f.addEventListener('pointerup',up);f.addEventListener('pointercancel',up);
-})();
+function fedWin(){
+  if(!FED||pane!=='fedPlay')return;
+  const st=$('fedStage');st.classList.remove('two');st.classList.add('picnic');
+  st.innerHTML=FED.fedList.map((a,i)=>`<span class="fedGuest" style="animation-delay:${i*0.12}s">${a.e}</span>`).join('');
+  $('fedTray').innerHTML='<div class="fedBlanket">🧺</div>';
+  bigWin();rainEmoji(FED.fedList.map(a=>FED_FOOD[a.fav].e).concat(['💖','🎉']),26);
+  $('fedPrompt').textContent='🏆 '+FED_SAY.full[lang];say(FED_SAY.full[lang]);
+}
+/* every food on the tray can be dragged to an animal, or tapped */
+function fedDrag(d){
+  let pid=null,sx=0,sy=0,moved=false;
+  d.addEventListener('pointerdown',e=>{if(!FED||FED.done||FED.lock)return;e.preventDefault();pid=e.pointerId;moved=false;sx=e.clientX;sy=e.clientY;
+    try{d.setPointerCapture(e.pointerId);}catch(_){}d.classList.add('drag');d.classList.remove('back');});
+  d.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>10)moved=true;
+    d.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`;});
+  const up=e=>{if(e.pointerId!==pid)return;pid=null;d.classList.remove('drag');
+    if(!FED||FED.done){d.style.transform='';return;}
+    if(!moved){d.style.transform='';fedGive(d.dataset.k,d,null);return;}
+    d.style.visibility='hidden';const hit=document.elementFromPoint(e.clientX,e.clientY);d.style.visibility='';
+    const be=hit&&hit.closest&&hit.closest('.fedBeast');
+    d.style.transform='';
+    if(be&&!FED.lock)fedGive(d.dataset.k,d,FED.beasts[+be.dataset.i]);};
+  d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);
+}
 
 
 /* =============================================================

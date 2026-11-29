@@ -224,10 +224,14 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     check(await page.evaluate(g => pane === { dig: 'digPlay', mem: 'memPlay', bal: 'balPlay', fw: 'fwPlay', bag: 'bagPlay', aq: 'aqPlay', fed: 'fedPlay', rp: 'rpPlay', sup: 'supPlay', road: 'roadPlay' }[g], g), `prize game starts: ${g}`);
   }
   await page.evaluate(() => { power = 160; savePower(); showDigLock(); startGame('fed');
-    [...document.querySelectorAll('#fedAnimals .fedAn')].find((b, i) => FED.opts[i] !== FED.want).click(); });
-  check(await page.evaluate(() => FED && FED.n === 0), 'feeding the wrong animal does not end the round');
-  await page.evaluate(() => [...document.querySelectorAll('#fedAnimals .fedAn')].find((b, i) => FED.opts[i] === FED.want).click());
-  check(await page.evaluate(() => FED && FED.n === 1), 'feeding the animal he heard counts');
+    const B = FED.beasts[0], wrong = [...document.querySelectorAll('#fedTray .fedDish')].find(d => !B.a.eats.includes(d.dataset.k));
+    fedGive(wrong.dataset.k, wrong, B); });
+  check(await page.evaluate(() => FED && FED.n === 0 && document.querySelectorAll('#fedTray .fedDish').length === 3 && FED.beasts.length === 1),
+    'a food the animal does not eat is turned down and stays on the tray');
+  await page.evaluate(() => { const B = FED.beasts[0], right = [...document.querySelectorAll('#fedTray .fedDish')].find(d => d.dataset.k === B.a.fav); fedGive(right.dataset.k, right, B); });
+  await page.waitForTimeout(600);
+  check(await page.evaluate(() => FED && FED.n === 1 && FED.beasts[0].full), 'its own food feeds the animal');
+  check(await page.evaluate(() => FED_ANI.every(a => FED_FOOD[a.fav] && a.eats.includes(a.fav) && a.eats.every(k => FED_FOOD[k]))), 'every animal eats its favourite, and every food exists');
   // fireworks: wild tapping only gets 5 rockets out at once (the launcher reloads)
   {const n = await page.evaluate(() => { const p0 = power; power = 999; showDigLock(); startGame('fw'); power = p0; savePower(); const r = $('fw').getBoundingClientRect();
      for (let i = 0; i < 20; i++) $('fw').dispatchEvent(new PointerEvent('pointerdown', { clientX: r.left + r.width / 2, clientY: r.top + r.height / 3, bubbles: true }));
@@ -295,7 +299,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     const H = bc.getBoundingClientRect().height, b = BAL && BAL.b[0];
     return { goal: BAL && BAL.goal, ratio: b && H ? b.vy / H : 0 };
   });
-  check(bal.goal === 30 && bal.ratio > 0.11 && bal.ratio < 0.21, 'balloon round is longer and the balloons rise faster');
+  check(bal.goal === 30 && bal.ratio > 0.15 && bal.ratio < 0.29, 'balloon round is longer and the balloons rise faster');
   await page.evaluate(() => showTab('home'));
 
   console.log('Adventure');
