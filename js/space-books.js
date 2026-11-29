@@ -113,7 +113,8 @@ function spaceHome(){
   SPACEBOOK=null;SPACEPICK=null;
   const sky=$('spaceSky'),book=$('spaceBook');
   if(sky)sky.hidden=false;
-  if(book){book.hidden=true;book.classList.remove('hasPick');}
+  if(book)book.hidden=true;
+  const stage=$('spaceStage');if(stage)stage.hidden=true;
   spaceTabs();
   if(typeof fitSky==='function')fitSky();
 }
@@ -128,18 +129,115 @@ function spaceOpen(kind){
 }
 function spaceRender(){
   const book=SPACE_BOOKS[SPACEBOOK];if(!book)return;
-  const bookEl=$('spaceBook');
-  bookEl.classList.toggle('hasPick',!!SPACEPICK);
   const grid=$('spaceGrid');
   const top=grid.scrollTop;
   grid.innerHTML=book.items.map(it=>`<button type="button" class="phAn spaceThumb${SPACEPICK===it.id?' on':''}" data-space-id="${it.id}" aria-label="${spaceEsc(it[lang][0])}"><img src="${it.img}" alt="" draggable="false"><span class="spaceCap">${spaceEsc(it[lang][0])}</span></button>`).join('');
   grid.scrollTop=top;
-  const stage=$('spaceStage'),now=$('spaceNow');
-  const item=book.items.find(it=>it.id===SPACEPICK);
-  if(!item){stage.hidden=true;now.innerHTML='';return;}
+  const stage=$('spaceStage'),now=$('spaceNow'),img=$('spaceImg');
+  const i=book.items.findIndex(it=>it.id===SPACEPICK),item=book.items[i];
+  if(!item){stage.hidden=true;now.innerHTML='';img.removeAttribute('src');spaceZoomReset(true);return;}
   stage.hidden=false;
-  now.innerHTML=`<img src="${item.img}" alt=""><div class="spaceCopy"><div class="spaceName">${spaceEsc(item[lang][0])}</div><p>${spaceEsc(item[lang][1])}</p><button type="button" class="spaceAgain" aria-label="again">🔊</button></div>`;
+  if(img.getAttribute('src')!==item.img){img.src=item.img;spaceZoomReset(true);}
+  img.alt=item[lang][0];
+  now.innerHTML=`<div class="spaceCopy"><div class="spaceName">${spaceEsc(item[lang][0])}</div><p>${spaceEsc(item[lang][1])}</p></div><button type="button" class="spaceAgain" aria-label="again">🔊</button><span class="spaceCount">${i+1} / ${book.items.length}</span>`;
 }
+/* Next or previous picture in the open book, wrapping round, as one history step. */
+function spaceStep(d){
+  const book=SPACE_BOOKS[SPACEBOOK];if(!book||!SPACEPICK)return;
+  const n=book.items.length,i=book.items.findIndex(it=>it.id===SPACEPICK);
+  spacePick(book.items[(i+d+n)%n].id);
+}
+
+/* ---- zoom and pan inside the viewer ---- */
+const SZ={s:1,x:0,y:0};
+const SZMAX=5;
+function spaceZoomApply(live){
+  const img=$('spaceImg');if(!img)return;
+  const v=$('spaceView').getBoundingClientRect();
+  const mx=(SZ.s-1)*v.width/2,my=(SZ.s-1)*v.height/2;
+  SZ.x=Math.max(-mx,Math.min(mx,SZ.x));SZ.y=Math.max(-my,Math.min(my,SZ.y));
+  img.classList.toggle('live',!!live);
+  img.style.transform=`translate(${SZ.x}px,${SZ.y}px) scale(${SZ.s})`;
+  $('spaceStage').classList.toggle('zoomed',SZ.s>1.01);
+}
+function spaceZoomReset(instant){SZ.s=1;SZ.x=0;SZ.y=0;spaceZoomApply(instant);}
+/* zoom to scale s keeping the point (px,py), relative to the viewer centre, under the finger */
+function spaceZoomTo(s,px,py,live){
+  s=Math.max(1,Math.min(SZMAX,s));
+  const k=s/SZ.s;
+  SZ.x=px-(px-SZ.x)*k;SZ.y=py-(py-SZ.y)*k;SZ.s=s;
+  if(s===1){SZ.x=0;SZ.y=0;}
+  spaceZoomApply(live);
+}
+(function(){
+  const stage=$('spaceStage'),view=$('spaceView');
+  document.body.appendChild(stage);   // above the header, whatever the view does
+  const ptrs=new Map();
+  let start=null,pinch=null,lastTap=0,moved=false;
+  const rel=e=>{const r=view.getBoundingClientRect();return {x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2};};
+  view.addEventListener('pointerdown',e=>{
+    view.setPointerCapture&&view.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===1){start={x:e.clientX,y:e.clientY,sx:SZ.x,sy:SZ.y,t:performance.now()};moved=false;pinch=null;}
+    else if(ptrs.size===2){
+      const [a,b]=[...ptrs.values()];
+      pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:SZ.s};moved=true;
+    }
+  });
+  view.addEventListener('pointermove',e=>{
+    if(!ptrs.has(e.pointerId))return;
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&ptrs.size>=2){
+      const [a,b]=[...ptrs.values()];
+      const r=view.getBoundingClientRect();
+      const mid={x:(a.x+b.x)/2-r.left-r.width/2,y:(a.y+b.y)/2-r.top-r.height/2};
+      spaceZoomTo(pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,mid.x,mid.y,true);
+      return;
+    }
+    if(!start)return;
+    const dx=e.clientX-start.x,dy=e.clientY-start.y;
+    if(Math.hypot(dx,dy)>10)moved=true;
+    if(SZ.s>1.01){SZ.x=start.sx+dx;SZ.y=start.sy+dy;spaceZoomApply(true);}
+    else{$('spaceImg').classList.add('live');$('spaceImg').style.transform=`translateX(${dx*0.6}px)`;}
+  });
+  const end=e=>{
+    if(!ptrs.has(e.pointerId))return;
+    ptrs.delete(e.pointerId);
+    if(ptrs.size>0){if(ptrs.size===1){const p=[...ptrs.values()][0];start={x:p.x,y:p.y,sx:SZ.x,sy:SZ.y,t:performance.now()};}pinch=null;return;}
+    const s=start;start=null;
+    if(SZ.s<=1.01&&!pinch){
+      const dx=s?e.clientX-s.x:0,dy=s?e.clientY-s.y:0;
+      if(moved&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.2){ac();spaceStep(dx<0?1:-1);return;}
+    }
+    pinch=null;
+    if(!moved&&e.type==='pointerup'){
+      const now=performance.now();
+      if(now-lastTap<320){
+        lastTap=0;const p=rel(e);
+        if(SZ.s>1.01)spaceZoomReset();else spaceZoomTo(2.5,p.x,p.y);
+        return;
+      }
+      lastTap=now;
+    }
+    spaceZoomApply(false);
+  };
+  ['pointerup','pointercancel'].forEach(t=>view.addEventListener(t,end));
+  view.addEventListener('wheel',e=>{
+    e.preventDefault();const p=rel(e);
+    spaceZoomTo(SZ.s*(e.deltaY<0?1.2:1/1.2),p.x,p.y);
+  },{passive:false});
+  $('spaceZoomIn').onclick=()=>{ac();spaceZoomTo(SZ.s*1.6,0,0);};
+  $('spaceZoomOut').onclick=()=>{ac();spaceZoomTo(SZ.s/1.6,0,0);};
+  $('spacePrev').onclick=()=>{ac();spaceStep(-1);};
+  $('spaceNext').onclick=()=>{ac();spaceStep(1);};
+  window.addEventListener('resize',()=>{if(SPACEPICK)spaceZoomApply(true);});
+  document.addEventListener('keydown',e=>{
+    if(!SPACEPICK||stage.hidden)return;
+    if(e.key==='Escape'){spaceDismiss();e.preventDefault();}
+    else if(e.key==='ArrowRight'){spaceStep(1);e.preventDefault();}
+    else if(e.key==='ArrowLeft'){spaceStep(-1);e.preventDefault();}
+  });
+})();
 function spaceCloseDetail(){
   const grid=$('spaceGrid');
   const top=grid?grid.scrollTop:0;
@@ -168,7 +266,10 @@ function spacePick(id){
   if(fresh){history.pushState(state,'');spaceHist=true;}
   else history.replaceState(state,'');
 }
-function spaceLeave(){spaceDropHistory();}
+function spaceLeave(){
+  spaceDropHistory();
+  if(SPACEPICK){SPACEPICK=null;if(SPACEBOOK)spaceRender();}
+}
 function spaceRelang(){
   spaceTabs();
   if(SPACEBOOK)spaceRender();
@@ -195,6 +296,6 @@ window.addEventListener('popstate',()=>{
   if(spaceSkipPop){spaceSkipPop=false;return;}
   if(!spaceHist&&!SPACEPICK)return;
   spaceHist=false;
-  if(activeTab!=='space'||!SPACEBOOK){SPACEPICK=null;return;}
+  if(activeTab!=='space'||!SPACEBOOK){SPACEPICK=null;$('spaceStage').hidden=true;return;}
   spaceCloseDetail();
 });
