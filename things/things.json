@@ -30,6 +30,13 @@
       "es": "Mirar y crear",
       "de": "Schauen und basteln",
       "emoji": "🔎"
+    },
+    {
+      "id": "home",
+      "en": "At home",
+      "es": "En casa",
+      "de": "Zu Hause",
+      "emoji": "🏠"
     }
   ],
   "things": [
@@ -897,6 +904,1122 @@
           "en": "Each crayon is a different colour.",
           "es": "Cada crayón es de un color distinto.",
           "de": "Jeder Buntstift hat eine andere Farbe."
+        }
+      ]
+    },
+    {
+      "id": "pliers",
+      "group": "building",
+      "image": "things/pliers.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "pliers",
+          "full": "the pliers"
+        },
+        "es": {
+          "article": "los",
+          "noun": "alicates",
+          "full": "los alicates",
+          "gender": "m"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Zange",
+          "full": "die Zange",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "Pliers grip and bend things.",
+          "es": "Los alicates agarran y doblan cosas.",
+          "de": "Eine Zange greift und biegt Dinge."
+        },
+        {
+          "en": "A grown-up uses them to hold a small part tight.",
+          "es": "Una persona mayor los usa para sujetar bien una pieza pequeña.",
+          "de": "Ein Erwachsener hält damit ein kleines Teil fest."
+        }
+      ]
+    },
+    {
+      "id": "nail",
+      "group": "building",
+      "image": "things/nail.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "nail",
+          "full": "the nail"
+        },
+        "es": {
+          "article": "el",
+          "noun": "clavo",
+          "full": "el clavo",
+          "gender": "m"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Nagel",
+          "full": "der Nagel",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A nail holds two pieces of wood together.",
+          "es": "El clavo sujeta dos trozos de madera.",
+          "de": "Ein Nagel hält zwei Holzstücke zusammen."
+        },
+        {
+          "en": "A grown-up knocks it in with a hammer.",
+          "es": "Una persona mayor lo clava con un martillo.",
+          "de": "Ein Erwachsener schlägt ihn mit einem Hammer hinein."
+        }
+      ]
+    },
+    {
+      "id": "screw",
+      "group": "building",
+      "image": "things/screw.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "screw",
+          "full": "the screw"
+        },
+        "es": {
+          "article": "el",
+          "noun": "tornillo",
+          "full": "el tornillo",
+          "gender": "m"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Schraube",
+          "full": "die Schraube",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A screw holds things together by turning into them.",
+          "es": "El tornillo sujeta las cosas al girar dentro de ellas.",
+          "de": "Eine Schraube hält Dinge fest, indem sie sich hineindreht."
+        },
+        {
+          "en": "A grown-up turns it with a screwdriver.",
+          "es": "Una persona mayor lo gira con un destornillador.",
+          "de": "Ein Erwachsener dreht sie mit einem Schraubendreher."
+        }
+      ]
+    },
+    {
+      "id": "toolbox",
+      "group": "building",
+      "image": "things/toolbox.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "toolbox",
+          "full": "the toolbox"
+        },
+        "es": {
+          "article": "la",
+          "noun": "caja de herramientas",
+          "full": "la caja de herramientas",
+          "gender": "f"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Werkzeugkasten",
+          "full": "der Werkzeugkasten",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A toolbox keeps the tools in one place.",
+          "es": "La caja de herramientas guarda las herramientas juntas.",
+          "de": "Ein Werkzeugkasten hält das Werkzeug an einem Ort."
+        },
+        {
+          "en": "The handle makes it easy to carry.",
+          "es": "El asa hace que sea fácil de llevar.",
+          "de": "Am Griff lässt er sich gut tragen."
+        }
+      ]
+    },
+    {
+      "id": "paint-roller",
+      "group": "building",
+      "image": "things/paint-roller.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "paint roller",
+          "full": "the paint roller"
+        },
+        "es": {
+          "article": "el",
+          "noun": "rodillo de pintura",
+          "full": "el rodillo de pintura",
+          "gender": "m"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Farbrolle",
+          "full": "die Farbrolle",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A paint roller spreads paint on a wall.",
+          "es": "El rodillo de pintura extiende la pintura en la pared.",
+          "de": "Eine Farbrolle verteilt Farbe an der Wand."
+        },
+        {
+          "en": "A grown-up rolls it up and down.",
+          "es": "Una persona mayor lo pasa arriba y abajo.",
+          "de": "Ein Erwachsener rollt sie auf und ab."
+        }
+      ]
+    },
+    {
+      "id": "safety-goggles",
+      "group": "building",
+      "image": "things/safety-goggles.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "safety goggles",
+          "full": "the safety goggles"
+        },
+        "es": {
+          "article": "las",
+          "noun": "gafas de seguridad",
+          "full": "las gafas de seguridad",
+          "gender": "f"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Schutzbrille",
+          "full": "die Schutzbrille",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "Safety goggles keep dust and splashes out of the eyes.",
+          "es": "Las gafas de seguridad evitan que el polvo y las salpicaduras entren en los ojos.",
+          "de": "Eine Schutzbrille hält Staub und Spritzer von den Augen fern."
+        },
+        {
+          "en": "A grown-up wears them for messy jobs.",
+          "es": "Una persona mayor las lleva en los trabajos que manchan.",
+          "de": "Ein Erwachsener setzt sie bei schmutzigen Arbeiten auf."
+        }
+      ]
+    },
+    {
+      "id": "trowel",
+      "group": "garden",
+      "image": "things/trowel.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "trowel",
+          "full": "the trowel"
+        },
+        "es": {
+          "article": "la",
+          "noun": "paleta de jardín",
+          "full": "la paleta de jardín",
+          "gender": "f"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Handschaufel",
+          "full": "die Handschaufel",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A trowel is a small spade for flowerpots.",
+          "es": "La paleta de jardín es una pala pequeña para las macetas.",
+          "de": "Eine Handschaufel ist ein kleiner Spaten für Blumentöpfe."
+        },
+        {
+          "en": "It scoops soil around a little plant.",
+          "es": "Recoge tierra alrededor de una plantita.",
+          "de": "Sie schöpft Erde um eine kleine Pflanze."
+        }
+      ]
+    },
+    {
+      "id": "bucket",
+      "group": "garden",
+      "image": "things/bucket.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "bucket",
+          "full": "the bucket"
+        },
+        "es": {
+          "article": "el",
+          "noun": "cubo",
+          "full": "el cubo",
+          "gender": "m"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Eimer",
+          "full": "der Eimer",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A bucket holds water, sand or soil.",
+          "es": "El cubo guarda agua, arena o tierra.",
+          "de": "Ein Eimer hält Wasser, Sand oder Erde."
+        },
+        {
+          "en": "The handle lets you carry it.",
+          "es": "El asa permite llevarlo.",
+          "de": "Am Griff kann man ihn tragen."
+        }
+      ]
+    },
+    {
+      "id": "garden-fork",
+      "group": "garden",
+      "image": "things/garden-fork.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "garden fork",
+          "full": "the garden fork"
+        },
+        "es": {
+          "article": "la",
+          "noun": "horca",
+          "full": "la horca",
+          "gender": "f"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Grabegabel",
+          "full": "die Grabegabel",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A garden fork loosens the soil.",
+          "es": "La horca afloja la tierra.",
+          "de": "Eine Grabegabel lockert die Erde."
+        },
+        {
+          "en": "The metal points go into the ground.",
+          "es": "Las puntas de metal entran en el suelo.",
+          "de": "Die Metallzinken gehen in den Boden."
+        }
+      ]
+    },
+    {
+      "id": "welly",
+      "group": "garden",
+      "image": "things/welly.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "wellington boot",
+          "full": "the wellington boot"
+        },
+        "es": {
+          "article": "la",
+          "noun": "bota de agua",
+          "full": "la bota de agua",
+          "gender": "f"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Gummistiefel",
+          "full": "der Gummistiefel",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A wellington boot keeps a foot dry in puddles.",
+          "es": "La bota de agua mantiene el pie seco en los charcos.",
+          "de": "Ein Gummistiefel hält den Fuß in Pfützen trocken."
+        },
+        {
+          "en": "It is made of rubber, so the water stays outside.",
+          "es": "Está hecha de goma, y el agua se queda fuera.",
+          "de": "Er ist aus Gummi, darum bleibt das Wasser draußen."
+        }
+      ]
+    },
+    {
+      "id": "garden-glove",
+      "group": "garden",
+      "image": "things/garden-glove.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "gardening glove",
+          "full": "the gardening glove"
+        },
+        "es": {
+          "article": "el",
+          "noun": "guante de jardín",
+          "full": "el guante de jardín",
+          "gender": "m"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Gartenhandschuh",
+          "full": "der Gartenhandschuh",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A gardening glove keeps a hand clean.",
+          "es": "El guante de jardín mantiene la mano limpia.",
+          "de": "Ein Gartenhandschuh hält die Hand sauber."
+        },
+        {
+          "en": "The thick cloth protects the skin from thorns.",
+          "es": "La tela gruesa protege la piel de las espinas.",
+          "de": "Der dicke Stoff schützt die Haut vor Dornen."
+        }
+      ]
+    },
+    {
+      "id": "seeds",
+      "group": "garden",
+      "image": "things/seeds.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "seed packet",
+          "full": "the seed packet"
+        },
+        "es": {
+          "article": "el",
+          "noun": "sobre de semillas",
+          "full": "el sobre de semillas",
+          "gender": "m"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Samentüte",
+          "full": "die Samentüte",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A seed packet holds the tiny starts of plants.",
+          "es": "El sobre de semillas guarda los comienzos diminutos de las plantas.",
+          "de": "Eine Samentüte enthält die winzigen Anfänge von Pflanzen."
+        },
+        {
+          "en": "Each seed can grow into a flower or a vegetable.",
+          "es": "De cada semilla puede salir una flor o una verdura.",
+          "de": "Aus jedem Samen kann eine Blume oder ein Gemüse wachsen."
+        }
+      ]
+    },
+    {
+      "id": "plate",
+      "group": "kitchen",
+      "image": "things/plate.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "plate",
+          "full": "the plate"
+        },
+        "es": {
+          "article": "el",
+          "noun": "plato",
+          "full": "el plato",
+          "gender": "m"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Teller",
+          "full": "der Teller",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A plate holds the food at a meal.",
+          "es": "El plato sostiene la comida en la mesa.",
+          "de": "Ein Teller hält das Essen bei einer Mahlzeit."
+        },
+        {
+          "en": "It is round and a little bit raised at the edge.",
+          "es": "Es redondo y un poco elevado por el borde.",
+          "de": "Er ist rund und am Rand ein wenig hoch."
+        }
+      ]
+    },
+    {
+      "id": "cup",
+      "group": "kitchen",
+      "image": "things/cup.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "cup",
+          "full": "the cup"
+        },
+        "es": {
+          "article": "la",
+          "noun": "taza",
+          "full": "la taza",
+          "gender": "f"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Tasse",
+          "full": "die Tasse",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A cup holds a drink.",
+          "es": "La taza contiene una bebida.",
+          "de": "Eine Tasse hält ein Getränk."
+        },
+        {
+          "en": "The handle stays cool so you can hold it.",
+          "es": "El asa se queda fresca para poder sujetarla.",
+          "de": "Der Henkel bleibt kühl, damit man sie halten kann."
+        }
+      ]
+    },
+    {
+      "id": "bowl",
+      "group": "kitchen",
+      "image": "things/bowl.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "bowl",
+          "full": "the bowl"
+        },
+        "es": {
+          "article": "el",
+          "noun": "cuenco",
+          "full": "el cuenco",
+          "gender": "m"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Schüssel",
+          "full": "die Schüssel",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A bowl is deep, so soup stays inside.",
+          "es": "El cuenco es hondo, y la sopa se queda dentro.",
+          "de": "Eine Schüssel ist tief, darum bleibt die Suppe darin."
+        },
+        {
+          "en": "Cereal and fruit sit in a bowl too.",
+          "es": "Los cereales y la fruta también van en un cuenco.",
+          "de": "Müsli und Obst kommen auch in eine Schüssel."
+        }
+      ]
+    },
+    {
+      "id": "fork",
+      "group": "kitchen",
+      "image": "things/fork.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "fork",
+          "full": "the fork"
+        },
+        "es": {
+          "article": "el",
+          "noun": "tenedor",
+          "full": "el tenedor",
+          "gender": "m"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Gabel",
+          "full": "die Gabel",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A fork picks up food.",
+          "es": "El tenedor pincha la comida.",
+          "de": "Eine Gabel nimmt das Essen auf."
+        },
+        {
+          "en": "The points are called tines.",
+          "es": "Las puntas se llaman púas.",
+          "de": "Die Spitzen heißen Zinken."
+        }
+      ]
+    },
+    {
+      "id": "kettle",
+      "group": "kitchen",
+      "image": "things/kettle.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "kettle",
+          "full": "the kettle"
+        },
+        "es": {
+          "article": "el",
+          "noun": "hervidor",
+          "full": "el hervidor",
+          "gender": "m"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Wasserkocher",
+          "full": "der Wasserkocher",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A kettle heats water for a drink.",
+          "es": "El hervidor calienta el agua para una bebida.",
+          "de": "Ein Wasserkocher erhitzt Wasser für ein Getränk."
+        },
+        {
+          "en": "A grown-up switches it on, because the water gets very hot.",
+          "es": "Lo enciende una persona mayor, porque el agua se pone muy caliente.",
+          "de": "Ein Erwachsener schaltet ihn ein, denn das Wasser wird sehr heiß."
+        }
+      ]
+    },
+    {
+      "id": "spatula",
+      "group": "kitchen",
+      "image": "things/spatula.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "spatula",
+          "full": "the spatula"
+        },
+        "es": {
+          "article": "la",
+          "noun": "espátula",
+          "full": "la espátula",
+          "gender": "f"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Pfannenwender",
+          "full": "der Pfannenwender",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A spatula slides under food in a pan.",
+          "es": "La espátula se desliza debajo de la comida en la sartén.",
+          "de": "Ein Pfannenwender schiebt sich unter das Essen in der Pfanne."
+        },
+        {
+          "en": "A grown-up uses it to turn a pancake.",
+          "es": "Una persona mayor la usa para dar la vuelta a una tortita.",
+          "de": "Ein Erwachsener wendet damit einen Pfannkuchen."
+        }
+      ]
+    },
+    {
+      "id": "pencil",
+      "group": "explore",
+      "image": "things/pencil.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "pencil",
+          "full": "the pencil"
+        },
+        "es": {
+          "article": "el",
+          "noun": "lápiz",
+          "full": "el lápiz",
+          "gender": "m"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Bleistift",
+          "full": "der Bleistift",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A pencil draws lines on paper.",
+          "es": "El lápiz dibuja líneas en el papel.",
+          "de": "Ein Bleistift zeichnet Linien auf Papier."
+        },
+        {
+          "en": "The grey tip is graphite, and it can be sharpened.",
+          "es": "La punta gris es grafito, y se puede sacar punta.",
+          "de": "Die graue Spitze ist Grafit, und man kann sie spitzen."
+        }
+      ]
+    },
+    {
+      "id": "paintbrush",
+      "group": "explore",
+      "image": "things/paintbrush.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "paintbrush",
+          "full": "the paintbrush"
+        },
+        "es": {
+          "article": "el",
+          "noun": "pincel",
+          "full": "el pincel",
+          "gender": "m"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Pinsel",
+          "full": "der Pinsel",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A paintbrush spreads paint on paper.",
+          "es": "El pincel extiende la pintura sobre el papel.",
+          "de": "Ein Pinsel verteilt Farbe auf Papier."
+        },
+        {
+          "en": "The soft hairs hold the paint.",
+          "es": "Los pelos suaves retienen la pintura.",
+          "de": "Die weichen Haare halten die Farbe fest."
+        }
+      ]
+    },
+    {
+      "id": "scissors",
+      "group": "explore",
+      "image": "things/scissors.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "scissors",
+          "full": "the scissors"
+        },
+        "es": {
+          "article": "las",
+          "noun": "tijeras",
+          "full": "las tijeras",
+          "gender": "f"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Schere",
+          "full": "die Schere",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "Scissors cut paper.",
+          "es": "Las tijeras cortan papel.",
+          "de": "Eine Schere schneidet Papier."
+        },
+        {
+          "en": "The two blades cross when the handles close.",
+          "es": "Las dos hojas se cruzan cuando se cierran las asas.",
+          "de": "Die zwei Klingen kreuzen sich, wenn die Griffe zugehen."
+        }
+      ]
+    },
+    {
+      "id": "glue-stick",
+      "group": "explore",
+      "image": "things/glue-stick.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "glue stick",
+          "full": "the glue stick"
+        },
+        "es": {
+          "article": "la",
+          "noun": "barra de pegamento",
+          "full": "la barra de pegamento",
+          "gender": "f"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Klebestift",
+          "full": "der Klebestift",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A glue stick sticks paper together.",
+          "es": "La barra de pegamento pega papeles.",
+          "de": "Ein Klebestift klebt Papier zusammen."
+        },
+        {
+          "en": "You twist the bottom and the glue comes up.",
+          "es": "Se gira la base y el pegamento sube.",
+          "de": "Man dreht unten, und der Kleber kommt heraus."
+        }
+      ]
+    },
+    {
+      "id": "torch",
+      "group": "explore",
+      "image": "things/torch.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "torch",
+          "full": "the torch"
+        },
+        "es": {
+          "article": "la",
+          "noun": "linterna",
+          "full": "la linterna",
+          "gender": "f"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Taschenlampe",
+          "full": "die Taschenlampe",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A torch makes a bright light in the dark.",
+          "es": "La linterna hace una luz fuerte en la oscuridad.",
+          "de": "Eine Taschenlampe macht im Dunkeln ein helles Licht."
+        },
+        {
+          "en": "A battery inside gives it power.",
+          "es": "Una pila dentro le da energía.",
+          "de": "Eine Batterie darin gibt ihr Kraft."
+        }
+      ]
+    },
+    {
+      "id": "umbrella",
+      "group": "home",
+      "image": "things/umbrella.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "umbrella",
+          "full": "the umbrella"
+        },
+        "es": {
+          "article": "el",
+          "noun": "paraguas",
+          "full": "el paraguas",
+          "gender": "m"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Regenschirm",
+          "full": "der Regenschirm",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "An umbrella keeps the rain off.",
+          "es": "El paraguas protege de la lluvia.",
+          "de": "Ein Regenschirm hält den Regen ab."
+        },
+        {
+          "en": "It opens wide above your head.",
+          "es": "Se abre bien ancho sobre la cabeza.",
+          "de": "Er spannt sich weit über dem Kopf auf."
+        }
+      ]
+    },
+    {
+      "id": "toothbrush",
+      "group": "home",
+      "image": "things/toothbrush.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "toothbrush",
+          "full": "the toothbrush"
+        },
+        "es": {
+          "article": "el",
+          "noun": "cepillo de dientes",
+          "full": "el cepillo de dientes",
+          "gender": "m"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Zahnbürste",
+          "full": "die Zahnbürste",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A toothbrush cleans teeth.",
+          "es": "El cepillo de dientes limpia los dientes.",
+          "de": "Eine Zahnbürste putzt die Zähne."
+        },
+        {
+          "en": "The little bristles reach along each tooth.",
+          "es": "Las cerdas pequeñas llegan a lo largo de cada diente.",
+          "de": "Die kleinen Borsten kommen an jedem Zahn entlang."
+        }
+      ]
+    },
+    {
+      "id": "soap",
+      "group": "home",
+      "image": "things/soap.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "soap",
+          "full": "the soap"
+        },
+        "es": {
+          "article": "el",
+          "noun": "jabón",
+          "full": "el jabón",
+          "gender": "m"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Seife",
+          "full": "die Seife",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "Soap and water wash dirt off hands.",
+          "es": "El jabón y el agua quitan la suciedad de las manos.",
+          "de": "Seife und Wasser waschen Schmutz von den Händen."
+        },
+        {
+          "en": "Rubbing makes a little foam.",
+          "es": "Al frotar sale un poco de espuma.",
+          "de": "Beim Reiben entsteht ein wenig Schaum."
+        }
+      ]
+    },
+    {
+      "id": "towel",
+      "group": "home",
+      "image": "things/towel.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "towel",
+          "full": "the towel"
+        },
+        "es": {
+          "article": "la",
+          "noun": "toalla",
+          "full": "la toalla",
+          "gender": "f"
+        },
+        "de": {
+          "article": "das",
+          "noun": "Handtuch",
+          "full": "das Handtuch",
+          "gender": "n"
+        }
+      },
+      "facts": [
+        {
+          "en": "A towel dries wet hands and faces.",
+          "es": "La toalla seca las manos y la cara mojadas.",
+          "de": "Ein Handtuch trocknet nasse Hände und Gesichter."
+        },
+        {
+          "en": "The soft cloth soaks the water up.",
+          "es": "La tela suave absorbe el agua.",
+          "de": "Der weiche Stoff saugt das Wasser auf."
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "group": "home",
+      "image": "things/key.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "key",
+          "full": "the key"
+        },
+        "es": {
+          "article": "la",
+          "noun": "llave",
+          "full": "la llave",
+          "gender": "f"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Schlüssel",
+          "full": "der Schlüssel",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A key opens a lock.",
+          "es": "La llave abre una cerradura.",
+          "de": "Ein Schlüssel öffnet ein Schloss."
+        },
+        {
+          "en": "Its shape fits only one door.",
+          "es": "Su forma encaja solo en una puerta.",
+          "de": "Seine Form passt nur zu einer Tür."
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "group": "home",
+      "image": "things/clock.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "clock",
+          "full": "the clock"
+        },
+        "es": {
+          "article": "el",
+          "noun": "reloj",
+          "full": "el reloj",
+          "gender": "m"
+        },
+        "de": {
+          "article": "die",
+          "noun": "Uhr",
+          "full": "die Uhr",
+          "gender": "f"
+        }
+      },
+      "facts": [
+        {
+          "en": "A clock shows what time it is.",
+          "es": "El reloj dice qué hora es.",
+          "de": "Eine Uhr zeigt, wie spät es ist."
+        },
+        {
+          "en": "The long hand and the short hand move slowly around.",
+          "es": "La manecilla larga y la corta se mueven despacio.",
+          "de": "Der lange und der kurze Zeiger wandern langsam herum."
+        }
+      ]
+    },
+    {
+      "id": "comb",
+      "group": "home",
+      "image": "things/comb.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "comb",
+          "full": "the comb"
+        },
+        "es": {
+          "article": "el",
+          "noun": "peine",
+          "full": "el peine",
+          "gender": "m"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Kamm",
+          "full": "der Kamm",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A comb tidies hair.",
+          "es": "El peine arregla el pelo.",
+          "de": "Ein Kamm bringt die Haare in Ordnung."
+        },
+        {
+          "en": "The teeth slide through the hair.",
+          "es": "Las púas se deslizan por el pelo.",
+          "de": "Die Zinken gleiten durch die Haare."
+        }
+      ]
+    },
+    {
+      "id": "backpack",
+      "group": "home",
+      "image": "things/backpack.webp",
+      "names": {
+        "en": {
+          "article": "the",
+          "noun": "backpack",
+          "full": "the backpack"
+        },
+        "es": {
+          "article": "la",
+          "noun": "mochila",
+          "full": "la mochila",
+          "gender": "f"
+        },
+        "de": {
+          "article": "der",
+          "noun": "Rucksack",
+          "full": "der Rucksack",
+          "gender": "m"
+        }
+      },
+      "facts": [
+        {
+          "en": "A backpack carries things on your back.",
+          "es": "La mochila lleva cosas a la espalda.",
+          "de": "Ein Rucksack trägt Dinge auf dem Rücken."
+        },
+        {
+          "en": "The two straps go over the shoulders.",
+          "es": "Las dos correas pasan por los hombros.",
+          "de": "Die zwei Träger gehen über die Schultern."
         }
       ]
     }

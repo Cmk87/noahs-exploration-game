@@ -271,7 +271,8 @@ const thingGroups = [
   { id: 'building', en: 'Building', es: 'Construir', de: 'Bauen', emoji: '🔨' },
   { id: 'garden', en: 'Garden', es: 'El jardín', de: 'Der Garten', emoji: '🌱' },
   { id: 'kitchen', en: 'Kitchen', es: 'La cocina', de: 'Die Küche', emoji: '🍳' },
-  { id: 'explore', en: 'Exploring and making', es: 'Mirar y crear', de: 'Schauen und basteln', emoji: '🔎' }
+  { id: 'explore', en: 'Exploring and making', es: 'Mirar y crear', de: 'Schauen und basteln', emoji: '🔎' },
+  { id: 'home', en: 'At home', es: 'En casa', de: 'Zu Hause', emoji: '🏠' }
 ];
 const things = [
   thing('hammer', 'building', n('the', 'hammer', 'el', 'martillo', 'm', 'der', 'Hammer', 'm'), [
@@ -369,6 +370,130 @@ const things = [
   thing('crayon', 'explore', n('the', 'crayon', 'el', 'crayón', 'm', 'der', 'Buntstift', 'm'), [
     ['A crayon draws and colours on paper.', 'El crayón dibuja y colorea en el papel.', 'Ein Buntstift zeichnet und malt auf Papier.'],
     ['Each crayon is a different colour.', 'Cada crayón es de un color distinto.', 'Jeder Buntstift hat eine andere Farbe.']
+  ]),
+  thing('pliers', 'building', n('the', 'pliers', 'los', 'alicates', 'm', 'die', 'Zange', 'f'), [
+    ['Pliers grip and bend things.', 'Los alicates agarran y doblan cosas.', 'Eine Zange greift und biegt Dinge.'],
+    ['A grown-up uses them to hold a small part tight.', 'Una persona mayor los usa para sujetar bien una pieza pequeña.', 'Ein Erwachsener hält damit ein kleines Teil fest.']
+  ]),
+  thing('nail', 'building', n('the', 'nail', 'el', 'clavo', 'm', 'der', 'Nagel', 'm'), [
+    ['A nail holds two pieces of wood together.', 'El clavo sujeta dos trozos de madera.', 'Ein Nagel hält zwei Holzstücke zusammen.'],
+    ['A grown-up knocks it in with a hammer.', 'Una persona mayor lo clava con un martillo.', 'Ein Erwachsener schlägt ihn mit einem Hammer hinein.']
+  ]),
+  thing('screw', 'building', n('the', 'screw', 'el', 'tornillo', 'm', 'die', 'Schraube', 'f'), [
+    ['A screw holds things together by turning into them.', 'El tornillo sujeta las cosas al girar dentro de ellas.', 'Eine Schraube hält Dinge fest, indem sie sich hineindreht.'],
+    ['A grown-up turns it with a screwdriver.', 'Una persona mayor lo gira con un destornillador.', 'Ein Erwachsener dreht sie mit einem Schraubendreher.']
+  ]),
+  thing('toolbox', 'building', n('the', 'toolbox', 'la', 'caja de herramientas', 'f', 'der', 'Werkzeugkasten', 'm'), [
+    ['A toolbox keeps the tools in one place.', 'La caja de herramientas guarda las herramientas juntas.', 'Ein Werkzeugkasten hält das Werkzeug an einem Ort.'],
+    ['The handle makes it easy to carry.', 'El asa hace que sea fácil de llevar.', 'Am Griff lässt er sich gut tragen.']
+  ]),
+  thing('paint-roller', 'building', n('the', 'paint roller', 'el', 'rodillo de pintura', 'm', 'die', 'Farbrolle', 'f'), [
+    ['A paint roller spreads paint on a wall.', 'El rodillo de pintura extiende la pintura en la pared.', 'Eine Farbrolle verteilt Farbe an der Wand.'],
+    ['A grown-up rolls it up and down.', 'Una persona mayor lo pasa arriba y abajo.', 'Ein Erwachsener rollt sie auf und ab.']
+  ]),
+  thing('safety-goggles', 'building', n('the', 'safety goggles', 'las', 'gafas de seguridad', 'f', 'die', 'Schutzbrille', 'f'), [
+    ['Safety goggles keep dust and splashes out of the eyes.', 'Las gafas de seguridad evitan que el polvo y las salpicaduras entren en los ojos.', 'Eine Schutzbrille hält Staub und Spritzer von den Augen fern.'],
+    ['A grown-up wears them for messy jobs.', 'Una persona mayor las lleva en los trabajos que manchan.', 'Ein Erwachsener setzt sie bei schmutzigen Arbeiten auf.']
+  ]),
+  thing('trowel', 'garden', n('the', 'trowel', 'la', 'paleta de jardín', 'f', 'die', 'Handschaufel', 'f'), [
+    ['A trowel is a small spade for flowerpots.', 'La paleta de jardín es una pala pequeña para las macetas.', 'Eine Handschaufel ist ein kleiner Spaten für Blumentöpfe.'],
+    ['It scoops soil around a little plant.', 'Recoge tierra alrededor de una plantita.', 'Sie schöpft Erde um eine kleine Pflanze.']
+  ]),
+  thing('bucket', 'garden', n('the', 'bucket', 'el', 'cubo', 'm', 'der', 'Eimer', 'm'), [
+    ['A bucket holds water, sand or soil.', 'El cubo guarda agua, arena o tierra.', 'Ein Eimer hält Wasser, Sand oder Erde.'],
+    ['The handle lets you carry it.', 'El asa permite llevarlo.', 'Am Griff kann man ihn tragen.']
+  ]),
+  thing('garden-fork', 'garden', n('the', 'garden fork', 'la', 'horca', 'f', 'die', 'Grabegabel', 'f'), [
+    ['A garden fork loosens the soil.', 'La horca afloja la tierra.', 'Eine Grabegabel lockert die Erde.',],
+    ['The metal points go into the ground.', 'Las puntas de metal entran en el suelo.', 'Die Metallzinken gehen in den Boden.']
+  ]),
+  thing('welly', 'garden', n('the', 'wellington boot', 'la', 'bota de agua', 'f', 'der', 'Gummistiefel', 'm'), [
+    ['A wellington boot keeps a foot dry in puddles.', 'La bota de agua mantiene el pie seco en los charcos.', 'Ein Gummistiefel hält den Fuß in Pfützen trocken.'],
+    ['It is made of rubber, so the water stays outside.', 'Está hecha de goma, y el agua se queda fuera.', 'Er ist aus Gummi, darum bleibt das Wasser draußen.']
+  ]),
+  thing('garden-glove', 'garden', n('the', 'gardening glove', 'el', 'guante de jardín', 'm', 'der', 'Gartenhandschuh', 'm'), [
+    ['A gardening glove keeps a hand clean.', 'El guante de jardín mantiene la mano limpia.', 'Ein Gartenhandschuh hält die Hand sauber.'],
+    ['The thick cloth protects the skin from thorns.', 'La tela gruesa protege la piel de las espinas.', 'Der dicke Stoff schützt die Haut vor Dornen.']
+  ]),
+  thing('seeds', 'garden', n('the', 'seed packet', 'el', 'sobre de semillas', 'm', 'die', 'Samentüte', 'f'), [
+    ['A seed packet holds the tiny starts of plants.', 'El sobre de semillas guarda los comienzos diminutos de las plantas.', 'Eine Samentüte enthält die winzigen Anfänge von Pflanzen.'],
+    ['Each seed can grow into a flower or a vegetable.', 'De cada semilla puede salir una flor o una verdura.', 'Aus jedem Samen kann eine Blume oder ein Gemüse wachsen.']
+  ]),
+  thing('plate', 'kitchen', n('the', 'plate', 'el', 'plato', 'm', 'der', 'Teller', 'm'), [
+    ['A plate holds the food at a meal.', 'El plato sostiene la comida en la mesa.', 'Ein Teller hält das Essen bei einer Mahlzeit.'],
+    ['It is round and a little bit raised at the edge.', 'Es redondo y un poco elevado por el borde.', 'Er ist rund und am Rand ein wenig hoch.']
+  ]),
+  thing('cup', 'kitchen', n('the', 'cup', 'la', 'taza', 'f', 'die', 'Tasse', 'f'), [
+    ['A cup holds a drink.', 'La taza contiene una bebida.', 'Eine Tasse hält ein Getränk.'],
+    ['The handle stays cool so you can hold it.', 'El asa se queda fresca para poder sujetarla.', 'Der Henkel bleibt kühl, damit man sie halten kann.']
+  ]),
+  thing('bowl', 'kitchen', n('the', 'bowl', 'el', 'cuenco', 'm', 'die', 'Schüssel', 'f'), [
+    ['A bowl is deep, so soup stays inside.', 'El cuenco es hondo, y la sopa se queda dentro.', 'Eine Schüssel ist tief, darum bleibt die Suppe darin.'],
+    ['Cereal and fruit sit in a bowl too.', 'Los cereales y la fruta también van en un cuenco.', 'Müsli und Obst kommen auch in eine Schüssel.']
+  ]),
+  thing('fork', 'kitchen', n('the', 'fork', 'el', 'tenedor', 'm', 'die', 'Gabel', 'f'), [
+    ['A fork picks up food.', 'El tenedor pincha la comida.', 'Eine Gabel nimmt das Essen auf.'],
+    ['The points are called tines.', 'Las puntas se llaman púas.', 'Die Spitzen heißen Zinken.']
+  ]),
+  thing('kettle', 'kitchen', n('the', 'kettle', 'el', 'hervidor', 'm', 'der', 'Wasserkocher', 'm'), [
+    ['A kettle heats water for a drink.', 'El hervidor calienta el agua para una bebida.', 'Ein Wasserkocher erhitzt Wasser für ein Getränk.'],
+    ['A grown-up switches it on, because the water gets very hot.', 'Lo enciende una persona mayor, porque el agua se pone muy caliente.', 'Ein Erwachsener schaltet ihn ein, denn das Wasser wird sehr heiß.']
+  ]),
+  thing('spatula', 'kitchen', n('the', 'spatula', 'la', 'espátula', 'f', 'der', 'Pfannenwender', 'm'), [
+    ['A spatula slides under food in a pan.', 'La espátula se desliza debajo de la comida en la sartén.', 'Ein Pfannenwender schiebt sich unter das Essen in der Pfanne.'],
+    ['A grown-up uses it to turn a pancake.', 'Una persona mayor la usa para dar la vuelta a una tortita.', 'Ein Erwachsener wendet damit einen Pfannkuchen.']
+  ]),
+  thing('pencil', 'explore', n('the', 'pencil', 'el', 'lápiz', 'm', 'der', 'Bleistift', 'm'), [
+    ['A pencil draws lines on paper.', 'El lápiz dibuja líneas en el papel.', 'Ein Bleistift zeichnet Linien auf Papier.'],
+    ['The grey tip is graphite, and it can be sharpened.', 'La punta gris es grafito, y se puede sacar punta.', 'Die graue Spitze ist Grafit, und man kann sie spitzen.']
+  ]),
+  thing('paintbrush', 'explore', n('the', 'paintbrush', 'el', 'pincel', 'm', 'der', 'Pinsel', 'm'), [
+    ['A paintbrush spreads paint on paper.', 'El pincel extiende la pintura sobre el papel.', 'Ein Pinsel verteilt Farbe auf Papier.'],
+    ['The soft hairs hold the paint.', 'Los pelos suaves retienen la pintura.', 'Die weichen Haare halten die Farbe fest.']
+  ]),
+  thing('scissors', 'explore', n('the', 'scissors', 'las', 'tijeras', 'f', 'die', 'Schere', 'f'), [
+    ['Scissors cut paper.', 'Las tijeras cortan papel.', 'Eine Schere schneidet Papier.'],
+    ['The two blades cross when the handles close.', 'Las dos hojas se cruzan cuando se cierran las asas.', 'Die zwei Klingen kreuzen sich, wenn die Griffe zugehen.']
+  ]),
+  thing('glue-stick', 'explore', n('the', 'glue stick', 'la', 'barra de pegamento', 'f', 'der', 'Klebestift', 'm'), [
+    ['A glue stick sticks paper together.', 'La barra de pegamento pega papeles.', 'Ein Klebestift klebt Papier zusammen.'],
+    ['You twist the bottom and the glue comes up.', 'Se gira la base y el pegamento sube.', 'Man dreht unten, und der Kleber kommt heraus.']
+  ]),
+  thing('torch', 'explore', n('the', 'torch', 'la', 'linterna', 'f', 'die', 'Taschenlampe', 'f'), [
+    ['A torch makes a bright light in the dark.', 'La linterna hace una luz fuerte en la oscuridad.', 'Eine Taschenlampe macht im Dunkeln ein helles Licht.'],
+    ['A battery inside gives it power.', 'Una pila dentro le da energía.', 'Eine Batterie darin gibt ihr Kraft.']
+  ]),
+  thing('umbrella', 'home', n('the', 'umbrella', 'el', 'paraguas', 'm', 'der', 'Regenschirm', 'm'), [
+    ['An umbrella keeps the rain off.', 'El paraguas protege de la lluvia.', 'Ein Regenschirm hält den Regen ab.'],
+    ['It opens wide above your head.', 'Se abre bien ancho sobre la cabeza.', 'Er spannt sich weit über dem Kopf auf.']
+  ]),
+  thing('toothbrush', 'home', n('the', 'toothbrush', 'el', 'cepillo de dientes', 'm', 'die', 'Zahnbürste', 'f'), [
+    ['A toothbrush cleans teeth.', 'El cepillo de dientes limpia los dientes.', 'Eine Zahnbürste putzt die Zähne.'],
+    ['The little bristles reach along each tooth.', 'Las cerdas pequeñas llegan a lo largo de cada diente.', 'Die kleinen Borsten kommen an jedem Zahn entlang.']
+  ]),
+  thing('soap', 'home', n('the', 'soap', 'el', 'jabón', 'm', 'die', 'Seife', 'f'), [
+    ['Soap and water wash dirt off hands.', 'El jabón y el agua quitan la suciedad de las manos.', 'Seife und Wasser waschen Schmutz von den Händen.'],
+    ['Rubbing makes a little foam.', 'Al frotar sale un poco de espuma.', 'Beim Reiben entsteht ein wenig Schaum.']
+  ]),
+  thing('towel', 'home', n('the', 'towel', 'la', 'toalla', 'f', 'das', 'Handtuch', 'n'), [
+    ['A towel dries wet hands and faces.', 'La toalla seca las manos y la cara mojadas.', 'Ein Handtuch trocknet nasse Hände und Gesichter.'],
+    ['The soft cloth soaks the water up.', 'La tela suave absorbe el agua.', 'Der weiche Stoff saugt das Wasser auf.']
+  ]),
+  thing('key', 'home', n('the', 'key', 'la', 'llave', 'f', 'der', 'Schlüssel', 'm'), [
+    ['A key opens a lock.', 'La llave abre una cerradura.', 'Ein Schlüssel öffnet ein Schloss.'],
+    ['Its shape fits only one door.', 'Su forma encaja solo en una puerta.', 'Seine Form passt nur zu einer Tür.']
+  ]),
+  thing('clock', 'home', n('the', 'clock', 'el', 'reloj', 'm', 'die', 'Uhr', 'f'), [
+    ['A clock shows what time it is.', 'El reloj dice qué hora es.', 'Eine Uhr zeigt, wie spät es ist.'],
+    ['The long hand and the short hand move slowly around.', 'La manecilla larga y la corta se mueven despacio.', 'Der lange und der kurze Zeiger wandern langsam herum.']
+  ]),
+  thing('comb', 'home', n('the', 'comb', 'el', 'peine', 'm', 'der', 'Kamm', 'm'), [
+    ['A comb tidies hair.', 'El peine arregla el pelo.', 'Ein Kamm bringt die Haare in Ordnung.'],
+    ['The teeth slide through the hair.', 'Las púas se deslizan por el pelo.', 'Die Zinken gleiten durch die Haare.']
+  ]),
+  thing('backpack', 'home', n('the', 'backpack', 'la', 'mochila', 'f', 'der', 'Rucksack', 'm'), [
+    ['A backpack carries things on your back.', 'La mochila lleva cosas a la espalda.', 'Ein Rucksack trägt Dinge auf dem Rücken.'],
+    ['The two straps go over the shoulders.', 'Las dos correas pasan por los hombros.', 'Die zwei Träger gehen über die Schultern.']
   ])
 ];
 

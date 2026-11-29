@@ -38,7 +38,7 @@ const digKeys = [...dinoBlock.matchAll(/\{k:'([a-z0-9-]+)'/g)].map(m => m[1]);
 
 check(animals.animals.length === 93 && pack.animals.length === 93, '93 animals in the book');
 check(vehicles.vehicles.length === 48 && pack.vehicles.length === 48, '48 vehicles in the book');
-check(things.things.length === 24 && pack.things.length === 24, '24 things in the book');
+check(things.things.length === 55 && pack.things.length === 55, '55 things in the book');
 check(dinos.dinos.length === 15 && pack.dinos.length === 15, '15 dinosaurs in the picture book');
 check(digKeys.length === 16 && digKeys.includes('ptera'), 'the dig still has its 16 species, including the pterosaur');
 check(!pack.dinos.some(d => d.id === 'ptera'), 'the pterosaur is not filed as a dinosaur in the picture book');
@@ -76,7 +76,7 @@ for (const rel of expect) {
   if (!wh || wh[0] !== 512 || wh[1] !== 512) badImg.push(rel + ' ' + JSON.stringify(wh));
 }
 check(badImg.length === 0, 'every photo is a 512px WebP' + (badImg.length ? ': ' + badImg.slice(0, 4).join(', ') : ''));
-check(sw.includes("const CACHE='explorer-v72';") && sw.includes('./js/sync.js') && sw.includes('./sync/merge.js') && sw.includes('./js/write-words.js') && sw.includes('./space/earth.webp') && expect.every(rel => sw.includes('./' + rel)), 'the offline list names cache v72, the sync code, and every photo-book picture');
+check(sw.includes("const CACHE='explorer-v73';") && sw.includes('./js/sync.js') && sw.includes('./sync/merge.js') && sw.includes('./js/write-words.js') && sw.includes('./space/earth.webp') && expect.every(rel => sw.includes('./' + rel)), 'the offline list names cache v73, the sync code, and every photo-book picture');
 const photoJs = fs.readFileSync(path.join(root, 'js/photo.js'), 'utf8');
 check(/PH\.kind==='a'\|\|PH\.kind==='t'\|\|PH\.kind==='d'\)return null/.test(photoJs), 'animals, things and dinosaurs do not speak a noise');
 
