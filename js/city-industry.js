@@ -204,7 +204,7 @@ BINS.forEach(([id,c,ic,lab],k)=>{const x=4110+k*104,y=700;S(y,[x-6,y-110,x+96,y+
   hit(id,x,y-80,x+90,y);});});
 S(704,[4108,470,4640,706],()=>{sign(4370,500,220,22,L3(['WERTSTOFFHOF','RECYCLING CENTRE','PUNTO LIMPIO']),'#3E9A45','#FFFFFF');rr(4366,510,6,24,1,'#5A6074');hit('recycling',4100,480,4640,540);});
 /* a rat by the bins */
-S(720,[4620,690,4660,722],()=>{const T=TT(),t=fx('rat'),out=t<4||(T%7)<1.5,x=4640;
+S(720,[4620,690,4660,722],()=>{const T=TT(),t=fx('rat'),out=t<4||(T%6)<3.5,x=4640;
   if(out){const dx=t<4?Math.sin(t*3)*14:0;g.save();g.translate(x+dx,716);ell(0,-4,8,5,'#8E8A9E');circ(7,-7,4,'#8E8A9E');circ(6,-11,2.2,'#C9A6B6');circ(9,-8,0.9,'#222');circ(11,-6,0.8,'#E89AA8');
     g.strokeStyle='#C9A6B6';g.lineWidth=1.2;g.beginPath();g.moveTo(-8,-3);g.quadraticCurveTo(-16,-10,-20,-2);g.stroke();g.restore();}
   hit('rat',x-24,700,x+24,722,{small:1});});

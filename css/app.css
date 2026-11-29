@@ -1194,3 +1194,5 @@ header{gap:6px;padding-left:10px;padding-right:10px}
   #repeatBtn,#skipBtn,#readHear,#readNext,#jobHear,#jobNext,#jobPlay,#actAgain,#actSkip,#earHead button{font-size:28px;min-width:96px;min-height:64px;padding:10px 26px}
   #earAgain{font-size:34px!important}
 }
+/* sticker search in the town: the question bar shows the missing animal as a dark silhouette */
+#cityQ .sil{display:inline-block;filter:brightness(0) opacity(.55);font-size:1.25em;line-height:1;vertical-align:-3px}

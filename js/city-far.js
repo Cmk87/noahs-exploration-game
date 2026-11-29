@@ -335,9 +335,9 @@ S(1600,[3270,1570,3340,1604],()=>{const T=TT(),t=fx('snake'),x=3300,y=1598,up=t<
   hit('snake',x-18,y-28,x+22,y+2,{small:1});});
 S(1660,[3420,1630,3500,1664],()=>{const T=TT(),t=fx('lizard'),x=3460,y=1650,dx=t<2?Math.sin(t*6)*8:0;
   ell(x,y+4,26,8,'#B8A090');ell(x-4,y,22,7,'#C9B4A2');
-  g.save();g.translate(x+dx,y-6);ln('#5DB04A',3,-10,0,-22,4);ell(0,0,10,3.6,'#5DB04A');circ(11,-1,3,'#5DB04A');circ(12,-2,0.9,'#222');
+  g.save();g.translate(x+dx,y-6);g.scale(1.45,1.45);ln('#5DB04A',3,-10,0,-22,4);ell(0,0,10,3.6,'#5DB04A');circ(11,-1,3,'#5DB04A');circ(12,-2,0.9,'#222');
   [[-6,1],[6,1]].forEach(([lx,s])=>{ln('#4C9E3E',1.4,lx,0,lx-3,5);ln('#4C9E3E',1.4,lx,0,lx+3,-4);});g.restore();
-  hit('lizard',x-24,y-14,x+20,y+4,{small:1});});
+  hit('lizard',x-34,y-18,x+26,y+6,{small:1});});
 const RR={x:3300,dir:1};
 K.UPDATE.push(dt=>{RR.x+=RR.dir*dt*(fx('roadrunner')<3?260:90);if(RR.x>3720)RR.dir=-1;if(RR.x<3150)RR.dir=1;});
 K.DYN.push(L=>{const x=RR.x,y=1540;if(!inV(x-30,y-40,x+30,y+4))return;L.push({y,f:()=>{const T=TT(),st=Math.sin(T*30);
