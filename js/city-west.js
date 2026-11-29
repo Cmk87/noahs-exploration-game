@@ -224,8 +224,8 @@ PENG.forEach(([x,y],i)=>S(y,[x-14,y-26,x+14,y+2],()=>{const T=TT(),t=fx('penguin
   hit('penguin',xx-10,y-26,xx+10,y+2,{small:1});}));
 S(-104,[-300,-170,-180,-100],()=>{const T=TT(),t=fx('polarbear'),x=-240,y=-104,st=t<2.5?1:0;
   ell(-240,-100,60,14,'#FFFFFF');g.save();g.translate(x,y);ell(0,1,26,5,'rgba(0,0,0,.1)');
-  [-14,-8,8,14].forEach(lx=>rr(lx-3,-12,6,12,3,'#EEF0F2'));ell(0,-18,24,13,'#F6F7F9');
-  g.save();g.translate(22,st?-30:-20);circ(0,0,9,'#F6F7F9');circ(-5,-7,3,'#F6F7F9');ell(7,2,5,4,'#F6F7F9');circ(10,1,1.6,'#222');circ(2,-2,1.2,'#222');if(st)ell(8,5,2,1.6,'#5A2A2A');g.restore();g.restore();
+  const E='#93A9C6';[-14,-8,8,14].forEach(lx=>{rr(lx-4,-13,8,14,4,E);rr(lx-3,-12,6,12,3,'#EEF0F2');});ell(0,-18,25.5,14.5,E);ell(0,-18,24,13,'#F6F7F9');
+  g.save();g.translate(22,st?-30:-20);circ(0,0,10.4,E);circ(-5,-7,4.2,E);ell(7,2,6.3,5.2,E);circ(0,0,9,'#F6F7F9');circ(-5,-7,3,'#F6F7F9');ell(7,2,5,4,'#F6F7F9');circ(-5,-7,1.4,'#D9C2C8');circ(10,1,1.6,'#222');circ(2,-2,1.2,'#222');if(st)ell(8,5,2,1.6,'#5A2A2A');g.restore();g.restore();
   hit('polarbear',x-28,y-42,x+34,y+2,{small:1});});
 /* the arctic fox peeks out of its snow hole all the time (it used to be two blinking dots on white snow);
    a grey-blue edge keeps the white fur visible, and a tap makes it jump right out, tail and all */
@@ -341,17 +341,18 @@ S(1101,[-620,960,-500,1102],()=>{const T=TT(),t=fx('raven'),fly=t<3,x=-560+(fly?
   g.restore();
   hit('raven',x-26,y-24,x+26,y+16,{small:1});});
 S(1001,[-290,920,-230,1002],()=>{const T=TT(),t=fx('spider'),drop=t<4?Math.sin(Math.min(1,t/1.2)*Math.PI/2)*40*(t>3?(4-t):1):6+Math.sin(T)*4,x=-252,y0=948;
-  g.strokeStyle='rgba(240,240,255,.7)';g.lineWidth=0.8;for(let k=0;k<6;k++){g.beginPath();g.moveTo(-262,y0-12);g.lineTo(-262+Math.cos(k/6*Math.PI-Math.PI)*18,y0-12+Math.sin(k/6*Math.PI-Math.PI)*18);g.stroke();}
+  g.strokeStyle='rgba(240,240,255,.9)';g.lineWidth=1.1;for(let k=0;k<6;k++){g.beginPath();g.moveTo(-262,y0-12);g.lineTo(-262+Math.cos(k/6*Math.PI-Math.PI)*18,y0-12+Math.sin(k/6*Math.PI-Math.PI)*18);g.stroke();}
   for(let r=5;r<18;r+=5){g.beginPath();g.arc(-262,y0-12,r,Math.PI,TAU);g.stroke();}
-  ln('rgba(240,240,255,.8)',0.8,x,y0-30,x,y0+drop);const sy=y0+drop;circ(x,sy,4,'#2B2233');circ(x,sy-4,2.6,'#2B2233');
-  for(let k=0;k<4;k++){ln('#2B2233',1,x,sy,x-7,sy-4+k*3);ln('#2B2233',1,x,sy,x+7,sy-4+k*3);}circ(x-1,sy-4.6,0.6,'#E8443A');circ(x+1,sy-4.6,0.6,'#E8443A');
-  hit('spider',x-10,sy-10,x+10,sy+8,{small:1});});
+  ln('rgba(240,240,255,.9)',1,x,y0-30,x,y0+drop);const sy=y0+drop;
+  g.save();g.translate(x,sy);g.scale(2,2);circ(0,0,4.6,'#9A8CBF');circ(0,0,4,'#2B2233');circ(0,-4,2.6,'#2B2233');
+  for(let k=0;k<4;k++){ln('#2B2233',1,0,0,-7,-4+k*3);ln('#2B2233',1,0,0,7,-4+k*3);}circ(-1,-4.6,0.8,'#FF5A4A');circ(1,-4.6,0.8,'#FF5A4A');g.restore();
+  hit('spider',x-18,sy-18,x+18,sy+14,{small:1});});
 S(1300,[-1040,1250,-980,1302],()=>{const T=TT(),t=fx('blackcat'),arch=t<3?1:0,x=-1010,y=1296;
-  rr(x-24,y-14,48,14,2,'#6E6684');g.save();g.translate(x,y-14);
+  rr(x-24,y-14,48,14,2,'#6E6684');g.save();g.translate(x,y-14);g.scale(1.35,1.35);
   g.strokeStyle='#1E1A2A';g.lineWidth=2.6;g.lineCap='round';g.beginPath();g.moveTo(-7,-4);g.quadraticCurveTo(-16,-14-arch*6,-12,-20);g.stroke();g.lineCap='butt';
   ell(0,-6-arch*4,9,6+arch*2,'#1E1A2A');circ(8,-12-arch*3,5,'#1E1A2A');poly('#1E1A2A',4,-15-arch*3,5,-21-arch*3,8,-16-arch*3);poly('#1E1A2A',9,-16-arch*3,12,-21-arch*3,12,-14-arch*3);
-  circ(7,-12-arch*3,1.3,'#B5E61D');circ(10,-12-arch*3,1.3,'#B5E61D');g.restore();
-  hit('blackcat',x-18,y-36,x+20,y,{small:1});});
+  circ(7,-12-arch*3,2.4,'rgba(181,230,29,.35)');circ(10,-12-arch*3,2.4,'rgba(181,230,29,.35)');circ(7,-12-arch*3,1.5,'#D4FF3A');circ(10,-12-arch*3,1.5,'#D4FF3A');g.restore();
+  hit('blackcat',x-24,y-46,x+26,y,{small:1});});
 /* pumpkin patch */
 const PUMPK=[];for(let r=0;r<3;r++)for(let c=0;c<5;c++)PUMPK.push([-1280+c*58+(r%2)*26,1420+r*50,0.9+((r*5+c)%3)*0.15,(r+c)%3===0]);
 PUMPK.forEach(([x,y,s,face],i)=>S(y,[x-16,y-24,x+16,y+4],()=>{const T=TT(),t=fx('pumpkin'),b=t<2?1.4:1;

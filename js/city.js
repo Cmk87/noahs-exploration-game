@@ -143,7 +143,13 @@ ANIMALS.forEach(([id,ic,n,l])=>ent(id,ic,n,l,{animal:1}));
 const SIGN={police:['POLIZEI','POLICE','POLICÍA'],fire:['FEUERWEHR','FIRE STATION','BOMBEROS'],hospital:['KRANKENHAUS','HOSPITAL','HOSPITAL'],
   school:['SCHULE','SCHOOL','ESCUELA'],bakery:['BÄCKEREI','BAKERY','PANADERÍA'],station:['BAHNHOF','STATION','ESTACIÓN'],post:['POST','POST OFFICE','CORREOS']};
 const W={found:['Gefunden!','Found it!','¡Lo encontraste!'],yes:['Ja, richtig!','Yes, well done!','¡Sí, muy bien!'],
-  where:n=>[`Wo ist ${n}?`,`Where is ${n}?`,`¿Dónde está ${n}?`][li()],that:n=>[`Das ist ${n}.`,`That is ${n}.`,`Eso es ${n}.`][li()]};
+  where:n=>[`Wo ist ${n}?`,`Where is ${n}?`,`¿Dónde está ${n}?`][li()],that:n=>[`Das ist ${n}.`,`That is ${n}.`,`Eso es ${n}.`][li()],
+  hidden:['Finde das versteckte Tier! Es ist hier irgendwo.','Find the hidden animal! It is somewhere around here.','¡Encuentra el animal escondido! Está por aquí.'],
+  hot:['Ganz warm! Es ist ganz nah!','Very warm! It is really close!','¡Caliente, caliente! ¡Está muy cerca!'],
+  warm:['Warm! Du bist nah dran.','Warm! You are getting close.','¡Templado! Te estás acercando.'],
+  cold:['Kalt! Schau woanders.','Cold! Look somewhere else.','¡Frío! Busca en otro sitio.'],
+  closer:['Ich zeig dir, wo du suchen musst.','I will show you where to look.','Te enseño dónde buscar.'],
+  sparkle:['Schau, wo es glitzert!','Look where it sparkles!','¡Mira donde brilla!']};
 
 /* ---------- saved progress ---------- */
 let SAVE={found:[],stars:0};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('sl_city')||'{}'));}catch(e){}
@@ -674,13 +680,14 @@ function drawBear(x,y){
 /* forest animals and their hiding places */
 S(540,[935,490,1000,545],()=>{
   const x=965,y=538,t=fx('fox'),out=t<6;
-  if(!out){const w=Math.sin(T*3)*0.35;g.save();g.translate(x+20,y-9);g.rotate(-0.3+w);ell(10,0,13,5.5,'#F08A2C');ell(20,0,4,3.6,'#FFFFFF');g.restore();}
+  if(!out){const w=Math.sin(T*3)*0.35;g.save();g.translate(x+20,y-9);g.rotate(-0.3+w);ell(12,0,18,7.5,'#F08A2C');ell(26,0,6,5,'#FFFFFF');g.restore();}
   else{const fxp=x+34,j=Math.max(0,Math.sin(Math.min(t,0.5)/0.5*Math.PI))*14;g.save();g.translate(fxp,y-j);
     const w=Math.sin(T*4)*0.3;g.save();g.translate(-6,-4);g.rotate(0.5+w);ell(0,-9,5,12,'#F08A2C');ell(0,-19,3.4,4,'#FFFFFF');g.restore();
     ell(0,-9,8,10,'#F08A2C');ell(0,-7,4.5,6,'#FFF2E2');circ(0,-23,8,'#F08A2C');poly('#F08A2C',-7,-27,-5,-37,-1,-29);poly('#F08A2C',7,-27,5,-37,1,-29);
     poly('#3A2A2A',-6,-33,-5,-37,-3.8,-33);poly('#3A2A2A',6,-33,5,-37,3.8,-33);
     poly('#FFF2E2',-7,-21,0,-15,7,-21,0,-19);circ(0,-16,1.8,'#2B1B12');circ(-3.4,-24,1.4,'#2B1B12');circ(3.4,-24,1.4,'#2B1B12');
     rr(-6,-2,4,3,1.5,'#3A2A2A');rr(2,-2,4,3,1.5,'#3A2A2A');g.restore();hit('fox',fxp-12,y-42,fxp+12,y,{small:1});}
+  if(!out){const ty=y-34+Math.sin(T*2)*1.5;poly('#F08A2C',x-9,ty+8,x-6,ty-4,x-1,ty+6);poly('#F08A2C',x+9,ty+8,x+6,ty-4,x+1,ty+6);poly('#3A2A2A',x-7,ty,x-6,ty-4,x-4.4,ty);poly('#3A2A2A',x+7,ty,x+6,ty-4,x+4.4,ty);}   // ear tips above the bush
   ell(x+4,y+1,26,6,'rgba(20,70,20,.22)');circ(x-12,y-12,13,'#3F9A45');circ(x+12,y-12,13,'#3F9A45');circ(x,y-20,15,'#4CAF50');circ(x-5,y-25,6,'#6CC46A');
   [[x-10,y-16],[x+8,y-22],[x+14,y-8]].forEach(([bx,by])=>circ(bx,by,2.2,'#E8443A'));
   if(!out)hit('fox',x-24,y-34,x+38,y,{small:1});
@@ -747,7 +754,8 @@ S(970,[1070,920,1115,972],()=>{
   g.save();g.translate(x+dx,y-j);
   if(t<3){ell(0,-6,8,6,'#D9CFC4');circ(7,-11,5,'#D9CFC4');ell(5,-20,2,6,'#D9CFC4',-0.2);ell(9,-20,2,6,'#D9CFC4',0.2);ell(5,-20,0.9,4,'#FFB6C1',-0.2);
     circ(9,-11,1.2,'#222');circ(11.6,-10,0.9,'#E37B8B');circ(-7,-6,3,'#FFFFFF');}
-  else{const tw=Math.sin(T*3)>0.7?0.25:0;ell(-2,-12,2,7,'#D9CFC4',-0.2+tw);ell(3,-12,2,7,'#D9CFC4',0.2-tw);ell(-2,-12,0.9,4.5,'#FFB6C1',-0.2+tw);ell(3,-12,0.9,4.5,'#FFB6C1',0.2-tw);}
+  else{const tw=Math.sin(T*3)>0.7?0.25:0;ell(-2.5,-15,3.4,10,'#8A7E72',-0.2+tw);ell(3.5,-15,3.4,10,'#8A7E72',0.2-tw);ell(-2.5,-15,2.6,9,'#FFFFFF',-0.2+tw);ell(3.5,-15,2.6,9,'#FFFFFF',0.2-tw);
+    ell(-2.5,-15,1.2,6,'#FFB6C1',-0.2+tw);ell(3.5,-15,1.2,6,'#FFB6C1',0.2-tw);circ(0.5,-4,4.5,'#FFFFFF');circ(-1,-5,1,'#222');circ(2,-5,1,'#222');}
   g.restore();
   for(let k=-1;k<=1;k++){const cx=x+k*12;[[-3,0],[0,-3],[3,0]].forEach(([ox,oy])=>ell(cx+ox,y+2+oy,3,5,'#5DB04A'));}
   hit('rabbit',x-14,y-28,x+16,y+4,{small:1});
@@ -1160,9 +1168,11 @@ function findNext(){
 let primed=false;
 function primeAt(){primed=true;const save={...CAM},anim=camAnim;camAnim=null;Object.assign(CAM,worldView());render(performance.now());Object.assign(CAM,save);camAnim=anim;}
 function showQ(){const q=$('cityQ');if(!FIND){q.classList.remove('on');return;}const e=ENT[FIND.id];
-  q.innerHTML='';const s=document.createElement('span');s.textContent=W.where(e.n[li()])+' 🔊';const st=document.createElement('span');st.className='st';st.textContent='⭐ '+SAVE.stars;
+  q.innerHTML='';const s=document.createElement('span');
+  if(FIND.stk){const sil=document.createElement('span');sil.className='sil';sil.textContent=typeof stkIcon==='function'?stkIcon(e.id):e.ic;s.append(sil,' ? 🔊');}
+  else s.textContent=W.where(e.n[li()])+' 🔊';const st=document.createElement('span');st.className='st';st.textContent='⭐ '+SAVE.stars;
   q.append(s,st);q.classList.add('on');}
-$('cityQ').onclick=()=>{if(FIND)say(W.where(ENT[FIND.id].n[li()]));};
+$('cityQ').onclick=()=>{if(!FIND)return;if(FIND.stk)say(W.hidden[li()]);else say(W.where(ENT[FIND.id].n[li()]));};
 /* a question about a whole area (the North Pole, Egypt, the sea, the forest …): any tap inside it is right */
 const isArea=e=>e&&e.at&&!e.animal&&(e.at[2]-e.at[0])*(e.at[3]-e.at[1])>=100000;
 function findTap(e,b,x,y,ref){
@@ -1170,15 +1180,41 @@ function findTap(e,b,x,y,ref){
   const want=ENT[FIND.id];
   if(e.id!==FIND.id&&isArea(want)&&x>=want.at[0]&&x<=want.at[2]&&y>=want.at[1]&&y<=want.at[3]){e=want;ref=undefined;b=[x-30,y-30,x+30,y+30];}
   if(e.id===FIND.id){FIND.done=true;SAVE.stars++;store();showQ();if(typeof award==='function')award(Math.min(FIND.miss,2),1);TAP[e.id]&&TAP[e.id](ref,x,y);
-    burst((b[0]+b[2])/2,(b[1]+b[3])/2,'star',22,'#FFD23F');SND.yay();bubble(e,b,ref&&ref.label);say(W.yes[li()]+' '+cap(e.n[li()])+'!');later(3,()=>{if(FIND)findNext();});}
+    burst((b[0]+b[2])/2,(b[1]+b[3])/2,'star',22,'#FFD23F');SND.yay();bubble(e,b,ref&&ref.label);
+    if(FIND.stk){   // the sticker he was looking for: it goes into the book, and the search ends
+      let line=W.yes[li()]+' '+cap(e.n[li()])+'! '+W.found[li()];
+      if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();logFind('stk');if(typeof addPower==='function')addPower(2);
+        if(FOUND.size===ANIMALS.length){later(2,()=>{burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();});line+=' '+['Dein Stickerbuch ist voll!','Your sticker book is full!','¡Tu álbum está completo!'][li()];}
+        else line+=leftLine();}
+      say(line);later(3,()=>{if(FIND&&FIND.stk){FIND=null;$('cFind').classList.remove('on');showQ();}});return;}
+    say(W.yes[li()]+' '+cap(e.n[li()])+'!');later(3,()=>{if(FIND)findNext();});}
   else{bubble(e,b,ref&&ref.label);let got='';
     let fresh=false;
     if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();fresh=true;logFind('stk');got=' '+W.found[li()]+(FOUND.size===ANIMALS.length?' '+['Dein Stickerbuch ist voll!','Your sticker book is full!','¡Tu álbum está completo!'][li()]:leftLine());if(FOUND.size===ANIMALS.length){burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();}burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();if(typeof addPower==='function')addPower(2);}
     else{FIND.miss++;nope();}
+    if(FIND.stk){
+      const tb=tgtBox(want.id),d=tb?Math.hypot(x-(tb[0]+tb[2])/2,y-(tb[1]+tb[3])/2):1e9;
+      let hint=got?got.trim():(d<140?W.hot:d<360?W.warm:W.cold)[li()];
+      if(!got&&FIND.miss>=4&&FIND.lvl<2){searchRing();hint+=' '+W.sparkle[li()];}
+      else if(!got&&FIND.miss>=2&&FIND.lvl<1){searchCloser();hint+=' '+W.closer[li()];}
+      say(W.that(e.n[li()])+' '+hint);return;}
     const sentence=W.that(e.n[li()])+got+' '+W.where(ENT[FIND.id].n[li()]);
     say(sentence);}}
+/* sticker search: the book sends him to an area to look for one animal he has not found yet.
+   Hints grow with time and wrong taps: warm/cold on every tap, then the camera comes closer, then the golden ring. */
+function tgtBox(id){const e=ENT[id];if(e&&e.at&&!(e.animal&&HITS.some(h=>h.id===id&&h.moving)))return e.at;const h=HITS.find(h=>h.id===id);return h?h.b:(e&&e.at)||null;}
+function startSearch(id){
+  const e=ENT[id];if(!e)return;
+  FIND={id,miss:0,stk:1,t0:T,lvl:0};$('cFind').classList.add('on');showQ();say(W.hidden[li()]);}
+function searchCloser(){if(!FIND||!FIND.stk)return;FIND.lvl=Math.max(FIND.lvl,1);const b=tgtBox(FIND.id);if(!b)return;
+  const cx=(b[0]+b[2])/2+(Math.random()-0.5)*90,cy=(b[1]+b[3])/2+(Math.random()-0.5)*70,R=Math.max(190,(b[2]-b[0])*1.2);
+  flyTo(viewOf(cx-R,cy-R*0.8,cx+R,cy+R*0.8,1),900);}
+function searchRing(){if(!FIND||!FIND.stk)return;if(FIND.lvl<1)searchCloser();FIND.lvl=2;}
+function searchTick(){if(!FIND||!FIND.stk||FIND.done||activeTab!=='city')return;const w=T-FIND.t0;
+  if(w>12&&FIND.lvl<1){searchCloser();say(W.closer[li()]);}
+  else if(w>26&&FIND.lvl<2){searchRing();say(W.sparkle[li()]);}}
 $('cFind').onclick=()=>{ac();if(FIND){FIND=null;$('cFind').classList.remove('on');showQ();return;}$('cFind').classList.add('on');findNext();};
-function drawHint(){if(!FIND||FIND.miss<2||FIND.done)return;const b=ENT[FIND.id].at;if(!b)return;
+function drawHint(){if(!FIND||FIND.done||(FIND.stk?FIND.lvl<2:FIND.miss<2))return;const b=FIND.stk?tgtBox(FIND.id):ENT[FIND.id].at;if(!b)return;
   const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,r=Math.max(b[2]-b[0],b[3]-b[1])/2+14+Math.sin(T*6)*5;
   g.strokeStyle='rgba(255,210,40,.95)';g.lineWidth=5/CAM.k*0.6+3;g.setLineDash([12,8]);g.lineDashOffset=-T*30;g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke();g.setLineDash([]);}
 
@@ -1202,7 +1238,8 @@ function show(){fit();paws();
       const bs=(ids||[]).map(x=>ENT[x]&&ENT[x].at).filter(Boolean);b=bs.length?[Math.min(...bs.map(q=>q[0])),Math.min(...bs.map(q=>q[1])),Math.max(...bs.map(q=>q[2])),Math.max(...bs.map(q=>q[3]))]:[c[0]-60,c[1]-60,c[0]+60,c[1]+60];
       R=Math.max(420,(b[2]-b[0])/2+120,(b[3]-b[1])/2+120);}
     const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
-    flyTo(viewOf(cx-R,cy-R,cx+R,cy+R,1),900);if(known)later(1,()=>bubble(e,b));return;}
+    if(FIND&&!FIND.stk){FIND=null;$('cFind').classList.remove('on');showQ();}
+    flyTo(viewOf(cx-R,cy-R,cx+R,cy+R,1),900);if(known)later(1,()=>bubble(e,b));else later(1,()=>startSearch(id));return;}
   say(['Willkommen in der Stadt! Tippe auf alles.','Welcome to the town! Tap on anything.','¡Bienvenido a la ciudad! Toca todo.'][li()]);}
 /* the sticker book sends the child here: fly to the animal (or only to its area if not found yet) */
 function showAt(id,c,ids){pendingFocus={id,c,ids};}
@@ -1216,7 +1253,7 @@ function update(dt){
   const fast=(k,a,b)=>dt*(fx(k)<5?a:b);
   SPIN.ferris+=fast('ferris',0.9,0.22);SPIN.carousel+=fast('carousel',1.6,0.5);SPIN.turbine+=fast('turbine',5,1.4);
   SPIN.coaster+=fast('coaster',0.5,0.16);SPIN.crane+=fast('crane',1.6,0.35);SPIN.digger+=fast('digger',3,1.2);
-  stepVeh(dt);stepTrain(dt);stepParts(dt);for(const f of K.UPDATE)f(dt);K.shake=Math.max(0,K.shake-dt*6);
+  stepVeh(dt);stepTrain(dt);stepParts(dt);searchTick();for(const f of K.UPDATE)f(dt);K.shake=Math.max(0,K.shake-dt*6);
   if(TUG.t>=0){TUG.t+=dt;if(TUG.t>14)TUG.t=-1;}
   if(HELI.t>=0){HELI.t+=dt;if(HELI.t>11){HELI.t=-1;HELI.next=T+45+Math.random()*40;}}else if(T>(HELI.next||30))HELI.t=0;   // also flies on its own now and then
   if(H2.t>=0){H2.t+=dt;if(H2.t>H2UP+H2FLY+H2DOWN){H2.t=-1;H2.next=T+50+Math.random()*40;}}else if(T>H2.next)H2.t=0;
