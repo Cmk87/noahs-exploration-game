@@ -33,7 +33,7 @@ walk(pack, 'photo-pack', packMiss);
 check(packMiss.length === 0, 'the packed photo book has the same Norwegian strings');
 
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-check(sw.includes("const CACHE='explorer-v75';"), 'offline cache is explorer-v75');
+check(sw.includes("const CACHE='explorer-v76';"), 'offline cache is explorer-v76');
 
 const audio = fs.readFileSync(path.join(root, 'js/audio.js'), 'utf8');
 check(audio.includes("nb:'nb-NO'") && /pref=L==='nb'\?\['nb','no','nn'\]/.test(audio), 'speech asks for nb-NO, then no, then nn');

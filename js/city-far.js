@@ -15,50 +15,50 @@ const TT=()=>ST.T;
 const L3=a=>a[li()];
 
 /* ---------- words ---------- */
-ent('spacecenter','🛰️',['das Raumfahrtzentrum','the space centre','el centro espacial'],['Das Raumfahrtzentrum! Von hier fliegen Raketen ins Weltall.','The space centre! Rockets fly into space from here.','¡El centro espacial! Desde aquí los cohetes van al espacio.'],{find:1});
-ent('shuttle','🚀',['das Space Shuttle','the space shuttle','el transbordador espacial'],null,{find:1});
-ent('rocket','🚀',['die Rakete','the rocket','el cohete'],null,{find:1});
-ent('control','🧑‍🚀',['das Trainingszentrum','the astronaut training centre','el centro de entrenamiento'],['Das Trainingszentrum! Hier üben die Astronauten für den Flug ins Weltall.','The training centre! Astronauts practise for their trip to space here.','¡El centro de entrenamiento! Aquí los astronautas practican para ir al espacio.'],{find:1});
-ent('grandstand','👀',['die Zuschauertribüne','the viewing stand','la tribuna'],['Die Zuschauer! Sie warten auf den Raketenstart.','The visitors! They are waiting for the launch.','¡El público! Esperan el despegue.'],{find:1});
-ent('ufo','🛸',['das Ufo','the UFO','el ovni'],['Ein Ufo! Bieb, bieb, bieb!','A UFO! Beep, beep, beep!','¡Un ovni! ¡Bip, bip, bip!'],{find:1});
-ent('buggy','🚙',['das Mondauto','the moon buggy','el coche lunar'],['Das Mondauto! Damit fährt man auf dem Mond.','The moon buggy! You drive it on the moon.','¡El coche lunar! Con él se conduce en la Luna.'],{find:1});
-ent('jetpack','🚀',['der Raketenrucksack','the jetpack','la mochila cohete'],['Ein Astronaut mit Raketenrucksack! Er fliegt!','An astronaut with a jetpack! He is flying!','¡Un astronauta con mochila cohete! ¡Vuela!'],{find:1});
-ANI('alien','👽',['das Alien','the alien','el extraterrestre'],['Ein Alien! Es sagt: Hallo, Erdling!','An alien! It says: Hello, Earthling!','¡Un extraterrestre! Dice: ¡Hola, terrícola!']);
-ent('dish','📡',['die Satellitenschüssel','the satellite dish','la antena parabólica'],['Die Satellitenschüssel! Sie spricht mit den Raketen.','The satellite dish! It talks to the rockets.','¡La antena! Habla con los cohetes.'],{find:1});
-ent('astronaut','👩‍🚀',['der Astronaut','the astronaut','el astronauta'],['Der Astronaut! Im Weltall kann man ganz hoch springen.','The astronaut! In space you can jump really high.','¡El astronauta! En el espacio se salta muy alto.'],{find:1});
-ent('wildwest','🤠',['der Wilde Westen','the Wild West','el Lejano Oeste'],['Der Wilde Westen! Yeehaw!','The Wild West! Yeehaw!','¡El Lejano Oeste! ¡Yijaa!'],{find:1});
-ent('desert','🏜️',['die Wüste','the desert','el desierto'],['Die Wüste! Hier ist es heiß und trocken.','The desert! It is hot and dry here.','¡El desierto! Aquí hace calor y está seco.'],{find:1});
-ent('weststation','🚉',['der Wildwest-Bahnhof','the Wild West station','la estación del Oeste'],['Der Wildwest-Bahnhof! Hier hält der Zug.','The Wild West station! The train stops here.','¡La estación del Oeste! Aquí para el tren.'],{find:1});
-ent('saloon','🍹',['der Saloon','the saloon','el salón'],['Der Saloon! Hier gibt es Limonade und Klaviermusik.','The saloon! Lemonade and piano music.','¡El salón! Limonada y música de piano.'],{find:1});
-ent('sheriff','⭐',['der Sheriff','the sheriff','el sheriff'],['Der Sheriff! Er passt auf die Stadt auf.','The sheriff! The sheriff looks after the town.','¡El sheriff! Cuida del pueblo.'],{find:1});
-ent('store','🛒',['der Laden','the store','la tienda'],['Der Laden! Hier gibt es Bohnen, Seile und Hüte.','The store! Beans, ropes and hats.','¡La tienda! Hay judías, cuerdas y sombreros.'],{find:1});
-ent('hotel','🏨',['das Hotel','the hotel','el hotel'],null,{find:1});
-ent('cowboy','🤠',['der Cowboy','the cowboy','el vaquero'],['Der Cowboy! Yeehaw! Er wirft sein Lasso.','The cowboy! Yeehaw! He throws his lasso.','¡El vaquero! ¡Yijaa! Lanza su lazo.'],{find:1});
-ent('stagecoach','🐎',['die Postkutsche','the stagecoach','la diligencia'],['Die Postkutsche! Hü, ihr Pferde!','The stagecoach! Giddy-up, horses!','¡La diligencia! ¡Arre, caballos!'],{find:1});
-ent('watertower','💧',['der Wasserturm','the water tower','el depósito de agua'],['Der Wasserturm! Hier trinkt die Dampflok.','The water tower! The steam train drinks here.','¡El depósito de agua! Aquí bebe la locomotora.'],{find:1});
-ent('windpump','🌀',['die Windpumpe','the wind pump','el molino de agua'],null);
-ent('mine','⛏️',['die Goldmine','the gold mine','la mina de oro'],['Die Goldmine! Da kommt ein Wagen voll Gold!','The gold mine! Here comes a cart full of gold!','¡La mina de oro! ¡Sale un carro lleno de oro!'],{find:1});
-ent('cactus','🌵',['der Kaktus','the cactus','el cactus'],['Der Kaktus! Autsch, der ist stachelig.','The cactus! Ouch, it is prickly.','¡El cactus! ¡Ay, pincha!'],{find:1});
-ent('tumbleweed','🌾',['der Steppenläufer','the tumbleweed','la planta rodadora'],['Der Steppenläufer! Der Wind rollt ihn durch die Wüste.','The tumbleweed! The wind rolls it through the desert.','¡La planta rodadora! El viento la lleva.']);
-ent('egypt','🏺',['Ägypten','Egypt','Egipto'],['Ägypten! Hier stehen die Pyramiden.','Egypt! This is where the pyramids are.','¡Egipto! Aquí están las pirámides.'],{find:1});
-ent('pyramid','🔺',['die Pyramide','the pyramid','la pirámide'],['Die Pyramide! Sie ist uralt und aus riesigen Steinen gebaut.','The pyramid! It is very old and made of huge stones.','¡La pirámide! Es antiquísima y está hecha de piedras enormes.'],{find:1});
-ent('sphinx','🦁',['die Sphinx','the Sphinx','la esfinge'],['Die Sphinx! Halb Löwe, halb Mensch. Sie bewacht die Pyramiden.','The Sphinx! Half lion, half person. It guards the pyramids.','¡La esfinge! Mitad león, mitad persona. Vigila las pirámides.'],{find:1});
-ent('pharaoh','👑',['der Pharao','the pharaoh','el faraón'],['Der Pharao! Er war der König von Ägypten.','The pharaoh! He was the king of Egypt.','¡El faraón! Era el rey de Egipto.'],{find:1});
-ent('mummy','🧟',['die Mumie','the mummy','la momia'],['Die Mumie! Sie ist ganz in Stoffstreifen gewickelt. Huuuh!','The mummy! It is all wrapped up in strips of cloth. Whooo!','¡La momia! Está toda envuelta en vendas. ¡Uuuh!'],{find:1});
-ent('obelisk','🗿',['der Obelisk','the obelisk','el obelisco'],['Der Obelisk! Die Bildchen darauf sind ägyptische Schrift: Hieroglyphen.','The obelisk! The little pictures on it are Egyptian writing: hieroglyphs.','¡El obelisco! Los dibujitos son escritura egipcia: jeroglíficos.'],{find:1});
-ent('treasure','💰',['der Schatz','the treasure','el tesoro'],['Ein geheimer Schatz! Die goldene Maske des Pharaos.','A secret treasure! The golden mask of the pharaoh.','¡Un tesoro secreto! La máscara de oro del faraón.']);
-ANI('camel','🐪',['das Kamel','the camel','el camello'],['Das Kamel! Es kann viele Tage ohne Wasser durch die Wüste laufen.','The camel! It can walk through the desert for days without water.','¡El camello! Puede cruzar el desierto muchos días sin agua.']);
-ent('duel','🤠',['das Duell','the duel','el duelo'],null,{find:1});
-ent('rider','🐎',['der Reiter','the rider','el jinete'],['Der Cowboy reitet durch die Prärie! Hü!','The cowboy rides across the prairie! Giddy-up!','¡El vaquero cabalga por la pradera! ¡Arre!'],{find:1});
-ent('tipi','⛺',['das Tipi','the tipi','el tipi'],['Das Tipi! Ein Zelt aus Tierhaut und langen Stangen. Darin wohnen die Indianer.','The tipi! A tent made of hides and long poles. Native Americans live in it.','¡El tipi! Una tienda de pieles y palos largos. Ahí viven los nativos americanos.'],{find:1});
-ent('lakota','🪶',['der Trommler','the drummer','el tamborilero'],['Der Trommler der Indianer! Die Indianer leben in der Prärie, reiten wunderbar und trommeln am Feuer.','The Native American drummer! They live on the prairie, ride wonderfully and drum by the fire.','¡El tamborilero de los nativos americanos! Viven en la pradera, montan de maravilla y tocan el tambor junto al fuego.'],{find:1});
-ent('campfire','🔥',['das Lagerfeuer','the campfire','la hoguera'],['Rauchzeichen! Mit dem Rauch vom Lagerfeuer kann man Nachrichten schicken.','Smoke signals! You can send messages with the smoke from the campfire.','¡Señales de humo! Con el humo de la hoguera se pueden mandar mensajes.'],{find:1});
-ANI('bison','🦬',['der Bison','the bison','el bisonte'],['Der Bison! Er ist groß und stark.','The bison! It is big and strong.','¡El bisonte! Es grande y fuerte.']);
-ANI('coyote','🐺',['der Kojote','the coyote','el coyote'],['Der Kojote! Ahuuu!','The coyote! Ahooo!','¡El coyote! ¡Auuu!']);
-ANI('snake','🐍',['die Klapperschlange','the rattlesnake','la serpiente de cascabel'],['Die Klapperschlange! Rassel, rassel!','The rattlesnake! Rattle, rattle!','¡La serpiente de cascabel! ¡Chis, chis!']);
-ANI('roadrunner','🐦',['der Rennkuckuck','the roadrunner','el correcaminos'],['Der Rennkuckuck! Er rennt ganz schnell. Miep miep!','The roadrunner! It runs really fast. Beep beep!','¡El correcaminos! Corre muy rápido. ¡Bip bip!']);
-ANI('vulture','🦅',['der Geier','the vulture','el buitre'],['Der Geier! Er kreist über der Wüste.','The vulture! It circles over the desert.','¡El buitre! Da vueltas sobre el desierto.']);
-ANI('lizard','🦎',['die Eidechse','the lizard','la lagartija'],['Die Eidechse! Sie sonnt sich auf dem Stein.','The lizard! It is sunbathing on the rock.','¡La lagartija! Toma el sol en la piedra.']);
+ent('spacecenter','🛰️',['das Raumfahrtzentrum','the space centre','el centro espacial','romsenteret'],['Das Raumfahrtzentrum! Von hier fliegen Raketen ins Weltall.','The space centre! Rockets fly into space from here.','¡El centro espacial! Desde aquí los cohetes van al espacio.','Romsenteret! Herfra flyr rakettene ut i verdensrommet.'],{find:1});
+ent('shuttle','🚀',['das Space Shuttle','the space shuttle','el transbordador espacial','romfergen'],null,{find:1});
+ent('rocket','🚀',['die Rakete','the rocket','el cohete','raketten'],null,{find:1});
+ent('control','🧑‍🚀',['das Trainingszentrum','the astronaut training centre','el centro de entrenamiento','treningssenteret'],['Das Trainingszentrum! Hier üben die Astronauten für den Flug ins Weltall.','The training centre! Astronauts practise for their trip to space here.','¡El centro de entrenamiento! Aquí los astronautas practican para ir al espacio.','Treningssenteret! Her øver astronautene til turen ut i verdensrommet.'],{find:1});
+ent('grandstand','👀',['die Zuschauertribüne','the viewing stand','la tribuna','tribunen'],['Die Zuschauer! Sie warten auf den Raketenstart.','The visitors! They are waiting for the launch.','¡El público! Esperan el despegue.','Publikum! De venter på at raketten skal skytes opp.'],{find:1});
+ent('ufo','🛸',['das Ufo','the UFO','el ovni','ufoen'],['Ein Ufo! Bieb, bieb, bieb!','A UFO! Beep, beep, beep!','¡Un ovni! ¡Bip, bip, bip!','En ufo! Bip, bip, bip!'],{find:1});
+ent('buggy','🚙',['das Mondauto','the moon buggy','el coche lunar','månebilen'],['Das Mondauto! Damit fährt man auf dem Mond.','The moon buggy! You drive it on the moon.','¡El coche lunar! Con él se conduce en la Luna.','Månebilen! Med den kjører man på månen.'],{find:1});
+ent('jetpack','🚀',['der Raketenrucksack','the jetpack','la mochila cohete','jetpakken'],['Ein Astronaut mit Raketenrucksack! Er fliegt!','An astronaut with a jetpack! He is flying!','¡Un astronauta con mochila cohete! ¡Vuela!','En astronaut med jetpakke! Han flyr!'],{find:1});
+ANI('alien','👽',['das Alien','the alien','el extraterrestre','romvesenet'],['Ein Alien! Es sagt: Hallo, Erdling!','An alien! It says: Hello, Earthling!','¡Un extraterrestre! Dice: ¡Hola, terrícola!','Et romvesen! Det sier: Hei, jordboer!']);
+ent('dish','📡',['die Satellitenschüssel','the satellite dish','la antena parabólica','parabolen'],['Die Satellitenschüssel! Sie spricht mit den Raketen.','The satellite dish! It talks to the rockets.','¡La antena! Habla con los cohetes.','Parabolen! Den snakker med rakettene.'],{find:1});
+ent('astronaut','👩‍🚀',['der Astronaut','the astronaut','el astronauta','astronauten'],['Der Astronaut! Im Weltall kann man ganz hoch springen.','The astronaut! In space you can jump really high.','¡El astronauta! En el espacio se salta muy alto.','Astronauten! I verdensrommet kan man hoppe kjempehøyt.'],{find:1});
+ent('wildwest','🤠',['der Wilde Westen','the Wild West','el Lejano Oeste','det ville vesten'],['Der Wilde Westen! Yeehaw!','The Wild West! Yeehaw!','¡El Lejano Oeste! ¡Yijaa!','Det ville vesten! Jiihaa!'],{find:1});
+ent('desert','🏜️',['die Wüste','the desert','el desierto','ørkenen'],['Die Wüste! Hier ist es heiß und trocken.','The desert! It is hot and dry here.','¡El desierto! Aquí hace calor y está seco.','Ørkenen! Her er det varmt og tørt.'],{find:1});
+ent('weststation','🚉',['der Wildwest-Bahnhof','the Wild West station','la estación del Oeste','stasjonen i det ville vesten'],['Der Wildwest-Bahnhof! Hier hält der Zug.','The Wild West station! The train stops here.','¡La estación del Oeste! Aquí para el tren.','Stasjonen i det ville vesten! Her stopper toget.'],{find:1});
+ent('saloon','🍹',['der Saloon','the saloon','el salón','saloonen'],['Der Saloon! Hier gibt es Limonade und Klaviermusik.','The saloon! Lemonade and piano music.','¡El salón! Limonada y música de piano.','Saloonen! Her får man limonade og pianomusikk.'],{find:1});
+ent('sheriff','⭐',['der Sheriff','the sheriff','el sheriff','sheriffen'],['Der Sheriff! Er passt auf die Stadt auf.','The sheriff! The sheriff looks after the town.','¡El sheriff! Cuida del pueblo.','Sheriffen! Han passer på byen.'],{find:1});
+ent('store','🛒',['der Laden','the store','la tienda','butikken'],['Der Laden! Hier gibt es Bohnen, Seile und Hüte.','The store! Beans, ropes and hats.','¡La tienda! Hay judías, cuerdas y sombreros.','Butikken! Her får man bønner, tau og hatter.'],{find:1});
+ent('hotel','🏨',['das Hotel','the hotel','el hotel','hotellet'],null,{find:1});
+ent('cowboy','🤠',['der Cowboy','the cowboy','el vaquero','cowboyen'],['Der Cowboy! Yeehaw! Er wirft sein Lasso.','The cowboy! Yeehaw! He throws his lasso.','¡El vaquero! ¡Yijaa! Lanza su lazo.','Cowboyen! Jiihaa! Han kaster lassoen sin.'],{find:1});
+ent('stagecoach','🐎',['die Postkutsche','the stagecoach','la diligencia','diligensen'],['Die Postkutsche! Hü, ihr Pferde!','The stagecoach! Giddy-up, horses!','¡La diligencia! ¡Arre, caballos!','Diligensen! Hypp, hester!'],{find:1});
+ent('watertower','💧',['der Wasserturm','the water tower','el depósito de agua','vanntårnet'],['Der Wasserturm! Hier trinkt die Dampflok.','The water tower! The steam train drinks here.','¡El depósito de agua! Aquí bebe la locomotora.','Vanntårnet! Her drikker damplokomotivet.'],{find:1});
+ent('windpump','🌀',['die Windpumpe','the wind pump','el molino de agua','vindpumpa'],null);
+ent('mine','⛏️',['die Goldmine','the gold mine','la mina de oro','gullgruva'],['Die Goldmine! Da kommt ein Wagen voll Gold!','The gold mine! Here comes a cart full of gold!','¡La mina de oro! ¡Sale un carro lleno de oro!','Gullgruva! Der kommer en vogn full av gull!'],{find:1});
+ent('cactus','🌵',['der Kaktus','the cactus','el cactus','kaktusen'],['Der Kaktus! Autsch, der ist stachelig.','The cactus! Ouch, it is prickly.','¡El cactus! ¡Ay, pincha!','Kaktusen! Au, den stikker!'],{find:1});
+ent('tumbleweed','🌾',['der Steppenläufer','the tumbleweed','la planta rodadora','steppeløperen'],['Der Steppenläufer! Der Wind rollt ihn durch die Wüste.','The tumbleweed! The wind rolls it through the desert.','¡La planta rodadora! El viento la lleva.','Steppeløperen! Vinden ruller den gjennom ørkenen.']);
+ent('egypt','🏺',['Ägypten','Egypt','Egipto','Egypt'],['Ägypten! Hier stehen die Pyramiden.','Egypt! This is where the pyramids are.','¡Egipto! Aquí están las pirámides.','Egypt! Her står pyramidene.'],{find:1});
+ent('pyramid','🔺',['die Pyramide','the pyramid','la pirámide','pyramiden'],['Die Pyramide! Sie ist uralt und aus riesigen Steinen gebaut.','The pyramid! It is very old and made of huge stones.','¡La pirámide! Es antiquísima y está hecha de piedras enormes.','Pyramiden! Den er eldgammel og bygd av kjempestore steiner.'],{find:1});
+ent('sphinx','🦁',['die Sphinx','the Sphinx','la esfinge','sfinksen'],['Die Sphinx! Halb Löwe, halb Mensch. Sie bewacht die Pyramiden.','The Sphinx! Half lion, half person. It guards the pyramids.','¡La esfinge! Mitad león, mitad persona. Vigila las pirámides.','Sfinksen! Halvt løve, halvt menneske. Den passer på pyramidene.'],{find:1});
+ent('pharaoh','👑',['der Pharao','the pharaoh','el faraón','faraoen'],['Der Pharao! Er war der König von Ägypten.','The pharaoh! He was the king of Egypt.','¡El faraón! Era el rey de Egipto.','Faraoen! Han var kongen i Egypt.'],{find:1});
+ent('mummy','🧟',['die Mumie','the mummy','la momia','mumien'],['Die Mumie! Sie ist ganz in Stoffstreifen gewickelt. Huuuh!','The mummy! It is all wrapped up in strips of cloth. Whooo!','¡La momia! Está toda envuelta en vendas. ¡Uuuh!','Mumien! Den er surret inn i tøystrimler. Huuuh!'],{find:1});
+ent('obelisk','🗿',['der Obelisk','the obelisk','el obelisco','obelisken'],['Der Obelisk! Die Bildchen darauf sind ägyptische Schrift: Hieroglyphen.','The obelisk! The little pictures on it are Egyptian writing: hieroglyphs.','¡El obelisco! Los dibujitos son escritura egipcia: jeroglíficos.','Obelisken! De små bildene på den er egyptisk skrift: hieroglyfer.'],{find:1});
+ent('treasure','💰',['der Schatz','the treasure','el tesoro','skatten'],['Ein geheimer Schatz! Die goldene Maske des Pharaos.','A secret treasure! The golden mask of the pharaoh.','¡Un tesoro secreto! La máscara de oro del faraón.','En hemmelig skatt! Faraoens gullmaske.']);
+ANI('camel','🐪',['das Kamel','the camel','el camello','kamelen'],['Das Kamel! Es kann viele Tage ohne Wasser durch die Wüste laufen.','The camel! It can walk through the desert for days without water.','¡El camello! Puede cruzar el desierto muchos días sin agua.','Kamelen! Den kan gå gjennom ørkenen i mange dager uten vann.']);
+ent('duel','🤠',['das Duell','the duel','el duelo','duellen'],null,{find:1});
+ent('rider','🐎',['der Reiter','the rider','el jinete','rytteren'],['Der Cowboy reitet durch die Prärie! Hü!','The cowboy rides across the prairie! Giddy-up!','¡El vaquero cabalga por la pradera! ¡Arre!','Cowboyen rir over prærien! Hypp!'],{find:1});
+ent('tipi','⛺',['das Tipi','the tipi','el tipi','tipien'],['Das Tipi! Ein Zelt aus Tierhaut und langen Stangen. Darin wohnen die Indianer.','The tipi! A tent made of hides and long poles. Native Americans live in it.','¡El tipi! Una tienda de pieles y palos largos. Ahí viven los nativos americanos.','Tipien! Et telt av dyreskinn og lange stenger. Her bor indianerne.'],{find:1});
+ent('lakota','🪶',['der Trommler','the drummer','el tamborilero','trommeslageren'],['Der Trommler der Indianer! Die Indianer leben in der Prärie, reiten wunderbar und trommeln am Feuer.','The Native American drummer! They live on the prairie, ride wonderfully and drum by the fire.','¡El tamborilero de los nativos americanos! Viven en la pradera, montan de maravilla y tocan el tambor junto al fuego.','Trommeslageren til indianerne! De bor på prærien, rir kjempefint og spiller tromme ved bålet.'],{find:1});
+ent('campfire','🔥',['das Lagerfeuer','the campfire','la hoguera','leirbålet'],['Rauchzeichen! Mit dem Rauch vom Lagerfeuer kann man Nachrichten schicken.','Smoke signals! You can send messages with the smoke from the campfire.','¡Señales de humo! Con el humo de la hoguera se pueden mandar mensajes.','Røyksignaler! Med røyken fra leirbålet kan man sende beskjeder.'],{find:1});
+ANI('bison','🦬',['der Bison','the bison','el bisonte','bisonen'],['Der Bison! Er ist groß und stark.','The bison! It is big and strong.','¡El bisonte! Es grande y fuerte.','Bisonen! Den er stor og sterk.']);
+ANI('coyote','🐺',['der Kojote','the coyote','el coyote','prærieulven'],['Der Kojote! Ahuuu!','The coyote! Ahooo!','¡El coyote! ¡Auuu!','Prærieulven! Auuu!']);
+ANI('snake','🐍',['die Klapperschlange','the rattlesnake','la serpiente de cascabel','klapperslangen'],['Die Klapperschlange! Rassel, rassel!','The rattlesnake! Rattle, rattle!','¡La serpiente de cascabel! ¡Chis, chis!','Klapperslangen! Rasle, rasle!']);
+ANI('roadrunner','🐦',['der Rennkuckuck','the roadrunner','el correcaminos','jordgjøken'],['Der Rennkuckuck! Er rennt ganz schnell. Miep miep!','The roadrunner! It runs really fast. Beep beep!','¡El correcaminos! Corre muy rápido. ¡Bip bip!','Jordgjøken! Den løper kjempefort. Bip bip!']);
+ANI('vulture','🦅',['der Geier','the vulture','el buitre','gribben'],['Der Geier! Er kreist über der Wüste.','The vulture! It circles over the desert.','¡El buitre! Da vueltas sobre el desierto.','Gribben! Den sirkler over ørkenen.']);
+ANI('lizard','🦎',['die Eidechse','the lizard','la lagartija','øgla'],['Die Eidechse! Sie sonnt sich auf dem Stein.','The lizard! It is sunbathing on the rock.','¡La lagartija! Toma el sol en la piedra.','Øgla! Den soler seg på steinen.']);
 
 /* ---------- sounds ---------- */
 const S3={
@@ -120,7 +120,7 @@ const TOPS=f=>K.TOP.push(()=>shiftRun(f));
 /* astronaut training centre with an open front: centrifuge, water tank, mission control */
 SS(282,[2860,40,3190,284],()=>{const T=TT(),t=fx('control'),fast=t<5?2.5:1,x=2870,y=190,w=310,d=92,h=140,Ye=y+d-h,base=y+d;
   rr(x+6,base-5,w+8,10,5,'rgba(0,0,0,.15)');rr(x,y-h,w,d,4,'#C9D0DB');ln('#9AA4B8',2,x+w-30,y-h+10,x+w-30,y-h-26);circ(x+w-30,y-h-28,3,Math.sin(T*4)>0?'#E8443A':'#8A3A3A');
-  rr(x,Ye,w,h,[0,0,4,4],'#F4F7FB');rr(x,Ye,w,8,0,'#3B7DE2');sign(x+w/2,Ye+22,200,18,L3(['TRAININGSZENTRUM','TRAINING CENTRE','ENTRENAMIENTO']),'#3B7DE2','#FFFFFF');
+  rr(x,Ye,w,h,[0,0,4,4],'#F4F7FB');rr(x,Ye,w,8,0,'#3B7DE2');sign(x+w/2,Ye+22,200,18,L3(['TRAININGSZENTRUM','TRAINING CENTRE','ENTRENAMIENTO','TRENINGSSENTER']),'#3B7DE2','#FFFFFF');
   const ix=x+14,iy=Ye+38,iw=w-28,ih=h-46,rw=iw/3;rr(ix-4,iy-4,iw+8,ih+8,8,'#7E889C');
   g.save();g.beginPath();g.rect(ix,iy,iw,ih);g.clip();
   rr(ix,iy,rw,ih,0,'#EAF2FB');const cx=ix+rw/2,cy=iy+ih/2+4,a=T*2.2*fast;ln('#7E889C',4,cx,cy,cx+Math.cos(a)*30,cy+Math.sin(a)*30*0.5);circ(cx,cy,6,'#5A6074');
@@ -143,7 +143,7 @@ SS(562,[2970,440,3250,566],()=>{const T=TT(),cheer=fx('shuttle')<12&&fx('shuttle
   for(let r=0;r<3;r++){rr(2990,504+r*20,240,8,2,'#9AA4B8');for(let k=0;k<8;k++){const kx=3004+k*30+(r%2)*12,j=cheer?Math.abs(Math.sin(T*8+k+r))*5:0,c=['#FF5A5F','#3CC8F5','#FFC928','#7ED957','#B78CFF'][(k+r)%5];
     kid(kx,504+r*20-j,c,SKIN[(k+r)%4],HAIR[(k*3+r)%4],1);if((k+r)%3===0){ln('#7E889C',1,kx+5,498+r*20-j,kx+5,486+r*20-j);rr(kx+5,486+r*20-j,8,5,1,c);}}}
   [[2984],[3236]].forEach(([px])=>rr(px,470,4,90,1,'#7E889C'));poly('#E8443A',2976,474,3244,474,3236,458,2984,458);for(let k=0;k<9;k++)rr(2984+k*28,458,14,16,0,'rgba(255,255,255,.55)');
-  sign(3110,448,140,16,L3(['ZUSCHAUER','VISITORS','VISITANTES']),'#2B2D3A','#FFFFFF');ln('#9AA4B8',2,2990,558,3230,558);hit('grandstand',2976,440,3244,562);});
+  sign(3110,448,140,16,L3(['ZUSCHAUER','VISITORS','VISITANTES','TILSKUERE']),'#2B2D3A','#FFFFFF');ln('#9AA4B8',2,2990,558,3230,558);hit('grandstand',2976,440,3244,562);});
 /* astronauts walking around, one in a moon buggy, one flying with a jetpack */
 [[3060,330,0.55,0],[3210,380,0.4,2],[2950,420,0.35,4]].forEach(([cx,y,sp,ph],i)=>SS(y,[cx-90,y-60,cx+90,y+4],()=>{const T=TT(),t=fx('astronaut'),x=cx+Math.sin(T*sp+ph)*70,
   j=t<2.5?Math.sin(t/2.5*Math.PI)*60:0,f=Math.cos(T*sp+ph)>0?1:-1;ell(x,y+1,10,3,'rgba(0,0,0,.15)');astro(x,y-j,f,1,i===1&&Math.sin(T*0.5)>0.6?'wave':'walk',T);
@@ -230,7 +230,7 @@ K.UPDATE.push(dt=>{['shuttle','rocket'].forEach(id=>{const t=fx(id),P=PADS3[id];
   if(t>3&&t<9&&Math.random()<dt*40)puff(P.x+rnd(-40,40),P.base-4+SDY,{c:'#F4F4F6',r:rnd(10,18),vx:rnd(-70,70),vy:rnd(-25,-5),max:4});
   if(flying(id)&&Math.random()<dt*30){const y=P.base-rise(id)+SDY;puff(P.x+rnd(-10,10),y+40,{c:'#EEF0F4',r:rnd(8,13),vx:rnd(-10,10),vy:rnd(0,10),max:3});}});});
 function launch(id){const t=fx(id);if(t<25)return true;act(id);S3.count();
-  say(L3(['Drei, zwei, eins, Start!','Three, two, one, lift-off!','¡Tres, dos, uno, despegue!']));
+  say(L3(['Drei, zwei, eins, Start!','Three, two, one, lift-off!','¡Tres, dos, uno, despegue!','Tre, to, en, take-off!']));
   const P=PADS3[id];['3','2','1'].forEach((n,i)=>later(i,()=>textP(P.x,P.base-290+SDY,n,'#FFFFFF',34)));
   later(3,()=>{S3.launch();K.shake=5;});later(5,()=>S3.cheer());
   later(4.5,()=>{if(K.FIND&&K.FIND())return;K.flyTo(K.viewOf(P.x-260,-700+SDY,P.x+260,P.base+120+SDY,1),1600);});return true;}
@@ -252,14 +252,14 @@ S(994,[2900,880,3090,1000],()=>{const T=TT(),x=2920,w=160,base=westFront(x,w,104
   g.save();g.translate(x+w/2+17,base-28);g.scale(-Math.cos(sw),1);rr(0,0,16,20,2,'#D9A06A');g.restore();
   if(fx('saloon')<3&&Math.random()<0.1)textP(x+w/2,base-60,'♪','#FFFFFF',16);
   LIGHTS.push(x+w/2,base-20,50,'#FFC870');hit('saloon',x-6,base-110,x+w+6,base);});
-S(994,[3100,890,3250,1000],()=>{const x=3110,w=130,base=westFront(x,w,92,'#C9A87A',L3(['SHERIFF','SHERIFF','SHERIFF']),'#2B2233');
+S(994,[3100,890,3250,1000],()=>{const x=3110,w=130,base=westFront(x,w,92,'#C9A87A',L3(['SHERIFF','SHERIFF','SHERIFF','SHERIFF']),'#2B2233');
   g.fillStyle='#FFC928';star(x+w/2,base-56,10,'#FFC928');win(x+10,base-62,22,18,'#7A4E33');win(x+w-32,base-62,22,18,'#7A4E33');rr(x+w/2-11,base-32,22,30,[3,3,0,0],'#6E4A33');
   hit('sheriff',x-6,base-100,x+w+6,base);});
-S(994,[3260,890,3430,1000],()=>{const x=3270,w=150,base=westFront(x,w,96,'#A8B87A',L3(['LADEN','STORE','TIENDA']));
+S(994,[3260,890,3430,1000],()=>{const x=3270,w=150,base=westFront(x,w,96,'#A8B87A',L3(['LADEN','STORE','TIENDA','BUTIKK']));
   win(x+10,base-64,30,22,'#7A4E33');win(x+w-40,base-64,30,22,'#7A4E33');rr(x+w/2-11,base-32,22,30,[3,3,0,0],'#6E4A33');
   [[x-2,base+10],[x+16,base+12]].forEach(([bx,by])=>{rr(bx,by-18,14,18,4,'#8A5A3B');rr(bx,by-12,14,2,0,'#5A3A2A');});rr(x+w-10,base-6,18,16,2,'#B07A4E');
   hit('store',x-6,base-104,x+w+6,base);});
-S(994,[3440,860,3640,1000],()=>{const x=3450,w=180,base=westFront(x,w,130,'#D9C29A',L3(['HOTEL','HOTEL','HOTEL']),'#8A3A3A');
+S(994,[3440,860,3640,1000],()=>{const x=3450,w=180,base=westFront(x,w,130,'#D9C29A',L3(['HOTEL','HOTEL','HOTEL','HOTELL']),'#8A3A3A');
   for(let k=0;k<4;k++){win(x+12+k*42,base-100,24,20,'#7A4E33');win(x+12+k*42,base-68,24,20,'#7A4E33');}rr(x-4,base-80,w+8,4,1,'#8A5A3B');
   rr(x+w/2-12,base-32,24,30,[3,3,0,0],'#6E4A33');hit('hotel',x-6,base-140,x+w+6,base);});
 /* sheriff on the porch, horse at the hitching post, the cowboy with a lasso */
@@ -267,7 +267,7 @@ S(998,[3160,950,3200,1000],()=>{const T=TT();kid(3180,996,'#5A3A2A',SKIN[1],'#5A
 S(1030,[3070,990,3150,1032],()=>{rr(3080,1004,4,24,1,'#7A4E33');rr(3136,1004,4,24,1,'#7A4E33');rr(3078,1004,64,4,1,'#8A5A3B');
   const T=TT();flip(3112,1030,-1,()=>{[-11,-7,7,11].forEach(lx=>rr(lx-1.4,-13,2.8,13,1,'#5A3A2A'));ell(0,-16,15,7,'#8A5A3B');g.save();g.translate(11,-20);g.rotate(Math.sin(T*0.5)>0.3?1:-0.2);
     rr(-3,-14,7,16,3,'#8A5A3B');ell(3,-16,7,4,'#8A5A3B');circ(1,-18,1,'#222');g.restore();rr(-6,-22,12,4,2,'#C0473A');});hit('tiedhorse',3090,996,3134,1032,{small:1});});
-ent('tiedhorse','🐴',['das Pferd','the horse','el caballo'],['Das Pferd ist am Pfosten festgebunden und wartet auf seinen Cowboy.','The horse is tied to the post and waits for its cowboy.','El caballo está atado al poste y espera a su vaquero.']);
+ent('tiedhorse','🐴',['das Pferd','the horse','el caballo','hesten'],['Das Pferd ist am Pfosten festgebunden und wartet auf seinen Cowboy.','The horse is tied to the post and waits for its cowboy.','El caballo está atado al poste y espera a su vaquero.','Hesten er bundet fast til stolpen og venter på cowboyen sin.']);
 S(1050,[3020,960,3120,1052],()=>{const T=TT(),t=fx('cowboy'),x=3060,y=1050,throwL=t<2;
   kid(x,y,'#3B7DE2',SKIN[2],'#5A3A2A',1.5);rr(x-11,y-34,22,4,2,'#8A5A3B');rr(x-6,y-42,12,9,3,'#8A5A3B');rr(x-7,y-8,6,8,1,'#2E4A7A');rr(x+1,y-8,6,8,1,'#2E4A7A');
   g.strokeStyle='#C9A060';g.lineWidth=1.6;
@@ -298,7 +298,7 @@ S(1200,[2960,1080,3040,1204],()=>{const T=TT(),x=3000,b=1200,a=T*2;
   for(let k=0;k<12;k++){const ang=a+k/12*TAU;g.save();g.translate(x,b-104);g.rotate(ang);poly(k%2?'#E9ECF2':'#C9D0DB',0,0,24,-4,24,4);g.restore();}
   circ(x,b-104,4,'#7E889C');poly('#C9D0DB',x+2,b-104,x+26,b-112,x+26,b-96);hit('windpump',x-28,b-130,x+28,b);});
 S(1208,[3460,1120,3650,1210],()=>{const {Ye,Yr}=gableB(3470,1172,170,36,56,'#C9965A','#7A4A3A'),base=1208;
-  sign(3555,Ye+12,90,14,L3(['BAHNHOF','STATION','ESTACIÓN']),'#5A3A2A','#FFE9C2');rr(3543,base-24,24,24,[10,10,0,0],'#6E4A33');
+  sign(3555,Ye+12,90,14,L3(['BAHNHOF','STATION','ESTACIÓN','STASJON']),'#5A3A2A','#FFE9C2');rr(3543,base-24,24,24,[10,10,0,0],'#6E4A33');
   win(3484,Ye+22,22,16,'#7A4A3A');win(3612,Ye+22,22,16,'#7A4A3A');
   [[3430,1232,0],[3660,1230,3]].forEach(([px,py,k])=>{if(!(TRAIN.dwell&&TRAIN.leg===0&&TRAIN.t>0.8))kid(px,py,['#FF8A3D','#7ED957','#3CC8F5','#B78CFF'][k],SKIN[k],HAIR[k],1.15);});
   hit('weststation',3460,Yr-6,3650,base+28);});
@@ -358,7 +358,7 @@ K.DYN.push(L=>{const T=TT();TUMB.forEach(tw=>{const b=Math.abs(Math.sin(T*3+tw.x
     for(let k=0;k<7;k++){g.beginPath();g.ellipse(0,0,12*tw.s,8*tw.s,k/7*Math.PI,0,TAU);g.stroke();}g.restore();
     hit('tumbleweed',x-14,y-28,x+14,y+2,{moving:1,small:1});}});});});
 S(1580,[3600,1560,3650,1584],()=>{ell(3625,1576,12,6,'#F2EDE4');circ(3619,1574,2,'#5A4A3A');circ(3631,1574,2,'#5A4A3A');ln('#F2EDE4',2.4,3614,1572,3604,1564,3600,1568);ln('#F2EDE4',2.4,3636,1572,3646,1564,3650,1568);hit('cowskull',3598,1558,3652,1586,{small:1});});
-ent('cowskull','🐄',['der Kuhschädel','the cow skull','el cráneo de vaca'],['Ein alter Kuhschädel in der Wüste. Hier ist es sehr heiß und trocken.','An old cow skull in the desert. It is very hot and dry here.','Un viejo cráneo de vaca en el desierto. Aquí hace mucho calor y está muy seco.']);
+ent('cowskull','🐄',['der Kuhschädel','the cow skull','el cráneo de vaca','kuskallen'],['Ein alter Kuhschädel in der Wüste. Hier ist es sehr heiß und trocken.','An old cow skull in the desert. It is very hot and dry here.','Un viejo cráneo de vaca en el desierto. Aquí hace mucho calor y está muy seco.','En gammel kuskalle i ørkenen. Her er det veldig varmt og tørt.']);
 
 /* =============================================================
    EGYPT where the mesas were: three pyramids (a mummy lives in the big one,
@@ -524,7 +524,7 @@ Object.assign(TAP,{
   weststation:()=>rideTrain(STOP_WEST),wildwest:()=>{S3.yeehaw();},desert:(r,x,y)=>burst(x,y,'drop',8,'#E2BE7A',0.5),
   saloon:()=>{act('saloon');S3.piano();},sheriff:()=>{SND.whistle();},store:()=>{SND.ding();},hotel:()=>{SND.ding();},
   cowboy:r=>{if(r==='guitar'){act('guitar');[330,392,494,392,330,247,330].forEach((f,i)=>beep(f,i*0.18,0.3,'triangle',0.09));
-    return L3(['Der Cowboy spielt Gitarre! Pling, pling!','The cowboy plays the guitar! Twang, twang!','¡El vaquero toca la guitarra! ¡Tlin, tlin!']);}
+    return L3(['Der Cowboy spielt Gitarre! Pling, pling!','The cowboy plays the guitar! Twang, twang!','¡El vaquero toca la guitarra! ¡Tlin, tlin!','Cowboyen spiller gitar! Pling, pling!']);}
     act('cowboy');S3.yeehaw();setTimeout(()=>S3.whip(),400);},stagecoach:()=>{act('stagecoach');S3.trot();},
   watertower:()=>{act('watertower');S3.splash();},windpump:()=>{SND.whoosh();},mine:()=>{act('mine');S3.coins();},
   cactus:()=>{SND.squeak();},tumbleweed:()=>{act('tumbleweed');SND.whoosh();},
@@ -534,22 +534,22 @@ Object.assign(TAP,{
   obelisk:()=>{act('obelisk');SND.ding();},pharaoh:()=>{act('pharaoh');S3.coins();},egypt:()=>SND.whoosh(),
   camel:()=>{act('camel');CAM2.stop=2.5;swp(220,120,0.6,'sawtooth',0.06);},
   duel:()=>{if(fx('duel')<DEND)return true;DUEL.v=(DUEL.v+1)%3;const v=DUEL.v;act('duel');
-    [['3','Drei','Three','Tres'],['2','Zwei','Two','Dos'],['1','Eins','One','Uno']].forEach(([n,...w],i)=>later(1.6+i,()=>{textP(3250,1040,n,'#FFFFFF',22);sayAt(L3(w),0.8);}));
+    [['3','Drei','Three','Tres','Tre'],['2','Zwei','Two','Dos','To'],['1','Eins','One','Uno','En']].forEach(([n,...w],i)=>later(1.6+i,()=>{textP(3250,1040,n,'#FFFFFF',22);sayAt(L3(w),0.8);}));
     later(DSH,()=>{noise(0.25,0.3);if(v===0)setTimeout(()=>noise(0.2,0.25),120);textP(3250,1020,'PENG!','#FFE14D',20);
-      say(L3([['Peng! Beide daneben – nur die Hüte sind weggeflogen!','Bang! They both missed – only their hats flew off!','¡Pum! Los dos fallaron: ¡solo salieron volando los sombreros!'],
-        ['Peng! Er hat ihm den Revolver aus der Hand geschossen!','Bang! He shot the gun right out of his hand!','¡Pum! ¡Le quitó el revólver de la mano de un disparo!'],
-        ['Peng! Oh nein, umgefallen!','Bang! Oh no, he fell over!','¡Pum! ¡Oh no, se ha caído!']][v]));});
-    if(v===2)later(DSH+2.7,()=>{say(L3(['Aber er steht wieder auf! Nur ein Schreck.','But he gets up again! Just a fright.','¡Pero se levanta otra vez! Solo fue un susto.']));});
+      say(L3([['Peng! Beide daneben – nur die Hüte sind weggeflogen!','Bang! They both missed – only their hats flew off!','¡Pum! Los dos fallaron: ¡solo salieron volando los sombreros!','Pang! Begge bommet – bare hattene fløy av!'],
+        ['Peng! Er hat ihm den Revolver aus der Hand geschossen!','Bang! He shot the gun right out of his hand!','¡Pum! ¡Le quitó el revólver de la mano de un disparo!','Pang! Han skjøt revolveren rett ut av hånda hans!'],
+        ['Peng! Oh nein, umgefallen!','Bang! Oh no, he fell over!','¡Pum! ¡Oh no, se ha caído!','Pang! Å nei, han falt!']][v]));});
+    if(v===2)later(DSH+2.7,()=>{say(L3(['Aber er steht wieder auf! Nur ein Schreck.','But he gets up again! Just a fright.','¡Pero se levanta otra vez! Solo fue un susto.','Men han reiser seg igjen! Han ble bare skremt.']));});
     later(DSH+(v===2?3.6:0.6),()=>textP(3250,1030,v===1?'Hoppla!':'Haha!','#FFFFFF',14));
-    return L3(['Ein Duell!','A duel!','¡Un duelo!']);},
+    return L3(['Ein Duell!','A duel!','¡Un duelo!','En duell!']);},
   rider:()=>{act('rider');S3.yeehaw();S3.trot();},
   tipi:()=>{SND.whoosh();},campfire:()=>{act('campfire');noise(0.6,0.08);},
   lakota:()=>{act('lakota');for(let i=0;i<8;i++)beep(i%4===0?90:70,i*0.28,0.18,'sine',0.25);},coyote:()=>{act('coyote');S3.howl();},snake:()=>{act('snake');S3.rattle();},
   roadrunner:()=>{act('roadrunner');S3.meep();},vulture:()=>{act('vulture');swp(1200,700,0.4,'sawtooth',0.05);},lizard:()=>{act('lizard');SND.squeak();}});
 const prev=K.onArrive;
 K.onArrive=to=>{if(prev)prev(to);
-  if(to===STOP_WEST){later(0.3,()=>{say(L3(['Willkommen im Wilden Westen! Yeehaw!','Welcome to the Wild West! Yeehaw!','¡Bienvenido al Lejano Oeste! ¡Yijaa!']));S3.yeehaw();});}
-  else later(0.3,()=>say(L3(['Wir sind wieder in der Stadt!','We are back in town!','¡Ya estamos de vuelta en la ciudad!'])));};
+  if(to===STOP_WEST){later(0.3,()=>{say(L3(['Willkommen im Wilden Westen! Yeehaw!','Welcome to the Wild West! Yeehaw!','¡Bienvenido al Lejano Oeste! ¡Yijaa!','Velkommen til det ville vesten! Jiihaa!']));S3.yeehaw();});}
+  else later(0.3,()=>say(L3(['Wir sind wieder in der Stadt!','We are back in town!','¡Ya estamos de vuelta en la ciudad!','Nå er vi tilbake i byen!'])));};
 K.ZONES.unshift((x,y)=>{
   if(x<2826||y>1720)return null;
   if(y<480&&y>-290)return 'spacecenter';

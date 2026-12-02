@@ -14,7 +14,7 @@ let T=0,NIGHT=0,nightOn=false,HITS=[];const LIT=[],LIGHTS=[],ST={T:0,NIGHT:0};
 let seed=11;
 const sr=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
-const li=()=>({de:0,en:1,es:2})[lang];
+const li=()=>({de:0,en:1,es:2,nb:3})[lang];
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const FX={},fx=k=>T-(k in FX?FX[k]:-99),act=k=>{FX[k]=T;};
 const LATER=[];const SPIN={ferris:0,carousel:0,turbine:0,coaster:0,crane:0,digger:0};const later=(s,f)=>LATER.push({at:T+s,f});
@@ -72,84 +72,84 @@ function cap2(x,y,c,s){rr(x-5*s,y-21*s,10*s,4*s,2*s,c);rr(x-6*s,y-18*s,12*s,2*s,
 /* ---------- words ---------- */
 const ENT={};
 function ent(id,ic,n,l,o){ENT[id]=Object.assign({id,ic,n,l},o||{});}
-ent('police','🚓',['die Polizei','the police station','la comisaría'],['Die Polizei! Sie passt auf uns auf.','The police station! The police keep us safe.','¡La comisaría! La policía nos cuida.'],{find:1});
-ent('fire','🚒',['die Feuerwehr','the fire station','la estación de bomberos'],['Die Feuerwehr! Tatütata, das Feuerwehrauto fährt los!','The fire station! Nee-naw, here comes the fire engine!','¡Los bomberos! ¡Sale el camión de bomberos!'],{find:1});
-ent('hospital','🏥',['das Krankenhaus','the hospital','el hospital'],['Das Krankenhaus! Hier werden Kranke wieder gesund.','The hospital! Doctors help sick people get better.','¡El hospital! Aquí curan a los enfermos.'],{find:1});
-ent('school','🏫',['die Schule','the school','la escuela'],['Die Schule! Ding dong, die Glocke läutet.','The school! Ding dong, the bell is ringing.','¡La escuela! Din don, suena la campana.'],{find:1});
-ent('playground','🛝',['der Spielplatz','the playground','el parque infantil'],['Der Spielplatz! Rutschen und schaukeln.','The playground! Slide and swing.','¡El parque infantil! A tirarse por el tobogán.'],{find:1});
-ent('bakery','🥨',['die Bäckerei','the bakery','la panadería'],['Die Bäckerei! Mmh, frisches Brot und Brezeln.','The bakery! Mmm, fresh bread.','¡La panadería! Mmm, pan recién hecho.'],{find:1});
-ent('fountain','⛲',['der Brunnen','the fountain','la fuente'],['Der Brunnen! Platsch!','The fountain! Splash!','¡La fuente! ¡Chof!'],{find:1});
-ent('square','🏛️',['der Marktplatz','the town square','la plaza'],null);
-ent('post','📮',['die Post','the post office','la oficina de correos'],['Die Post! Hier gibt es Briefe und Pakete.','The post office! Letters and parcels.','¡Correos! Cartas y paquetes.'],{find:1});
-ent('house','🏠',['das Haus','the house','la casa'],['Das Haus. Hier wohnt eine Familie.','A house. A family lives here.','La casa. Aquí vive una familia.'],{find:1});
-ent('ferris','🎡',['das Riesenrad','the Ferris wheel','la noria'],['Das Riesenrad! Hui, ganz nach oben!','The Ferris wheel! Wheee, up to the top!','¡La noria! ¡Arriba, muy alto!'],{find:1});
-ent('carousel','🎠',['das Karussell','the carousel','el tiovivo'],['Das Karussell! Rundherum!','The carousel! Round and round!','¡El tiovivo! ¡Vueltas y vueltas!'],{find:1});
-ent('coaster','🎢',['die Achterbahn','the roller coaster','la montaña rusa'],['Die Achterbahn! Juhuu!','The roller coaster! Woohoo!','¡La montaña rusa! ¡Yupi!'],{find:1});
-ent('park','🎪',['der Freizeitpark','the amusement park','el parque de atracciones'],null);
-ent('balloon','🎈',['der Luftballon','the balloon','el globo'],['Ein Luftballon! Er fliegt weg!','A balloon! It is flying away!','¡Un globo! ¡Se va volando!']);
-ent('site','🚧',['die Baustelle','the building site','la obra'],['Die Baustelle! Hier wird ein Haus gebaut.','The building site! They are building a house.','¡La obra! Aquí construyen una casa.'],{find:1});
-ent('crane','🏗️',['der Kran','the crane','la grúa'],['Der Kran! Er hebt schwere Sachen.','The crane! It lifts heavy things.','¡La grúa! Levanta cosas pesadas.'],{find:1});
-ent('digger','🚜',['der Bagger','the digger','la excavadora'],['Der Bagger! Er gräbt ein Loch.','The digger! It digs a hole.','¡La excavadora! Hace un agujero.'],{find:1});
-ent('station','🚉',['der Bahnhof','the train station','la estación de tren'],['Der Bahnhof! Von hier fährt der Zug in den Wilden Westen.','The train station! The train goes to the Wild West from here.','¡La estación de tren! De aquí sale el tren al Lejano Oeste.'],{find:1});
-ent('train','🚂',['der Zug','the train','el tren'],['Der Zug! Tschu-tschu!','The train! Choo choo!','¡El tren! ¡Chu chu!']);
-ent('rail','🛤️',['das Gleis','the railway','la vía del tren'],['Das Gleis! Hier fährt der Zug.','The railway! The train runs here.','¡La vía! Por aquí pasa el tren.']);
-ent('power','⚡',['das Kraftwerk','the power station','la central eléctrica'],['Das Kraftwerk! Es macht Strom für die Lampen.','The power station! It makes electricity for the lights.','¡La central eléctrica! Hace la luz para las casas.'],{find:1});
-ent('turbine','🌬️',['das Windrad','the wind turbine','el molino de viento'],['Das Windrad! Der Wind dreht es.','The wind turbine! The wind turns it.','¡El molino de viento! El viento lo mueve.'],{find:1});
-ent('harbour','⚓',['der Hafen','the harbour','el puerto'],['Der Hafen! Hier legen die Schiffe an.','The harbour! Boats stop here.','¡El puerto! Aquí llegan los barcos.'],{find:1});
-ent('ship','🚢',['das Schiff','the ship','el barco'],['Das Schiff! Tuuut!','The ship! Toot toot!','¡El barco! ¡Tuuut!'],{find:1});
-ent('boat','⛵',['das Segelboot','the sailing boat','el velero'],['Das Segelboot! Der Wind schiebt es.','The sailing boat! The wind pushes it.','¡El velero! El viento lo empuja.']);
-ent('lighthouse','🗼',['der Leuchtturm','the lighthouse','el faro'],['Der Leuchtturm! Sein Licht zeigt den Schiffen den Weg.','The lighthouse! Its light shows the ships the way.','¡El faro! Su luz guía a los barcos.'],{find:1});
-ent('bridge','🌉',['die Brücke','the bridge','el puente'],['Die Brücke! Sie geht über den Fluss.','The bridge! It goes over the river.','¡El puente! Cruza el río.'],{find:1});
-ent('river','🏞️',['der Fluss','the river','el río'],['Der Fluss! Das Wasser fließt in den See.','The river! The water flows into the lake.','¡El río! El agua va al lago.'],{find:1});
-ent('lake','🌊',['der See','the lake','el lago'],['Der See! Da springt ein Fisch.','The lake! A fish is jumping.','¡El lago! Salta un pez.'],{find:1});
-ent('forest','🌲',['der Wald','the forest','el bosque'],['Der Wald! Hier wohnen viele Tiere. Findest du sie?','The forest! Lots of animals live here. Can you find them?','¡El bosque! Aquí viven muchos animales. ¿Los encuentras?'],{find:1});
-ent('tree','🌳',['der Baum','the tree','el árbol'],null);
-ent('mountain','⛰️',['der Berg','the mountain','la montaña'],['Der Berg! Ganz oben liegt Schnee.','The mountain! There is snow on the top.','¡La montaña! Arriba hay nieve.'],{find:1});
-ent('cave','🕳️',['die Höhle','the cave','la cueva'],['Die Höhle! Pssst, wer schläft da drin?','The cave! Shh, who is sleeping in there?','¡La cueva! Shhh, ¿quién duerme ahí?'],{find:1});
-ent('farm','🐄',['der Bauernhof','the farm','la granja'],['Der Bauernhof! Kikeriki!','The farm! Cock-a-doodle-doo!','¡La granja! ¡Quiquiriquí!'],{find:1});
-ent('field','🌾',['das Feld','the field','el campo'],null,{find:1});
-ent('tractor','🚜',['der Traktor','the tractor','el tractor'],['Der Traktor! Brumm brumm!','The tractor! Brrm brrm!','¡El tractor! ¡Brum brum!'],{find:1});
-ent('road','🛣️',['die Straße','the road','la calle'],['Die Straße! Erst links und rechts schauen.','The road! Look left and right first.','¡La calle! Primero mira a los dos lados.']);
-ent('meadow','🌼',['die Wiese','the meadow','el prado'],null);
-ent('lamp','💡',['die Straßenlaterne','the street lamp','la farola'],['Die Straßenlaterne! Am Abend macht sie Licht.','The street lamp! It shines when it gets dark.','¡La farola! Da luz cuando se hace de noche.']);
-ent('bench','🪑',['die Parkbank','the park bench','el banco del parque'],['Die Parkbank! Hier kann man sich ausruhen.','The park bench! You can have a rest here.','¡El banco del parque! Aquí puedes descansar.']);
-ent('railbridge','🌉',['die Eisenbahnbrücke','the railway bridge','el puente del tren'],['Die Eisenbahnbrücke! Hier fährt der Zug über den Fluss.','The railway bridge! The train crosses the river here.','¡El puente del tren! Por aquí el tren cruza el río.']);
-ent('haybale','🌾',['der Heuballen','the hay bale','la paca de heno'],['Der Heuballen! Das ist Futter für die Kühe im Winter.','The hay bale! It is food for the cows in winter.','¡La paca de heno! Es comida para las vacas en invierno.']);
-ent('car','🚗',['das Auto','the car','el coche'],['Das Auto! Tut tut!','The car! Beep beep!','¡El coche! ¡Pi pi!']);
-ent('bus','🚌',['der Bus','the bus','el autobús'],['Der Bus! Alle einsteigen!','The bus! All aboard!','¡El autobús! ¡Todos arriba!']);
-ent('firetruck','🚒',['das Feuerwehrauto','the fire engine','el camión de bomberos'],['Das Feuerwehrauto! Tatütata!','The fire engine! Nee-naw!','¡El camión de bomberos! ¡Ninooo!']);
-ent('policecar','🚓',['das Polizeiauto','the police car','el coche de policía'],['Das Polizeiauto! Tatütata!','The police car! Nee-naw!','¡El coche de policía! ¡Ninooo!']);
-ent('ambulance','🚑',['der Krankenwagen','the ambulance','la ambulancia'],['Der Krankenwagen! Tatütata!','The ambulance! Nee-naw!','¡La ambulancia! ¡Ninooo!']);
-ent('heli','🚁',['der Rettungshubschrauber','the rescue helicopter','el helicóptero de rescate'],['Der Rettungshubschrauber! Er fliegt los und hilft Menschen.','The rescue helicopter! Off it goes to help people.','¡El helicóptero de rescate! Despega para ayudar a la gente.'],{find:1});
-ent('tourheli','🚁',['der gelbe Hubschrauber','the yellow helicopter','el helicóptero amarillo'],['Der gelbe Hubschrauber! Er fliegt eine Runde über die ganze Welt.','The yellow helicopter! It flies a tour around the whole world.','¡El helicóptero amarillo! Da una vuelta por todo el mundo.'],{find:1});
-ent('heliport','🅷',['der Hubschrauberlandeplatz','the heliport','el helipuerto'],['Der Hubschrauberlandeplatz! Hier landen die Hubschrauber, genau auf dem großen H.','The heliport! The helicopters land right on the big H.','¡El helipuerto! Los helicópteros aterrizan justo en la H grande.'],{find:1});
-ent('windsock','🎏',['der Windsack','the windsock','la manga de viento'],['Der Windsack! Er zeigt dem Piloten, woher der Wind weht.','The windsock! It shows the pilot where the wind is blowing from.','¡La manga de viento! Le dice al piloto de dónde sopla el viento.'],{find:1});
+ent('police','🚓',['die Polizei','the police station','la comisaría','politistasjonen'],['Die Polizei! Sie passt auf uns auf.','The police station! The police keep us safe.','¡La comisaría! La policía nos cuida.','Politistasjonen! Politiet passer på oss.'],{find:1});
+ent('fire','🚒',['die Feuerwehr','the fire station','la estación de bomberos','brannstasjonen'],['Die Feuerwehr! Tatütata, das Feuerwehrauto fährt los!','The fire station! Nee-naw, here comes the fire engine!','¡Los bomberos! ¡Sale el camión de bomberos!','Brannstasjonen! Bæbu, der kommer brannbilen!'],{find:1});
+ent('hospital','🏥',['das Krankenhaus','the hospital','el hospital','sykehuset'],['Das Krankenhaus! Hier werden Kranke wieder gesund.','The hospital! Doctors help sick people get better.','¡El hospital! Aquí curan a los enfermos.','Sykehuset! Her blir syke folk friske igjen.'],{find:1});
+ent('school','🏫',['die Schule','the school','la escuela','skolen'],['Die Schule! Ding dong, die Glocke läutet.','The school! Ding dong, the bell is ringing.','¡La escuela! Din don, suena la campana.','Skolen! Ding dong, klokka ringer.'],{find:1});
+ent('playground','🛝',['der Spielplatz','the playground','el parque infantil','lekeplassen'],['Der Spielplatz! Rutschen und schaukeln.','The playground! Slide and swing.','¡El parque infantil! A tirarse por el tobogán.','Lekeplassen! Skli og huske.'],{find:1});
+ent('bakery','🥨',['die Bäckerei','the bakery','la panadería','bakeriet'],['Die Bäckerei! Mmh, frisches Brot und Brezeln.','The bakery! Mmm, fresh bread.','¡La panadería! Mmm, pan recién hecho.','Bakeriet! Mmm, nybakt brød.'],{find:1});
+ent('fountain','⛲',['der Brunnen','the fountain','la fuente','fontenen'],['Der Brunnen! Platsch!','The fountain! Splash!','¡La fuente! ¡Chof!','Fontenen! Plask!'],{find:1});
+ent('square','🏛️',['der Marktplatz','the town square','la plaza','torget'],null);
+ent('post','📮',['die Post','the post office','la oficina de correos','postkontoret'],['Die Post! Hier gibt es Briefe und Pakete.','The post office! Letters and parcels.','¡Correos! Cartas y paquetes.','Postkontoret! Her er det brev og pakker.'],{find:1});
+ent('house','🏠',['das Haus','the house','la casa','huset'],['Das Haus. Hier wohnt eine Familie.','A house. A family lives here.','La casa. Aquí vive una familia.','Huset. Her bor det en familie.'],{find:1});
+ent('ferris','🎡',['das Riesenrad','the Ferris wheel','la noria','pariserhjulet'],['Das Riesenrad! Hui, ganz nach oben!','The Ferris wheel! Wheee, up to the top!','¡La noria! ¡Arriba, muy alto!','Pariserhjulet! Huiii, helt til topps!'],{find:1});
+ent('carousel','🎠',['das Karussell','the carousel','el tiovivo','karusellen'],['Das Karussell! Rundherum!','The carousel! Round and round!','¡El tiovivo! ¡Vueltas y vueltas!','Karusellen! Rundt og rundt!'],{find:1});
+ent('coaster','🎢',['die Achterbahn','the roller coaster','la montaña rusa','berg-og-dal-banen'],['Die Achterbahn! Juhuu!','The roller coaster! Woohoo!','¡La montaña rusa! ¡Yupi!','Berg-og-dal-banen! Jippi!'],{find:1});
+ent('park','🎪',['der Freizeitpark','the amusement park','el parque de atracciones','fornøyelsesparken'],null);
+ent('balloon','🎈',['der Luftballon','the balloon','el globo','ballongen'],['Ein Luftballon! Er fliegt weg!','A balloon! It is flying away!','¡Un globo! ¡Se va volando!','En ballong! Den flyr av gårde!']);
+ent('site','🚧',['die Baustelle','the building site','la obra','byggeplassen'],['Die Baustelle! Hier wird ein Haus gebaut.','The building site! They are building a house.','¡La obra! Aquí construyen una casa.','Byggeplassen! Her bygger de et hus.'],{find:1});
+ent('crane','🏗️',['der Kran','the crane','la grúa','kranen'],['Der Kran! Er hebt schwere Sachen.','The crane! It lifts heavy things.','¡La grúa! Levanta cosas pesadas.','Kranen! Den løfter tunge ting.'],{find:1});
+ent('digger','🚜',['der Bagger','the digger','la excavadora','gravemaskinen'],['Der Bagger! Er gräbt ein Loch.','The digger! It digs a hole.','¡La excavadora! Hace un agujero.','Gravemaskinen! Den graver et hull.'],{find:1});
+ent('station','🚉',['der Bahnhof','the train station','la estación de tren','jernbanestasjonen'],['Der Bahnhof! Von hier fährt der Zug in den Wilden Westen.','The train station! The train goes to the Wild West from here.','¡La estación de tren! De aquí sale el tren al Lejano Oeste.','Jernbanestasjonen! Herfra går toget til Ville vesten.'],{find:1});
+ent('train','🚂',['der Zug','the train','el tren','toget'],['Der Zug! Tschu-tschu!','The train! Choo choo!','¡El tren! ¡Chu chu!','Toget! Tsjo-tsjo!']);
+ent('rail','🛤️',['das Gleis','the railway','la vía del tren','togskinnene'],['Das Gleis! Hier fährt der Zug.','The railway! The train runs here.','¡La vía! Por aquí pasa el tren.','Togskinnene! Her kjører toget.']);
+ent('power','⚡',['das Kraftwerk','the power station','la central eléctrica','kraftverket'],['Das Kraftwerk! Es macht Strom für die Lampen.','The power station! It makes electricity for the lights.','¡La central eléctrica! Hace la luz para las casas.','Kraftverket! Det lager strøm til lampene.'],{find:1});
+ent('turbine','🌬️',['das Windrad','the wind turbine','el molino de viento','vindmølla'],['Das Windrad! Der Wind dreht es.','The wind turbine! The wind turns it.','¡El molino de viento! El viento lo mueve.','Vindmølla! Vinden snurrer den rundt.'],{find:1});
+ent('harbour','⚓',['der Hafen','the harbour','el puerto','havna'],['Der Hafen! Hier legen die Schiffe an.','The harbour! Boats stop here.','¡El puerto! Aquí llegan los barcos.','Havna! Her legger båtene til.'],{find:1});
+ent('ship','🚢',['das Schiff','the ship','el barco','skipet'],['Das Schiff! Tuuut!','The ship! Toot toot!','¡El barco! ¡Tuuut!','Skipet! Tuuut!'],{find:1});
+ent('boat','⛵',['das Segelboot','the sailing boat','el velero','seilbåten'],['Das Segelboot! Der Wind schiebt es.','The sailing boat! The wind pushes it.','¡El velero! El viento lo empuja.','Seilbåten! Vinden dytter den.']);
+ent('lighthouse','🗼',['der Leuchtturm','the lighthouse','el faro','fyrtårnet'],['Der Leuchtturm! Sein Licht zeigt den Schiffen den Weg.','The lighthouse! Its light shows the ships the way.','¡El faro! Su luz guía a los barcos.','Fyrtårnet! Lyset viser skipene veien.'],{find:1});
+ent('bridge','🌉',['die Brücke','the bridge','el puente','brua'],['Die Brücke! Sie geht über den Fluss.','The bridge! It goes over the river.','¡El puente! Cruza el río.','Brua! Den går over elva.'],{find:1});
+ent('river','🏞️',['der Fluss','the river','el río','elva'],['Der Fluss! Das Wasser fließt in den See.','The river! The water flows into the lake.','¡El río! El agua va al lago.','Elva! Vannet renner ut i innsjøen.'],{find:1});
+ent('lake','🌊',['der See','the lake','el lago','innsjøen'],['Der See! Da springt ein Fisch.','The lake! A fish is jumping.','¡El lago! Salta un pez.','Innsjøen! Der hopper en fisk.'],{find:1});
+ent('forest','🌲',['der Wald','the forest','el bosque','skogen'],['Der Wald! Hier wohnen viele Tiere. Findest du sie?','The forest! Lots of animals live here. Can you find them?','¡El bosque! Aquí viven muchos animales. ¿Los encuentras?','Skogen! Her bor det mange dyr. Finner du dem?'],{find:1});
+ent('tree','🌳',['der Baum','the tree','el árbol','treet'],null);
+ent('mountain','⛰️',['der Berg','the mountain','la montaña','fjellet'],['Der Berg! Ganz oben liegt Schnee.','The mountain! There is snow on the top.','¡La montaña! Arriba hay nieve.','Fjellet! Helt på toppen er det snø.'],{find:1});
+ent('cave','🕳️',['die Höhle','the cave','la cueva','hula'],['Die Höhle! Pssst, wer schläft da drin?','The cave! Shh, who is sleeping in there?','¡La cueva! Shhh, ¿quién duerme ahí?','Hula! Hysj, hvem sover der inne?'],{find:1});
+ent('farm','🐄',['der Bauernhof','the farm','la granja','bondegården'],['Der Bauernhof! Kikeriki!','The farm! Cock-a-doodle-doo!','¡La granja! ¡Quiquiriquí!','Bondegården! Kykeliky!'],{find:1});
+ent('field','🌾',['das Feld','the field','el campo','jordet'],null,{find:1});
+ent('tractor','🚜',['der Traktor','the tractor','el tractor','traktoren'],['Der Traktor! Brumm brumm!','The tractor! Brrm brrm!','¡El tractor! ¡Brum brum!','Traktoren! Brum brum!'],{find:1});
+ent('road','🛣️',['die Straße','the road','la calle','veien'],['Die Straße! Erst links und rechts schauen.','The road! Look left and right first.','¡La calle! Primero mira a los dos lados.','Veien! Se til venstre og høyre først.']);
+ent('meadow','🌼',['die Wiese','the meadow','el prado','enga'],null);
+ent('lamp','💡',['die Straßenlaterne','the street lamp','la farola','gatelykta'],['Die Straßenlaterne! Am Abend macht sie Licht.','The street lamp! It shines when it gets dark.','¡La farola! Da luz cuando se hace de noche.','Gatelykta! Den lyser når det blir mørkt.']);
+ent('bench','🪑',['die Parkbank','the park bench','el banco del parque','parkbenken'],['Die Parkbank! Hier kann man sich ausruhen.','The park bench! You can have a rest here.','¡El banco del parque! Aquí puedes descansar.','Parkbenken! Her kan du hvile deg.']);
+ent('railbridge','🌉',['die Eisenbahnbrücke','the railway bridge','el puente del tren','jernbanebrua'],['Die Eisenbahnbrücke! Hier fährt der Zug über den Fluss.','The railway bridge! The train crosses the river here.','¡El puente del tren! Por aquí el tren cruza el río.','Jernbanebrua! Her kjører toget over elva.']);
+ent('haybale','🌾',['der Heuballen','the hay bale','la paca de heno','høyballen'],['Der Heuballen! Das ist Futter für die Kühe im Winter.','The hay bale! It is food for the cows in winter.','¡La paca de heno! Es comida para las vacas en invierno.','Høyballen! Det er mat til kuene om vinteren.']);
+ent('car','🚗',['das Auto','the car','el coche','bilen'],['Das Auto! Tut tut!','The car! Beep beep!','¡El coche! ¡Pi pi!','Bilen! Tut tut!']);
+ent('bus','🚌',['der Bus','the bus','el autobús','bussen'],['Der Bus! Alle einsteigen!','The bus! All aboard!','¡El autobús! ¡Todos arriba!','Bussen! Alle om bord!']);
+ent('firetruck','🚒',['das Feuerwehrauto','the fire engine','el camión de bomberos','brannbilen'],['Das Feuerwehrauto! Tatütata!','The fire engine! Nee-naw!','¡El camión de bomberos! ¡Ninooo!','Brannbilen! Bæbu!']);
+ent('policecar','🚓',['das Polizeiauto','the police car','el coche de policía','politibilen'],['Das Polizeiauto! Tatütata!','The police car! Nee-naw!','¡El coche de policía! ¡Ninooo!','Politibilen! Bæbu!']);
+ent('ambulance','🚑',['der Krankenwagen','the ambulance','la ambulancia','ambulansen'],['Der Krankenwagen! Tatütata!','The ambulance! Nee-naw!','¡La ambulancia! ¡Ninooo!','Ambulansen! Bæbu!']);
+ent('heli','🚁',['der Rettungshubschrauber','the rescue helicopter','el helicóptero de rescate','redningshelikopteret'],['Der Rettungshubschrauber! Er fliegt los und hilft Menschen.','The rescue helicopter! Off it goes to help people.','¡El helicóptero de rescate! Despega para ayudar a la gente.','Redningshelikopteret! Det flyr av sted for å hjelpe folk.'],{find:1});
+ent('tourheli','🚁',['der gelbe Hubschrauber','the yellow helicopter','el helicóptero amarillo','det gule helikopteret'],['Der gelbe Hubschrauber! Er fliegt eine Runde über die ganze Welt.','The yellow helicopter! It flies a tour around the whole world.','¡El helicóptero amarillo! Da una vuelta por todo el mundo.','Det gule helikopteret! Det flyr en tur rundt hele verden.'],{find:1});
+ent('heliport','🅷',['der Hubschrauberlandeplatz','the heliport','el helipuerto','helikopterplassen'],['Der Hubschrauberlandeplatz! Hier landen die Hubschrauber, genau auf dem großen H.','The heliport! The helicopters land right on the big H.','¡El helipuerto! Los helicópteros aterrizan justo en la H grande.','Helikopterplassen! Her lander helikoptrene, midt på den store H-en.'],{find:1});
+ent('windsock','🎏',['der Windsack','the windsock','la manga de viento','vindposen'],['Der Windsack! Er zeigt dem Piloten, woher der Wind weht.','The windsock! It shows the pilot where the wind is blowing from.','¡La manga de viento! Le dice al piloto de dónde sopla el viento.','Vindposen! Den viser piloten hvor vinden kommer fra.'],{find:1});
 const ANIMALS=[
-  ['bear','🐻',['der Bär','the bear','el oso'],['Der Bär! Er ist aufgewacht. Gäähn!','The bear! It woke up. Yaaawn!','¡El oso! Se ha despertado. ¡Aaah!']],
-  ['fox','🦊',['der Fuchs','the fox','el zorro'],['Der Fuchs! Er hat sich im Busch versteckt.','The fox! It was hiding in the bush.','¡El zorro! Estaba escondido en el arbusto.']],
-  ['owl','🦉',['die Eule','the owl','el búho'],['Die Eule! Huhu!','The owl! Hoo hoo!','¡El búho! ¡Uh, uh!']],
-  ['deer','🦌',['das Reh','the deer','el corzo'],['Das Reh! Es springt durch den Wald.','The deer! It jumps through the forest.','¡El corzo! Salta por el bosque.']],
-  ['squirrel','🐿️',['das Eichhörnchen','the squirrel','la ardilla'],['Das Eichhörnchen! Es sammelt Nüsse.','The squirrel! It collects nuts.','¡La ardilla! Recoge nueces.']],
-  ['hedgehog','🦔',['der Igel','the hedgehog','el erizo'],['Der Igel! Er schläft unter den Blättern.','The hedgehog! It sleeps under the leaves.','¡El erizo! Duerme bajo las hojas.']],
-  ['rabbit','🐰',['der Hase','the rabbit','el conejo'],['Der Hase! Hopp, hopp!','The rabbit! Hop, hop!','¡El conejo! ¡Salta, salta!']],
-  ['cat','🐱',['die Katze','the cat','el gato'],['Die Katze! Miau!','The cat! Meow!','¡El gato! ¡Miau!']],
-  ['frog','🐸',['der Frosch','the frog','la rana'],['Der Frosch! Quak!','The frog! Ribbit!','¡La rana! ¡Croac!']],
-  ['duck','🦆',['die Ente','the duck','el pato'],['Die Ente und ihre Küken! Quak quak!','The duck and her ducklings! Quack quack!','¡El pato y sus patitos! ¡Cuac cuac!']],
-  ['cow','🐄',['die Kuh','the cow','la vaca'],['Die Kuh! Muuuh!','The cow! Moooo!','¡La vaca! ¡Muuu!']],
-  ['pig','🐷',['das Schwein','the pig','el cerdo'],['Das Schwein! Grunz, grunz!','The pig! Oink oink!','¡El cerdo! ¡Oinc, oinc!']],
-  ['sheep','🐑',['das Schaf','the sheep','la oveja'],['Das Schaf! Mäh!','The sheep! Baa!','¡La oveja! ¡Beee!']],
-  ['chicken','🐔',['das Huhn','the chicken','la gallina'],['Das Huhn! Gack, gack!','The chicken! Cluck cluck!','¡La gallina! ¡Coc, co, co!']]];
+  ['bear','🐻',['der Bär','the bear','el oso','bjørnen'],['Der Bär! Er ist aufgewacht. Gäähn!','The bear! It woke up. Yaaawn!','¡El oso! Se ha despertado. ¡Aaah!','Bjørnen! Den har våknet. Gjeeesp!']],
+  ['fox','🦊',['der Fuchs','the fox','el zorro','reven'],['Der Fuchs! Er hat sich im Busch versteckt.','The fox! It was hiding in the bush.','¡El zorro! Estaba escondido en el arbusto.','Reven! Den gjemte seg i busken.']],
+  ['owl','🦉',['die Eule','the owl','el búho','ugla'],['Die Eule! Huhu!','The owl! Hoo hoo!','¡El búho! ¡Uh, uh!','Ugla! Uhu!']],
+  ['deer','🦌',['das Reh','the deer','el corzo','rådyret'],['Das Reh! Es springt durch den Wald.','The deer! It jumps through the forest.','¡El corzo! Salta por el bosque.','Rådyret! Det hopper gjennom skogen.']],
+  ['squirrel','🐿️',['das Eichhörnchen','the squirrel','la ardilla','ekornet'],['Das Eichhörnchen! Es sammelt Nüsse.','The squirrel! It collects nuts.','¡La ardilla! Recoge nueces.','Ekornet! Det samler nøtter.']],
+  ['hedgehog','🦔',['der Igel','the hedgehog','el erizo','pinnsvinet'],['Der Igel! Er schläft unter den Blättern.','The hedgehog! It sleeps under the leaves.','¡El erizo! Duerme bajo las hojas.','Pinnsvinet! Det sover under bladene.']],
+  ['rabbit','🐰',['der Hase','the rabbit','el conejo','haren'],['Der Hase! Hopp, hopp!','The rabbit! Hop, hop!','¡El conejo! ¡Salta, salta!','Haren! Hopp, hopp!']],
+  ['cat','🐱',['die Katze','the cat','el gato','katten'],['Die Katze! Miau!','The cat! Meow!','¡El gato! ¡Miau!','Katten! Mjau!']],
+  ['frog','🐸',['der Frosch','the frog','la rana','frosken'],['Der Frosch! Quak!','The frog! Ribbit!','¡La rana! ¡Croac!','Frosken! Kvekk!']],
+  ['duck','🦆',['die Ente','the duck','el pato','anda'],['Die Ente und ihre Küken! Quak quak!','The duck and her ducklings! Quack quack!','¡El pato y sus patitos! ¡Cuac cuac!','Anda og ungene hennes! Kvakk kvakk!']],
+  ['cow','🐄',['die Kuh','the cow','la vaca','kua'],['Die Kuh! Muuuh!','The cow! Moooo!','¡La vaca! ¡Muuu!','Kua! Møøø!']],
+  ['pig','🐷',['das Schwein','the pig','el cerdo','grisen'],['Das Schwein! Grunz, grunz!','The pig! Oink oink!','¡El cerdo! ¡Oinc, oinc!','Grisen! Nøff, nøff!']],
+  ['sheep','🐑',['das Schaf','the sheep','la oveja','sauen'],['Das Schaf! Mäh!','The sheep! Baa!','¡La oveja! ¡Beee!','Sauen! Bæ!']],
+  ['chicken','🐔',['das Huhn','the chicken','la gallina','høna'],['Das Huhn! Gack, gack!','The chicken! Cluck cluck!','¡La gallina! ¡Coc, co, co!','Høna! Klukk, klukk!']]];
 ANIMALS.forEach(([id,ic,n,l])=>ent(id,ic,n,l,{animal:1}));
-const SIGN={police:['POLIZEI','POLICE','POLICÍA'],fire:['FEUERWEHR','FIRE STATION','BOMBEROS'],hospital:['KRANKENHAUS','HOSPITAL','HOSPITAL'],
-  school:['SCHULE','SCHOOL','ESCUELA'],bakery:['BÄCKEREI','BAKERY','PANADERÍA'],station:['BAHNHOF','STATION','ESTACIÓN'],post:['POST','POST OFFICE','CORREOS']};
-const W={found:['Gefunden!','Found it!','¡Lo encontraste!'],yes:['Ja, richtig!','Yes, well done!','¡Sí, muy bien!'],
-  where:n=>[`Wo ist ${n}?`,`Where is ${n}?`,`¿Dónde está ${n}?`][li()],that:n=>[`Das ist ${n}.`,`That is ${n}.`,`Eso es ${n}.`][li()],
-  hidden:['Finde das versteckte Tier! Es ist hier irgendwo.','Find the hidden animal! It is somewhere around here.','¡Encuentra el animal escondido! Está por aquí.'],
-  hot:['Ganz warm! Es ist ganz nah!','Very warm! It is really close!','¡Caliente, caliente! ¡Está muy cerca!'],
-  warm:['Warm! Du bist nah dran.','Warm! You are getting close.','¡Templado! Te estás acercando.'],
-  cold:['Kalt! Schau woanders.','Cold! Look somewhere else.','¡Frío! Busca en otro sitio.'],
-  closer:['Ich zeig dir, wo du suchen musst.','I will show you where to look.','Te enseño dónde buscar.'],
-  sparkle:['Schau, wo es glitzert!','Look where it sparkles!','¡Mira donde brilla!']};
+const SIGN={police:['POLIZEI','POLICE','POLICÍA','POLITI'],fire:['FEUERWEHR','FIRE STATION','BOMBEROS','BRANNSTASJON'],hospital:['KRANKENHAUS','HOSPITAL','HOSPITAL','SYKEHUS'],
+  school:['SCHULE','SCHOOL','ESCUELA','SKOLE'],bakery:['BÄCKEREI','BAKERY','PANADERÍA','BAKERI'],station:['BAHNHOF','STATION','ESTACIÓN','STASJON'],post:['POST','POST OFFICE','CORREOS','POST']};
+const W={found:['Gefunden!','Found it!','¡Lo encontraste!','Funnet!'],yes:['Ja, richtig!','Yes, well done!','¡Sí, muy bien!','Ja, riktig!'],
+  where:n=>[`Wo ist ${n}?`,`Where is ${n}?`,`¿Dónde está ${n}?`,`Hvor er ${n}?`][li()],that:n=>[`Das ist ${n}.`,`That is ${n}.`,`Eso es ${n}.`,`Det er ${n}.`][li()],
+  hidden:['Finde das versteckte Tier! Es ist hier irgendwo.','Find the hidden animal! It is somewhere around here.','¡Encuentra el animal escondido! Está por aquí.','Finn det gjemte dyret! Det er her et sted.'],
+  hot:['Ganz warm! Es ist ganz nah!','Very warm! It is really close!','¡Caliente, caliente! ¡Está muy cerca!','Kjempevarmt! Det er helt nær!'],
+  warm:['Warm! Du bist nah dran.','Warm! You are getting close.','¡Templado! Te estás acercando.','Varmt! Du nærmer deg.'],
+  cold:['Kalt! Schau woanders.','Cold! Look somewhere else.','¡Frío! Busca en otro sitio.','Kaldt! Se et annet sted.'],
+  closer:['Ich zeig dir, wo du suchen musst.','I will show you where to look.','Te enseño dónde buscar.','Jeg skal vise deg hvor du skal lete.'],
+  sparkle:['Schau, wo es glitzert!','Look where it sparkles!','¡Mira donde brilla!','Se der det glitrer!']};
 
 /* ---------- saved progress ---------- */
 let SAVE={found:[],stars:0};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('sl_city')||'{}'));}catch(e){}
@@ -161,11 +161,11 @@ const paws=()=>{const left=ANIMALS.length-FOUND.size;$('cPaws').textContent=`�
 function leftLine(){
   const left=ANIMALS.length-FOUND.size,L=li();if(!left)return '';
   if(left<=5||[10,15,20,30,40,50].includes(left)){
-    let t=left===1?['Nur noch ein Tier fehlt!','Only one animal left!','¡Solo falta un animal!'][L]
-      :left<=5?[`Nur noch ${left} Tiere fehlen!`,`Only ${left} animals left!`,`¡Solo faltan ${left} animales!`][L]
-      :[`Noch ${left} Tiere fehlen im Stickerbuch.`,`${left} animals still missing from the sticker book.`,`Aún faltan ${left} animales en el álbum.`][L];
+    let t=left===1?['Nur noch ein Tier fehlt!','Only one animal left!','¡Solo falta un animal!','Bare ett dyr igjen!'][L]
+      :left<=5?[`Nur noch ${left} Tiere fehlen!`,`Only ${left} animals left!`,`¡Solo faltan ${left} animales!`,`Bare ${left} dyr igjen!`][L]
+      :[`Noch ${left} Tiere fehlen im Stickerbuch.`,`${left} animals still missing from the sticker book.`,`Aún faltan ${left} animales en el álbum.`,`Det mangler fortsatt ${left} dyr i klistremerkealbumet.`][L];
     if(left<=3&&typeof STK_AREAS!=='undefined'){const miss=ANIMALS.map(a=>a[0]).filter(id=>!FOUND.has(id)),A=STK_AREAS.find(A=>A[4].includes(miss[0]));
-      if(A)t+=' '+['Tipp:','Hint:','Pista:'][L]+' '+A[2][lang]+'!';}
+      if(A)t+=' '+['Tipp:','Hint:','Pista:','Tips:'][L]+' '+A[2][lang]+'!';}
     return ' '+t;}
   return '';}
 /* the whole book found: start again from zero; the rounds already done are kept as trophies */
@@ -347,7 +347,7 @@ S(260,[284,60,486,262],()=>{
   ln('#2B2233',1.8,cx,Yr-14,cx+Math.sin(hr)*5,Yr-14-Math.cos(hr)*5);ln('#2B2233',1.2,cx,Yr-14,cx+Math.sin(mn)*7.5,Yr-14-Math.cos(mn)*7.5);
   const hands=bt<3,rh=base-Ye-14;
   room(x+8,Ye+8,76,rh,'#FFF6E0',()=>{rr(x+12,Ye+12,52,24,2,'#2E5E46');rr(x+12,Ye+34,52,3,1,'#9A6440');g.fillStyle='#FFFFFF';g.font=FONT(13);g.textAlign='center';g.textBaseline='middle';
-    g.fillText(['ABC','ABC','ABC'][li()]+' 123',x+38,Ye+24);kid(x+72,Ye+8+rh,'#B78CFF',SKIN[3],HAIR[0],1.5);ln(SKIN[3],2,x+68,Ye+8+rh-22,x+58,Ye+28+Math.sin(T*2)*2);});
+    g.fillText(['ABC','ABC','ABC','ABC'][li()]+' 123',x+38,Ye+24);kid(x+72,Ye+8+rh,'#B78CFF',SKIN[3],HAIR[0],1.5);ln(SKIN[3],2,x+68,Ye+8+rh-22,x+58,Ye+28+Math.sin(T*2)*2);});
   room(x+w-84,Ye+8,76,rh,'#FFF6E0',()=>{for(let k=0;k<3;k++){const kx=x+w-74+k*24,ky=Ye+8+rh-4;kid(kx,ky,['#FF5A5F','#3CC8F5','#7ED957'][k],SKIN[k],HAIR[k],1.3);
       rr(kx-10,ky-10,20,10,2,'#C48A5A');rr(kx-6,ky-13,8,3,1,'#FFFFFF');if(hands||(k===1&&Math.sin(T*0.8)>0.6))rr(kx+4,ky-30,2.6,10,1,SKIN[k]);}});
   sign(cx,base-36,64,13,SIGN.school[li()],'#3B6FD8','#FFFFFF');
@@ -542,7 +542,7 @@ S(934,[540,840,760,936],()=>{
   const ct=fx('coaster'),ph=SPIN.coaster%2,u=ph<1?ph:2-ph;
   for(let k=0;k<2;k++){const uu=Math.max(0,Math.min(1,u-(ph<1?k*0.05:-k*0.05))),[x,y]=CO(uu),[x2,y2]=CO(Math.min(1,uu+0.01)),a=Math.atan2(y2-y,x2-x);
     g.save();g.translate(x,y);g.rotate(a);rr(-9,-11,18,10,3,'#3CC8F5');circ(-3,-13,3,SKIN[k]);circ(4,-13,3,SKIN[k+2]);circ(-5,-1,2,'#333');circ(5,-1,2,'#333');g.restore();}
-  if(ct<1.5&&Math.random()<0.1)textP(CO(u)[0],CO(u)[1]-20,['Juhuu!','Woohoo!','¡Yupi!'][li()],'#FFFFFF',12);
+  if(ct<1.5&&Math.random()<0.1)textP(CO(u)[0],CO(u)[1]-20,['Juhuu!','Woohoo!','¡Yupi!','Jippi!'][li()],'#FFFFFF',12);
   hit('coaster',540,846,760,934);
 });
 S(1092,[585,975,725,1096],()=>{
@@ -857,7 +857,7 @@ function stepTrain(dt){const s=TRAIN,L=LEGS[s.leg];s.t+=dt;
 const atStation=x=>TRAIN.dwell&&Math.abs(TRAIN.c-x)<5;
 function rideTrain(x){             // tapped a station at x
   const s=TRAIN;
-  if(atStation(x)){s.ride=true;say(['Alle einsteigen! Tschu-tschu!','All aboard! Choo choo!','¡Todos al tren! ¡Chu chu!'][li()]);s.t=LEGS[s.leg].dw;return true;}
+  if(atStation(x)){s.ride=true;say(['Alle einsteigen! Tschu-tschu!','All aboard! Choo choo!','¡Todos al tren! ¡Chu chu!','Alle om bord! Tsjo-tsjo!'][li()]);s.t=LEGS[s.leg].dw;return true;}
   SND.whistle();return false;}
 function drawTrainAny(){const s=TRAIN,x0=s.c+TLEN/2;
   if(s.dir>0){drawTrain(x0);return;}
@@ -962,7 +962,7 @@ S(1560,[2520,1440,2770,1562],()=>{const [cx,cy]=H2PAD,tl=fx('heliport');
     circ(lx,ly,3.4,on?'#7CFF8A':'#3D8C4A');if(on)LIGHTS.push(lx,ly,16,'#7CFF8A');}
   hit('heliport',cx-108,cy-44,cx+108,cy+44);});
 S(1402,[2455,1290,2610,1404],()=>{const x=2465,y=1340,w=130,d=62,h=58,{Ye,Yr}=gableB(x,y,w,d,h,'#C9D0DB','#7E889C'),base=y+d;
-  sign(x+w/2,Ye+10,96,14,['HELIPORT','HELIPORT','HELIPUERTO'][li()],'#2F5FD0','#FFFFFF');
+  sign(x+w/2,Ye+10,96,14,['HELIPORT','HELIPORT','HELIPUERTO','HELIPORT'][li()],'#2F5FD0','#FFFFFF');
   rr(x+18,base-38,w-36,38,[16,16,0,0],'#3A3F52');for(let k=1;k<5;k++)ln('#4F5568',1.2,x+18,base-38+k*8,x+w-18,base-38+k*8);
   hit('heliport',x-4,Yr-6,x+w+4,base);});
 S(1398,[2735,1250,2800,1400],()=>{const x=2768,b=1396;rr(x-7,b-110,14,110,2,'#C9D0DB');
@@ -1125,7 +1125,7 @@ function trigger(id,b,x,y,ref){
   let line=quiet?'':typeof r==='string'?r:lineFor(e),fresh=false;
   if(e.animal&&!FOUND.has(id)){FOUND.add(id);store();paws();fresh=true;logFind('stk');line+=' '+W.found[li()];burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();
     if(typeof addPower==='function')addPower(2);
-    if(FOUND.size===ANIMALS.length)later(2.5,()=>{burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();say(['Du hast alle Tiere gefunden! Dein Stickerbuch ist voll! Schau es dir an!','You found all the animals! Your sticker book is full! Go and have a look!','¡Encontraste todos los animales! ¡Tu álbum está completo! ¡Míralo!'][li()]);});
+    if(FOUND.size===ANIMALS.length)later(2.5,()=>{burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();say(['Du hast alle Tiere gefunden! Dein Stickerbuch ist voll! Schau es dir an!','You found all the animals! Your sticker book is full! Go and have a look!','¡Encontraste todos los animales! ¡Tu álbum está completo! ¡Míralo!','Du har funnet alle dyrene! Klistremerkealbumet ditt er fullt! Gå og se på det!'][li()]);});
     else line+=leftLine();}
   if(line)say(line);
   bubble(e,b,ref&&ref.label);
@@ -1135,7 +1135,7 @@ function trigger(id,b,x,y,ref){
 /* name bubble that follows its object */
 let BUB=null;
 /* the voice speaks the app language only; small flags in the bubble say the name (and its line) in another language */
-const LIDX={de:0,en:1,es:2},FLAG={de:'🇩🇪',nb:"🇳🇴",en:'🇬🇧',es:'🇪🇸'};
+const LIDX={de:0,en:1,es:2,nb:3},FLAG={de:'🇩🇪',nb:"🇳🇴",en:'🇬🇧',es:'🇪🇸'};
 const bubLangs=()=>flagLangs();
 function bubble(e,b,label){
   const el=$('cityBub'),flags=!label&&e.n?bubLangs():[];
@@ -1184,13 +1184,13 @@ function findTap(e,b,x,y,ref){
     if(FIND.stk){   // the sticker he was looking for: it goes into the book, and the search ends
       let line=W.yes[li()]+' '+cap(e.n[li()])+'! '+W.found[li()];
       if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();logFind('stk');if(typeof addPower==='function')addPower(2);
-        if(FOUND.size===ANIMALS.length){later(2,()=>{burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();});line+=' '+['Dein Stickerbuch ist voll!','Your sticker book is full!','¡Tu álbum está completo!'][li()];}
+        if(FOUND.size===ANIMALS.length){later(2,()=>{burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();});line+=' '+['Dein Stickerbuch ist voll!','Your sticker book is full!','¡Tu álbum está completo!','Klistremerkealbumet ditt er fullt!'][li()];}
         else line+=leftLine();}
       say(line);later(3,()=>{if(FIND&&FIND.stk){FIND=null;$('cFind').classList.remove('on');showQ();}});return;}
     say(W.yes[li()]+' '+cap(e.n[li()])+'!');later(3,()=>{if(FIND)findNext();});}
   else{bubble(e,b,ref&&ref.label);let got='';
     let fresh=false;
-    if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();fresh=true;logFind('stk');got=' '+W.found[li()]+(FOUND.size===ANIMALS.length?' '+['Dein Stickerbuch ist voll!','Your sticker book is full!','¡Tu álbum está completo!'][li()]:leftLine());if(FOUND.size===ANIMALS.length){burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();}burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();if(typeof addPower==='function')addPower(2);}
+    if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();fresh=true;logFind('stk');got=' '+W.found[li()]+(FOUND.size===ANIMALS.length?' '+['Dein Stickerbuch ist voll!','Your sticker book is full!','¡Tu álbum está completo!','Klistremerkealbumet ditt er fullt!'][li()]:leftLine());if(FOUND.size===ANIMALS.length){burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();}burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();if(typeof addPower==='function')addPower(2);}
     else{FIND.miss++;nope();}
     if(FIND.stk){
       const tb=tgtBox(want.id),d=tb?Math.hypot(x-(tb[0]+tb[2])/2,y-(tb[1]+tb[3])/2):1e9;
@@ -1227,7 +1227,7 @@ function setNightBtn(){$('cNight').textContent=nightOn?'☀️':'🌙';$('cNight
 nightOn=autoNight;NIGHT=nightOn?1:0;setNightBtn();
 setInterval(()=>{const n=clockNight();if(n!==autoNight){autoNight=n;nightOn=n;setNightBtn();}},30000);
 $('cNight').onclick=()=>{ac();nightOn=!nightOn;setNightBtn();
-  say(nightOn?['Gute Nacht, Stadt!','Good night, town!','¡Buenas noches, ciudad!'][li()]:['Guten Morgen!','Good morning!','¡Buenos días!'][li()]);};
+  say(nightOn?['Gute Nacht, Stadt!','Good night, town!','¡Buenas noches, ciudad!','God natt, byen!'][li()]:['Guten Morgen!','Good morning!','¡Buenos días!','God morgen!'][li()]);};
 /* called by the app when the language changes or the tab opens */
 function onLang(){if(FIND){showQ();say(W.where(ENT[FIND.id].n[li()]));}else if(BUB)bubble(BUB.e,BUB.b,BUB.label);}
 let pendingFocus=null;
@@ -1240,7 +1240,7 @@ function show(){fit();paws();
     const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
     if(FIND&&!FIND.stk){FIND=null;$('cFind').classList.remove('on');showQ();}
     flyTo(viewOf(cx-R,cy-R,cx+R,cy+R,1),900);if(known)later(1,()=>bubble(e,b));else later(1,()=>startSearch(id));return;}
-  say(['Willkommen in der Stadt! Tippe auf alles.','Welcome to the town! Tap on anything.','¡Bienvenido a la ciudad! Toca todo.'][li()]);}
+  say(['Willkommen in der Stadt! Tippe auf alles.','Welcome to the town! Tap on anything.','¡Bienvenido a la ciudad! Toca todo.','Velkommen til byen! Trykk på hva du vil.'][li()]);}
 /* the sticker book sends the child here: fly to the animal (or only to its area if not found yet) */
 function showAt(id,c,ids){pendingFocus={id,c,ids};}
 

@@ -18,34 +18,34 @@ const TT=()=>ST.T,L3=a=>a[li()];
 const IX0=4046,IX1=5376;
 
 /* ---------- words ---------- */
-ent('industry','🏭',['das Industriegebiet','the industrial area','la zona industrial'],['Das Industriegebiet! Hier wird gearbeitet.','The industrial area! People work hard here.','¡La zona industrial! Aquí se trabaja mucho.'],{find:1});
-ent('works','🏭',['die Fabrik','the factory','la fábrica'],['Die Fabrik! Tuuut, Feierabend!','The factory! Toot, home time!','¡La fábrica! ¡Tuuut, hora de irse a casa!'],{find:1});
-ent('carfactory','🚗',['die Autofabrik','the car factory','la fábrica de coches'],['Die Autofabrik! Die Roboter bauen Autos.','The car factory! Robots are building cars.','¡La fábrica de coches! Los robots construyen coches.'],{find:1});
-ent('robot','🤖',['der Roboter','the robot','el robot'],['Der Roboter! Er schweißt. Zisch!','The robot! It is welding. Zzzt!','¡El robot! Está soldando. ¡Zzzz!'],{find:1});
-ent('incinerator','🔥',['die Müllverbrennung','the waste incinerator','la incineradora'],['Die Müllverbrennung! Hier wird Müll verbrannt, und daraus wird Strom.','The incinerator! Rubbish is burned here to make electricity.','¡La incineradora! Aquí se quema la basura y se hace electricidad.'],{find:1});
-ent('trash','🗑️',['der Müll','the rubbish','la basura'],null,{find:1});
-ent('garbagetruck','🚛',['das Müllauto','the garbage truck','el camión de la basura'],['Das Müllauto! Es holt den Müll ab.','The garbage truck! It collects the rubbish.','¡El camión de la basura! Recoge la basura.'],{find:1});
-ent('recycling','♻️',['der Wertstoffhof','the recycling centre','el punto limpio'],['Der Wertstoffhof! Hier wird Müll sortiert.','The recycling centre! Rubbish gets sorted here.','¡El punto limpio! Aquí se separa la basura.'],{find:1});
-ent('glass','🍾',['das Altglas','the glass','el vidrio'],['Altglas! Hier kommen Flaschen und Gläser rein. Klirr!','Glass! Bottles and jars go in here. Clink!','¡Vidrio! Aquí van las botellas y los tarros. ¡Clinc!'],{find:1});
-ent('paper','📦',['das Altpapier','the paper','el papel'],['Altpapier! Zeitungen und Kartons.','Paper! Newspapers and boxes.','¡Papel! Periódicos y cajas.'],{find:1});
-ent('plastic','🥤',['der Plastikmüll','the plastic','el plástico'],['Plastik! Joghurtbecher und Plastikflaschen.','Plastic! Yoghurt pots and plastic bottles.','¡Plástico! Vasos de yogur y botellas de plástico.'],{find:1});
-ent('metal','🥫',['das Metall','the metal','el metal'],['Metall! Dosen und Deckel.','Metal! Cans and lids.','¡Metal! Latas y tapas.'],{find:1});
-ent('biowaste','🍌',['der Biomüll','the food waste','la basura orgánica'],['Biomüll! Bananenschalen und Apfelreste.','Food waste! Banana peels and apple cores.','¡Orgánico! Cáscaras de plátano y restos de manzana.'],{find:1});
-ent('warehouse','🏬',['die Lagerhalle','the warehouse','el almacén'],null,{find:1});
-ent('forklift','🛻',['der Gabelstapler','the forklift','la carretilla elevadora'],['Der Gabelstapler! Er hebt schwere Paletten.','The forklift! It lifts heavy pallets.','¡La carretilla elevadora! Levanta palés pesados.'],{find:1});
-ent('portcrane','🏗️',['der Containerkran','the container crane','la grúa de contenedores'],['Der Containerkran! Er hebt riesige Kisten.','The container crane! It lifts giant boxes.','¡La grúa de contenedores! Levanta cajas gigantes.'],{find:1});
-ent('jail','🚔',['das Gefängnis','the jail','la cárcel'],['Das Gefängnis! Hier müssen die Räuber bleiben.','The jail! The robbers have to stay here.','¡La cárcel! Aquí se quedan los ladrones.'],{find:1});
-ent('robber','🦹',['der Räuber','the robber','el ladrón'],['Der Räuber! Er hat Bonbons geklaut. Jetzt muss er hierbleiben.','The robber! He stole some sweets. Now he has to stay here.','¡El ladrón! Robó caramelos. Ahora tiene que quedarse aquí.'],{find:1});
-ent('cell','🔒',['die Zelle','the cell','la celda'],null,{find:1});
-ent('guard','👮',['der Wärter','the guard','el guardia'],['Der Wärter! Er hat alle Schlüssel.','The guard! He has all the keys.','¡El guardia! Tiene todas las llaves.'],{find:1});
-ent('watchtower','🗼',['der Wachturm','the watchtower','la torre de vigilancia'],['Der Wachturm! Von hier sieht man alles.','The watchtower! You can see everything from here.','¡La torre de vigilancia! Desde aquí se ve todo.'],{find:1});
-ent('policevan','🚐',['der Polizeibus','the police van','el furgón policial'],['Der Polizeibus! Er bringt einen neuen Räuber.','The police van! It brings a new robber.','¡El furgón policial! Trae a un nuevo ladrón.'],{find:1});
-ent('jailyard','🏀',['der Gefängnishof','the jail yard','el patio de la cárcel'],['Der Gefängnishof! Hier spielen die Räuber Basketball.','The jail yard! The robbers play basketball here.','¡El patio de la cárcel! Aquí los ladrones juegan al baloncesto.'],{find:1});
-ANI('elephant','🐘',['der Elefant','the elephant','el elefante'],['Der Elefant! Törööö! Eigentlich wohnt er im Zirkus.','The elephant! Toot toot! He really lives at the circus.','¡El elefante! ¡Tuuut! En realidad vive en el circo.']);
+ent('industry','🏭',['das Industriegebiet','the industrial area','la zona industrial','industriområdet'],['Das Industriegebiet! Hier wird gearbeitet.','The industrial area! People work hard here.','¡La zona industrial! Aquí se trabaja mucho.','Industriområdet! Her jobber folk hardt.'],{find:1});
+ent('works','🏭',['die Fabrik','the factory','la fábrica','fabrikken'],['Die Fabrik! Tuuut, Feierabend!','The factory! Toot, home time!','¡La fábrica! ¡Tuuut, hora de irse a casa!','Fabrikken! Tuuut, nå skal alle hjem!'],{find:1});
+ent('carfactory','🚗',['die Autofabrik','the car factory','la fábrica de coches','bilfabrikken'],['Die Autofabrik! Die Roboter bauen Autos.','The car factory! Robots are building cars.','¡La fábrica de coches! Los robots construyen coches.','Bilfabrikken! Robotene bygger biler.'],{find:1});
+ent('robot','🤖',['der Roboter','the robot','el robot','roboten'],['Der Roboter! Er schweißt. Zisch!','The robot! It is welding. Zzzt!','¡El robot! Está soldando. ¡Zzzz!','Roboten! Den sveiser. Zzzt!'],{find:1});
+ent('incinerator','🔥',['die Müllverbrennung','the waste incinerator','la incineradora','forbrenningsanlegget'],['Die Müllverbrennung! Hier wird Müll verbrannt, und daraus wird Strom.','The incinerator! Rubbish is burned here to make electricity.','¡La incineradora! Aquí se quema la basura y se hace electricidad.','Forbrenningsanlegget! Her blir søppel brent, og det blir til strøm.'],{find:1});
+ent('trash','🗑️',['der Müll','the rubbish','la basura','søppelet'],null,{find:1});
+ent('garbagetruck','🚛',['das Müllauto','the garbage truck','el camión de la basura','søppelbilen'],['Das Müllauto! Es holt den Müll ab.','The garbage truck! It collects the rubbish.','¡El camión de la basura! Recoge la basura.','Søppelbilen! Den henter søppelet.'],{find:1});
+ent('recycling','♻️',['der Wertstoffhof','the recycling centre','el punto limpio','gjenvinningsstasjonen'],['Der Wertstoffhof! Hier wird Müll sortiert.','The recycling centre! Rubbish gets sorted here.','¡El punto limpio! Aquí se separa la basura.','Gjenvinningsstasjonen! Her blir søppelet sortert.'],{find:1});
+ent('glass','🍾',['das Altglas','the glass','el vidrio','glasscontaineren'],['Altglas! Hier kommen Flaschen und Gläser rein. Klirr!','Glass! Bottles and jars go in here. Clink!','¡Vidrio! Aquí van las botellas y los tarros. ¡Clinc!','Glass! Her skal flasker og syltetøyglass. Klirr!'],{find:1});
+ent('paper','📦',['das Altpapier','the paper','el papel','papiret'],['Altpapier! Zeitungen und Kartons.','Paper! Newspapers and boxes.','¡Papel! Periódicos y cajas.','Papir! Aviser og esker.'],{find:1});
+ent('plastic','🥤',['der Plastikmüll','the plastic','el plástico','plasten'],['Plastik! Joghurtbecher und Plastikflaschen.','Plastic! Yoghurt pots and plastic bottles.','¡Plástico! Vasos de yogur y botellas de plástico.','Plast! Yoghurtbegre og plastflasker.'],{find:1});
+ent('metal','🥫',['das Metall','the metal','el metal','metallet'],['Metall! Dosen und Deckel.','Metal! Cans and lids.','¡Metal! Latas y tapas.','Metall! Bokser og lokk.'],{find:1});
+ent('biowaste','🍌',['der Biomüll','the food waste','la basura orgánica','matavfallet'],['Biomüll! Bananenschalen und Apfelreste.','Food waste! Banana peels and apple cores.','¡Orgánico! Cáscaras de plátano y restos de manzana.','Matavfall! Bananskall og epleskrotter.'],{find:1});
+ent('warehouse','🏬',['die Lagerhalle','the warehouse','el almacén','lageret'],null,{find:1});
+ent('forklift','🛻',['der Gabelstapler','the forklift','la carretilla elevadora','gaffeltrucken'],['Der Gabelstapler! Er hebt schwere Paletten.','The forklift! It lifts heavy pallets.','¡La carretilla elevadora! Levanta palés pesados.','Gaffeltrucken! Den løfter tunge paller.'],{find:1});
+ent('portcrane','🏗️',['der Containerkran','the container crane','la grúa de contenedores','containerkranen'],['Der Containerkran! Er hebt riesige Kisten.','The container crane! It lifts giant boxes.','¡La grúa de contenedores! Levanta cajas gigantes.','Containerkranen! Den løfter kjempestore kasser.'],{find:1});
+ent('jail','🚔',['das Gefängnis','the jail','la cárcel','fengselet'],['Das Gefängnis! Hier müssen die Räuber bleiben.','The jail! The robbers have to stay here.','¡La cárcel! Aquí se quedan los ladrones.','Fengselet! Her må tyvene bli.'],{find:1});
+ent('robber','🦹',['der Räuber','the robber','el ladrón','tyven'],['Der Räuber! Er hat Bonbons geklaut. Jetzt muss er hierbleiben.','The robber! He stole some sweets. Now he has to stay here.','¡El ladrón! Robó caramelos. Ahora tiene que quedarse aquí.','Tyven! Han har stjålet godteri. Nå må han bli her.'],{find:1});
+ent('cell','🔒',['die Zelle','the cell','la celda','cella'],null,{find:1});
+ent('guard','👮',['der Wärter','the guard','el guardia','vakta'],['Der Wärter! Er hat alle Schlüssel.','The guard! He has all the keys.','¡El guardia! Tiene todas las llaves.','Vakta! Han har alle nøklene.'],{find:1});
+ent('watchtower','🗼',['der Wachturm','the watchtower','la torre de vigilancia','vakttårnet'],['Der Wachturm! Von hier sieht man alles.','The watchtower! You can see everything from here.','¡La torre de vigilancia! Desde aquí se ve todo.','Vakttårnet! Herfra kan du se alt.'],{find:1});
+ent('policevan','🚐',['der Polizeibus','the police van','el furgón policial','politibussen'],['Der Polizeibus! Er bringt einen neuen Räuber.','The police van! It brings a new robber.','¡El furgón policial! Trae a un nuevo ladrón.','Politibussen! Den kommer med en ny tyv.'],{find:1});
+ent('jailyard','🏀',['der Gefängnishof','the jail yard','el patio de la cárcel','fengselsgården'],['Der Gefängnishof! Hier spielen die Räuber Basketball.','The jail yard! The robbers play basketball here.','¡El patio de la cárcel! Aquí los ladrones juegan al baloncesto.','Fengselsgården! Her spiller tyvene basketball.'],{find:1});
+ANI('elephant','🐘',['der Elefant','the elephant','el elefante','elefanten'],['Der Elefant! Törööö! Eigentlich wohnt er im Zirkus.','The elephant! Toot toot! He really lives at the circus.','¡El elefante! ¡Tuuut! En realidad vive en el circo.','Elefanten! Tuuut! Egentlig bor han i sirkuset.']);
 K.ENT.elephant.at=[4780,-300,5080,-60];K.ENT.elephant.nofind=1;   // lives behind the warehouse gates; only there when a gate is open
-ent('gate','🚪',['das Tor','the gate','la puerta'],null);
-ANI('rat','🐀',['die Ratte','the rat','la rata'],['Die Ratte! Sie sucht Essensreste im Müll.','The rat! It looks for food in the rubbish.','¡La rata! Busca comida en la basura.']);
-ANI('policedog','🐕‍🦺',['der Polizeihund','the police dog','el perro policía'],['Der Polizeihund! Wuff, wuff!','The police dog! Woof, woof!','¡El perro policía! ¡Guau, guau!']);
+ent('gate','🚪',['das Tor','the gate','la puerta','porten'],null);
+ANI('rat','🐀',['die Ratte','the rat','la rata','rotta'],['Die Ratte! Sie sucht Essensreste im Müll.','The rat! It looks for food in the rubbish.','¡La rata! Busca comida en la basura.','Rotta! Den leter etter mat i søppelet.']);
+ANI('policedog','🐕‍🦺',['der Polizeihund','the police dog','el perro policía','politihunden'],['Der Polizeihund! Wuff, wuff!','The police dog! Woof, woof!','¡El perro policía! ¡Guau, guau!','Politihunden! Voff, voff!']);
 const PCOL=['#FF5A5F','#3CC8F5','#FFC928','#7ED957','#B78CFF'];
 
 /* ---------- sounds ---------- */
@@ -94,17 +94,17 @@ S(-130,[4080,-330,4420,-128],()=>{const T=TT(),x=4090,y=-200,w=320,d=70,h=96,bas
   rr(x+6,base-5,w+6,10,5,'rgba(0,0,0,.15)');rr(x,y-h,w,d,2,'#9AA4B8');
   for(let k=0;k<8;k++){const sx=x+k*40;poly('#B9C1CC',sx,y-h+d,sx,y-h+10,sx+40,y-h+d);poly('#8ED2F4',sx,y-h+10,sx+6,y-h+20,sx+6,y-h+d,sx,y-h+d);}
   rr(x,base-h,w,h,[0,0,3,3],'#B85A3E');g.strokeStyle='rgba(0,0,0,.08)';g.lineWidth=1;g.beginPath();for(let yy=base-h+6;yy<base;yy+=7){g.moveTo(x,yy);g.lineTo(x+w,yy);}g.stroke();
-  for(let k=0;k<6;k++)win(x+14+k*50,base-h+30,32,26,'#7A3A2A');sign(x+w/2,base-h+14,110,16,L3(['FABRIK','FACTORY','FÁBRICA']),'#2B2233','#FFFFFF');
+  for(let k=0;k<6;k++)win(x+14+k*50,base-h+30,32,26,'#7A3A2A');sign(x+w/2,base-h+14,110,16,L3(['FABRIK','FACTORY','FÁBRICA','FABRIKK']),'#2B2233','#FFFFFF');
   rr(x+w/2-24,base-30,48,30,[3,3,0,0],'#5A6074');hit('works',x-4,y-h-120,x+w+4,base);});
 /* warehouse with a forklift in front */
 /* warehouse with three roller gates: tap one and it rolls up, and something unexpected is inside */
 const GATES=[0,1,2].map(()=>({t0:-99,kind:''}));let gateN=0,gateBag=[];
 const GATE_KINDS=['balloons','dino','teddies','disco','elephant'];
-const GATE_SAY={elephant:['Huch! Ein Elefant aus dem Zirkus! Tipp ihn an!','Whoa! An elephant from the circus! Tap it!','¡Anda! ¡Un elefante del circo! ¡Tócalo!'],
-  balloons:['Ganz viele Luftballons!','Lots and lots of balloons!','¡Un montón de globos!'],
-  dino:['Hilfe, ein Dinosaurier! Der ist aus dem Dino-Tal ausgebüxt.','Help, a dinosaur! It ran away from Dino Valley.','¡Socorro, un dinosaurio! Se escapó del valle de los dinosaurios.'],
-  teddies:['Lauter Teddybären! Die kommen in die Spielzeugläden.','Teddy bears! They are going to the toy shops.','¡Ositos de peluche! Van a las jugueterías.'],
-  disco:['Eine Disko im Lager! Alle tanzen!','A disco in the warehouse! Everybody dance!','¡Una discoteca en el almacén! ¡Todos a bailar!']};
+const GATE_SAY={elephant:['Huch! Ein Elefant aus dem Zirkus! Tipp ihn an!','Whoa! An elephant from the circus! Tap it!','¡Anda! ¡Un elefante del circo! ¡Tócalo!','Oi! En elefant fra sirkuset! Trykk på den!'],
+  balloons:['Ganz viele Luftballons!','Lots and lots of balloons!','¡Un montón de globos!','Så mange ballonger!'],
+  dino:['Hilfe, ein Dinosaurier! Der ist aus dem Dino-Tal ausgebüxt.','Help, a dinosaur! It ran away from Dino Valley.','¡Socorro, un dinosaurio! Se escapó del valle de los dinosaurios.','Hjelp, en dinosaur! Den har rømt fra Dinodalen.'],
+  teddies:['Lauter Teddybären! Die kommen in die Spielzeugläden.','Teddy bears! They are going to the toy shops.','¡Ositos de peluche! Van a las jugueterías.','Bare teddybjørner! De skal til lekebutikkene.'],
+  disco:['Eine Disko im Lager! Alle tanzen!','A disco in the warehouse! Everybody dance!','¡Una discoteca en el almacén! ¡Todos a bailar!','Disko på lageret! Alle danser!']};
 function elephant(x,y,f,trunkUp,step){g.save();g.translate(x,y);g.scale(f,1);const c='#9AA4B8',d='#7E889C';
   [[-14,0],[-6,1],[8,0],[15,1]].forEach(([lx,o],i)=>rr(lx-3.5,-12+((i+step)%2?-1.5:0)*o,7,12,2,i%2?d:c));
   ell(0,-20,22,13,c);circ(-20,-26,11,c);ell(-12,-26,8,10,d);
@@ -132,7 +132,7 @@ S(-110,[4770,-300,5090,-60],()=>{const T=TT(),x=4780,y=-190,w=300,d=80,h=80,Fy=f
       elephant(cx+u*8,ey,1,up,Math.floor(T*4));hit('elephant',cx-36,ey-46,cx+30,ey+2,{moving:1,small:1});
       if(up&&Math.random()<0.5)PARTS.push({x:cx-30,y:ey-48,vx:-20+Math.random()*-40,vy:-60+Math.random()*-40,life:0,max:1.2,k:'drop',r:2.5,c:'#BFE9FF',gr:160});}
     hit('gate',dx,Fy+20,dx+76,base,{small:1,ref:k});}
-  sign(x+w/2,Fy+10,110,13,L3(['LAGER','WAREHOUSE','ALMACÉN']),'#FFFFFF','#2B3A6B');hit('warehouse',x-4,y-h,x+w+4,base);});
+  sign(x+w/2,Fy+10,110,13,L3(['LAGER','WAREHOUSE','ALMACÉN','LAGER']),'#FFFFFF','#2B3A6B');hit('warehouse',x-4,y-h,x+w+4,base);});
 const PALS=[[4820,40],[4860,40],[4820,0]];
 S(60,[4800,-20,5200,64],()=>{PALS.forEach(([px,py],k)=>{rr(px-14,py-4,28,4,1,'#B07A4E');rr(px-12,py-22,24,18,2,PCOL[k+1]);});
   rr(5100,0,90,40,4,'#E9ECF2');rr(5180,8,24,32,4,'#E8443A');rr(5186,12,14,10,2,'#8ED2F4');circ(5120,42,7,'#2B2D3A');circ(5190,42,7,'#2B2D3A');});
@@ -153,7 +153,7 @@ function robotArm(x,y,a,ph){g.lineCap='round';rr(x-10,y-8,20,8,2,'#5A6074');cons
 const LOT=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)LOT.push([4580+c*34,322+r*26,CARC[(r*3+c)%5]]);let lotN=5;
 S(272,[4080,90,4560,274],()=>{const T=TT(),t=fx('carfactory'),spd=t<5?50:18,x=4090,y=180,w=440,d=90,h=140,Ye=y+d-h,base=y+d;
   rr(x+6,base-5,w+8,10,5,'rgba(0,0,0,.15)');rr(x,y-h,w,d,4,'#B9C1CC');for(let k=0;k<5;k++)rr(x+30+k*80,y-h+20,50,30,3,'#8ED2F4');
-  rr(x,Ye,w,h,[0,0,4,4],'#E9ECF2');rr(x,Ye,w,8,0,'#3B7DE2');sign(x+w/2,Ye+22,160,18,L3(['AUTOFABRIK','CAR FACTORY','FÁBRICA DE COCHES']),'#3B7DE2','#FFFFFF');
+  rr(x,Ye,w,h,[0,0,4,4],'#E9ECF2');rr(x,Ye,w,8,0,'#3B7DE2');sign(x+w/2,Ye+22,160,18,L3(['AUTOFABRIK','CAR FACTORY','FÁBRICA DE COCHES','BILFABRIKK']),'#3B7DE2','#FFFFFF');
   const ix=x+16,iy=Ye+38,iw=w-32,ih=h-46;rr(ix-4,iy-4,iw+8,ih+8,8,'#7E889C');rr(ix,iy,iw,ih,6,'#F4F0E6');
   g.save();g.beginPath();g.rect(ix,iy,iw,ih);g.clip();
   for(let k=0;k<5;k++)rr(ix+10+k*84,iy+6,60,18,3,'#E3DFD3');for(let k=0;k<4;k++)circ(ix+50+k*96,iy+12,5,'#FFE680');
@@ -172,7 +172,7 @@ S(352,[4770,10,5200,354],()=>{const T=TT(),t=fx('incinerator'),hot=t<4?1:0,x=478
   const cx=5150;rr(cx-14,base-330,28,330,[3,3,0,0],'#C9CED8');for(let k=0;k<3;k++)rr(cx-14,base-320+k*16,28,8,0,k%2?'#C9CED8':'#E8443A');
   if(Math.random()<(hot?0.6:0.2))puff(cx,base-336,{c:'#E9ECF2',r:8,vy:-22,max:3.4});
   rr(x+6,base-5,w+6,10,5,'rgba(0,0,0,.15)');rr(x,y-h,w,d,4,'#9AA4B8');rr(x,Ye,w,h,[0,0,4,4],'#5F7A6A');
-  sign(x+w/2,Ye+16,180,17,L3(['MÜLLVERBRENNUNG','INCINERATOR','INCINERADORA']),'#FFFFFF','#2E5A40');
+  sign(x+w/2,Ye+16,180,17,L3(['MÜLLVERBRENNUNG','INCINERATOR','INCINERADORA','FORBRENNING']),'#FFFFFF','#2E5A40');
   const ix=x+14,iy=Ye+34,iw=w-28,ih=h-42;rr(ix-4,iy-4,iw+8,ih+8,8,'#3A4A40');rr(ix,iy,iw,ih,6,'#E9E2D0');
   g.save();g.beginPath();g.rect(ix,iy,iw,ih);g.clip();
   rr(ix,iy+ih-34,iw*0.62,34,0,'#8A7A6A');const TR=['#7ED957','#FF5A5F','#3CC8F5','#FFC928','#9A6440','#B78CFF'];for(let k=0;k<26;k++)ell(ix+8+(k*37)%(iw*0.6),iy+ih-26+((k*13)%22),7,5,TR[k%6],k);
@@ -193,8 +193,8 @@ S(740,[4760,470,5360,744],()=>{const T=TT(),t=fx('portcrane'),x0=4800,x1=5320;
   rr(tx-34,580-lift,68,22,2,PCOL[Math.floor(T*0.1)%5]);rr(tx-34,576-lift,68,5,1,'#5A6074');
   hit('portcrane',x0,500,x1,744);});
 /* recycling containers */
-const BINS=[['glass','#3E9A45','🍾',['GLAS','GLASS','VIDRIO']],['paper','#3B7DE2','📦',['PAPIER','PAPER','PAPEL']],['plastic','#FFC928','🥤',['PLASTIK','PLASTIC','PLÁSTICO']],
-  ['metal','#9AA4B8','🥫',['METALL','METAL','METAL']],['biowaste','#8A5A3B','🍌',['BIO','FOOD','ORGÁNICO']]];
+const BINS=[['glass','#3E9A45','🍾',['GLAS','GLASS','VIDRIO','GLASS']],['paper','#3B7DE2','📦',['PAPIER','PAPER','PAPEL','PAPIR']],['plastic','#FFC928','🥤',['PLASTIK','PLASTIC','PLÁSTICO','PLAST']],
+  ['metal','#9AA4B8','🥫',['METALL','METAL','METAL','METALL']],['biowaste','#8A5A3B','🍌',['BIO','FOOD','ORGÁNICO','MATAVFALL']]];
 BINS.forEach(([id,c,ic,lab],k)=>{const x=4110+k*104,y=700;S(y,[x-6,y-110,x+96,y+4],()=>{const T=TT(),t=fx(id),lid=t<1.5?Math.sin(t/1.5*Math.PI)*0.9:0;
   rr(x+4,y-4,92,8,4,'rgba(0,0,0,.15)');rr(x,y-70,90,70,[4,4,6,6],c);rr(x,y-70,90,6,2,shade(c,-0.2));
   g.save();g.translate(x,y-70);g.rotate(-lid);rr(-2,-8,94,10,4,shade(c,-0.25));g.restore();
@@ -202,7 +202,7 @@ BINS.forEach(([id,c,ic,lab],k)=>{const x=4110+k*104,y=700;S(y,[x-6,y-110,x+96,y+
   sign(x+45,y-12,74,13,L3(lab),'#FFFFFF','#2B2233');
   if(t<1.5&&Math.random()<0.3)PARTS.push({x:x+45,y:y-90,vx:rnd(-10,10),vy:rnd(20,40),life:0,max:0.8,k:'emoji',t:ic,r:14,gr:120});
   hit(id,x,y-80,x+90,y);});});
-S(704,[4108,470,4640,706],()=>{sign(4370,500,220,22,L3(['WERTSTOFFHOF','RECYCLING CENTRE','PUNTO LIMPIO']),'#3E9A45','#FFFFFF');rr(4366,510,6,24,1,'#5A6074');hit('recycling',4100,480,4640,540);});
+S(704,[4108,470,4640,706],()=>{sign(4370,500,220,22,L3(['WERTSTOFFHOF','RECYCLING CENTRE','PUNTO LIMPIO','GJENVINNING']),'#3E9A45','#FFFFFF');rr(4366,510,6,24,1,'#5A6074');hit('recycling',4100,480,4640,540);});
 /* a rat by the bins */
 S(720,[4620,690,4660,722],()=>{const T=TT(),t=fx('rat'),out=t<4||(T%6)<3.5,x=4640;
   if(out){const dx=t<4?Math.sin(t*3)*14:0;g.save();g.translate(x+dx,716);ell(0,-4,8,5,'#8E8A9E');circ(7,-7,4,'#8E8A9E');circ(6,-11,2.2,'#C9A6B6');circ(9,-8,0.9,'#222');circ(11,-6,0.8,'#E89AA8');
@@ -227,7 +227,7 @@ function barbed(x0,y0,x1){g.strokeStyle='#7E889C';g.lineWidth=1;for(let x=x0;x<x
 S(JY0,[JX0-20,JY0-60,JX1+20,JY0+4],()=>{rr(JX0,JY0-34,560,34,0,'#B9B4AA');rr(4800,JY0-34,JX1-4800,34,0,'#B9B4AA');rr(JX0,JY0-38,JX1-JX0,5,2,'#9A958C');barbed(JX0,JY0-42,4710);barbed(4790,JY0-42,JX1);
   const t=fx('policevan'),open=t<8?Math.min(1,t*2)*(t>7?(8-t):1):0;rr(4710+open*70,JY0-30,80,28,2,'#7E889C');g.strokeStyle='#5A6074';g.lineWidth=2;g.beginPath();for(let k=0;k<8;k++){g.moveTo(4714+open*70+k*10,JY0-30);g.lineTo(4714+open*70+k*10,JY0-2);}g.stroke();
   rr(4800,JY0-64,40,30,3,'#E9ECF2');rr(4806,JY0-58,28,12,2,'#8ED2F4');circ(4820,JY0-52,4,SKIN[1]);rr(4800,JY0-68,40,6,2,'#2F5FD0');
-  sign(4640,JY0-58,130,18,L3(['GEFÄNGNIS','JAIL','CÁRCEL']),'#2F5FD0','#FFFFFF');rr(4636,JY0-48,6,16,1,'#5A6074');
+  sign(4640,JY0-58,130,18,L3(['GEFÄNGNIS','JAIL','CÁRCEL','FENGSEL']),'#2F5FD0','#FFFFFF');rr(4636,JY0-48,6,16,1,'#5A6074');
   hit('jail',JX0,JY0-70,JX1,JY0);});
 S(JY1,[JX0-20,JY1-60,JX1+20,JY1+6],()=>{rr(JX0,JY1-34,JX1-JX0,34,[0,0,3,3],'#C9C4BA');rr(JX0,JY1-38,JX1-JX0,5,2,'#9A958C');barbed(JX0,JY1-42,JX1);
   g.fillStyle='rgba(0,0,0,.06)';for(let x=JX0+60;x<JX1;x+=60)g.fillRect(x,JY1-34,2,34);});
@@ -255,17 +255,17 @@ const POSES=['sleep','read','harmonica','push','wave','read','sleep','wave'];
 const CELL={open:-1};
 /* every prisoner has his own story (cell number → what he did), matching what he does in his cell */
 const CRIMES=[
-  ['Psst, er schläft! Er hat im Kaufhaus alle Kopfkissen geklaut.','Shh, he is asleep! He stole all the pillows from the shop.','¡Shh, está dormido! Robó todas las almohadas de la tienda.'],
-  ['Er hat alle Bücher aus der Bücherei mitgenommen und nie zurückgebracht. Jetzt liest er sie hier.','He took all the books from the library and never brought them back. Now he reads them here.','Se llevó todos los libros de la biblioteca y nunca los devolvió. Ahora los lee aquí.'],
-  ['Er hat dem Straßenmusiker die Mundharmonika geklaut. Jetzt spielt er traurige Lieder.','He stole the street musician’s harmonica. Now he plays sad songs.','Le robó la armónica al músico de la calle. Ahora toca canciones tristes.'],
-  ['Er wollte ein Dino-Ei aus dem Dino-Tal stehlen! Jetzt macht er Liegestütze.','He tried to steal a dinosaur egg from Dino Valley! Now he does push-ups.','¡Quiso robar un huevo del valle de los dinosaurios! Ahora hace flexiones.'],
-  ['Er hat die Krone aus der Burg geklaut! Der König war sehr böse.','He stole the crown from the castle! The king was very cross.','¡Robó la corona del castillo! El rey se enfadó mucho.'],
-  ['Er hat ein Geschenk vom Schlitten des Weihnachtsmanns geklaut. Er sagt: Es tut mir leid!','He took a present from Santa’s sleigh. He says: I am sorry!','Robó un regalo del trineo de Papá Noel. Dice: ¡Lo siento!'],
-  ['Er schnarcht! Er hat nachts die Luft aus allen Fahrradreifen gelassen.','He is snoring! At night he let the air out of all the bike tyres.','¡Está roncando! Por la noche desinfló las ruedas de todas las bicis.'],
-  ['Er hat dem Bäcker alle Brezeln weggegessen. Jetzt winkt er dir zu!','He ate all the baker’s pretzels. Now he is waving at you!','Se comió todo el pan del panadero. ¡Ahora te saluda!']];
+  ['Psst, er schläft! Er hat im Kaufhaus alle Kopfkissen geklaut.','Shh, he is asleep! He stole all the pillows from the shop.','¡Shh, está dormido! Robó todas las almohadas de la tienda.','Hysj, han sover! Han stjal alle putene fra butikken.'],
+  ['Er hat alle Bücher aus der Bücherei mitgenommen und nie zurückgebracht. Jetzt liest er sie hier.','He took all the books from the library and never brought them back. Now he reads them here.','Se llevó todos los libros de la biblioteca y nunca los devolvió. Ahora los lee aquí.','Han tok alle bøkene fra biblioteket og leverte dem aldri tilbake. Nå leser han dem her.'],
+  ['Er hat dem Straßenmusiker die Mundharmonika geklaut. Jetzt spielt er traurige Lieder.','He stole the street musician’s harmonica. Now he plays sad songs.','Le robó la armónica al músico de la calle. Ahora toca canciones tristes.','Han stjal munnspillet til gatemusikanten. Nå spiller han triste sanger.'],
+  ['Er wollte ein Dino-Ei aus dem Dino-Tal stehlen! Jetzt macht er Liegestütze.','He tried to steal a dinosaur egg from Dino Valley! Now he does push-ups.','¡Quiso robar un huevo del valle de los dinosaurios! Ahora hace flexiones.','Han prøvde å stjele et dinoegg fra Dinodalen! Nå tar han armhevinger.'],
+  ['Er hat die Krone aus der Burg geklaut! Der König war sehr böse.','He stole the crown from the castle! The king was very cross.','¡Robó la corona del castillo! El rey se enfadó mucho.','Han stjal kronen fra slottet! Kongen ble veldig sint.'],
+  ['Er hat ein Geschenk vom Schlitten des Weihnachtsmanns geklaut. Er sagt: Es tut mir leid!','He took a present from Santa’s sleigh. He says: I am sorry!','Robó un regalo del trineo de Papá Noel. Dice: ¡Lo siento!','Han tok en gave fra sleden til julenissen. Han sier: Unnskyld!'],
+  ['Er schnarcht! Er hat nachts die Luft aus allen Fahrradreifen gelassen.','He is snoring! At night he let the air out of all the bike tyres.','¡Está roncando! Por la noche desinfló las ruedas de todas las bicis.','Han snorker! Om natta slapp han luften ut av alle sykkeldekkene.'],
+  ['Er hat dem Bäcker alle Brezeln weggegessen. Jetzt winkt er dir zu!','He ate all the baker’s pretzels. Now he is waving at you!','Se comió todo el pan del panadero. ¡Ahora te saluda!','Han spiste opp alle kringlene til bakeren. Nå vinker han til deg!']];
 S(1132,[4320,890,4900,1134],()=>{const T=TT(),x=4320,y=1040,w=580,d=92,h=176,Ye=y+d-h,base=y+d,ct=fx('cell');
   rr(x+6,base-5,w+8,10,5,'rgba(0,0,0,.15)');rr(x,y-h,w,d,4,'#B9B4AA');rr(x,Ye,w,h,[0,0,3,3],'#D3CDC2');rr(x,Ye,w,8,0,'#2F5FD0');
-  sign(x+w/2,Ye+20,150,18,L3(['GEFÄNGNIS','JAIL','CÁRCEL']),'#2F5FD0','#FFFFFF');
+  sign(x+w/2,Ye+20,150,18,L3(['GEFÄNGNIS','JAIL','CÁRCEL','FENGSEL']),'#2F5FD0','#FFFFFF');
   const ix=x+14,iy=Ye+36,iw=w-28,ih=h-44,cw=iw/4,fh=ih/2;rr(ix-4,iy-4,iw+8,ih+8,6,'#8E8A80');rr(ix,iy,iw,ih,4,'#EDE7DA');
   g.save();g.beginPath();g.rect(ix,iy,iw,ih);g.clip();
   for(let f=0;f<2;f++)for(let c=0;c<4;c++){const cx=ix+c*cw,cy=iy+f*fh,i=f*4+c;rr(cx+2,cy+2,cw-4,fh-4,2,i%2?'#E3DACB':'#DCD2C2');

@@ -16,42 +16,42 @@ const TT=()=>ST.T,L3=a=>a[li()];
 const SNOWX0=-1400,SNOWX1=-30,SNOWY0=-300,SNOWY1=770,HX0=-1400,HX1=-30,HY0=830,HY1=1715;
 
 /* ---------- words ---------- */
-ent('northpole','🎅',['der Nordpol','the North Pole','el Polo Norte'],['Der Nordpol! Hier wohnt der Weihnachtsmann.','The North Pole! Santa lives here.','¡El Polo Norte! Aquí vive Papá Noel.'],{find:1});
-ent('santa','🎅',['der Weihnachtsmann','Santa Claus','Papá Noel'],['Ho ho ho! Frohe Weihnachten!','Ho ho ho! Merry Christmas!','¡Jo jo jo! ¡Feliz Navidad!'],{find:1});
-ent('santahouse','🏠',['das Haus vom Weihnachtsmann','Santa’s house','la casa de Papá Noel'],['Das Haus vom Weihnachtsmann! Drinnen ist es warm und gemütlich.','Santa’s house! It is warm and cosy inside.','¡La casa de Papá Noel! Dentro hace calor.'],{find:1});
-ent('factory','🎁',['die Wichtelwerkstatt','the toy factory','la fábrica de juguetes'],['Die Wichtelwerkstatt! Die Wichtel packen Geschenke ein.','The toy factory! The elves are wrapping presents.','¡La fábrica de juguetes! Los duendes envuelven regalos.'],{find:1});
-ent('elf','🧝',['der Wichtel','the elf','el duende'],['Ein Wichtel! Er hilft dem Weihnachtsmann.','An elf! It helps Santa.','¡Un duende! Ayuda a Papá Noel.'],{find:1});
-ent('presents','🎁',['das Geschenk','the present','el regalo'],['Geschenke! So viele Geschenke!','Presents! So many presents!','¡Regalos! ¡Cuántos regalos!'],{find:1});
-ent('sleigh','🛷',['der Schlitten','the sleigh','el trineo'],['Der Schlitten! Er fliegt los! Klingeling!','The sleigh! Off it flies! Jingle jingle!','¡El trineo! ¡Sale volando! ¡Tilín, tilín!'],{find:1});
-ent('xmastree','🎄',['der Weihnachtsbaum','the Christmas tree','el árbol de Navidad'],['Der Weihnachtsbaum! Die Lichter funkeln.','The Christmas tree! The lights are twinkling.','¡El árbol de Navidad! Las luces brillan.'],{find:1});
-ent('rink','⛸️',['die Eisbahn','the ice rink','la pista de hielo'],['Die Eisbahn! Die Kinder fahren Schlittschuh.','The ice rink! The children are skating.','¡La pista de hielo! Los niños patinan.'],{find:1});
-ent('stable','🛖',['der Rentierstall','the reindeer stable','el establo de los renos'],null,{find:1});
-ent('gingerbread','🍪',['das Lebkuchenhaus','the gingerbread house','la casita de jengibre'],['Das Lebkuchenhaus! Mmh, das kann man essen.','The gingerbread house! Mmm, you can eat it.','¡La casita de jengibre! Mmm, se puede comer.'],{find:1});
-ent('snow','❄️',['der Schnee','the snow','la nieve'],['Der Schnee! Kalt und weiß.','The snow! Cold and white.','¡La nieve! Fría y blanca.'],{find:1});
-ent('spooky','🎃',['die Gruselecke','the spooky corner','el rincón del miedo'],['Die Gruselecke! Huuu, wie gruselig!','The spooky corner! Woooo, how spooky!','¡El rincón del miedo! ¡Uuuh, qué miedo!'],{find:1});
-ent('vampcastle','🏰',['das Vampirschloss','the vampire castle','el castillo del vampiro'],['Das Vampirschloss! Wer wohnt da wohl?','The vampire castle! Who lives there?','¡El castillo del vampiro! ¿Quién vivirá ahí?'],{find:1});
-ent('vampire','🧛',['Graf Dracula','Count Dracula','el conde Drácula'],['Graf Dracula! Er sagt: Guten Abend! Und schwupp, wird er zur Fledermaus!','Count Dracula! He says: Good evening! And whoosh, he turns into a bat!','¡El conde Drácula! Dice: ¡Buenas noches! ¡Y zas, se convierte en murciélago!'],{find:1});
-ent('graveyard','🪦',['der Friedhof','the graveyard','el cementerio'],['Der Friedhof! Da kommen Gespenster heraus! Buuh!','The graveyard! Ghosts are coming out! Boo!','¡El cementerio! ¡Salen fantasmas! ¡Buu!'],{find:1});
-ent('ghost','👻',['das Gespenst','the ghost','el fantasma'],['Das Gespenst! Buuuh!','The ghost! Booooo!','¡El fantasma! ¡Buuuu!'],{find:1});
-ent('skeleton','💀',['das Skelett','the skeleton','el esqueleto'],['Das Skelett! Klapper, klapper!','The skeleton! Rattle, rattle!','¡El esqueleto! ¡Cloc, cloc!'],{find:1});
-ent('witch','🧙',['die Hexe','the witch','la bruja'],['Die Hexe! Sie fliegt auf ihrem Besen. Hihihi!','The witch! She flies on her broom. Hee hee hee!','¡La bruja! Vuela en su escoba. ¡Jijiji!'],{find:1});
-ent('cauldron','🧪',['der Hexenkessel','the cauldron','el caldero'],['Der Hexenkessel! Blubb, blubb!','The cauldron! Bubble, bubble!','¡El caldero! ¡Blub, blub!'],{find:1});
-ent('pumpkin','🎃',['der Kürbis','the pumpkin','la calabaza'],['Der Kürbis! Er hat ein lustiges Gesicht.','The pumpkin! It has a funny face.','¡La calabaza! Tiene una cara divertida.'],{find:1});
-ent('moon','🌕',['der Mond','the moon','la luna'],['Der Mond! Er leuchtet in der Nacht.','The moon! It shines at night.','¡La luna! Brilla por la noche.'],{find:1});
-ent('ferry','⛴️',['die Fähre','the ferry','el ferry'],['Die Fähre! Sie bringt Autos und Leute über das Meer.','The ferry! It carries cars and people across the sea.','¡El ferry! Lleva coches y gente por el mar.'],{find:1});
-ent('fishing','🎣',['das Fischerboot','the fishing boat','el barco pesquero'],['Das Fischerboot! Es fängt Fische.','The fishing boat! It catches fish.','¡El barco pesquero! Pesca peces.'],{find:1});
-ent('cargo','🚢',['das Containerschiff','the container ship','el buque de carga'],['Das Containerschiff! Es trägt viele bunte Kisten.','The container ship! It carries lots of colourful boxes.','¡El buque de carga! Lleva muchas cajas de colores.'],{find:1});
-ent('speedboat','🚤',['das Schnellboot','the speedboat','la lancha'],['Das Schnellboot! Brrrumm, ist das schnell!','The speedboat! Vroom, it is fast!','¡La lancha! ¡Brum, qué rápida!'],{find:1});
-ent('cruise','🛳️',['das Kreuzfahrtschiff','the cruise ship','el crucero'],['Das Kreuzfahrtschiff! Es ist riesig. Tuuut!','The cruise ship! It is huge. Toot toot!','¡El crucero! Es enorme. ¡Tuuut!'],{find:1});
-ANI('reindeer','🦌',['das Rentier','the reindeer','el reno'],['Das Rentier! Es zieht den Schlitten vom Weihnachtsmann.','The reindeer! It pulls Santa’s sleigh.','¡El reno! Tira del trineo de Papá Noel.']);
-ANI('polarbear','🐻‍❄️',['der Eisbär','the polar bear','el oso polar'],['Der Eisbär! Er ist weiß wie der Schnee.','The polar bear! It is white like the snow.','¡El oso polar! Es blanco como la nieve.']);
-ANI('arcticfox','🦊',['der Polarfuchs','the arctic fox','el zorro ártico'],['Der Polarfuchs! Er hat sich im Schnee versteckt.','The arctic fox! It was hiding in the snow.','¡El zorro ártico! Estaba escondido en la nieve.']);
-ANI('snowyowl','🦉',['die Schneeeule','the snowy owl','el búho nival'],['Die Schneeeule! Huhu!','The snowy owl! Hoo hoo!','¡El búho nival! ¡Uh, uh!']);
-ANI('penguin','🐧',['der Pinguin','the penguin','el pingüino'],['Der Pinguin! Er watschelt. Watschel, watschel!','The penguin! It waddles. Waddle, waddle!','¡El pingüino! Camina así, de lado a lado.']);
-ANI('bat','🦇',['die Fledermaus','the bat','el murciélago'],['Die Fledermaus! Sie fliegt in der Nacht.','The bat! It flies at night.','¡El murciélago! Vuela de noche.']);
-ANI('raven','🐦‍⬛',['der Rabe','the raven','el cuervo'],['Der Rabe! Krah, krah!','The raven! Caw, caw!','¡El cuervo! ¡Cra, cra!']);
-ANI('spider','🕷️',['die Spinne','the spider','la araña'],['Die Spinne! Sie klettert an ihrem Faden.','The spider! It climbs on its thread.','¡La araña! Sube por su hilo.']);
-ANI('blackcat','🐈‍⬛',['die schwarze Katze','the black cat','el gato negro'],['Die schwarze Katze! Fauch!','The black cat! Hiss!','¡El gato negro! ¡Fffff!']);
+ent('northpole','🎅',['der Nordpol','the North Pole','el Polo Norte','nordpolen'],['Der Nordpol! Hier wohnt der Weihnachtsmann.','The North Pole! Santa lives here.','¡El Polo Norte! Aquí vive Papá Noel.','Nordpolen! Her bor julenissen.'],{find:1});
+ent('santa','🎅',['der Weihnachtsmann','Santa Claus','Papá Noel','julenissen'],['Ho ho ho! Frohe Weihnachten!','Ho ho ho! Merry Christmas!','¡Jo jo jo! ¡Feliz Navidad!','Ho ho ho! God jul!'],{find:1});
+ent('santahouse','🏠',['das Haus vom Weihnachtsmann','Santa’s house','la casa de Papá Noel','julenissens hus'],['Das Haus vom Weihnachtsmann! Drinnen ist es warm und gemütlich.','Santa’s house! It is warm and cosy inside.','¡La casa de Papá Noel! Dentro hace calor.','Julenissens hus! Der inne er det varmt og koselig.'],{find:1});
+ent('factory','🎁',['die Wichtelwerkstatt','the toy factory','la fábrica de juguetes','leketøysfabrikken'],['Die Wichtelwerkstatt! Die Wichtel packen Geschenke ein.','The toy factory! The elves are wrapping presents.','¡La fábrica de juguetes! Los duendes envuelven regalos.','Leketøysfabrikken! Nissene pakker inn gaver.'],{find:1});
+ent('elf','🧝',['der Wichtel','the elf','el duende','nissen'],['Ein Wichtel! Er hilft dem Weihnachtsmann.','An elf! It helps Santa.','¡Un duende! Ayuda a Papá Noel.','En nisse! Han hjelper julenissen.'],{find:1});
+ent('presents','🎁',['das Geschenk','the present','el regalo','gaven'],['Geschenke! So viele Geschenke!','Presents! So many presents!','¡Regalos! ¡Cuántos regalos!','Gaver! Så mange gaver!'],{find:1});
+ent('sleigh','🛷',['der Schlitten','the sleigh','el trineo','sleden'],['Der Schlitten! Er fliegt los! Klingeling!','The sleigh! Off it flies! Jingle jingle!','¡El trineo! ¡Sale volando! ¡Tilín, tilín!','Sleden! Den flyr av gårde! Kling klang!'],{find:1});
+ent('xmastree','🎄',['der Weihnachtsbaum','the Christmas tree','el árbol de Navidad','juletreet'],['Der Weihnachtsbaum! Die Lichter funkeln.','The Christmas tree! The lights are twinkling.','¡El árbol de Navidad! Las luces brillan.','Juletreet! Lysene glitrer.'],{find:1});
+ent('rink','⛸️',['die Eisbahn','the ice rink','la pista de hielo','skøytebanen'],['Die Eisbahn! Die Kinder fahren Schlittschuh.','The ice rink! The children are skating.','¡La pista de hielo! Los niños patinan.','Skøytebanen! Barna går på skøyter.'],{find:1});
+ent('stable','🛖',['der Rentierstall','the reindeer stable','el establo de los renos','reinsdyrstallen'],null,{find:1});
+ent('gingerbread','🍪',['das Lebkuchenhaus','the gingerbread house','la casita de jengibre','pepperkakehuset'],['Das Lebkuchenhaus! Mmh, das kann man essen.','The gingerbread house! Mmm, you can eat it.','¡La casita de jengibre! Mmm, se puede comer.','Pepperkakehuset! Mmm, det kan man spise.'],{find:1});
+ent('snow','❄️',['der Schnee','the snow','la nieve','snøen'],['Der Schnee! Kalt und weiß.','The snow! Cold and white.','¡La nieve! Fría y blanca.','Snøen! Kald og hvit.'],{find:1});
+ent('spooky','🎃',['die Gruselecke','the spooky corner','el rincón del miedo','det skumle hjørnet'],['Die Gruselecke! Huuu, wie gruselig!','The spooky corner! Woooo, how spooky!','¡El rincón del miedo! ¡Uuuh, qué miedo!','Det skumle hjørnet! Huuu, så skummelt!'],{find:1});
+ent('vampcastle','🏰',['das Vampirschloss','the vampire castle','el castillo del vampiro','vampyrslottet'],['Das Vampirschloss! Wer wohnt da wohl?','The vampire castle! Who lives there?','¡El castillo del vampiro! ¿Quién vivirá ahí?','Vampyrslottet! Hvem bor der, mon tro?'],{find:1});
+ent('vampire','🧛',['Graf Dracula','Count Dracula','el conde Drácula','grev Dracula'],['Graf Dracula! Er sagt: Guten Abend! Und schwupp, wird er zur Fledermaus!','Count Dracula! He says: Good evening! And whoosh, he turns into a bat!','¡El conde Drácula! Dice: ¡Buenas noches! ¡Y zas, se convierte en murciélago!','Grev Dracula! Han sier: God kveld! Og vips, blir han til en flaggermus!'],{find:1});
+ent('graveyard','🪦',['der Friedhof','the graveyard','el cementerio','kirkegården'],['Der Friedhof! Da kommen Gespenster heraus! Buuh!','The graveyard! Ghosts are coming out! Boo!','¡El cementerio! ¡Salen fantasmas! ¡Buu!','Kirkegården! Spøkelsene kommer ut! Bø!'],{find:1});
+ent('ghost','👻',['das Gespenst','the ghost','el fantasma','spøkelset'],['Das Gespenst! Buuuh!','The ghost! Booooo!','¡El fantasma! ¡Buuuu!','Spøkelset! Bøøø!'],{find:1});
+ent('skeleton','💀',['das Skelett','the skeleton','el esqueleto','skjelettet'],['Das Skelett! Klapper, klapper!','The skeleton! Rattle, rattle!','¡El esqueleto! ¡Cloc, cloc!','Skjelettet! Skrangle, skrangle!'],{find:1});
+ent('witch','🧙',['die Hexe','the witch','la bruja','heksa'],['Die Hexe! Sie fliegt auf ihrem Besen. Hihihi!','The witch! She flies on her broom. Hee hee hee!','¡La bruja! Vuela en su escoba. ¡Jijiji!','Heksa! Hun flyr på kosten sin. Hihihi!'],{find:1});
+ent('cauldron','🧪',['der Hexenkessel','the cauldron','el caldero','heksegryta'],['Der Hexenkessel! Blubb, blubb!','The cauldron! Bubble, bubble!','¡El caldero! ¡Blub, blub!','Heksegryta! Blubb, blubb!'],{find:1});
+ent('pumpkin','🎃',['der Kürbis','the pumpkin','la calabaza','gresskaret'],['Der Kürbis! Er hat ein lustiges Gesicht.','The pumpkin! It has a funny face.','¡La calabaza! Tiene una cara divertida.','Gresskaret! Det har et morsomt fjes.'],{find:1});
+ent('moon','🌕',['der Mond','the moon','la luna','månen'],['Der Mond! Er leuchtet in der Nacht.','The moon! It shines at night.','¡La luna! Brilla por la noche.','Månen! Den lyser om natta.'],{find:1});
+ent('ferry','⛴️',['die Fähre','the ferry','el ferry','ferja'],['Die Fähre! Sie bringt Autos und Leute über das Meer.','The ferry! It carries cars and people across the sea.','¡El ferry! Lleva coches y gente por el mar.','Ferja! Den frakter biler og folk over havet.'],{find:1});
+ent('fishing','🎣',['das Fischerboot','the fishing boat','el barco pesquero','fiskebåten'],['Das Fischerboot! Es fängt Fische.','The fishing boat! It catches fish.','¡El barco pesquero! Pesca peces.','Fiskebåten! Den fanger fisk.'],{find:1});
+ent('cargo','🚢',['das Containerschiff','the container ship','el buque de carga','containerskipet'],['Das Containerschiff! Es trägt viele bunte Kisten.','The container ship! It carries lots of colourful boxes.','¡El buque de carga! Lleva muchas cajas de colores.','Containerskipet! Det har med seg mange fargerike kasser.'],{find:1});
+ent('speedboat','🚤',['das Schnellboot','the speedboat','la lancha','speedbåten'],['Das Schnellboot! Brrrumm, ist das schnell!','The speedboat! Vroom, it is fast!','¡La lancha! ¡Brum, qué rápida!','Speedbåten! Brrrum, så fort den går!'],{find:1});
+ent('cruise','🛳️',['das Kreuzfahrtschiff','the cruise ship','el crucero','cruiseskipet'],['Das Kreuzfahrtschiff! Es ist riesig. Tuuut!','The cruise ship! It is huge. Toot toot!','¡El crucero! Es enorme. ¡Tuuut!','Cruiseskipet! Det er kjempestort. Tuuut!'],{find:1});
+ANI('reindeer','🦌',['das Rentier','the reindeer','el reno','reinsdyret'],['Das Rentier! Es zieht den Schlitten vom Weihnachtsmann.','The reindeer! It pulls Santa’s sleigh.','¡El reno! Tira del trineo de Papá Noel.','Reinsdyret! Det trekker sleden til julenissen.']);
+ANI('polarbear','🐻‍❄️',['der Eisbär','the polar bear','el oso polar','isbjørnen'],['Der Eisbär! Er ist weiß wie der Schnee.','The polar bear! It is white like the snow.','¡El oso polar! Es blanco como la nieve.','Isbjørnen! Den er hvit som snøen.']);
+ANI('arcticfox','🦊',['der Polarfuchs','the arctic fox','el zorro ártico','fjellreven'],['Der Polarfuchs! Er hat sich im Schnee versteckt.','The arctic fox! It was hiding in the snow.','¡El zorro ártico! Estaba escondido en la nieve.','Fjellreven! Den gjemte seg i snøen.']);
+ANI('snowyowl','🦉',['die Schneeeule','the snowy owl','el búho nival','snøugla'],['Die Schneeeule! Huhu!','The snowy owl! Hoo hoo!','¡El búho nival! ¡Uh, uh!','Snøugla! Uhu, uhu!']);
+ANI('penguin','🐧',['der Pinguin','the penguin','el pingüino','pingvinen'],['Der Pinguin! Er watschelt. Watschel, watschel!','The penguin! It waddles. Waddle, waddle!','¡El pingüino! Camina así, de lado a lado.','Pingvinen! Den vagger. Vagge, vagge!']);
+ANI('bat','🦇',['die Fledermaus','the bat','el murciélago','flaggermusa'],['Die Fledermaus! Sie fliegt in der Nacht.','The bat! It flies at night.','¡El murciélago! Vuela de noche.','Flaggermusa! Den flyr om natta.']);
+ANI('raven','🐦‍⬛',['der Rabe','the raven','el cuervo','ravnen'],['Der Rabe! Krah, krah!','The raven! Caw, caw!','¡El cuervo! ¡Cra, cra!','Ravnen! Kra, kra!']);
+ANI('spider','🕷️',['die Spinne','the spider','la araña','edderkoppen'],['Die Spinne! Sie klettert an ihrem Faden.','The spider! It climbs on its thread.','¡La araña! Sube por su hilo.','Edderkoppen! Den klatrer på tråden sin.']);
+ANI('blackcat','🐈‍⬛',['die schwarze Katze','the black cat','el gato negro','den svarte katten'],['Die schwarze Katze! Fauch!','The black cat! Hiss!','¡El gato negro! ¡Fffff!','Den svarte katten! Fres!']);
 
 /* ---------- sounds ---------- */
 const S4={
@@ -127,7 +127,7 @@ S(336,[-1370,140,-1230,340],()=>{const T=TT(),t=fx('xmastree'),x=-1300,y=336;
   hit('xmastree',x-60,y-190,x+60,y+10);});
 /* reindeer stable and paddock */
 S(120,[-870,-14,-700,122],()=>{const x=-860,y=58,w=150,d=62,h=60,{Ye,Yr}=gableB(x,y,w,d,h,'#9A6440','#6E3A2E');snowRoof(x,Yr,Ye,w);
-  rr(x+20,Ye+14,w-40,h-14,[6,6,0,0],'#4A2E20');ell(x+w/2,y+d-6,40,8,'#E8C25A');sign(x+w/2,Ye+8,70,12,L3(['RENTIERE','REINDEER','RENOS']),'#FFFFFF','#8A3A2A');hit('stable',x-6,Yr-8,x+w+6,y+d);});
+  rr(x+20,Ye+14,w-40,h-14,[6,6,0,0],'#4A2E20');ell(x+w/2,y+d-6,40,8,'#E8C25A');sign(x+w/2,Ye+8,70,12,L3(['RENTIERE','REINDEER','RENOS','REINSDYR']),'#FFFFFF','#8A3A2A');hit('stable',x-6,Yr-8,x+w+6,y+d);});
 function reindeer(x,y,f,c,rud,t,i){const T=TT(),hop=t<1.2?Math.abs(Math.sin(t*8+i))*10:0;
   flip(x,y-hop,f,()=>{ell(0,hop+1,18,4,'rgba(0,0,0,.12)');[-10,-6,6,10].forEach(lx=>rr(lx-1.4,-13,2.8,13,1,shade(c,-0.25)));
     ell(0,-17,15,7.5,c);ell(-14,-18,3,2.4,'#F6EAD8');ell(2,-14,9,3.5,shade(c,0.3));
@@ -136,8 +136,8 @@ function reindeer(x,y,f,c,rud,t,i){const T=TT(),hop=t<1.2?Math.abs(Math.sin(t*8+
     ell(-1,-20,2,3.4,c,-0.4);g.restore();
     rr(-8,-22,16,3,1,'#D9302A');circ(0,-20,1.6,'#FFD23F');});}
 /* Santa's nine reindeer, each with its name (the names are the same in every language, only Rudolph is Rodolfo in Spanish) */
-const RD=[['Rudolph','Rudolph','Rodolfo'],['Dasher'],['Dancer'],['Prancer'],['Vixen'],['Comet'],['Cupid'],['Donner'],['Blitzen']]
-  .map((n,i)=>({n:n.length>1?n:[n[0],n[0],n[0]],c:['#A8784A','#9A6A40','#B08A5E','#8E623C','#A27448','#B48C62','#946640','#A07050','#8A5E3A'][i],
+const RD=[['Rudolph','Rudolph','Rodolfo','Rudolf'],['Dasher'],['Dancer'],['Prancer'],['Vixen'],['Comet'],['Cupid'],['Donner'],['Blitzen']]
+  .map((n,i)=>({n:n.length>1?n:[n[0],n[0],n[0],n[0]],c:['#A8784A','#9A6A40','#B08A5E','#8E623C','#A27448','#B48C62','#946640','#A07050','#8A5E3A'][i],
     x:-910+(i%3)*120+(i>>1&1)*10,y:200+Math.floor(i/3)*62,f:i%2?-1:1,tap:-9}));
 const rdName=r=>r.n[li()];
 let ROLL=-1;const RSTEP=1.05,RSTART=0.4;       // roll call: one name every RSTEP seconds, each reindeer hops as its name is said
@@ -166,7 +166,7 @@ S(602,[-1260,360,-800,604],()=>{const T=TT(),t=fx('factory'),spd=t<5?70:24,x=-12
   rr(x+6,base-5,w+8,10,5,'rgba(0,0,0,.12)');rr(x,y-h,w,d,4,'#B9C1CC');rr(x-6,y-h-6,w+12,14,7,'#FFFFFF');
   [[x+40],[x+w-80]].forEach(([cx])=>{rr(cx,y-h-30,22,40,2,'#9A6440');rr(cx-3,y-h-34,28,7,3,'#FFFFFF');if(Math.random()<0.05)puff(cx+11,y-h-36,{c:'#FFFFFF',r:5});});
   rr(x,Ye,w,h,[0,0,4,4],'#C8392D');g.fillStyle='rgba(255,255,255,.12)';for(let k=0;k<w;k+=22)g.fillRect(x+k,Ye,2,h);
-  sign(x+w/2,Ye+14,200,18,L3(['WICHTEL-WERKSTATT','TOY FACTORY','FÁBRICA DE JUGUETES']),'#FFFFFF','#C8392D');
+  sign(x+w/2,Ye+14,200,18,L3(['WICHTEL-WERKSTATT','TOY FACTORY','FÁBRICA DE JUGUETES','LEKETØYSFABRIKK']),'#FFFFFF','#C8392D');
   const ix=x+20,iy=Ye+30,iw=w-40,ih=h-38;rr(ix-4,iy-4,iw+8,ih+8,8,'#7A3A2A');rr(ix,iy,iw,ih,6,'#FFF0D8');
   g.save();g.beginPath();g.rect(ix,iy,iw,ih);g.clip();
   rr(ix,iy,iw,24,0,'#F2DDB8');for(let k=0;k<6;k++){rr(ix+10+k*66,iy+6,50,4,1,'#9A6440');[0,1,2].forEach(j=>{const c=PCOL[(k+j)%5];if(j===0)circ(ix+20+k*66,iy+1,5,c);else if(j===1)rr(ix+30+k*66,iy-4,8,10,2,c);else{rr(ix+44+k*66,iy-2,6,8,1,'#C9A06A');}});}
@@ -254,7 +254,7 @@ S(664,[-360,560,-230,666],()=>{const x=-350,y=620,w=110,d=44,h=50,{Ye,Yr}=gableB
   for(let k=0;k<6;k++)circ(x+10+k*18,Ye+8,3.6,PCOL[k%5]);rr(x+w/2-10,y+d-26,20,26,[10,10,0,0],'#7A4E33');
   [[x+12,Ye+20],[x+w-30,Ye+20]].forEach(([wx,wy])=>{rr(wx,wy,18,14,3,'#FFF6D8');ln('#FFFFFF',2,wx,wy+7,wx+18,wy+7);});
   for(let k=0;k<5;k++)rr(x+k*24,y+d-4,10,4,2,k%2?'#FFFFFF':'#D9302A');hit('gingerbread',x-8,Yr-8,x+w+8,y+d);});
-S(440,[-160,380,-80,444],()=>{rr(-122,402,4,40,1,'#FFFFFF');for(let k=0;k<5;k++)rr(-122,404+k*8,4,4,0,'#D9302A');sign(-120,402,84,16,L3(['NORDPOL','NORTH POLE','POLO NORTE']),'#D9302A','#FFFFFF');hit('northpole',-164,390,-76,444);});
+S(440,[-160,380,-80,444],()=>{rr(-122,402,4,40,1,'#FFFFFF');for(let k=0;k<5;k++)rr(-122,404+k*8,4,4,0,'#D9302A');sign(-120,402,84,16,L3(['NORDPOL','NORTH POLE','POLO NORTE','NORDPOLEN']),'#D9302A','#FFFFFF');hit('northpole',-164,390,-76,444);});
 [[-990,420],[-640,420],[-300,420],[-990,760],[-500,760]].forEach(([x,y])=>S(y,[x-6,y-44,x+6,y+2],()=>{rr(x-2,y-38,4,38,2,'#FFFFFF');for(let k=0;k<5;k++)poly('#D9302A',x-2,y-36+k*8,x+2,y-38+k*8,x+2,y-34+k*8,x-2,y-32+k*8);
   circ(x,y-40,4,ST.NIGHT>0.3?'#FFF3B0':'#E9ECF2');LIGHTS.push(x,y-38,40,'#FFE9A0');}));
 /* snow falling over the village */
@@ -376,7 +376,7 @@ K.TOP.push(()=>{const T=TT(),t=fx('witch'),a=T*(t<3?0.6:0.25),x=-760+Math.cos(a)
   ell(-16,0,5,4,'#1E1A2A');circ(-12,-4,3,'#1E1A2A');circ(-11,-4.6,0.6,'#B5E61D');g.restore();
   if(t<3&&Math.random()<0.5)PARTS.push({x:x-f*30,y:y+6,vx:-f*rnd(10,30),vy:rnd(-10,10),life:0,max:1,k:'star',r:3,c:['#B78CFF','#9BE15D'][Math.random()*2|0],gr:0});
   hit('witch',x-36,y-50,x+30,y+12,{moving:1,small:1});});
-S(960,[-120,890,-40,964],()=>{rr(-82,920,4,40,1,'#5A3A2A');sign(-80,920,74,18,L3(['GRUSEL!','SPOOKY!','¡MIEDO!']),'#2B2233','#FF9A2A');hit('spooky',-120,900,-40,962);});
+S(960,[-120,890,-40,964],()=>{rr(-82,920,4,40,1,'#5A3A2A');sign(-80,920,74,18,L3(['GRUSEL!','SPOOKY!','¡MIEDO!','SKUMMELT!']),'#2B2233','#FF9A2A');hit('spooky',-120,900,-40,962);});
 /* dusk over the spooky corner, drawn over everything there, then the glowing windows and pumpkins */
 const GLOW=[];
 K.TOP.push(()=>{if(!inV(HX0,HY0-400,HX1,HY1))return;const T=TT();
@@ -429,10 +429,10 @@ Object.assign(TAP,{
   northpole:()=>S4.bells(),santa:()=>{act('santa');S4.hoho();},santahouse:()=>S4.bells(),factory:()=>{act('factory');S4.machine();},elf:()=>{act('factory');S4.jingle();},
   presents:()=>{act('presents');S4.jingle();},sleigh:()=>{if(SL.t<0){SL.t=0;S4.bells();}else S4.jingle();},xmastree:()=>{act('xmastree');S4.bells();},rink:()=>{act('rink');S4.jingle();},
   stable:()=>{if(SL.t>=0)return;if(ROLL>=0&&TT()-ROLL<RSTART+9*RSTEP+1)return true;ROLL=TT();S4.jingle();
-    RD.forEach((r,i)=>K.later(RSTART+i*RSTEP,()=>sayAt(rdName(r),0.8)));K.later(RSTART+9*RSTEP+0.3,()=>say(L3(['Alle neun Rentiere!','All nine reindeer!','¡Los nueve renos!'])));return true;},gingerbread:()=>SND.ding(),snow:(r,x,y)=>burst(x,y,'drop',10,'#FFFFFF',0.6),
+    RD.forEach((r,i)=>K.later(RSTART+i*RSTEP,()=>sayAt(rdName(r),0.8)));K.later(RSTART+9*RSTEP+0.3,()=>say(L3(['Alle neun Rentiere!','All nine reindeer!','¡Los nueve renos!','Alle ni reinsdyrene!'])));return true;},gingerbread:()=>SND.ding(),snow:(r,x,y)=>burst(x,y,'drop',10,'#FFFFFF',0.6),
   reindeer:ref=>{S4.jingle();if(!ref)return;const r=RD[ref.i];r.tap=TT();
-    return ref.i===0?L3(['Das ist Rudolph mit der roten Nase!','This is Rudolph, the red-nosed reindeer!','¡Este es Rodolfo, el reno de la nariz roja!'])
-      :L3([`Das ist ${rdName(r)}!`,`This is ${rdName(r)}!`,`¡Este es ${rdName(r)}!`]);},polarbear:()=>{act('polarbear');S4.growl();},arcticfox:()=>{act('arcticfox');SND.squeak();},snowyowl:()=>{act('snowyowl');SND.hoot();},
+    return ref.i===0?L3(['Das ist Rudolph mit der roten Nase!','This is Rudolph, the red-nosed reindeer!','¡Este es Rodolfo, el reno de la nariz roja!','Dette er Rudolf med den røde nesen!'])
+      :L3([`Das ist ${rdName(r)}!`,`This is ${rdName(r)}!`,`¡Este es ${rdName(r)}!`,`Dette er ${rdName(r)}!`]);},polarbear:()=>{act('polarbear');S4.growl();},arcticfox:()=>{act('arcticfox');SND.squeak();},snowyowl:()=>{act('snowyowl');SND.hoot();},
   penguin:()=>{act('penguin');SND.squeak();},
   spooky:()=>S4.organ(),vampcastle:()=>{act('vampire');S4.organ();},vampire:()=>{act('vampire');S4.cackle();},graveyard:()=>{act('graveyard');S4.boo();},ghost:()=>{act('ghost');S4.boo();},
   skeleton:()=>{act('skeleton');S4.bones();},witch:()=>{act('witch');S4.cackle();},cauldron:()=>{act('cauldron');S4.bubble();},pumpkin:()=>{act('pumpkin');S4.boo();},moon:()=>S4.organ(),
