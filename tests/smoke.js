@@ -433,10 +433,13 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   }), 'every sticker, dinosaur and treasure has a word in es, en and de');
   await page.evaluate(() => {
     window.BRIDGE_LOG = [];
-    if (!window._speak0) {
-      window._speak0 = speechSynthesis.speak.bind(speechSynthesis);
-      speechSynthesis.speak = function (u) { window.BRIDGE_LOG.push({ text: u.text, lang: u.lang, voice: (u.voice && u.voice.lang) || '' }); try { return window._speak0(u); } catch (e) {} };
-    }
+    // Language routing should pass even on machines without installed system voices.
+    const original = utter;
+    utter = (text, retry, rate, language, done) => {
+      window.BRIDGE_LOG.push(language || lang);
+      return original(text, retry, rate, language, done);
+    };
+    window.restoreStickerVoice = () => { utter = original; };
   });
   // one language at a time: a sticker speaks the app language; a flag for each bridge language says it in that language
   const tapCat = () => page.evaluate(() => {
@@ -448,11 +451,12 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await page.waitForTimeout(700);
   let cat = await tapCat();
   await page.waitForTimeout(1500);
-  check(await page.evaluate(L => window.BRIDGE_LOG.length >= 1 && window.BRIDGE_LOG.every(g => g.lang.slice(0, 2) === L), cat.lang)
+  check(await page.evaluate(L => window.BRIDGE_LOG.length >= 1 && window.BRIDGE_LOG.every(g => g === L), cat.lang)
     && cat.flags.length === cat.want.length && cat.want.length >= 1, 'tapping a collected sticker speaks only the app language, with a flag for each other bridge language');
   await page.evaluate(() => { window.BRIDGE_LOG = []; document.querySelector('#stkCard .stkFlag').click(); });
   await page.waitForTimeout(800);
-  check(await page.evaluate(L => window.BRIDGE_LOG.length >= 1 && window.BRIDGE_LOG.every(g => g.lang.slice(0, 2) === L), cat.want[0]), 'a flag says the sticker in its own language');
+  check(await page.evaluate(L => window.BRIDGE_LOG.length >= 1 && window.BRIDGE_LOG.every(g => g === L), cat.want[0]), 'a flag says the sticker in its own language');
+  await page.evaluate(() => window.restoreStickerVoice());
   check(await page.evaluate(() => BRIDGE.includes('de') && $('de').style.display === 'none'), 'the flags can include a language that is switched off for learning');
   await page.evaluate(() => { showTab('parent'); document.querySelector('#bridgeBtns button[data-l="en"]').click(); });
   check(await page.evaluate(() => !BRIDGE.includes('en') && localStorage.getItem('sl_bridge').split(',').indexOf('en') < 0), 'a parent can turn one flag language off');
