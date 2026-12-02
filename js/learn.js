@@ -389,11 +389,14 @@ function firstLetter(it,lg){
   if(lg==='de'&&/^(sch|sp|st|pf)/.test(w))return '';
   if(lg==='en'&&(/^(sh|th|ph|kn|gn|gh)/.test(w)||/^g[eiy]/.test(w)))return '';
   if(lg==='es'&&/^g[eiéí]/.test(w))return '';
+  /* Norwegian soft k/g and sk (kino, gi, ski, kjole, skjorte, sjø, tjue) */
+  if(lg==='nb'&&/^(kj|skj|sj|gj|tj|sk[iyø]|sk[eø]i|k[iy]|g[iy]|gei)/.test(w))return '';
   return c;
 }
 function firstQ(){const L=earFirst.toUpperCase();
-  return lang==='de'?`Welches Wort fängt mit ${L} an?`:lang==='en'?`Which word starts with ${L}?`:`¿Qué palabra empieza por ${letterSpokenAny(earFirst)}?`;}
-function letterSpokenAny(c){const ES={b:'be',d:'de',f:'efe',g:'ge',k:'ka',l:'ele',m:'eme',n:'ene',p:'pe',r:'erre',s:'ese',t:'te'};return lang==='es'?ES[c]:c.toUpperCase();}
+  return lang==='de'?`Welches Wort fängt mit ${L} an?`:lang==='en'?`Which word starts with ${L}?`
+    :lang==='nb'?`Hvilket ord begynner med ${letterSpokenAny(earFirst)}?`:`¿Qué palabra empieza por ${letterSpokenAny(earFirst)}?`;}
+function letterSpokenAny(c){return (lang==='es'||lang==='nb')?letterName(c,lang):c.toUpperCase();}
 function firstRound(L){
   const pool=VOCAB.filter(v=>v.c!=='form'&&firstLetter(v,lang));
   const t=pick(pool),c=firstLetter(t,lang),n=L>=4?4:3;
@@ -474,7 +477,7 @@ function earPick(o,el){
   if(o.e===earTarget.e){
     earDone=true;el.classList.add('right');bigWin();award(earMiss);if(!earFirst){srsRecord(earTarget,earMiss===0);practice('ear',earTarget.e,earTarget[lang].join(' '),earMiss===0);}
     levelFx(document.getElementById('earLevelPill'),adapt('ear',6,earMiss===0));
-    if(earFirst){const w=earTarget[lang][1],Lt=earFirst.toUpperCase(),ph=lang==='es'?`${letterSpokenAny(earFirst)} de ${w}`:lang==='de'?`${Lt} wie ${w}`:`${Lt} for ${w}`;
+    if(earFirst){const w=earTarget[lang][1],Lt=earFirst.toUpperCase(),ph=lang==='es'?`${letterSpokenAny(earFirst)} de ${w}`:lang==='de'?`${Lt} wie ${w}`:lang==='nb'?`${letterSpokenAny(earFirst)} som i ${w}`:`${Lt} for ${w}`;
       showWin(earTarget.e,`<b>${w[0]}</b>${w.slice(1)}`,ph,true);}
     else showWin(earTarget.e,nounHTML(earTarget),earTarget[lang].join(' ')+'!',true);   // "der Fuchs!" once more
     earT=setTimeout(()=>{if(activeTab==='ear')newEarRound();},2800);

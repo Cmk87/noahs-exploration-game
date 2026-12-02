@@ -186,7 +186,8 @@ function finishItem(){
     faceEl.textContent=w[0];
     wordEl.textContent=cur+' · '+w[1];
     spokenPhrase = lang==='es'?`${letterSpoken(cur)} de ${w[1]}`
-      :lang==='de'?`${letterSpoken(cur)} wie ${w[1]}`:`${letterSpoken(cur)} for ${w[1]}`;
+      :lang==='de'?`${letterSpoken(cur)} wie ${w[1]}`
+      :lang==='nb'?`${letterSpoken(cur)} som i ${w[1]}`:`${letterSpoken(cur)} for ${w[1]}`;
     say(spokenPhrase);
   }
   document.getElementById('praise').style.display='flex';
@@ -201,6 +202,12 @@ function finishItem(){
 }
 function letterSpoken(ch){
   if(mode==='123') return NUMWORD[lang][parseInt(ch,10)];
+  return letterName(ch,lang);
+}
+/* The name of a letter, spelled so the voice of that language says it right.
+   A bare consonant is read badly by most engines, so each language that needs
+   it gets its letter names written out. */
+function letterName(ch,lg){
   const c=ch.toLowerCase();
   const ES={a:'a',b:'be',c:'ce',d:'de',e:'e',f:'efe',g:'ge',h:'hache',i:'i',j:'jota',k:'ka',l:'ele',m:'eme',
     n:'ene','ñ':'eñe',o:'o',p:'pe',q:'cu',r:'erre',s:'ese',t:'te',u:'u',v:'uve',w:'uve doble',x:'equis',
@@ -208,8 +215,13 @@ function letterSpoken(ch){
   const EN={a:'ay',b:'bee',c:'see',d:'dee',e:'ee',f:'eff',g:'jee',h:'aitch',i:'eye',j:'jay',k:'kay',l:'el',
     m:'em',n:'en','ñ':'enyay',o:'oh',p:'pee',q:'cue',r:'ar',s:'ess',t:'tee',u:'you',v:'vee',w:'double you',
     x:'ex',y:'why',z:'zee'};
-  if(lang==='de') return c;                 // German engines read the bare letter correctly
-  return (lang==='es'?ES[c]:EN[c])||c;
+  /* Norwegian: without its own names it used the English ones above, which a
+     Norwegian voice reads as Norwegian ("ay", "bee", "aitch" came out strange). */
+  const NB={a:'a',b:'be',c:'se',d:'de',e:'e',f:'eff',g:'ge',h:'hå',i:'i',j:'je',k:'kå',l:'ell',m:'emm',
+    n:'enn',o:'o',p:'pe',q:'ku',r:'ærr',s:'ess',t:'te',u:'u',v:'ve',w:'dobbel-ve',x:'eks',y:'y',z:'sett',
+    'æ':'æ','ø':'ø','å':'å'};
+  if(lg==='de') return c;                   // German engines read the bare letter correctly
+  return (lg==='es'?ES[c]:lg==='nb'?NB[c]:EN[c])||c;
 }
 function sayCurrent(){
   if(traceScreen!=='play') return;

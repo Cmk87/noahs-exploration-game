@@ -31,11 +31,11 @@ const LETTERWORD={
       m:['🌙','Mond'],n:['🦏','Nashorn'],o:['🐙','Oktopus'],p:['🏴‍☠️','Pirat'],q:['⬛','Quadrat'],r:['🤖','Roboter'],
       s:['☀️','Sonne'],t:['🚜','Traktor'],u:['⏰','Uhr'],v:['🌋','Vulkan'],w:['🐺','Wolf'],x:['🎼','Xylophon'],
       y:['🛥️','Yacht'],z:['🦓','Zebra'],'ä':['🍎🍎','Äpfel'],'ö':['🛢️','Öl'],'ü':['🎁','Überraschung']},
-  nb:{a:['🍎','eple'],b:['⚽','ball'],c:['🚗','bil'],d:['🦕','dinosaur'],e:['🐘','elefant'],f:['🐟','fisk'],
+  nb:{a:['🐒','ape'],b:['⚽','ball'],c:['🤠','cowboy'],d:['🦕','dinosaur'],e:['🐘','elefant'],f:['🐟','fisk'],
       g:['🎸','gitar'],h:['🐶','hund'],i:['🍦','is'],j:['🧥','jakke'],k:['🐱','katt'],l:['🦁','løve'],
-      m:['🌙','måne'],n:['👃','nese'],o:['🐙','blekksprut'],p:['🏴‍☠️','pirat'],q:['⬛','kvadrat'],r:['🌹','rose'],
-      s:['☀️','sol'],t:['🚂','tog'],u:['🦉','ugle'],v:['🌋','vulkan'],w:['🐺','ulv'],x:['🎼','xylofon'],
-      y:['🛥️','yacht'],z:['🦓','sebra'],'æ':['🦆','ærfugl'],'ø':['👁️','øye'],'å':['🐍','ål']}
+      m:['🌙','måne'],n:['👃','nese'],o:['🧀','ost'],p:['🏴‍☠️','pirat'],q:['❓','quiz'],r:['🌹','rose'],
+      s:['☀️','sol'],t:['🚂','tog'],u:['🦉','ugle'],v:['🌋','vulkan'],w:['📶','wifi'],x:['🎼','xylofon'],
+      y:['🛥️','yacht'],z:['🦓','zebra'],'æ':['🦆','ærfugl'],'ø':['👁️','øye'],'å':['🐍','ål']}
 };
 const NUMWORD={
   es:['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'],
