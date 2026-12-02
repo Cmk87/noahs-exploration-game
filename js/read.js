@@ -22,6 +22,11 @@ const RWORDS={
     long:[['🍅','to','ma','te'],['👕','ca','mi','sa'],['⚽','pe','lo','ta'],['🥔','pa','ta','ta'],['🍌','ba','na','na'],
       ['🕊️','pa','lo','ma'],['🐰','co','ne','jo'],['🐢','tor','tu','ga'],['🍎','man','za','na'],['👞','za','pa','to'],
       ['🍦','he','la','do'],['🐌','ca','ra','col'],['🚀','co','he','te']]},
+  nb:{two:[['👩','mam','ma'],['👨','pap','pa'],['🏠','hu','set'],['☀️','so','la'],['🛋️','so','fa'],['🦖','di','no'],
+      ['🌹','ro','se'],['🐒','a','pe'],['🦆','an','da'],['🐸','fro','sken'],['🔍','lu','pe'],['🍐','pæ','re'],
+      ['🍎','ep','le'],['🦁','lø','ve'],['🐯','ti','ger'],['🚗','bi','len']],
+    long:[['🍌','ba','nan'],['🍅','to','mat'],['🦒','si','raff'],['🚀','ra','kett'],['🚓','po','li','ti'],
+      ['📷','ka','me','ra'],['🍉','me','lon'],['🦜','pa','pe','gøy','e'],['🦓','se','bra'],['🤖','ro','bot']]},
   en:{two:[['🐱','c=kuh','at'],['🎩','h=huh','at'],['🦇','b=buh','at'],['🐀','r=ruh','at'],['🐶','d=duh','og'],['🪵','l=luh','og'],
       ['☀️','s=suh','un'],['🐷','p=puh','ig=igg'],['🐔','h=huh','en'],['🖊️','p=puh','en'],['🔟','t=tuh','en'],['🦊','f=fuh','ox'],
       ['📦','b=buh','ox'],['🐛','b=buh','ug=ugg'],['🛏️','b=buh','ed'],['🔴','r=ruh','ed'],['🚐','v=vuh','an'],['🍳','p=puh','an'],
@@ -30,16 +35,17 @@ const RWORDS={
     long:[['🐰','rab','bit'],['🤖','ro=roe','bot'],['🎃','pump','kin'],['🚀','rock','et=it'],['🍋','lem','on=un'],['🧺','pic','nic'],
       ['🌇','sun','set'],['🧁','cup','cake'],['🍿','pop','corn'],['🌭','hot','dog'],['🧲','mag','net']]}};
 /* first-step syllables: consonant + vowel (German and Spanish) */
-const RSYL={de:{c:['m','l','s','n','r','f','p','t'],v:['a','e','i','o','u']},es:{c:['m','p','s','l','t','n','d'],v:['a','e','i','o','u']}};
+const RSYL={de:{c:['m','l','s','n','r','f','p','t'],v:['a','e','i','o','u']},es:{c:['m','p','s','l','t','n','d'],v:['a','e','i','o','u']},
+  nb:{c:['m','l','s','n','r','f','p','t'],v:['a','e','i','o','u']}};
 const RT={
-  build:{de:'Schieb die Silben zusammen!',en:'Push the pieces together!',es:'¡Junta las sílabas!'},
-  buildSyl:{de:'Schieb die Buchstaben zusammen!',en:'Push the letters together!',es:'¡Junta las letras!'},
-  hear:{de:'Welche Silbe hörst du?',en:'Which word do you hear?',es:'¿Qué sílaba oyes?'},
-  read:{de:'Lies das Wort! Welches Bild passt?',en:'Read the word! Which picture is it?',es:'¡Lee la palabra! ¿Qué dibujo es?'}};
+  build:{de:'Schieb die Silben zusammen!',en:'Push the pieces together!',es:'¡Junta las sílabas!',nb:'Skyv stavelsene sammen!'},
+  buildSyl:{de:'Schieb die Buchstaben zusammen!',en:'Push the letters together!',es:'¡Junta las letras!',nb:'Skyv bokstavene sammen!'},
+  hear:{de:'Welche Silbe hörst du?',en:'Which word do you hear?',es:'¿Qué sílaba oyes?',nb:'Hvilken stavelse hører du?'},
+  read:{de:'Lies das Wort! Welches Bild passt?',en:'Read the word! Which picture is it?',es:'¡Lee la palabra! ¿Qué dibujo es?',nb:'Les ordet! Hvilket bilde passer?'}};
 SKILL_START.read={de:1,en:1,es:1,nb:1};SKILL_MAX.read=4;
 const piece=s=>{const k=s.indexOf('=');return k<0?{t:s,say:s}:{t:s.slice(0,k),say:s.slice(k+1)};};
 const rword=w=>({pic:w[0],parts:w.slice(1).map(piece),get text(){return this.parts.map(p=>p.t).join('');}});
-let RD=null,readRecent=[],readSayT=null,readNextT=null,readPromptT=null,readBuiltT=null;
+let RD=null,readRecent=[],readSayT=null,readNextT=null,readBuiltT=null;
 /* every timer belongs to one round: it only acts while that round is current and Reading is open */
 const readLive=rd=>RD===rd&&activeTab==='read';
 const rlist=k=>RWORDS[lang][k].filter(w=>typeof emojiOK!=='function'||emojiOK(w[0])).map(rword);
@@ -52,7 +58,7 @@ function readSaySlow(parts,whole,onPiece,done){
   step();}
 
 function readRound(){
-  [readSayT,readNextT,readPromptT,readBuiltT].forEach(clearTimeout);if(RD)clearTimeout(RD.hintT);const L=level('read',4),de_es=lang!=='en',r=Math.random();let kind;
+  [readSayT,readNextT,readBuiltT].forEach(clearTimeout);if(RD)clearTimeout(RD.hintT);const L=level('read',4),de_es=lang!=='en',r=Math.random();let kind;
   if(L===1)kind=de_es?(r<0.55?'buildSyl':'hearSyl'):'build';
   else if(L===2)kind=de_es?(r<0.6?'build':'hearSyl'):(r<0.5?'build':'hearWord');
   else kind=r<0.4?'build':'read';
@@ -81,16 +87,23 @@ function readDraw(){
   if(k==='build'||k==='buildSyl'){buildTrack(w);say(RT[k==='buildSyl'?'buildSyl':'build'][lang]);}
   else if(k==='hearSyl'){RD.opts.forEach((s,i)=>{const b=document.createElement('button');b.className='rOpt syl';b.textContent=s;b.style.color=RCOL[0];
       b.onclick=()=>readPick(s===w.text,b,{t:s,say:s});$('readGrid').appendChild(b);});
-    $('readGrid').className='syls';say(RT.hear[lang]);const rd=RD;readPromptT=setTimeout(()=>{if(readLive(rd))sayAt(w.text,0.6);},1300);}
+    $('readGrid').className='syls';readHearPrompt(w.text,0.6);}
   else if(k==='hearWord'){RD.opts.forEach(o=>{const b=document.createElement('button');b.className='rOpt syl';b.innerHTML=wordHTML(o);
       b.onclick=()=>readPick(o===w,b,null);$('readGrid').appendChild(b);});
-    $('readGrid').className='syls';say(RT.hear[lang]);const rd=RD;readPromptT=setTimeout(()=>{if(readLive(rd))sayAt(w.text,0.7);},1300);}
+    $('readGrid').className='syls';readHearPrompt(w.text,0.7);}
   else{ // read: the word alone, three pictures
     $('readWord').innerHTML=wordHTML(w,true);
     $('readWord').querySelectorAll('span').forEach((s,i)=>s.onclick=()=>{ac();sayAt(w.parts[i].say,0.6);s.classList.remove('hop');void s.offsetWidth;s.classList.add('hop');});
     RD.opts.forEach(o=>{const b=document.createElement('button');b.className='rOpt pic';b.textContent=o.pic;
       b.onclick=()=>readPick(o===w,b,o);$('readGrid').appendChild(b);});
     say(RT.read[lang]);}
+}
+function readHearPrompt(word,rate){
+  if(!appStarted)return;
+  const rd=RD,language=lang;
+  speakFresh(RT.hear[language],language,0.72,()=>{
+    if(readLive(rd))sayAt(word,rate);
+  });
 }
 const wordHTML=(w,tap)=>w.parts.map((p,i)=>`<span style="color:${RCOL[i%2]}" class="${tap?'tp':''}">${p.t}</span>`).join('');
 
@@ -106,7 +119,7 @@ function buildTrack(w){
     t.el.onpointermove=e=>{const D=RD.drag;if(!D||D.i!==i)return;const dx=e.clientX-D.x0;if(Math.abs(dx)>6)D.moved=true;if(!D.moved)return;readMove(i,dx);};
     t.el.onpointerup=t.el.onpointercancel=()=>{const D=RD.drag;if(!D||D.i!==i)return;RD.drag=null;
       if(!D.moved){const grp=RD.tiles.filter(q=>q.g===t.g),lw=(LETTERWORD[lang]||{})[t.p.t];
-        if(t.p.cons&&grp.length===1&&lw)sayAt(lang==='de'?`${t.p.t.toUpperCase()} wie ${lw[1]}`:`${t.p.t}, de ${lw[1]}`,0.75);   // a lone consonant: its sound word
+        if(t.p.cons&&grp.length===1&&lw)sayAt(lang==='de'?`${t.p.t.toUpperCase()} wie ${lw[1]}`:lang==='nb'?`${letterName(t.p.t,'nb')} som i ${lw[1]}`:`${t.p.t}, de ${lw[1]}`,0.75);
         else sayAt(grp.map(q=>q.p.say).join(''),0.6);                                                                     // a tap reads the piece
         t.el.classList.remove('hop');void t.el.offsetWidth;t.el.classList.add('hop');}
       if(D.moved)readSnap();};});                      // a plain tap only reads the piece

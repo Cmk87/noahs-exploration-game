@@ -44,6 +44,7 @@ function partNames(item){return item.part||item.names;}
 function photoNames(item){return {en:item.names.en.full,es:item.names.es.full,de:item.names.de.full,nb:item.names.nb.full};}
 function photoEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function photoFact(item){
+  if(item.quick)return item.quick;
   const n=(item.facts||[]).length;if(!n)return null;
   const i=factN[item.id]||0;factN[item.id]=(i+1)%n;return item.facts[i];
 }
@@ -64,7 +65,7 @@ function photoCoverY(grp){const x=bodyItems(grp)[0];return x?x.image:'';}
 function photoStop(){
   photoGen++;
   if(typeof bridgeStop==='function')bridgeStop();
-  try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}
+  stopVoice();
 }
 /* A fresh line (a habitat, "look again"). The chain helper waits out an
    iPhone cancel() before speaking. A follow-on line (the sound, the fact,
@@ -108,15 +109,22 @@ function midLine(item,L){
 function photoSpeak(item,L){
   const own=!L||L===lang;L=L||lang;
   if(own||!PH.fact)PH.fact=photoFact(item);
-  const f=PH.fact;
-  photoSeq([item.names[L].full,midLine(item,L),f&&f[L]],L);
+  speakPhotoFact(item,L,PH.fact);
+}
+function speakPhotoFact(item,L,fact){
+  const name=item.names[L].full;
+  if(item.quick){
+    photoSeq([name+'. '+item.quick[L]],L);
+    return;
+  }
+  photoSeq([name,midLine(item,L),fact&&fact[L]],L);
 }
 /* say the fact already chosen, without moving on to the next one */
 function photoAgain(){
   if(!isInline()||PH.screen!=='list'||!PH.playId)return false;
   const item=photoList()[PH.idx];if(!item||item.id!==PH.playId)return false;
   const f=PH.fact||photoFact(item);
-  photoSeq([item.names[lang].full,midLine(item,lang),f&&f[lang]],lang);
+  speakPhotoFact(item,lang,f);
   return true;
 }
 /* the other languages, as small flags: tap one to hear it all in that language */
@@ -126,7 +134,7 @@ function langsHTML(item){
   const ls=otherLangs();if(!ls.length)return '';
   return `<div class="phLangs">${ls.map(c=>{
     const said=item&&item.names&&item.names[c]?item.names[c].full:c;
-    return `<button type="button" class="phLang" data-act="lang" data-l="${c}" aria-label="${photoEsc(LANG_NAME[c]+': '+said)}">${BRIDGE_MARK[c]}</button>`;
+    return `<button type="button" class="phLang" data-act="lang" data-l="${c}" aria-label="${photoEsc(LANG_NAME[c]+': '+said)}">${languageFlag(c)}</button>`;
   }).join('')}</div>`;
 }
 
@@ -174,6 +182,7 @@ function photoRelang(){
     if(h)el.textContent=h[lang];
   });
   const lg=root.querySelector('.phLangs');if(lg)lg.outerHTML=langsHTML()||'<div class="phLangs"></div>';
+  const family=root.querySelector('.animal-family-link');if(family)family.outerHTML=animalFamilyLink();
   const hero=root.querySelector('.phHero');
   if(hero&&item&&item.names)hero.alt=item.names[lang].full;
 }
@@ -200,9 +209,15 @@ function photoClick(e){
   else if(act==='next')stepCard(1);
   else if(act==='replay'){const it=photoList()[PH.idx];if(it){if(PH.kind==='b')photoSpeakBaby(it);else photoSpeak(it);}}
   else if(act==='lang'){const it=photoList()[PH.idx],L=b.dataset.l;if(it&&L){if(PH.kind==='b')photoSpeakBaby(it,L);else photoSpeak(it,L);}}
+  else if(act==='vehicleSound'){
+    const item=photoList()[PH.idx];
+    if(PH.kind==='v'&&item?.id===PH.playId)photoSay(item.sound?.[lang]);
+  }
   else if(act==='find')findAnswer(id,b);
   else if(act==='findSay'){if(PUZ&&PUZ.item)photoSay(findQ(PUZ.item));}
   else if(act==='hide')startHide();
+  else if(act==='babies')showTab('baby');
+  else if(act==='animals')showTab('king');
   else if(act==='gallery'){photoStop();PUZ=null;PH.screen='pick';renderPhoto();}
   else if(act==='grow')startGrow();
   else if(act==='touch')startTouch();
@@ -226,6 +241,7 @@ function stampItem(kind,id){
    arrows, the picture he last looked at is brought into view */
 function photoBack(){
   photoStop();
+  if(PH.kind==='b'&&PH.screen==='pick'){showTab('king');return;}
   if(PH.kind==='d'&&PH.screen==='list'){showTab('home');return;}
   const from=PH.screen,root=photoRoot();
   if((PH.kind==='a'||PH.kind==='t'||PH.kind==='v')&&(from==='hide'||from==='cheer')){PUZ=null;showTab('home');return;}
@@ -285,7 +301,14 @@ function toolsHTML(){
   const hide=PH.kind==='b'?'':'<button type="button" class="phTool phHide" data-act="hide" aria-label="find">👂</button>';
   const grow=PH.kind==='b'?'<button type="button" class="phTool phGrow" data-act="grow" aria-label="match">🐣</button>':'';
   const touch=PH.kind==='y'?'<button type="button" class="phTool phTouch" data-act="touch" aria-label="touch">👆</button>':'';
-  return `<div class="phTools">${hide}${grow}${touch}<button type="button" class="phTool" data-act="pass" aria-label="passport">🛂</button></div>`;
+  return `<div class="phTools">${hide}${grow}${touch}${animalFamilyLink()}<button type="button" class="phTool" data-act="pass" aria-label="passport">🛂</button></div>`;
+}
+function animalFamilyLink(){
+  if(PH.kind!=='a'&&PH.kind!=='b')return '';
+  const babies=PH.kind==='a';
+  const label=babies?{de:'Tierbabys',en:'Baby animals',es:'Crías',nb:'Dyreunger'}[lang]:
+    {de:'Tiere',en:'Animals',es:'Animales',nb:'Dyr'}[lang];
+  return `<button type="button" class="animal-family-link" data-act="${babies?'babies':'animals'}"><span aria-hidden="true">${babies?'🐣':'←'}</span>${label}</button>`;
 }
 function barHTML(emoji){
   return `<div class="phBar"><button type="button" class="phBack" data-act="back" aria-label="back">⬅️</button><span class="phTitle">${emoji||''}</span></div>`;
@@ -353,7 +376,12 @@ function fillNow(item){
   const root=photoRoot(),bar=root.querySelector('#phNow');if(!bar||!item)return;
   const y=root.scrollTop;
   bar.hidden=false;bar.classList.add('on');
-  bar.innerHTML=`<div class="phName">${photoEsc(item.names[lang].full)}</div>${langsHTML(item)}`;
+  const title=`<div class="phName">${photoEsc(item.names[lang].full)}</div>`;
+  const soundLabel={de:'Fahrzeuggeräusch',en:'Vehicle sound',es:'Sonido del vehículo',nb:'Kjøretøylyd'}[lang];
+  const sound=PH.kind==='v'&&item.sound?.[lang]?
+    `<button type="button" class="phLang phVehicleSound" data-act="vehicleSound" aria-label="${soundLabel}">🔊</button>`:'';
+  const copy=item.quick?`<div class="phQuickCopy">${title}<p class="phQuick">${photoEsc(item.quick[lang])}</p></div>`:title;
+  bar.innerHTML=copy+sound+langsHTML(item);
   root.scrollTop=y;
 }
 function playItem(id){
@@ -635,7 +663,7 @@ function findRound(){
 function renderFind(){
   const opts=PUZ.opts.map(it=>`<button type="button" class="phChoice" data-act="find" data-id="${it.id}"><img src="${it.image}" alt="" draggable="false"></button>`).join('');
   const gal=(PH.kind==='a'||PH.kind==='t'||PH.kind==='v')?'<button type="button" class="phFindSay" data-act="gallery" aria-label="pictures">🖼️</button>':'';
-  photoRoot().innerHTML=`${barHTML('👂')}<div class="phFindTop">${gal}<button type="button" class="phFindSay" data-act="findSay" aria-label="again">🔊</button><span class="phFindDots">${'●'.repeat(PUZ.got)}${'○'.repeat(Math.max(0,5-PUZ.got))}</span></div><div class="phChoices phFind${PUZ.opts.length>4?' six':''}">${opts}</div>`;
+  photoRoot().innerHTML=`${barHTML('👂')}<div class="phFindTop">${gal}<button type="button" class="phFindSay" data-act="findSay" aria-label="again">🔊</button>${animalFamilyLink()}<span class="phFindDots">${'●'.repeat(PUZ.got)}${'○'.repeat(Math.max(0,5-PUZ.got))}</span></div><div class="phChoices phFind${PUZ.opts.length>4?' six':''}">${opts}</div>`;
 }
 function findAnswer(id,btn){
   if(!PUZ||PUZ.locked||PH.screen!=='hide')return;
@@ -653,8 +681,8 @@ function findAnswer(id,btn){
   if(typeof award==='function')award(PUZ.miss?1:0);
   adapt('find',3,PUZ.miss===0);practice('find:'+PH.kind,PUZ.item.id,partNames(PUZ.item)[lang].full,PUZ.miss===0);
   [523,659,784].forEach((f,i)=>beep(f,i*0.07,0.15,'triangle',0.15));
-  const item=PUZ.item,got=PUZ.got,f=photoFact(item);
-  photoSeq([photoYay()+' '+partNames(item)[lang].full+'!',f&&f[lang]],lang,()=>{
+  const item=PUZ.item,got=PUZ.got,f=photoFact(item),answer=photoYay()+' '+partNames(item)[lang].full+'!';
+  photoSeq(item.quick?[answer+' '+item.quick[lang]]:[answer,f&&f[lang]],lang,()=>{
     if(!PUZ)return;
     PUZ.got=got+1;
     if(PUZ.got>=5)photoCheer('🙈');

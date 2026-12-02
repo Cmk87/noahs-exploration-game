@@ -23,8 +23,13 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await hookSay();
   await page.mouse.click(180, 320);
   await page.waitForTimeout(300);
-  check(await page.evaluate(() => activeTab === 'home' && $('homeGrid').children.length === 19 && !document.querySelector('#homeGrid [data-id="play"]')), 'opens on the home screen with 19 sections and no Play card');
+  check(await page.evaluate(() => activeTab === 'home' && $('homeGrid').children.length === 18 && !document.querySelector('#homeGrid [data-id="baby"]')), 'opens on the familiar 18-section home with baby animals in Animals');
   check(await page.evaluate(() => lang === 'de'), 'starts in German');
+  check(await page.evaluate(async () => {
+    const flags=[...document.querySelectorAll('header .lang .flag-image')];
+    await Promise.all(flags.map(img=>img.decode()));
+    return flags.length===4 && flags.every(img=>img.naturalWidth===96);
+  }), 'all four language flags load from local images');
 
   console.log('Layout');
   for (const t of ['home', 'adv', 'city', 'stickers', 'king', 'dinos', 'things', 'folk', 'ride', 'baby', 'body', 'trace', 'words', 'ear', 'act', 'space', 'geo', 'dig', 'parent']) {
@@ -92,6 +97,41 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     for (const m of ['continents', 'countries', 'flags', 'oceans']) setGeoMode(m);
     setGeoMode('countries'); answerCountry(C_BY[GEO.target]);
     setGeoMode('flags'); answerFlag(GEO.glow, document.querySelector('.flagBtn')); setGeoMode('explore'); });
+  check(await page.evaluate(async () => {
+    setGeoMode('flags');
+    const flags=[...document.querySelectorAll('#geoFlags .flag-image')];
+    await Promise.all(flags.map(img=>img.decode()));
+    setGeoMode('explore');
+    return flags.length>=3&&flags.every(img=>img.naturalWidth===96);
+  }), 'World Map flag answers are loaded pictures');
+  check(await page.evaluate(async () => {
+    setGeoMode('countries');
+    GEO.target='FI';
+    camAnim=null;
+    const europe=viewLL(...contOf('EU').view);
+    Object.assign(CAM,europe);
+    await Promise.all(['FI','DE','SE'].map(code=>mapFlag(code).decode()));
+    const original=mx.drawImage;
+    const flags=[];
+    mx.drawImage=function(img,x,y,w,h){
+      const code=img.src?.match(/\/flags\/([a-z]{2})\.png$/)?.[1];
+      if(code)flags.push({code,x,y,w,h});
+      return original.call(this,img,x,y,w,h);
+    };
+    try {
+      drawMap(performance.now());
+      const foundFinland=flags.some(flag=>flag.code==='fi');
+      const fits=flags.every(({code,x,y,w,h})=>[0,.5,1].every(s=>[0,.5,1].every(t=>
+        pointIn(C_BY[code.toUpperCase()],CAM.x+(x+s*w)/CAM.k,CAM.y+(y+t*h)/CAM.k))));
+      flags.length=0;
+      Object.assign(CAM,worldView());
+      drawMap(performance.now());
+      return foundFinland&&fits&&flags.length===0;
+    } finally {
+      mx.drawImage=original;
+      setGeoMode('explore');
+    }
+  }), 'country quiz flags fit inside borders at regional zoom and disappear on the whole world view');
   check(true, 'space and world quizzes');
   const books = await page.evaluate(() => {
     showTab('home'); showTab('space');
@@ -327,11 +367,11 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   check(await page.evaluate(() => $('repBars').children.length === 7), 'weekly report shows 7 days');
   check(await page.evaluate(() => !!$('syncCreate') && !!$('syncJoin') && /Familiencode|family code|código familiar/.test($('syncBody').textContent)), 'sync is ready in parent settings');
   check(await page.evaluate(() => $('es').style.display === 'none' && $('nb').style.display !== 'none'), 'Spanish stays off and Norwegian is a learning language');
-  await page.evaluate(() => { [...$('langBtns').children].find(b => b.textContent.includes('🇳🇴')).click(); });
+  await page.evaluate(() => { $('langBtns').querySelector('[data-l="nb"]').click(); });
   check(await page.evaluate(() => $('nb').style.display === 'none' && localStorage.getItem('sl_langs') === 'de,en'), 'parent can switch Norwegian off');
-  await page.evaluate(() => { setLang('en', $('en')); [...$('langBtns').children].find(b => b.textContent.includes('🇬🇧')).click(); });
+  await page.evaluate(() => { setLang('en', $('en')); $('langBtns').querySelector('[data-l="en"]').click(); });
   check(await page.evaluate(() => lang === 'de' && document.querySelector('header .lang').style.display === 'none'), 'switching off the current language moves to one still on; one left hides the switch');
-  await page.evaluate(() => { [...$('langBtns').children].find(b => b.textContent.includes('🇩🇪')).click(); });
+  await page.evaluate(() => { $('langBtns').querySelector('[data-l="de"]').click(); });
   check(await page.evaluate(() => localStorage.getItem('sl_langs') === 'de'), 'the last language cannot be switched off');
   await page.evaluate(() => { localStorage.setItem('sl_langs', 'en,es'); });
   await page.reload(); await page.mouse.click(180, 320); await page.waitForTimeout(300); await hookSay();
@@ -403,7 +443,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     const e = CITY.ENT.cat, L = { de: 0, en: 1, es: 2 };
     const btn = [...document.querySelectorAll('#stkBook .stk.got')].find(b => b.textContent.includes(e.n[L[lang]]));
     window.BRIDGE_LOG = []; btn.click();
-    return { lang, flags: [...document.querySelectorAll('#stkCard .stkFlag')].map(b => b.textContent), want: flagLangs() };
+    return { lang, flags: [...document.querySelectorAll('#stkCard .stkFlag')].map(b => b.dataset.l), want: flagLangs() };
   });
   await page.waitForTimeout(700);
   let cat = await tapCat();
@@ -419,7 +459,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await page.evaluate(() => showTab('stickers'));
   await page.waitForTimeout(700);
   cat = await tapCat();
-  check(!cat.flags.includes('🇬🇧'), 'with English off, the sticker card has no English flag');
+  check(!cat.flags.includes('en'), 'with English off, the sticker card has no English flag');
   await page.evaluate(() => { showTab('parent'); document.querySelector('#bridgeBtns button[data-l="en"]').click(); });
   await page.evaluate(() => { document.querySelector('#stkBook .stk.got').click(); $('stkGo').click(); });
   await page.waitForTimeout(300);
@@ -640,9 +680,11 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
      const ft = PHOTO_PACK.vehicles.find(x => x.id === 'fire-truck');
      const ride = document.getElementById('v-ride');
      const opened = ride.querySelectorAll('.phAn').length === n && ride.querySelector('.phAn.on')?.dataset.id === 'fire-truck' && !ride.querySelector('.phHero') && !ride.querySelector('[data-act="next"]');
-     const saidName = await waitFor(() => PHOTO_SAID.some(t => t === ft.names.de.full));
+     const saidQuick = await waitFor(() => PHOTO_SAID.some(t => t === ft.names.de.full + '. ' + ft.quick.de));
+     const shortDefault = saidQuick && !PHOTO_SAID.includes(ft.sound.de) && !PHOTO_SAID.includes(ft.facts[0].de)
+       && ride.querySelector('.phQuick')?.textContent === ft.quick.de;
+     ride.querySelector('[data-act="vehicleSound"]').click();
      const saidSound = await waitFor(() => PHOTO_SAID.some(t => t === ft.sound.de));
-     const saidFact = await waitFor(() => PHOTO_SAID.some(t => t === ft.facts[0].de));
      $('es').click();
      const esName = document.querySelector('#v-ride .phName') && document.querySelector('#v-ride .phName').textContent;
      const amb = PHOTO_PACK.vehicles.find(x => x.id === 'ambulance').names.es.full;
@@ -696,12 +738,12 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
      document.querySelector('#v-baby .phChoice[data-ok="1"]').click();
      const pass = JSON.parse(localStorage.getItem('sl_passport') || '{}');
      showTab('home');
-     return { quizFirst, vehGroups: new Set(vehGroups).size, vehNeed: vehicleGroups().length, ids, lazy, n, opened, saidName, saidSound, saidFact, esName, amb, choices, blurred, held, up: power >= p0 + 1,
+     return { quizFirst, vehGroups: new Set(vehGroups).size, vehNeed: vehicleGroups().length, ids, lazy, n, opened, shortDefault, saidSound, esName, amb, choices, blurred, held, up: power >= p0 + 1,
        pairs, pairLazy, morph, saidBaby, saidAdult, saidGrow, slid, replayReset, wrapped, stillCard, gChoices, babyShown, gHeld, hideUp, gUp: power === gp0 + 1,
        stamped: pass.v && pass.v.includes('fire-truck') && pass.b && pass.b.includes('dog') };
    });
    check(more.quizFirst && more.vehGroups === more.vehNeed && more.ids.join() === 'helpers,buildingSite,road,rails,air,water' && more.lazy, 'vehicles open on the guessing quiz, visit every group, and the gallery is still there');
-   check(more.n === 6 && more.opened && more.saidName && more.saidSound && more.saidFact, 'a vehicle stays on the grid and says the name, the sound, and a fact');
+   check(more.n === 6 && more.opened && more.shortDefault && more.saidSound, 'a vehicle says its name and one short fact, with sound available on demand');
    check(more.esName === 'el camión de bomberos' && more.amb === 'la ambulancia', 'vehicle cards use the Spanish article from the photo pack');
    check(more.choices >= 3 && more.blurred && more.held && more.hideUp, "listen and find works for vehicles");
    check(more.pairs === 16 && more.pairLazy && more.morph && more.saidBaby && more.saidAdult && more.saidGrow && more.slid && more.replayReset, 'a baby photo slides to the grown-up, and replay starts from the baby again ' + JSON.stringify({ pairs: more.pairs, pairLazy: more.pairLazy, morph: more.morph, saidBaby: more.saidBaby, saidAdult: more.saidAdult, saidGrow: more.saidGrow, slid: more.slid, replayReset: more.replayReset }));

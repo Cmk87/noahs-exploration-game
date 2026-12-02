@@ -50,9 +50,9 @@ let SKILL={};try{SKILL=JSON.parse(localStorage.getItem('sl_skill')||'{}');}catch
 function skillRec(mode,lg){const k=mode+'|'+(lg||lang);
   return SKILL[k]||(SKILL[k]={s:SKILL_START[mode][lg||lang],n:0,h:[]});}
 function level(mode,max,lg){return Math.max(1,Math.min(max,Math.floor(skillRec(mode,lg).s)));}
-function adapt(mode,max,ok){
+function adapt(mode,max,ok,score){
   const r=skillRec(mode),before=level(mode,max);
-  r.s+=ok?(r.n<6?1:1/3):-1;
+  r.s=score??(r.s+(ok?(r.n<6?1:1/3):-1));
   r.s=Math.max(1,Math.min(max+0.99,r.s));r.n++;
   r.h.push(ok?1:0);if(r.h.length>20)r.h.shift();
   try{localStorage.setItem('sl_skill',JSON.stringify(SKILL));}catch(e){}
@@ -239,7 +239,8 @@ function newRound(){
   document.getElementById('quizPrompt').innerHTML=promptText(true);
   document.getElementById('levelPill').textContent='🎯 '+L;
   const g=document.getElementById('grid');g.innerHTML='';
-  options.forEach((o,i)=>{const b=document.createElement('div');b.className='card';b.textContent=o.e;
+  options.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.textContent=o.e;
+    b.setAttribute('aria-label',o[lang].join(' '));
     b.style.animationDelay=(i*0.04)+'s';b.onclick=()=>choose(o,b);g.appendChild(b);});
   sayPrompt();
 }
@@ -287,7 +288,8 @@ function pluralRound(L){
   plMode={it,n};target=null;targets=[];
   const g=document.getElementById('grid');g.innerHTML='';g.classList.remove('nine');
   gridCols(g,max);
-  shuffle(counts).forEach((k,i)=>{const b=document.createElement('div');b.className='card plCard pl'+k;
+  shuffle(counts).forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='card plCard pl'+k;
+    b.setAttribute('aria-label',String(k));
     b.textContent=Array(k).fill(it.e).join('');b.style.animationDelay=(i*0.05)+'s';b.onclick=()=>plChoose(k,b);g.appendChild(b);});
   document.getElementById('quizPrompt').textContent=plQuestion();
   document.getElementById('levelPill').textContent='🎯 '+L;
@@ -311,7 +313,7 @@ function artRound(SET,L){
   const g=document.getElementById('grid');g.innerHTML='';g.style.gridTemplateColumns='repeat(3,1fr)';g.classList.remove('nine','four');
   const pic=document.createElement('div');pic.className='card artPic';pic.textContent=target.e;g.appendChild(pic);
   [['der','g-m'],['die','g-f'],['das','g-n']].forEach(([a,c],i)=>{
-    const b=document.createElement('div');b.className='card artBtn '+c;b.textContent=a;b.style.animationDelay=(0.15+i*0.07)+'s';
+    const b=document.createElement('button');b.type='button';b.className='card artBtn '+c;b.textContent=a;b.style.animationDelay=(0.15+i*0.07)+'s';
     b.onclick=()=>artChoose(a,b);g.appendChild(b);});
   document.getElementById('quizPrompt').innerHTML=promptText(true);
   document.getElementById('levelPill').textContent='🎯 '+L;
@@ -408,7 +410,7 @@ function firstRound(L){
   $('earLetter').textContent=c.toUpperCase()+c;$('earLetter').classList.add('on');
   const g=document.getElementById('earGrid');g.innerHTML='';gridCols(g,n);
   /* the written word under each picture, first letter big and coloured, so he can match it to the letter above */
-  shuffle(opts).forEach((o,i)=>{const b=document.createElement('div');b.className='card withWord';b.dataset.e=o.e;b.style.animationDelay=(i*0.05)+'s';
+  shuffle(opts).forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='card withWord';b.dataset.e=o.e;b.style.animationDelay=(i*0.05)+'s';
     const w=o[lang][1],pic=document.createElement('span'),lab=document.createElement('span'),f=document.createElement('b');
     pic.className='cw';pic.textContent=o.e;lab.className='cl';f.textContent=w[0];lab.append(f,w.slice(1));b.append(pic,lab);
     b.onclick=()=>earPick(o,b);g.appendChild(b);});
@@ -465,8 +467,9 @@ function newEarRound(){
   const g=document.getElementById('earGrid');g.innerHTML='';
   gridCols(g,opts.length);
   opts.forEach((o,i)=>{
-    const b=document.createElement('div');
+    const b=document.createElement('button');b.type='button';
     b.className='card'; b.textContent=o.e; b.style.animationDelay=(i*0.05)+'s';
+    b.setAttribute('aria-label',o[lang].join(' '));
     b.onclick=()=>earPick(o,b);                  // tapping a picture is the ANSWER
     g.appendChild(b);
   });

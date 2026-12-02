@@ -10,6 +10,12 @@ let failures = 0;
 const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if (!ok) failures++; };
 
 const FAKE = () => {
+  if (!window.speechSynthesis) window.speechSynthesis = {};
+  if (!window.SpeechSynthesisUtterance) {
+    window.SpeechSynthesisUtterance = class {
+      constructor(text) { this.text = text; }
+    };
+  }
   const DUR = 1600;
   window.__SPEECH = [];
   let current = null;
@@ -21,7 +27,8 @@ const FAKE = () => {
       Object.defineProperty(synth, 'speaking', { configurable: true, get() { return !!(current && !current.done); } });
       Object.defineProperty(synth, 'pending', { configurable: true, get() { return false; } });
     } catch (e) { window.__SPEECH_LOCK = String(e); }
-    synth.getVoices = () => [];
+    synth.getVoices = () => ['de-DE','en-GB','nb-NO','es-ES'].map(lang =>
+      ({name:lang,lang,voiceURI:lang,localService:true}));
     synth.resume = () => {};
     synth.cancel = () => {
       const now = performance.now();
@@ -89,7 +96,7 @@ const FAKE = () => {
       document.querySelector('#v-ride [data-act="gallery"]').click();
       document.querySelector('#v-ride [data-id="' + truck.group + '"]').click();
       document.querySelector('#v-ride [data-id="' + truck.id + '"]').click();
-      want = [truck.names.de.full, truck.sound.de, truck.facts[0].de];
+      want = [truck.names.de.full + '. ' + truck.quick.de];
     } else {
       showTab('baby');
       document.querySelector('#v-baby [data-id="dog"]').click();
@@ -116,7 +123,7 @@ const FAKE = () => {
     const r = await runCard(label);
     const inOrder = r.order.every((n, i) => n >= 0 && (i === 0 || n > r.order[i - 1]));
     check(inOrder && !r.startedEarly && r.early.length === 0,
-      label + ': each language plays out before the next line starts'
+      (label === 'truck' ? 'truck: name and short fact play as one line' : label + ': each language plays out before the next line starts')
       + (inOrder && !r.startedEarly && !r.early.length ? '' : ' ' + JSON.stringify({ want: r.want, said: r.said, early: r.early, startedEarly: r.startedEarly })));
   }
   const cut = await page.evaluate(async () => {

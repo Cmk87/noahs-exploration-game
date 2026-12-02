@@ -25,6 +25,22 @@ const stickersNew=()=>window.CITY?[...CITY.FOUND].filter(id=>!STK_SEEN.has(id)).
 let stkOK={};
 function stkIcon(id){const e=CITY.ENT[id];if(stkOK[e.ic]===undefined)stkOK[e.ic]=typeof emojiOK!=='function'||emojiOK(e.ic);
   return stkOK[e.ic]?e.ic:(STK_FALLBACK[id]||'🐾');}
+const STK_ILLUSTRATED=new Set(['babydino','ibex','marmot','woodpecker','stag','dragon','gull','alien',
+  'bison','coyote','roadrunner','vulture','lizard','raven','blackcat','rat','spermwhale','squid','anglerfish','chamois']);
+const STK_PHOTO_IDS={boar:'wild-boar',polarbear:'polar-bear',arcticfox:'arctic-fox',
+  snowyowl:'snowy-owl',spider:'garden-spider',policedog:'dog',manta:'manta-ray'};
+const STK_DINOS=new Set(['brachio','trex','trike','stego','ptera']);
+function stkPictureSrc(id){
+  if(STK_ILLUSTRATED.has(id))return 'art/stickers/'+id+'.webp';
+  if(STK_DINOS.has(id))return 'dinos/'+id+'.webp';
+  const photo=(PHOTO_PACK.animals||[]).find(animal=>animal.id===(STK_PHOTO_IDS[id]||id));
+  return photo?.image||'';
+}
+function stkPicture(id,size,found){
+  const src=found?stkPictureSrc(id):'',cls=size+(found?'':' miss')+(src?' has-art':'');
+  return src?`<span class="${cls}"><img src="${src}" alt="" loading="lazy" decoding="async"></span>`:
+    `<span class="${cls}">${stkIcon(id)}</span>`;
+}
 function showStickers(){
   const F=CITY.FOUND,tot=CITY.total(),L={de:0,en:1,es:2,nb:3}[lang];
   const round=CITY.round(),done=CITY.done(),left=tot-F.size;
@@ -59,7 +75,7 @@ function showStickers(){
     const grid=document.createElement('div');grid.className='stkGrid';
     for(const id of ids){const e=CITY.ENT[id];if(!e)continue;const got=F.has(id),fresh=got&&!STK_SEEN.has(id);
       const b=document.createElement('button');b.className='stk'+(got?' got':' miss')+(got&&round>1?' gold':'')+(fresh?' fresh':'');
-      b.innerHTML=`<span class="stkPic">${stkIcon(id)}</span><span class="stkName">${got?e.n[L]:'?'}</span>${fresh?`<span class="stkNew">${{es:'nuevo',en:'new',de:'neu',nb:"ny"}[lang]}</span>`:''}`;
+      b.innerHTML=`${stkPicture(id,'stkPic',got)}<span class="stkName">${got?e.n[L]:'?'}</span>${fresh?`<span class="stkNew">${{es:'nuevo',en:'new',de:'neu',nb:"ny"}[lang]}</span>`:''}`;
       b.onclick=()=>{ac();stkOpen(id,center,ic,name);};grid.appendChild(b);}
     sec.appendChild(grid);book.appendChild(sec);}
   stkMuseum(book);
@@ -73,9 +89,8 @@ function showStickers(){
 }
 /* one language at a time: the card speaks the app language; small flags say the same in another */
 const stkLangs=()=>flagLangs();
-const STK_FLAG={de:'🇩🇪',nb:"🇳🇴",en:'🇬🇧',es:'🇪🇸'};
 function stkFlags(text){   // text: {de,en,es} → flag buttons that speak it
-  return stkLangs().map(L=>{const b=document.createElement('button');b.type='button';b.className='stkFlag';b.textContent=STK_FLAG[L];
+  return stkLangs().map(L=>{const b=document.createElement('button');b.type='button';b.className='stkFlag';b.dataset.l=L;b.innerHTML=languageFlag(L);b.setAttribute('aria-label',FLAG_NAME[L]);
     b.onclick=()=>{ac();speakFresh(text[L],L,0.8);};return b;});
 }
 /* a dinosaur or a treasure from the museum, on the same card as a sticker */
@@ -94,9 +109,9 @@ function stkOpen(id,center,ic,area){
   const e=CITY.ENT[id],got=CITY.FOUND.has(id),L={de:0,en:1,es:2,nb:3}[lang],c=$('stkCard');
   const name=e.n[L].charAt(0).toUpperCase()+e.n[L].slice(1);
   c.innerHTML=got
-    ?`<div class="stkBig">${stkIcon(id)}</div><div class="stkBigName">${name}</div><div class="stkLine">${e.l?e.l[L]:''}</div>
+    ?`${stkPicture(id,'stkBig',true)}<div class="stkBigName">${name}</div><div class="stkLine">${e.l?e.l[L]:''}</div>
       <div class="stkBtns"><button id="stkSay">🔊</button><button id="stkGo">🔍 ${{es:'Mostrar en la ciudad',en:'Show me in town',de:'In der Stadt zeigen',nb:"Vis meg i byen"}[lang]}</button><button id="stkX">✕</button></div>`
-    :`<div class="stkBig miss">${stkIcon(id)}</div><div class="stkBigName">?</div><div class="stkLine">${{es:'Todavía no lo has encontrado. Busca aquí: ',en:'Not found yet. Look here: ',de:'Noch nicht gefunden. Suche hier: ',nb:"Ikke funnet ennå. Se her: "}[lang]}${ic} ${area[lang]}</div>
+    :`${stkPicture(id,'stkBig',false)}<div class="stkBigName">?</div><div class="stkLine">${{es:'Todavía no lo has encontrado. Busca aquí: ',en:'Not found yet. Look here: ',de:'Noch nicht gefunden. Suche hier: ',nb:"Ikke funnet ennå. Se her: "}[lang]}${ic} ${area[lang]}</div>
       <div class="stkBtns"><button id="stkGo">🔍 ${{es:'¡Vamos a buscar!',en:"Let's go and look!",de:'Los, suchen!',nb:"Kom, så leter vi!"}[lang]}</button><button id="stkX">✕</button></div>`;
   c.classList.add('on');
   const words={},IX={de:0,en:1,es:2,nb:3};['de','en','es','nb'].forEach(c=>{const i=IX[c];words[c]=e.l&&e.l[i]?e.l[i]:e.n[i].charAt(0).toUpperCase()+e.n[i].slice(1)+'!';});

@@ -288,7 +288,6 @@
   #geoBox{margin:12px auto 0;width:calc(100% - 28px);background:#fff;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
     color:var(--ink);padding:8px 14px 11px;text-align:center;min-height:60px;max-width:520px;border-radius:10px}
   #geoName{font-family:Impact,sans-serif;font-size:min(7vw,30px);letter-spacing:1px}
-  .geoFlag{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif;font-size:1.2em;vertical-align:-0.1em}
   #geoText{font-size:min(4.4vw,18px);margin-top:4px}
   /* ---------- prizes ---------- */
   .pane{display:none;flex-direction:column;align-items:center;width:100%}

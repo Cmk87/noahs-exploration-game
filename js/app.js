@@ -18,7 +18,6 @@ const TABS=[
   {id:'folk',  icon:'👥', es:'Gente',   en:'People',  de:'Menschen',nb:"Folk"},
   {id:'ride',  icon:'🚗', es:'Vehículos',en:'Vehicles',de:'Fahrzeuge',nb:"Kjøretøy"},
   {id:'things',icon:'🧰', es:'Cosas',  en:'Things',  de:'Dinge',nb:"Ting"},
-  {id:'baby',  icon:'🐣', es:'Grande y pequeño',en:'Big and little',de:'Groß und klein',nb:"Stor og liten"},
   {id:'body',  icon:'🧒', es:'Mi cuerpo',en:'My body', de:'Mein Körper',nb:"Kroppen min"},
   {id:'dig',   icon:'🎁', es:'Premios', en:'Prizes',  de:'Preise',nb:"Premier"}
 ];
@@ -28,25 +27,28 @@ activeTab='home';                  // declared in core.js; the app always starts
 const CARD_COL={adv:['#FFB938','#FF8A3D'],trace:['#FF7A7A','#E8445A'],read:['#FFD54F','#F29A16'],jobs:['#8FA8D6','#4A6AA8'],words:['#4FC3F7','#2F7FE0'],ear:['#B58CFF','#7A5AE0'],
   act:['#6FD86A','#2EA84F'],city:['#3DD6C0','#1C9E9A'],stickers:['#FFB347','#E07B1A'],geo:['#4FD1F5','#2A8BD0'],space:['#7A7FF0','#4A3FB8'],
   king:['#8FD46A','#2E8B57'],dinos:['#8FBF6A','#3E7A45'],folk:['#F0B07A','#C46B3A'],ride:['#5EB0FF','#2A6FD0'],things:['#F0C36A','#C4842A'],baby:['#F7A8C8','#E06A9A'],body:['#F7A8B8','#E2557A'],dig:['#FF8FC8','#E0559A']};
+const HOME_ICONS={city:'art/town.webp',stickers:'art/book.webp'};
 function buildHome(){
   const box=$('homeGrid');box.innerHTML='';
   $('homeHello').textContent=kidName?{es:'¡Hola, ',en:'Hi, ',de:'Hallo, ',nb:'Hei, '}[lang]+kidName+'!':{es:'¿Qué jugamos?',en:'What shall we play?',de:'Was spielen wir?',nb:'Hva skal vi leke?'}[lang];
   TABS.forEach(t=>{
     const b=document.createElement('button'),c=CARD_COL[t.id];
+    const illustration=HOME_ICONS[t.id];
     b.className='hcard'+(t.id==='adv'?' wide':'')+(t.id==='dig'?' last':'')+(t.id==='dig'&&power>=DIG_COST?' ready':'');b.dataset.id=t.id;
-    b.style.background=`linear-gradient(150deg,${c[0]},${c[1]})`;b.style.setProperty('--edge',c[1]);
+    b.style.setProperty('--card-color',c[0]);b.style.setProperty('--edge',c[1]);
     let extra='';
     if(t.id==='adv'&&ADV)extra=ADV.done?'✅':`${ADV.idx+1} / ${ADV.plan.length}`;
     if(t.id==='dig')extra=power>=DIG_COST?'🎁 !':`${power} / ${DIG_COST} ⚡`;
     if(t.id==='city'&&window.CITY)extra='🐾 '+CITY.FOUND.size+' / '+CITY.total();
-    if(t.id==='stickers'&&window.CITY){const nw=stickersNew();extra=nw?`✨ ${nw} NEU`.replace('NEU',{es:'nuevos',en:'new',de:'neu'}[lang]):CITY.FOUND.size+' / '+CITY.total();}
+    if(t.id==='stickers'&&window.CITY){const nw=stickersNew();extra=nw?`✨ ${nw} ${{es:'nuevos',en:'new',de:'neu',nb:'nye'}[lang]}`:CITY.FOUND.size+' / '+CITY.total();}
     if(t.id==='king'&&typeof photoCount==='function'&&photoCount('a'))extra='🛂 '+photoCount('a');
     if(t.id==='things'&&typeof photoCount==='function'&&photoCount('t'))extra='🛂 '+photoCount('t');
     if(t.id==='folk'&&typeof photoCount==='function'&&photoCount('p'))extra='🛂 '+photoCount('p');
     if(t.id==='ride'&&typeof photoCount==='function'&&photoCount('v'))extra='🛂 '+photoCount('v');
-    if(t.id==='baby'&&typeof photoCount==='function'&&photoCount('b'))extra='🛂 '+photoCount('b');
     if(t.id==='body'&&typeof photoCount==='function'&&photoCount('y'))extra='🛂 '+photoCount('y');
-    b.innerHTML=`<span class="hi">${t.icon}</span><span class="hl">${t[lang]}</span>${extra?`<span class="hx">${extra}</span>`:''}`;
+    b.classList.toggle('has-count',!!extra);
+    const visual=`<span class="hi home-icon" aria-hidden="true">${illustration?`<img src="${illustration}" alt="" decoding="async">`:t.icon}</span>`;
+    b.innerHTML=`${visual}<span class="hcard-copy"><span class="hl">${t[lang]}</span>${extra?`<span class="hx">${extra}</span>`:''}</span>`;
     b.setAttribute('aria-label',t[lang]);
     b.onclick=()=>{ac();say(t[lang]);showTab(t.id);};
     box.appendChild(b);
@@ -54,6 +56,7 @@ function buildHome(){
 }
 $('homeBtn').onclick=()=>{ac();if(activeTab!=='home')showTab('home');};
 function showTab(id, opt){
+  if(activeTab!==id){bridgeStop();stopVoice();}
   if(activeTab==='space'&&id!=='space'&&typeof spaceLeave==='function')spaceLeave();
   if(activeTab==='act'&&id!=='act'&&typeof stopRec==='function'){stopRec(true);unCall();}   // no microphone left open behind another screen
   if(activeTab==='dig'&&id!=='dig'&&typeof playHide==='function') playHide();
@@ -84,9 +87,13 @@ function showTab(id, opt){
   if(id==='parent'){renderParent();}
 }
 function setLang(code,btn){
+  bridgeStop();stopVoice();
   lang=code;
-  document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');ac();
+  document.documentElement.lang=code;
+  try{localStorage.setItem('sl_current_lang',code);}catch(e){}
+  document.querySelectorAll('.lang button').forEach(b=>{
+    b.classList.toggle('on',b===btn);b.setAttribute('aria-pressed',String(b===btn));
+  });ac();
   if(activeTab==='home')buildHome();gateText();
   if(mode==='abc')playlist=ALPHA[lang];
   else if(mode==='ABC')playlist=CAPS[lang];
@@ -145,6 +152,8 @@ function applyLangs(){
   ALL_LANGS.forEach(c=>{$(c).style.display=LANGS_ON.includes(c)?'':'none';});
   document.querySelector('header .lang').style.display=LANGS_ON.length>1?'':'none';
   if(!LANGS_ON.includes(lang)){const c=LANGS_ON.includes('de')?'de':LANGS_ON[0];setLang(c,$(c));}
+  document.documentElement.lang=lang;
+  ALL_LANGS.forEach(c=>{$(c).classList.toggle('on',c===lang);$(c).setAttribute('aria-pressed',String(c===lang));});
 }
 
 /* the weekly note: plain words for a parent, from the practice journal (learn.js) and the day log */
@@ -163,8 +172,8 @@ function renderNote(recs){
      nb:{title:'📝 Notatet denne uka',none:'Ingenting ennå: notatet fylles mens han leker.',tricky:'🔁 Fortsatt vanskelig',trickyI:'bommet de siste 7 dagene og ikke riktig to ganger på rad ennå; de kommer snart igjen',
         learned:'🌟 Kan han nå',learnedI:'bommet før, nå riktig på første forsøk',fresh:'🆕 Nye ting',coll:'🐾 Nye klistremerker',dino:'🦴 Nye dinosaurer',
         acc:'riktig på første forsøk',prev:'uka før',time:'min lekt'}}[lang];
-  const F={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪',nb:"🇳🇴"},esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  const chip=(r,n)=>`<span class="nChip">${PJ_ICON[r.m]||''} ${F[r.l]||''} ${esc(r.t)}${n?` <b>${n}×</b>`:''}</span>`;
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const chip=(r,n)=>`<span class="nChip">${PJ_ICON[r.m]||''} ${languageFlag(r.l)} ${esc(r.t)}${n?` <b>${n}×</b>`:''}</span>`;
   const W=typeof pjWeek==='function'?pjWeek():{tricky:[],learned:[],fresh:[]};
   // this week and the one before, from the day log
   const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),sum=(a,b)=>{let o={sec:0,ok:0,miss:0,stk:0,dino:0};
@@ -183,17 +192,18 @@ function renderNote(recs){
   box.innerHTML=h;
 }
 function renderParent(){
+  const ui=lang==='nb'?'en':lang;
   const L={es:['Su nombre','Niveles','Palabras que más falla','Borrar'],
            en:['His name','Levels','Most-missed words','Reset'],
-           de:['Sein Name','Level','Meist verfehlte Wörter','Zurücksetzen']}[lang];
+           de:['Sein Name','Level','Meist verfehlte Wörter','Zurücksetzen']}[ui];
   document.getElementById('pNameTitle').textContent=L[0];
   renderVoices();
   /* ---- this week ---- */
-  $('pReportTitle').textContent={es:'📊 Esta semana',en:'📊 This week',de:'📊 Diese Woche'}[lang];
+  $('pReportTitle').textContent={es:'📊 Esta semana',en:'📊 This week',de:'📊 Diese Woche'}[ui];
   const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d);}
   const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
   const recs=days.map(d=>LOG[key(d)]||{sec:0,ok:0,miss:0,adv:0}),maxMin=Math.max(10,...recs.map(r=>r.sec/60));
-  const loc={es:'es-ES',en:'en-GB',de:'de-DE'}[lang];
+  const loc={es:'es-ES',en:'en-GB',de:'de-DE',nb:'nb-NO'}[lang];
   $('repBars').innerHTML=recs.map((r,i)=>{const m=Math.round(r.sec/60);
     return `<div class="repDay${i===6?' today':''}"><span>${m?m+'′':''}</span><div class="repBar" style="height:${Math.round(m/maxMin*88)}px"></div></div>`;}).join('')+'';
   $('repBars').insertAdjacentHTML('afterend','');
@@ -201,69 +211,78 @@ function renderParent(){
     return `<div>${days[i].toLocaleDateString(loc,{weekday:'short'})}<br><small>${acc}</small></div>`;}).join('');
   let lab=$('repLabels');if(!lab){lab=document.createElement('div');lab.id='repLabels';$('repBars').after(lab);}lab.innerHTML=labels;
   const wk=recs.reduce((a,r)=>({min:a.min+r.sec/60,adv:a.adv+(r.adv||0)}),{min:0,adv:0});
-  const W={es:['seguras','aprendiendo','min en total','aventuras'],en:['known','learning','min in total','adventures'],de:['sicher','am Lernen','Min. insgesamt','Abenteuer']}[lang];
+  const W={es:['seguras','aprendiendo','min en total','aventuras'],en:['known','learning','min in total','adventures'],de:['sicher','am Lernen','Min. insgesamt','Abenteuer']}[ui];
   $('repWords').innerHTML=`<b>${Math.round(wk.min)} ${W[2]} · 🗺️ ${wk.adv} ${W[3]}</b><br>`+
-    [['🇩🇪','de'],['🇬🇧','en'],['🇪🇸','es']].map(([f,c])=>{const R=Object.values(SRS[c]||{});
-      return `${f} ${W[0]}: <b>${R.filter(r=>r.b>=4).length}</b> · ${W[1]}: <b>${R.filter(r=>r.b>0&&r.b<=2).length}</b>`;}).join('<br>')+
-    `<br><small>${{es:'% = acertadas a la primera',en:'% = right on the first try',de:'% = beim ersten Versuch richtig'}[lang]}</small>`;
+    ['de','en','es','nb'].map(c=>{const R=Object.values(SRS[c]||{});
+      return `${languageFlag(c)} ${W[0]}: <b>${R.filter(r=>r.b>=4).length}</b> · ${W[1]}: <b>${R.filter(r=>r.b>0&&r.b<=2).length}</b>`;}).join('<br>')+
+    `<br><small>${{es:'% = acertadas a la primera',en:'% = right on the first try',de:'% = beim ersten Versuch richtig'}[ui]}</small>`;
   renderNote(recs);
-  $('pLangTitle').textContent={es:'🗣️ Idiomas disponibles',en:'🗣️ Languages to choose from',de:'🗣️ Sprachen zur Auswahl'}[lang];
+  $('pLangTitle').textContent={es:'🗣️ Idiomas disponibles',en:'🗣️ Languages to choose from',de:'🗣️ Sprachen zur Auswahl'}[ui];
   const lgb=$('langBtns');lgb.innerHTML='';
-  [['de','🇩🇪',{es:'Alemán',en:'German',de:'Deutsch',nb:'Tysk'}],['en','🇬🇧',{es:'Inglés',en:'English',de:'Englisch',nb:'Engelsk'}],['nb','🇳🇴',{es:'Noruego',en:'Norwegian',de:'Norwegisch',nb:'Norsk'}],['es','🇪🇸',{es:'Español',en:'Spanish',de:'Spanisch',nb:'Spansk'}]].forEach(([c,f,n])=>{
-    const b=document.createElement('button'),on=LANGS_ON.includes(c);b.className='seg'+(on?' on':'');b.textContent=(on?'✅ ':'⛔ ')+f+' '+n[lang];
-    b.onclick=()=>{ac();if(on&&LANGS_ON.length===1){$('langInfo').textContent={es:'Al menos un idioma tiene que quedar activo.',en:'At least one language has to stay on.',de:'Mindestens eine Sprache muss an bleiben.'}[lang];return;}
+  const languageNames=[
+    ['de',{es:'Alemán',en:'German',de:'Deutsch',nb:'Tysk'}],
+    ['en',{es:'Inglés',en:'English',de:'Englisch',nb:'Engelsk'}],
+    ['nb',{es:'Noruego',en:'Norwegian',de:'Norwegisch',nb:'Norsk'}],
+    ['es',{es:'Español',en:'Spanish',de:'Spanisch',nb:'Spansk'}]
+  ];
+  languageNames.forEach(([c,n])=>{
+    const b=document.createElement('button'),on=LANGS_ON.includes(c);b.className='seg'+(on?' on':'');b.dataset.l=c;
+    b.innerHTML=(on?'✅ ':'⛔ ')+languageFlag(c);b.append(' '+n[lang]);
+    b.onclick=()=>{ac();if(on&&LANGS_ON.length===1){$('langInfo').textContent={es:'Al menos un idioma tiene que quedar activo.',en:'At least one language has to stay on.',de:'Mindestens eine Sprache muss an bleiben.'}[ui];return;}
       LANGS_ON=on?LANGS_ON.filter(x=>x!==c):ALL_LANGS.filter(x=>x===c||LANGS_ON.includes(x));
       try{localStorage.setItem('sl_langs',LANGS_ON.join(','));}catch(e){}applyLangs();renderParent();};
     lgb.appendChild(b);});
-  $('langInfo').textContent={es:'Los idiomas apagados desaparecen de arriba.',en:'Languages switched off disappear from the top bar.',de:'Ausgeschaltete Sprachen verschwinden oben aus der Leiste.'}[lang];
-  $('pBridgeTitle').textContent={es:'🌉 Banderitas: otros idiomas',en:'🌉 Little flags: other languages',de:'🌉 Fähnchen: andere Sprachen'}[lang];
+  $('langInfo').textContent={es:'Los idiomas apagados desaparecen de arriba.',en:'Languages switched off disappear from the top bar.',de:'Ausgeschaltete Sprachen verschwinden oben aus der Leiste.'}[ui];
+  $('pBridgeTitle').textContent={es:'🌉 Banderitas: otros idiomas',en:'🌉 Little flags: other languages',de:'🌉 Fähnchen: andere Sprachen'}[ui];
   const bgb=$('bridgeBtns');bgb.innerHTML='';
-  [['de','🇩🇪',{es:'Alemán',en:'German',de:'Deutsch',nb:'Tysk'}],['en','🇬🇧',{es:'Inglés',en:'English',de:'Englisch',nb:'Engelsk'}],['nb','🇳🇴',{es:'Noruego',en:'Norwegian',de:'Norwegisch',nb:'Norsk'}],['es','🇪🇸',{es:'Español',en:'Spanish',de:'Spanisch',nb:'Spansk'}]].forEach(([c,f,n])=>{
-    const b=document.createElement('button'),on=BRIDGE.includes(c);b.className='seg'+(on?' on':'');b.dataset.l=c;b.textContent=(on?'✅ ':'⛔ ')+f+' '+n[lang];
+  languageNames.forEach(([c,n])=>{
+    const b=document.createElement('button'),on=BRIDGE.includes(c);b.className='seg'+(on?' on':'');b.dataset.l=c;
+    b.innerHTML=(on?'✅ ':'⛔ ')+languageFlag(c);b.append(' '+n[lang]);
     b.onclick=()=>{ac();
-      if(on&&BRIDGE.length===1){$('bridgeInfo').textContent={es:'Al menos un idioma tiene que quedar en el puente.',en:'At least one language has to stay in the bridge.',de:'Mindestens eine Sprache muss in der Brücke bleiben.'}[lang];return;}
+      if(on&&BRIDGE.length===1){$('bridgeInfo').textContent={es:'Al menos un idioma tiene que quedar en el puente.',en:'At least one language has to stay in the bridge.',de:'Mindestens eine Sprache muss in der Brücke bleiben.'}[ui];return;}
       const next=on?BRIDGE.filter(x=>x!==c):ALL_LANGS.filter(x=>x===c||BRIDGE.includes(x));
       BRIDGE=next;try{localStorage.setItem('sl_bridge',BRIDGE.join(','));}catch(e){}renderParent();};
     bgb.appendChild(b);});
-  $('bridgeInfo').textContent={es:'La voz habla en el idioma elegido arriba. En las fotos, las pegatinas y la ciudad, una banderita de cada idioma marcado aquí repite la palabra en ese idioma cuando él la toca. Es independiente de los idiomas de arriba.',en:'The voice speaks the language chosen at the top. On photos, stickers and in the town, a little flag for each language ticked here says the word in that language when he taps it. This is separate from the languages above.',de:'Die Stimme spricht die oben gewählte Sprache. Bei Fotos, Stickern und in der Stadt sagt ein Fähnchen für jede hier angehakte Sprache das Wort in dieser Sprache, wenn er es antippt. Unabhängig von den Sprachen oben.'}[lang];
-  $('pLimitTitle').textContent={es:'⏰ Tiempo de juego al día',en:'⏰ Play time per day',de:'⏰ Spielzeit pro Tag'}[lang];
+  $('bridgeInfo').textContent={es:'La voz habla en el idioma elegido arriba. En las fotos, las pegatinas y la ciudad, una banderita de cada idioma marcado aquí repite la palabra en ese idioma cuando él la toca. Es independiente de los idiomas de arriba.',en:'The voice speaks the language chosen at the top. On photos, stickers and in the town, a little flag for each language ticked here says the word in that language when he taps it. This is separate from the languages above.',de:'Die Stimme spricht die oben gewählte Sprache. Bei Fotos, Stickern und in der Stadt sagt ein Fähnchen für jede hier angehakte Sprache das Wort in dieser Sprache, wenn er es antippt. Unabhängig von den Sprachen oben.'}[ui];
+  $('pLimitTitle').textContent={es:'⏰ Tiempo de juego al día',en:'⏰ Play time per day',de:'⏰ Spielzeit pro Tag'}[ui];
   const lb=$('limitBtns');lb.innerHTML='';
   [0,15,20,30,45].forEach(m=>{const b=document.createElement('button');b.className='seg'+(timeLimit===m?' on':'');
-    b.textContent=m?m+' min':{es:'Sin límite',en:'No limit',de:'Kein Limit'}[lang];
+    b.textContent=m?m+' min':{es:'Sin límite',en:'No limit',de:'Kein Limit'}[ui];
     b.onclick=()=>{timeLimit=m;warned5=false;try{localStorage.setItem('sl_limit',String(m));}catch(e){}renderParent();};lb.appendChild(b);});
-  $('limitInfo').textContent={es:'Hoy: ',en:'Today: ',de:'Heute: '}[lang]+Math.round(logDay().sec/60)+' min';
-  $('pAdvTitle').textContent={es:'🗺️ Largo de la aventura diaria',en:'🗺️ Daily adventure length',de:'🗺️ Länge des täglichen Abenteuers'}[lang];
+  $('limitInfo').textContent={es:'Hoy: ',en:'Today: ',de:'Heute: '}[ui]+Math.round(logDay().sec/60)+' min';
+  $('pAdvTitle').textContent={es:'🗺️ Largo de la aventura diaria',en:'🗺️ Daily adventure length',de:'🗺️ Länge des täglichen Abenteuers'}[ui];
   const sz=$('advSizes');sz.innerHTML='';
   [['short',{es:'Corta (4)',en:'Short (4)',de:'Kurz (4)'}],['normal',{es:'Normal (6)',en:'Normal (6)',de:'Normal (6)'}],['long',{es:'Larga (8)',en:'Long (8)',de:'Lang (8)'}]].forEach(([k,l])=>{
-    const b=document.createElement('button');b.className='seg'+(advSize===k?' on':'');b.textContent=l[lang];
+    const b=document.createElement('button');b.className='seg'+(advSize===k?' on':'');b.textContent=l[ui];
     b.onclick=()=>{advSize=k;try{localStorage.setItem('sl_advsize',k);}catch(e){}if(ADV&&!ADV.started)advEnsure(true);renderParent();};sz.appendChild(b);});
-  $('pBackupTitle').textContent={es:'💾 Copia de seguridad',en:'💾 Backup',de:'💾 Sicherung'}[lang];
+  $('pBackupTitle').textContent={es:'💾 Copia de seguridad',en:'💾 Backup',de:'💾 Sicherung'}[ui];
   $('pBackupText').textContent={es:'Todo el progreso vive solo en este móvil. Guarda una copia de vez en cuando (Archivos, Drive, WhatsApp…) y cárgala en un móvil nuevo.',
     en:'All progress lives only on this phone. Save a copy now and then (Files, Drive, WhatsApp…) and load it on a new phone.',
-    de:'Der ganze Fortschritt liegt nur auf diesem Handy. Ab und zu eine Kopie speichern (Dateien, Drive, WhatsApp…) und auf einem neuen Handy laden.'}[lang];
-  $('pBackupText').textContent+=' '+(storageSafe?{es:'✅ Este móvil guarda el progreso de forma protegida.',en:'✅ This phone keeps the progress in protected storage.',de:'✅ Dieses Handy speichert den Fortschritt geschützt.'}[lang]:'');
-  $('backupSave').textContent={es:'💾 Guardar',en:'💾 Save',de:'💾 Speichern'}[lang];
-  $('backupLoad').textContent={es:'📂 Cargar',en:'📂 Load',de:'📂 Laden'}[lang];
-  $('pLevelTitle').textContent={es:'Niveles automáticos (aciertos a la primera, últimas 20)',en:'Automatic levels (first-try right, last 20)',de:'Automatische Level (beim ersten Versuch richtig, letzte 20)'}[lang];
+    de:'Der ganze Fortschritt liegt nur auf diesem Handy. Ab und zu eine Kopie speichern (Dateien, Drive, WhatsApp…) und auf einem neuen Handy laden.'}[ui];
+  $('pBackupText').textContent+=' '+(storageSafe?{es:'✅ Este móvil guarda el progreso de forma protegida.',en:'✅ This phone keeps the progress in protected storage.',de:'✅ Dieses Handy speichert den Fortschritt geschützt.'}[ui]:'');
+  $('backupSave').textContent={es:'💾 Guardar',en:'💾 Save',de:'💾 Speichern'}[ui];
+  $('backupLoad').textContent={es:'📂 Cargar',en:'📂 Load',de:'📂 Laden'}[ui];
+  $('pLevelTitle').textContent={es:'Niveles automáticos (aciertos a la primera, últimas 20)',en:'Automatic levels (first-try right, last 20)',de:'Automatische Level (beim ersten Versuch richtig, letzte 20)'}[ui];
   document.getElementById('pMissTitle').textContent=L[2];
   document.getElementById('resetStats').textContent=L[3];
-  document.getElementById('backBtn').textContent={es:'← Volver al juego',en:'← Back to the game',de:'← Zurück zum Spiel'}[lang];
+  document.getElementById('backBtn').textContent={es:'← Volver al juego',en:'← Back to the game',de:'← Zurück zum Spiel'}[ui];
   document.getElementById('nameInput').value=kidName;
   if (typeof syncRender === 'function') syncRender();
-  $('pPowerTitle').textContent={es:'Puntos de premio (40 ⚡ = 1 premio)',en:'Prize points (40 ⚡ = 1 prize)',de:'Preispunkte (40 ⚡ = 1 Preis)'}[lang];
+  $('pPowerTitle').textContent={es:'Puntos de premio (40 ⚡ = 1 premio)',en:'Prize points (40 ⚡ = 1 prize)',de:'Preispunkte (40 ⚡ = 1 Preis)'}[ui];
   $('pPowerVal').textContent='⚡ '+power;
   const lr=document.getElementById('levelRows');lr.innerHTML='';
   const MN={read:'📚',words:'🖼️',ear:'👂',act:'🦖',space:'🪐',geoK:'🌍',geoF:'🏳️',jobs:'👷',find:'👂📷'};
-  [['🇪🇸','es'],['🇬🇧','en'],['🇩🇪','de']].forEach(([f,c])=>{
+  ALL_LANGS.forEach(c=>{
     const cells=Object.keys(MN).map(m=>{const r=skillRec(m,c),acc=r.h.length?Math.round(r.h.reduce((a,b)=>a+b,0)/r.h.length*100)+'%':'–';
-      return `${MN[m]} ${level(m,SKILL_MAX[m],c)}/${SKILL_MAX[m]} <small>(${acc})</small>`;}).join(' &nbsp;');
-    lr.insertAdjacentHTML('beforeend',`<div class="row"><span>${f}</span><span>${cells}</span></div>`);
+      const current=m==='geoK'||m==='geoF'?countryTier(m,c):level(m,SKILL_MAX[m],c);
+      return `${MN[m]} ${current}/${SKILL_MAX[m]} <small>(${acc})</small>`;}).join(' &nbsp;');
+    lr.insertAdjacentHTML('beforeend',`<div class="row"><span>${languageFlag(c)}</span><span>${cells}</span></div>`);
   });
   const rows=Object.entries(stats).sort((a,b)=>b[1]-a[1]).slice(0,12);
   const mr=document.getElementById('missRows');
   mr.innerHTML=rows.length?rows.map(([k,v])=>{
-    const [lc,w]=k.split('|');const f={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪',nb:"🇳🇴"}[lc]||'';
-    return `<div class="row"><span>${f} ${w}</span><span>${v}×</span></div>`;
+    const [lc,w]=k.split('|');
+    return `<div class="row"><span>${languageFlag(lc)} ${w}</span><span>${v}×</span></div>`;
   }).join(''):'<div class="row"><span>—</span><span>0</span></div>';
 }
 document.getElementById('saveName').onclick=()=>{
@@ -275,13 +294,13 @@ $('pPlus').onclick=()=>{power+=10;savePower();renderPower(true);renderParent();}
 $('pZero').onclick=()=>{power=0;savePower();renderPower(true);renderParent();};
 /* Voice check: which of the switched-on languages has a voice on this device?
    A web app cannot change the system speech engine, so it checks and shows the way. */
-const VC_NAME={de:'🇩🇪 Deutsch',nb:"🇳🇴 Norsk",en:'🇬🇧 English',es:'🇪🇸 Español'};
+const VC_NAME={de:'Deutsch',nb:'Norsk',en:'English',es:'Español'};
 const VC_SAMPLE={de:'Hallo! Ich spreche Deutsch.',nb:"Hei! Jeg snakker norsk.",en:'Hello! I speak English.',es:'¡Hola! Hablo español.'};
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function voiceGaps(){if(!('speechSynthesis' in window))return LANGS_ON.slice();if(!voices.length)return null;   // null: not known yet
-  return LANGS_ON.filter(L=>!langVoices(L).length);}
+function voiceGaps(){return LANGS_ON.filter(L=>!localVoiceNames[L]&&!langVoices(L).length);}
 function markGear(){const m=voiceGaps();$('gearBtn').classList.toggle('warn',!!(m&&m.length));}
 function renderVoiceCheck(){
+  const ui=lang==='nb'?'en':lang;
   const box=$('voiceCheck'),miss=voiceGaps(),T={
     title:{de:'🔊 Stimmen-Check',en:'🔊 Voice check',es:'🔊 Comprobar voces'},
     ok:{de:'✓ bereit',en:'✓ ready',es:'✓ lista'},no:{de:'✗ fehlt',en:'✗ missing',es:'✗ falta'},
@@ -297,32 +316,38 @@ function renderVoiceCheck(){
       en:'Voices come from the device. Install the missing language in the system settings under language / text-to-speech.',
       es:'Las voces vienen del dispositivo. Instala el idioma que falta en los ajustes del sistema, en idioma / síntesis de voz.'},
     store:{de:'Google-Sprachdienste im Play Store',en:'Google speech services in the Play Store',es:'Servicios de voz de Google en Play Store'}};
-  let h=`<h3>${T.title[lang]}</h3>`;
-  if(miss===null)h+=`<div class="vcNote">${T.wait[lang]}</div>`;
-  else{h+=LANGS_ON.map(L=>{const n=('speechSynthesis' in window)?langVoices(L).length:0;
-      return `<div class="vcRow ${n?'ok':'no'}"><span>${VC_NAME[L]}</span><span class="vcState">${n?T.ok[lang]+' ('+n+')':T.no[lang]}</span>${n?`<button class="btn vcTest" data-l="${L}">▶</button>`:''}</div>`;}).join('');
-    if(!miss.length)h+=`<div class="vcNote">${T.all[lang]}</div>`;
-    else h+=`<div class="vcHelp">${IS_ANDROID?T.andr[lang]:IS_IOS?T.ios[lang]:T.other[lang]}</div>`+
-      (IS_ANDROID?`<a class="btn vcStore" href="https://play.google.com/store/apps/details?id=com.google.android.tts" target="_blank" rel="noopener">▶ ${T.store[lang]}</a>`:'');}
+  let h=`<h3>${T.title[ui]}</h3>`;
+  h+=LANGS_ON.map(L=>{const local=localVoiceNames[L],n=langVoices(L).length,ready=local||n;
+    return `<div class="vcRow ${ready?'ok':'no'}"><span>${languageFlag(L)} ${VC_NAME[L]}</span><span class="vcState">${local?local+' · '+T.ok[ui]:n?T.ok[ui]+' ('+n+')':T.no[ui]}</span>${ready?`<button class="btn vcTest" data-l="${L}" aria-label="${VC_NAME[L]}">▶</button>`:''}</div>`;}).join('');
+  if(!miss.length)h+=`<div class="vcNote">${T.all[ui]}</div>`;
+  else h+=`<div class="vcHelp">${IS_ANDROID?T.andr[ui]:IS_IOS?T.ios[ui]:T.other[ui]}</div>`+
+    (IS_ANDROID?`<a class="btn vcStore" href="https://play.google.com/store/apps/details?id=com.google.android.tts" target="_blank" rel="noopener">▶ ${T.store[ui]}</a>`:'');
   box.innerHTML=h;
-  box.querySelectorAll('.vcTest').forEach(b=>b.onclick=()=>{ac();try{speechSynthesis.cancel();}catch(e){}utter(VC_SAMPLE[b.dataset.l],true,0.8,b.dataset.l);});
+  box.querySelectorAll('.vcTest').forEach(b=>b.onclick=()=>{ac();bridgeStop();stopVoice();utter(VC_SAMPLE[b.dataset.l],true,0.8,b.dataset.l);});
   markGear();
 }
 function renderVoices(){
   renderVoiceCheck();
   const sel=$('voiceSel'),list=langVoices(),cur=pickVoice();
   $('pVoiceTitle').textContent={es:'🔊 Voz (español)',en:'🔊 Voice (English)',de:'🔊 Stimme (Deutsch)',nb:"🔊 Stemme (norsk)"}[lang];
+  sel.disabled=!!localVoiceNames[lang];
+  if(localVoiceNames[lang]){
+    sel.replaceChildren(new Option(localVoiceNames[lang]));
+    $('voiceTip').textContent={de:'Diese Stimme läuft auf diesem Computer.',en:'This voice runs on this computer.',nb:'Denne stemmen kjører på denne datamaskinen.'}[lang];
+    return;
+  }
   sel.innerHTML=list.length?list.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}">${v.name} (${v.lang})${v.localService?'':' ☁'}</option>`).join('')
     :'<option>—</option>';
   if(cur)sel.value=cur.voiceURI;
   $('voiceTip').textContent={
     es:'La voz es la del móvil. Para que suene natural, instala una voz de alta calidad. iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → elige una voz "Premium" o "Mejorada". Android: Ajustes → Idiomas → Síntesis de voz → Google → Instalar datos de voz. Luego elígela aquí.',
     en:'The voice is the phone\'s own. To sound natural, install a high-quality voice. iPhone: Settings → Accessibility → Spoken Content → Voices → pick a "Premium" or "Enhanced" voice. Android: Settings → Languages → Text-to-speech → Google → Install voice data. Then choose it here.',
-    de:'Die Stimme kommt vom Handy. Für eine natürliche Stimme eine hochwertige Stimme installieren. iPhone: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → eine „Premium“- oder „Erweitert“-Stimme laden. Android: Einstellungen → Sprachen → Sprachausgabe → Google → Sprachdaten installieren. Dann hier auswählen.'}[lang];
+    de:'Die Stimme kommt vom Handy. Für eine natürliche Stimme eine hochwertige Stimme installieren. iPhone: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → eine „Premium“- oder „Erweitert“-Stimme laden. Android: Einstellungen → Sprachen → Sprachausgabe → Google → Sprachdaten installieren. Dann hier auswählen.',
+    nb:'Velg en norsk stemme som er installert på denne enheten.'}[lang];
 }
 $('voiceSel').onchange=e=>{try{localStorage.setItem('sl_voice_'+lang,e.target.value);}catch(err){}
-  say({es:'Hola, soy tu dinosaurio.',en:'Hello, I am your dinosaur.',de:'Hallo, ich bin dein Dinosaurier.'}[lang]);};
-$('voiceTest').onclick=()=>{ac();say({es:'Hola, soy tu dinosaurio.',en:'Hello, I am your dinosaur.',de:'Hallo, ich bin dein Dinosaurier.'}[lang]);};
+  say(VC_SAMPLE[lang]);};
+$('voiceTest').onclick=()=>{ac();say(VC_SAMPLE[lang]);};
 if('speechSynthesis' in window)speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{markGear();if(activeTab==='parent')renderVoices();});
 setTimeout(markGear,1500);   // some browsers fill the voice list without an event
 /* ---- backup: every sl_* key in one JSON file ---- */
@@ -373,7 +398,8 @@ function grownAsk(){
   let typed='';
   const L={es:['Solo para adultos',`¿Cuánto es ${a} × ${b}?`,'Cancelar'],
            en:['Grown-ups only',`What is ${a} × ${b}?`,'Cancel'],
-           de:['Nur für Erwachsene',`Was ist ${a} × ${b}?`,'Abbrechen']}[lang];
+           de:['Nur für Erwachsene',`Was ist ${a} × ${b}?`,'Abbrechen'],
+           nb:['Bare for voksne',`Hva er ${a} × ${b}?`,'Avbryt']}[lang];
   box.innerHTML=`<div class="qsBox"><div class="qsTitle display">${L[0]}</div><div class="grownQ display">${L[1]}</div><div class="grownAns">?</div><div class="grownKeys"></div><button class="btn" id="grownNo">${L[2]}</button></div>`;
   const keys=box.querySelector('.grownKeys'),show=()=>{const el=box.querySelector('.grownAns');el.classList.remove('wrong');el.textContent=typed||'?';};
   [...'123456789⌫0✓'].forEach(k=>{
@@ -390,6 +416,7 @@ function grownAsk(){
   $('grownNo').onclick=()=>{ac();box.classList.remove('on');box.innerHTML='';};
   box.onclick=e=>{if(e.target===box)$('grownNo').click();};
   box.classList.add('on');
+  keys.querySelector('button').focus();
 }
 (function(){
   const g=document.getElementById('gearBtn');
@@ -400,11 +427,12 @@ function grownAsk(){
   const start=()=>{t0=performance.now();fill();timer=setTimeout(()=>{stop();ac();showTab('parent');},4000);};
   const stop=()=>{clearTimeout(timer);cancelAnimationFrame(raf);
     if(performance.now()-t0<3900&&activeTab!=='parent'){const tip=$('gearTip');
-      tip.textContent={es:'⚙ Mantén pulsado 4 segundos (padres)',en:'⚙ Press and hold for 4 seconds (parents)',de:'⚙ 4 Sekunden gedrückt halten (Eltern)'}[lang];
+      tip.textContent={es:'⚙ Mantén pulsado 4 segundos (padres)',en:'⚙ Press and hold for 4 seconds (parents)',de:'⚙ 4 Sekunden gedrückt halten (Eltern)',nb:'⚙ Hold inne i 4 sekunder (foreldre)'}[lang];
       tip.classList.add('on');clearTimeout(tip._t);tip._t=setTimeout(()=>tip.classList.remove('on'),1600);}
     g.style.setProperty('--hold','0%');};
   g.addEventListener('pointerdown',e=>{e.preventDefault();start();});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>g.addEventListener(ev,()=>{if(timer)stop();timer=null;}));
+  g.addEventListener('click',e=>{if(e.detail===0&&activeTab!=='parent')grownAsk();});
 })();
 document.getElementById('backBtn').onclick=()=>{ac();showTab('home');};
 document.getElementById('zoomIn').onclick=()=>{ac();setZoom(zoom*1.45);};
@@ -426,8 +454,7 @@ function gateText(){
   document.getElementById('gateSub').textContent=T[1];
 }
 const gate=document.getElementById('gate');
-/* The gate disappears on touch-down, so the same finger's click would land on the
-   home card underneath and open it. Swallow clicks for a moment after unlocking. */
+/* Give the start button its own activation and ignore accidental double taps. */
 let gateEat=0;
 document.addEventListener('click',e=>{if(performance.now()<gateEat){e.stopPropagation();e.preventDefault();}},true);
 function unlock(e){
@@ -435,12 +462,12 @@ function unlock(e){
   gate.style.display='none';
   advEnsure();showTab('home');
   if(timeLimit&&logDay().sec>=(timeLimit+(logDay().extra||0))*60){goToSleep();return;}
-  const hello=ADV.done?{es:'¡Hola! Ya has hecho tu aventura de hoy.',en:'Hi! You already did today\'s adventure.',de:'Hallo! Dein Abenteuer heute hast du schon geschafft.'}[lang]
-    :{es:'¡Hola! ¿Empezamos la aventura?',en:'Hi! Shall we start the adventure?',de:'Hallo! Wollen wir das Abenteuer starten?'}[lang];
+  const hello=ADV.done?{es:'¡Hola! Ya has hecho tu aventura de hoy.',en:'Hi! You already did today\'s adventure.',de:'Hallo! Dein Abenteuer heute hast du schon geschafft.',nb:'Hei! Du har allerede gjort dagens eventyr.'}[lang]
+    :{es:'¡Hola! ¿Empezamos la aventura?',en:'Hi! Shall we start the adventure?',de:'Hallo! Wollen wir das Abenteuer starten?',nb:'Hei! Skal vi starte eventyret?'}[lang];
   say(hello);
   if(pgRefunded)setTimeout(()=>{flyBolt(DIG_COST,'+'+DIG_COST+'⚡');renderPower(true);say({es:'Tu juego se interrumpió. ¡Te devuelvo tus puntos!',en:'Your game was interrupted. Here are your points back!',de:'Dein Spiel wurde unterbrochen. Du bekommst deine Punkte zurück!'}[lang]);},2600);
-  setTimeout(()=>{loadVoices();if(!speechReady)say(hello);},900);
-  setTimeout(()=>{if(!speechReady)showWarn();},3000);
+  setTimeout(()=>{loadVoices();if(activeTab==='home'&&!speechReady&&!voiceBusy())say(hello);},900);
+  setTimeout(()=>{if(activeTab==='home'&&!speechReady&&!voiceBusy())showWarn();},3000);
   fit();fitSky();
 }
 /* Coming back to the app after an interruption:
@@ -467,13 +494,12 @@ function cameBack(away){
 document.addEventListener('pointerdown',()=>{lastTouch=Date.now();},true);
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden)wakeIfNewDay();
-  if(document.hidden){hiddenAt=Date.now();try{speechSynthesis.cancel();}catch(e){}if(typeof stopRec==='function'){stopRec(true);unCall();}return;}   // no voice talking on in the background
+  if(document.hidden){hiddenAt=Date.now();bridgeStop();stopVoice();if(typeof stopRec==='function'){stopRec(true);unCall();}return;}
   cameBack(hiddenAt?Date.now()-hiddenAt:Date.now()-lastTouch);hiddenAt=0;
 });
 // iOS home-screen apps sometimes come back without a visibility event: a long idle time also counts as away
 window.addEventListener('focus',()=>{if(!hiddenAt&&Date.now()-lastTouch>=AWAY_HOME)cameBack(Date.now()-lastTouch);});
 window.addEventListener('pageshow',e=>{if(e.persisted)cameBack(Date.now()-lastTouch);});
-gate.addEventListener('pointerdown',unlock,{once:true});
 gate.addEventListener('click',unlock,{once:true});
 
 /* ---- ask the browser to keep our saved progress even when the phone is low on space ---- */

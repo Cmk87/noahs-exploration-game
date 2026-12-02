@@ -87,7 +87,13 @@
           "de": "Der schwere Kopf schlägt, und ein Erwachsener hält den Stiel.",
           "nb": "Det tunge hodet slår, og en voksen holder i skaftet."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit klopfst du Nägel ins Holz.",
+        "en": "It taps nails into wood.",
+        "es": "Sirve para clavar clavos en la madera.",
+        "nb": "Du slår spiker inn i tre med den."
+      }
     },
     {
       "id": "screwdriver",
@@ -131,7 +137,13 @@
           "de": "Die Spitze passt auf den Schraubenkopf, und ein Erwachsener benutzt ihn.",
           "nb": "Spissen passer i toppen av skruen, og en voksen bruker den."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit drehst du Schrauben.",
+        "en": "It turns screws.",
+        "es": "Sirve para girar tornillos.",
+        "nb": "Du skrur skruer med den."
+      }
     },
     {
       "id": "hand-saw",
@@ -175,7 +187,13 @@
           "de": "Eine Säge benutzt nur ein Erwachsener.",
           "nb": "Bare en voksen bruker en sag."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Ihre Zähne schneiden durch Holz.",
+        "en": "Its teeth cut through wood.",
+        "es": "Sus dientes cortan la madera.",
+        "nb": "Tennene skjærer gjennom tre."
+      }
     },
     {
       "id": "drill",
@@ -219,7 +237,13 @@
           "de": "Sie ist laut, und nur ein Erwachsener schaltet sie ein.",
           "nb": "Den bråker, og bare en voksen slår den på."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit bohrst du Löcher.",
+        "en": "It drills holes.",
+        "es": "Sirve para hacer agujeros.",
+        "nb": "Du borer hull med den."
+      }
     },
     {
       "id": "wrench",
@@ -263,7 +287,13 @@
           "de": "Die Öffnung passt um den Bolzen, und ein Erwachsener benutzt ihn.",
           "nb": "Åpningen passer rundt bolten, og en voksen bruker den."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit ziehst du Muttern fest.",
+        "en": "It tightens nuts.",
+        "es": "Sirve para apretar tuercas.",
+        "nb": "Du strammer muttere med den."
+      }
     },
     {
       "id": "tape-measure",
@@ -307,7 +337,13 @@
           "de": "Das Metallband rollt zurück in das Gehäuse.",
           "nb": "Metallbåndet ruller tilbake inn i esken."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit misst du, wie lang etwas ist.",
+        "en": "It shows how long something is.",
+        "es": "Mide lo largo que es algo.",
+        "nb": "Det viser hvor langt noe er."
+      }
     },
     {
       "id": "ladder",
@@ -351,7 +387,13 @@
           "de": "Sie steht auf festem Boden, und ein Erwachsener steigt hinauf.",
           "nb": "Den står på fast bakke, og en voksen er den som klatrer."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Auf ihren Sprossen kletterst du nach oben.",
+        "en": "You climb its rungs to reach high places.",
+        "es": "Subes por sus peldaños para llegar arriba.",
+        "nb": "Du klatrer opp trinnene for å nå høyt."
+      }
     },
     {
       "id": "hard-hat",
@@ -395,7 +437,13 @@
           "de": "Die feste Schale fängt den Stoß ab, nicht der Kopf.",
           "nb": "Det sterke skallet tar støtet i stedet for hodet."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er schützt deinen Kopf.",
+        "en": "It protects your head.",
+        "es": "Protege tu cabeza.",
+        "nb": "Den beskytter hodet ditt."
+      }
     },
     {
       "id": "wheelbarrow",
@@ -439,7 +487,13 @@
           "de": "Sie trägt Erde, Ziegel oder Werkzeug.",
           "nb": "Den frakter jord, murstein eller verktøy."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit fährst du Erde durch den Garten.",
+        "en": "It carries dirt around the garden.",
+        "es": "Sirve para mover tierra por el jardín.",
+        "nb": "Du triller jord rundt i hagen med den."
+      }
     },
     {
       "id": "traffic-cone",
@@ -483,7 +537,13 @@
           "de": "Die leuchtende Farbe macht ihn leicht zu sehen.",
           "nb": "Den lysende fargen gjør den lett å se."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er zeigt, wo man nicht fahren soll.",
+        "en": "It shows drivers where to stay away.",
+        "es": "Indica por dónde no deben pasar los coches.",
+        "nb": "Den viser biler hvor de ikke skal kjøre."
+      }
     },
     {
       "id": "watering-can",
@@ -527,7 +587,13 @@
           "de": "Die Tülle hat kleine Löcher, darum kommt das Wasser sanft heraus.",
           "nb": "Tuten har små hull, så vannet kommer rolig ut."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit gießt du Blumen.",
+        "en": "It gives flowers a drink.",
+        "es": "Sirve para regar las flores.",
+        "nb": "Du vanner blomster med den."
+      }
     },
     {
       "id": "spade",
@@ -571,7 +637,13 @@
           "de": "Ein Erwachsener drückt ihn in den Boden.",
           "nb": "En voksen presser den ned i bakken."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit stichst du in die Erde.",
+        "en": "It digs into the soil.",
+        "es": "Sirve para cavar en la tierra.",
+        "nb": "Du graver i jorda med den."
+      }
     },
     {
       "id": "rake",
@@ -615,7 +687,13 @@
           "de": "Der lange Stiel reicht bis zum Boden.",
           "nb": "Det lange skaftet rekker ned til bakken."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit ziehst du Blätter zusammen.",
+        "en": "It pulls leaves into a pile.",
+        "es": "Sirve para juntar las hojas.",
+        "nb": "Du raker løv i en haug med den."
+      }
     },
     {
       "id": "flowerpot",
@@ -659,7 +737,13 @@
           "de": "Ein Loch unten lässt überschüssiges Wasser ablaufen.",
           "nb": "Et hull i bunnen lar ekstra vann renne ut."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Darin kann eine Pflanze wachsen.",
+        "en": "A plant can grow inside it.",
+        "es": "Dentro puede crecer una planta.",
+        "nb": "En plante kan vokse i den."
+      }
     },
     {
       "id": "hose",
@@ -703,7 +787,13 @@
           "de": "Das Wasser kommt am Ende heraus, damit die Pflanzen trinken können.",
           "nb": "Vannet kommer ut i enden, så plantene kan drikke."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Durch ihn fließt Wasser in den Garten.",
+        "en": "Water flows through it into the garden.",
+        "es": "Lleva agua hasta el jardín.",
+        "nb": "Vann renner gjennom den og ut i hagen."
+      }
     },
     {
       "id": "wooden-spoon",
@@ -747,7 +837,13 @@
           "de": "Holz bleibt in der Hand kühler als ein Metalllöffel.",
           "nb": "Tre holder seg kjøligere i hånda enn en metallskje."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit rührst du im Topf.",
+        "en": "You stir the pot with it.",
+        "es": "Sirve para remover lo que hay en la olla.",
+        "nb": "Du rører i gryta med den."
+      }
     },
     {
       "id": "whisk",
@@ -791,7 +887,13 @@
           "de": "Die Drahtschlaufen bewegen sich durch das Essen.",
           "nb": "Trådløkkene går gjennom maten."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit schlägst du Eier schaumig.",
+        "en": "It beats eggs until they are foamy.",
+        "es": "Sirve para batir huevos.",
+        "nb": "Du visper egg til skum med den."
+      }
     },
     {
       "id": "rolling-pin",
@@ -835,7 +937,13 @@
           "de": "Man rollt es vor und zurück über den Teig.",
           "nb": "Det ruller fram og tilbake over deigen."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit rollst du Teig flach.",
+        "en": "It rolls dough flat.",
+        "es": "Sirve para aplanar la masa.",
+        "nb": "Du kjevler deigen flat med den."
+      }
     },
     {
       "id": "saucepan",
@@ -879,7 +987,13 @@
           "de": "Der Herd ist heiß, darum kocht ein Erwachsener.",
           "nb": "Komfyren er varm, så en voksen lager maten."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Darin kannst du Suppe kochen.",
+        "en": "You can cook soup in it.",
+        "es": "Puedes cocinar sopa dentro.",
+        "nb": "Du kan koke suppe i den."
+      }
     },
     {
       "id": "oven-mitt",
@@ -923,7 +1037,13 @@
           "de": "Er schützt die Hand eines Erwachsenen, wenn das Essen aus dem Ofen kommt.",
           "nb": "Den holder hånda til en voksen trygg når maten kommer ut av ovnen."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er schützt deine Hand vor der Hitze.",
+        "en": "It keeps your hand safe from heat.",
+        "es": "Protege tu mano del calor.",
+        "nb": "Den beskytter hånda di mot varmen."
+      }
     },
     {
       "id": "magnifying-glass",
@@ -967,7 +1087,13 @@
           "de": "Das gewölbte Glas biegt das Licht.",
           "nb": "Det buede glasset bøyer lyset."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es lässt kleine Dinge größer aussehen.",
+        "en": "It makes small things look bigger.",
+        "es": "Hace que las cosas pequeñas se vean más grandes.",
+        "nb": "Det får små ting til å se større ut."
+      }
     },
     {
       "id": "binoculars",
@@ -1014,7 +1140,13 @@
           "de": "Man hält es vor beide Augen.",
           "nb": "Du holder den opp foran begge øynene."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit siehst du Dinge in der Ferne.",
+        "en": "They let you see faraway things.",
+        "es": "Te dejan ver cosas lejanas.",
+        "nb": "Du kan se ting langt borte med den."
+      }
     },
     {
       "id": "compass",
@@ -1058,7 +1190,13 @@
           "de": "Die Nadel dreht sich immer so, dass sie in dieselbe Richtung zeigt.",
           "nb": "Nåla svinger alltid så den peker samme vei."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Seine Nadel zeigt nach Norden.",
+        "en": "Its needle points north.",
+        "es": "Su aguja apunta al norte.",
+        "nb": "Nåla peker mot nord."
+      }
     },
     {
       "id": "crayon",
@@ -1102,7 +1240,13 @@
           "de": "Jeder Buntstift hat eine andere Farbe.",
           "nb": "Hver voksstift har sin egen farge."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit malst du bunte Bilder.",
+        "en": "It colors your pictures.",
+        "es": "Sirve para hacer dibujos de colores.",
+        "nb": "Du fargelegger bilder med den."
+      }
     },
     {
       "id": "pliers",
@@ -1146,7 +1290,13 @@
           "de": "Ein Erwachsener hält damit ein kleines Teil fest.",
           "nb": "En voksen bruker den til å holde en liten del fast."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit kannst du Draht festhalten.",
+        "en": "They grip a piece of wire.",
+        "es": "Sirven para sujetar un trozo de alambre.",
+        "nb": "Du kan holde ståltråd fast med den."
+      }
     },
     {
       "id": "nail",
@@ -1190,7 +1340,13 @@
           "de": "Ein Erwachsener schlägt ihn mit einem Hammer hinein.",
           "nb": "En voksen slår den inn med en hammer."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er hält Holzstücke zusammen.",
+        "en": "It holds pieces of wood together.",
+        "es": "Mantiene unidas piezas de madera.",
+        "nb": "Den holder trestykker sammen."
+      }
     },
     {
       "id": "screw",
@@ -1234,7 +1390,13 @@
           "de": "Ein Erwachsener dreht sie mit einem Schraubendreher.",
           "nb": "En voksen skrur den med en skrutrekker."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Sie dreht sich ins Holz.",
+        "en": "It twists into wood.",
+        "es": "Se enrosca en la madera.",
+        "nb": "Den skrus inn i treet."
+      }
     },
     {
       "id": "toolbox",
@@ -1278,7 +1440,13 @@
           "de": "Am Griff lässt er sich gut tragen.",
           "nb": "Håndtaket gjør den lett å bære."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Darin bewahrst du Werkzeuge auf.",
+        "en": "It keeps your tools together.",
+        "es": "Sirve para guardar tus herramientas.",
+        "nb": "Du oppbevarer verktøy i den."
+      }
     },
     {
       "id": "paint-roller",
@@ -1322,7 +1490,13 @@
           "de": "Ein Erwachsener rollt sie auf und ab.",
           "nb": "En voksen ruller den opp og ned."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit rollst du Farbe an die Wand.",
+        "en": "It rolls paint onto a wall.",
+        "es": "Sirve para pintar la pared.",
+        "nb": "Du ruller maling på veggen med den."
+      }
     },
     {
       "id": "safety-goggles",
@@ -1366,7 +1540,13 @@
           "de": "Ein Erwachsener setzt sie bei schmutzigen Arbeiten auf.",
           "nb": "En voksen har dem på når arbeidet er grisete."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Sie schützt deine Augen.",
+        "en": "They protect your eyes.",
+        "es": "Protegen tus ojos.",
+        "nb": "De beskytter øynene dine."
+      }
     },
     {
       "id": "trowel",
@@ -1410,7 +1590,13 @@
           "de": "Sie schöpft Erde um eine kleine Pflanze.",
           "nb": "Den øser jord rundt en liten plante."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit gräbst du kleine Pflanzlöcher.",
+        "en": "It digs small holes for plants.",
+        "es": "Sirve para cavar agujeros para plantas.",
+        "nb": "Du graver små hull til planter med den."
+      }
     },
     {
       "id": "bucket",
@@ -1454,7 +1640,13 @@
           "de": "Am Griff kann man ihn tragen.",
           "nb": "Håndtaket gjør at du kan bære den."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Darin kannst du Wasser tragen.",
+        "en": "You can carry water in it.",
+        "es": "Puedes llevar agua dentro.",
+        "nb": "Du kan bære vann i den."
+      }
     },
     {
       "id": "garden-fork",
@@ -1498,7 +1690,13 @@
           "de": "Die Metallzinken gehen in den Boden.",
           "nb": "Metallspissene går ned i bakken."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit lockerst du die Erde.",
+        "en": "It loosens the soil.",
+        "es": "Sirve para aflojar la tierra.",
+        "nb": "Du løsner jorda med den."
+      }
     },
     {
       "id": "welly",
@@ -1542,7 +1740,13 @@
           "de": "Er ist aus Gummi, darum bleibt das Wasser draußen.",
           "nb": "Den er laget av gummi, så vannet blir utenfor."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er hält deinen Fuß in Pfützen trocken.",
+        "en": "It keeps your foot dry in puddles.",
+        "es": "Mantiene el pie seco en los charcos.",
+        "nb": "Den holder foten tørr i sølepytter."
+      }
     },
     {
       "id": "garden-glove",
@@ -1586,7 +1790,13 @@
           "de": "Der dicke Stoff schützt die Haut vor Dornen.",
           "nb": "Det tykke stoffet beskytter huden mot torner."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er schützt deine Hand bei der Gartenarbeit.",
+        "en": "It protects your hand while you garden.",
+        "es": "Protege tu mano cuando trabajas en el jardín.",
+        "nb": "Den beskytter hånda når du jobber i hagen."
+      }
     },
     {
       "id": "seeds",
@@ -1630,7 +1840,13 @@
           "de": "Aus jedem Samen kann eine Blume oder ein Gemüse wachsen.",
           "nb": "Hvert frø kan bli en blomst eller en grønnsak."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Darin sind Samen zum Pflanzen.",
+        "en": "It holds seeds you can plant.",
+        "es": "Contiene semillas para plantar.",
+        "nb": "I posen ligger det frø du kan så."
+      }
     },
     {
       "id": "plate",
@@ -1674,7 +1890,13 @@
           "de": "Er ist rund und am Rand ein wenig hoch.",
           "nb": "Den er rund og litt høy i kanten."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Darauf legst du dein Essen.",
+        "en": "You put your food on it.",
+        "es": "Pones la comida encima.",
+        "nb": "Du legger maten din på den."
+      }
     },
     {
       "id": "cup",
@@ -1718,7 +1940,13 @@
           "de": "Der Henkel bleibt kühl, damit man sie halten kann.",
           "nb": "Hanken holder seg kjølig, så du kan holde i den."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Daraus kannst du trinken.",
+        "en": "You can drink from it.",
+        "es": "Puedes beber de ella.",
+        "nb": "Du kan drikke av den."
+      }
     },
     {
       "id": "bowl",
@@ -1762,7 +1990,13 @@
           "de": "Müsli und Obst kommen auch in eine Schüssel.",
           "nb": "Frokostblanding og frukt ligger også i en skål."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Darin ist Platz für Suppe.",
+        "en": "It can hold soup.",
+        "es": "Puede contener sopa.",
+        "nb": "Du kan ha suppe i den."
+      }
     },
     {
       "id": "fork",
@@ -1806,7 +2040,13 @@
           "de": "Die Spitzen heißen Zinken.",
           "nb": "Spissene kalles tinder."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit piekst du ein Stück Essen auf.",
+        "en": "It picks up a bite of food.",
+        "es": "Sirve para pinchar un trozo de comida.",
+        "nb": "Du plukker opp en matbit med den."
+      }
     },
     {
       "id": "kettle",
@@ -1850,7 +2090,13 @@
           "de": "Ein Erwachsener schaltet ihn ein, denn das Wasser wird sehr heiß.",
           "nb": "En voksen slår den på, for vannet blir veldig varmt."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit machst du Wasser heiß.",
+        "en": "It heats water.",
+        "es": "Sirve para calentar agua.",
+        "nb": "Den varmer opp vann."
+      }
     },
     {
       "id": "spatula",
@@ -1894,7 +2140,13 @@
           "de": "Ein Erwachsener wendet damit einen Pfannkuchen.",
           "nb": "En voksen bruker den til å snu en pannekake."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit wendest du einen Pfannkuchen.",
+        "en": "It flips a pancake.",
+        "es": "Sirve para dar la vuelta a una tortita.",
+        "nb": "Du snur pannekaker med den."
+      }
     },
     {
       "id": "pencil",
@@ -1938,7 +2190,13 @@
           "de": "Die graue Spitze ist Grafit, und man kann sie spitzen.",
           "nb": "Den grå spissen er grafitt, og den kan spisses."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit kannst du schreiben und zeichnen.",
+        "en": "It writes and draws.",
+        "es": "Sirve para escribir y dibujar.",
+        "nb": "Du skriver og tegner med den."
+      }
     },
     {
       "id": "paintbrush",
@@ -1982,7 +2240,13 @@
           "de": "Die weichen Haare halten die Farbe fest.",
           "nb": "De myke hårene holder på malingen."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit malst du mit Farbe.",
+        "en": "It puts paint on your picture.",
+        "es": "Sirve para pintar con pintura.",
+        "nb": "Du maler bilder med den."
+      }
     },
     {
       "id": "scissors",
@@ -2026,7 +2290,13 @@
           "de": "Die zwei Klingen kreuzen sich, wenn die Griffe zugehen.",
           "nb": "De to bladene krysser hverandre når håndtakene lukkes."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit schneidest du Papier.",
+        "en": "They cut paper.",
+        "es": "Sirven para cortar papel.",
+        "nb": "Du klipper papir med den."
+      }
     },
     {
       "id": "glue-stick",
@@ -2070,7 +2340,13 @@
           "de": "Man dreht unten, und der Kleber kommt heraus.",
           "nb": "Du vrir på bunnen, og limet kommer opp."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit klebst du Papier zusammen.",
+        "en": "It sticks pieces of paper together.",
+        "es": "Sirve para pegar trozos de papel.",
+        "nb": "Du limer papir sammen med den."
+      }
     },
     {
       "id": "torch",
@@ -2114,7 +2390,13 @@
           "de": "Eine Batterie darin gibt ihr Kraft.",
           "nb": "Et batteri inni gir den kraft."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Sie leuchtet im Dunkeln.",
+        "en": "It gives you light in the dark.",
+        "es": "Alumbra en la oscuridad.",
+        "nb": "Den lyser opp i mørket."
+      }
     },
     {
       "id": "umbrella",
@@ -2158,7 +2440,13 @@
           "de": "Er spannt sich weit über dem Kopf auf.",
           "nb": "Den åpner seg vidt over hodet ditt."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er hält den Regen ab.",
+        "en": "It keeps the rain off you.",
+        "es": "Te protege de la lluvia.",
+        "nb": "Den holder regnet unna."
+      }
     },
     {
       "id": "toothbrush",
@@ -2202,7 +2490,13 @@
           "de": "Die kleinen Borsten kommen an jedem Zahn entlang.",
           "nb": "De små bustene når bortover hver tann."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit putzt du deine Zähne.",
+        "en": "It cleans your teeth.",
+        "es": "Sirve para limpiarte los dientes.",
+        "nb": "Du pusser tennene med den."
+      }
     },
     {
       "id": "soap",
@@ -2246,7 +2540,13 @@
           "de": "Beim Reiben entsteht ein wenig Schaum.",
           "nb": "Når du gnir, kommer det litt skum."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit werden deine Hände sauber.",
+        "en": "It gets your hands clean.",
+        "es": "Sirve para lavarte las manos.",
+        "nb": "Den gjør hendene dine rene."
+      }
     },
     {
       "id": "towel",
@@ -2290,7 +2590,13 @@
           "de": "Der weiche Stoff saugt das Wasser auf.",
           "nb": "Det myke stoffet suger opp vannet."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit trocknest du dich ab.",
+        "en": "It dries you off.",
+        "es": "Sirve para secarte.",
+        "nb": "Du tørker deg med den."
+      }
     },
     {
       "id": "key",
@@ -2334,7 +2640,13 @@
           "de": "Seine Form passt nur zu einer Tür.",
           "nb": "Formen passer bare til én dør."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit schließt du eine Tür auf.",
+        "en": "It unlocks a door.",
+        "es": "Sirve para abrir una puerta.",
+        "nb": "Du låser opp ei dør med den."
+      }
     },
     {
       "id": "clock",
@@ -2378,7 +2690,13 @@
           "de": "Der lange und der kurze Zeiger wandern langsam herum.",
           "nb": "Den lange viseren og den korte viseren går sakte rundt."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Sie zeigt dir die Uhrzeit.",
+        "en": "It tells you the time.",
+        "es": "Te dice qué hora es.",
+        "nb": "Den viser hva klokka er."
+      }
     },
     {
       "id": "comb",
@@ -2422,7 +2740,13 @@
           "de": "Die Zinken gleiten durch die Haare.",
           "nb": "Tennene glir gjennom håret."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit machst du dein Haar ordentlich.",
+        "en": "It untangles your hair.",
+        "es": "Sirve para desenredarte el pelo.",
+        "nb": "Du grer ut floker i håret med den."
+      }
     },
     {
       "id": "backpack",
@@ -2466,7 +2790,13 @@
           "de": "Die zwei Träger gehen über die Schultern.",
           "nb": "De to stroppene går over skuldrene."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Darin trägst du deine Sachen.",
+        "en": "It carries your things.",
+        "es": "Sirve para llevar tus cosas.",
+        "nb": "Du bærer tingene dine i den."
+      }
     }
   ]
 }

@@ -5,7 +5,13 @@ const $=id=>document.getElementById(id);
    de, en and nb are the learning languages. */
 const ALL_LANGS=['es','en','de','nb'];
 const LEARN_LANGS=['de','en','nb'];
-const LANG_FLAG={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪',nb:'🇳🇴'};
+const LANG_FLAG_COUNTRY={es:'es',en:'gb',de:'de',nb:'no'};
+function flagPath(code){return 'flags/'+code.toLowerCase()+'.png';}
+function flagHTML(code){
+  return typeof code==='string'&&/^[a-z]{2}$/i.test(code)?
+    `<img class="flag-image" src="${flagPath(code)}" alt="" width="96" height="72" draggable="false">`:'';
+}
+function languageFlag(code){return flagHTML(LANG_FLAG_COUNTRY[code]);}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp01=v=>v<0?0:v>1?1:v;
 let activeTab='home';               // the visible tab; read by animation loops in every file

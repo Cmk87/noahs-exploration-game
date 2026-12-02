@@ -125,7 +125,7 @@ function showReward(){
   const box=$('rwConf');box.innerHTML='';
   rainEmoji(['⭐','🦴','🦖','🎈','✨','🦕','🎆','⚡'],28,box);
   $('reward').classList.add('on');
-  try{speechSynthesis.cancel();}catch(e){}
+  bridgeStop();stopVoice();
   fanfare();
   setTimeout(()=>{if(rewardOpen)sayAt(T[0]+' '+T[1],0.8,true);},900);
 }
@@ -1016,7 +1016,7 @@ function balLoop(now){
     bx.fillStyle=col;bx.beginPath();bx.moveTo(x,y+r*0.98);bx.lineTo(x-r*0.12,y+r*1.18);bx.lineTo(x+r*0.12,y+r*1.18);bx.closePath();bx.fill();bx.stroke();
     bx.font=`${r*0.95}px serif`;bx.textAlign='center';bx.textBaseline='middle';bx.fillText(b.gold?'⭐':b.it.e,x,y+r*0.05);
   });
-  if(BAL.queue&&BAL.queue.length){let busy=true;try{busy=speechSynthesis.speaking||speechSynthesis.pending;}catch(e){busy=false;}
+  if(BAL.queue&&BAL.queue.length){const busy=voiceBusy();
     BAL.queue=BAL.queue.filter(q=>now-q.t<1200);   // a word that waited too long is dropped: the voice never trails far behind
     if(!busy&&BAL.queue.length&&now>(BAL.qt||0)){BAL.qt=now+250;say(BAL.queue.shift().w);}}
   BAL.fx=BAL.fx.filter(f=>now-f.t<900);
@@ -1037,7 +1037,7 @@ bc.addEventListener('pointerdown',e=>{
 /* a new pop never cuts off the word still being spoken: only the newest word waits, and only briefly
    (fast popping used to pile words up, so the voice lagged far behind the balloons) */
 function balSay(w){
-  let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending;}catch(e){}
+  const busy=voiceBusy();
   if(busy){BAL.queue=[{w,t:performance.now()}];}else say(w);
 }
 function balPop(b,i){

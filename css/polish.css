@@ -1,0 +1,121 @@
+#homeHello {
+  margin:2px 0 8px;
+  font-size:clamp(1.05rem,5vw,1.9rem);
+}
+html,body,.view { touch-action:pan-y pinch-zoom; }
+button.card { min-width:0; padding:0; font-family:inherit; }
+button.card:focus-visible { outline:3px solid #ffe29a; outline-offset:2px; }
+button#gate { width:100%;border:0;padding:0;font:inherit; }
+button#gate span { display:block; }
+button#gate:focus-visible { outline:3px solid #ffe29a;outline-offset:-6px; }
+.flag-image {
+  display:inline-block;
+  width:1.32em;
+  height:1em;
+  object-fit:contain;
+  vertical-align:-.1em;
+  border-radius:2px;
+  box-shadow:0 0 0 1px #18275a2d;
+}
+header .lang button { filter:none; opacity:.75; }
+header .lang button.on { opacity:1; }
+header .lang .flag-image { width:1.25em; vertical-align:middle; }
+.flagBtn .flag-image { width:1.36em; vertical-align:middle; }
+#homeGrid { --tile-height:clamp(49px,calc((100dvh - 160px) / 8),79px); gap:7px; }
+#homeGrid .hcard {
+  position:relative;
+  justify-content:center;
+  gap:2px;
+  isolation:isolate;
+  margin:0;
+  border:1px solid #ffffff3b;
+  border-radius:15px;
+  height:var(--tile-height);
+  min-height:0;
+  background:#e9dfc9;
+  background:linear-gradient(158deg,color-mix(in srgb,var(--card-color) 34%,#fffbef),color-mix(in srgb,var(--card-color) 65%,#f0e9d8));
+  box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--card-color) 64%,#392d48),0 2px 4px #0f173a66;
+}
+#homeGrid .hcard::before { display:none; }
+#homeGrid .home-icon {
+  --icon-size:clamp(24px,calc(var(--tile-height) * .54),46px);
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:calc(var(--icon-size) * 1.18);
+  height:var(--icon-size);
+  font-size:var(--icon-size);
+  line-height:1;
+  filter:drop-shadow(0 2px 2px #30233e45);
+}
+#homeGrid .has-count:not(.wide):not(.last) .home-icon {
+  --icon-size:clamp(20px,calc(var(--tile-height) * .43),39px);
+}
+.home-icon img {
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:cover;
+  border-radius:8px;
+}
+.hcard-copy {
+  position:relative;
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  gap:1px;
+  width:100%;
+  min-width:0;
+  padding:2px 3px 3px;
+}
+#homeGrid .hcard .hl {
+  max-width:100%;
+  color:#151c32;
+  font-size:clamp(.65rem,3.3vw,1.1rem);
+  white-space:normal;
+  text-wrap:balance;
+  text-shadow:none;
+}
+#homeGrid .hcard .hx {
+  margin:0;
+  padding:0 6px;
+  background:#fff7e976;
+  color:#302536;
+  font-size:clamp(.55rem,2.4vw,.77rem);
+}
+#homeGrid .hcard.wide {
+  background:linear-gradient(140deg,#ffd789,#f8ac52);
+}
+#homeGrid .hcard.wide .hcard-copy,#homeGrid .hcard.last .hcard-copy { width:auto; }
+#homeGrid .hcard.wide .hl { font-size:clamp(1rem,4vw,1.55rem); }
+#homeGrid .hcard.last .hl { font-size:clamp(.85rem,3.6vw,1.25rem); }
+#homeGrid .hcard:focus-visible { outline:3px solid #ffe29a; outline-offset:2px; }
+.animal-family-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:44px;
+  padding:5px 11px;
+  border:1px solid #ece1b4;
+  border-radius:13px;
+  background:#fff0c8;
+  color:#423519;
+  font:800 .85rem/1.1 Nunito,system-ui,sans-serif;
+  cursor:pointer;
+}
+.stkPic img,.stkBig img { display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit; }
+.stkPic.has-art { display:block;width:clamp(40px,11vw,74px);aspect-ratio:1;border-radius:11px;overflow:hidden; }
+.stkBig.has-art { display:block;width:min(48vw,220px);aspect-ratio:1;border-radius:18px;overflow:hidden;margin:auto; }
+#cityBub .city-sticker-art { display:inline-block;width:36px;height:36px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:5px; }
+#cityBub { max-width:calc(100% - 16px); white-space:normal; }
+.phQuickCopy { flex:1 1 132px; min-width:0; }
+.phQuick { margin:2px 0 0; color:#354565; font-size:clamp(.75rem,2.5vw,.95rem); line-height:1.2; }
+.phNow .phVehicleSound { flex:none; }
+#v-ride .phNow,#v-things .phNow { flex-wrap:wrap; }
+@media(min-width:700px) {
+  #homeGrid { --tile-height:clamp(54px,calc((100dvh - 173px) / 5),111px); }
+  #homeGrid .hcard { border-radius:17px; }
+  #homeGrid .hcard .hl { font-size:clamp(.85rem,2vw,1.35rem); }
+}

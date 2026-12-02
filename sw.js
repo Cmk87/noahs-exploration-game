@@ -1,7 +1,9 @@
 /* Offline support. Network first, so every launch with a connection picks
    up the newest version from the server; the cached copy is only used
    when there is no network (car, plane, flaky Wi-Fi). */
-const CACHE='explorer-v76';
+importScripts('./flags/catalog.js');
+const CACHE='explorer-v85';
+const TOWN_AUDIO='explorer-town-audio-1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-180.png','./icons/maskable-icon-512.png','./css/app.css','./fonts/baloo-2-latin-700-normal.woff2','./fonts/baloo-2-latin-800-normal.woff2','./fonts/nunito-latin-600-normal.woff2','./fonts/nunito-latin-800-normal.woff2',
   './animals/animals.json','./people/people.json','./vehicles/vehicles.json','./babies/babies.json','./body/body.json','./things/things.json','./dinos/dinos.json',
   ...["./animals/ant.webp","./animals/anteater.webp","./animals/arctic-fox.webp","./animals/badger.webp","./animals/bat.webp","./animals/bear.webp","./animals/beaver.webp","./animals/bee.webp","./animals/bird-of-paradise.webp","./animals/black-panther.webp","./animals/butterfly.webp","./animals/camel.webp","./animals/cat.webp","./animals/chameleon.webp","./animals/cheetah.webp","./animals/chicken.webp","./animals/clownfish.webp","./animals/cow.webp","./animals/crab.webp","./animals/crocodile.webp","./animals/deer.webp","./animals/dog.webp","./animals/dolphin.webp","./animals/donkey.webp","./animals/dragonfly.webp","./animals/duck.webp","./animals/eagle.webp","./animals/elephant.webp","./animals/flamingo.webp","./animals/fox.webp","./animals/frog.webp","./animals/garden-spider.webp","./animals/giraffe.webp","./animals/goat.webp","./animals/goldfish.webp","./animals/goose.webp","./animals/gorilla.webp","./animals/guinea-pig.webp","./animals/hamster.webp","./animals/hedgehog.webp","./animals/hippo.webp","./animals/horse.webp","./animals/hummingbird.webp","./animals/jellyfish.webp","./animals/kangaroo.webp","./animals/koala.webp","./animals/ladybug.webp","./animals/leopard.webp","./animals/lion.webp","./animals/llama.webp","./animals/manta-ray.webp","./animals/meerkat.webp","./animals/monkey.webp","./animals/octopus.webp","./animals/orangutan.webp","./animals/ostrich.webp","./animals/owl.webp","./animals/panda.webp","./animals/parrot.webp","./animals/peacock.webp","./animals/pelican.webp","./animals/penguin.webp","./animals/pig.webp","./animals/platypus.webp","./animals/polar-bear.webp","./animals/puffin.webp","./animals/rabbit.webp","./animals/reindeer.webp","./animals/rhino-beetle.webp","./animals/rhino.webp","./animals/rooster.webp","./animals/seahorse.webp","./animals/seal.webp","./animals/shark.webp","./animals/sheep.webp","./animals/sloth.webp","./animals/snail.webp","./animals/snake.webp","./animals/snowy-owl.webp","./animals/squirrel.webp","./animals/starfish.webp","./animals/swan.webp","./animals/tapir.webp","./animals/tarantula.webp","./animals/tiger.webp","./animals/toucan.webp","./animals/turtle.webp","./animals/walrus.webp","./animals/warthog.webp","./animals/whale.webp","./animals/wild-boar.webp","./animals/wolf.webp","./animals/zebra.webp"],
@@ -13,20 +15,64 @@ const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png'
   ...["./dinos/anky.webp","./dinos/brachio.webp","./dinos/carno.webp","./dinos/dilo.webp","./dinos/diplo.webp","./dinos/iguano.webp","./dinos/pachy.webp","./dinos/para.webp","./dinos/ptera.webp","./dinos/raptor.webp","./dinos/spino.webp","./dinos/stego.webp","./dinos/styraco.webp","./dinos/theriz.webp","./dinos/trex.webp","./dinos/trike.webp"],
   ...["./space/sun.webp","./space/mercury.webp","./space/venus.webp","./space/earth.webp","./space/moon.webp","./space/mars.webp","./space/jupiter.webp","./space/saturn.webp","./space/uranus.webp","./space/neptune.webp","./space/andromeda.webp","./space/m87.webp","./space/pillars.webp","./space/milky.webp","./space/orion.webp","./space/rings.webp","./space/earthrise.webp","./space/crab.webp","./space/carina.webp","./space/deep.webp"],
   ...["./js/core.js","./js/shapes.js","./js/vocab.js","./js/audio.js","./js/write-words.js","./js/trace.js","./js/learn.js","./js/read.js","./js/jobs.js","./js/space.js","./js/space-books.js","./js/dinoshow.js","./js/prizes.js","./js/world-data.js","./js/world.js","./js/city-wild.js","./js/city-far.js","./js/city-west.js","./js/city-industry.js","./js/city-edge.js","./js/city.js","./js/stickers.js","./js/photo-pack.js","./js/body-diagrams.js","./js/photo.js","./js/play.js","./js/app.js","./js/sync-config.js","./sync/merge.js","./js/sync.js"]];
+FILES.push('./css/polish.css','./town-audio/index.js','./art/town.webp','./art/book.webp',
+  ...['babydino','ibex','marmot','woodpecker','stag','dragon','gull','alien',
+    'bison','coyote','roadrunner','vulture','lizard','raven','blackcat','rat','spermwhale','squid','anglerfish','chamois']
+    .map(id=>'./art/stickers/'+id+'.webp'));
 /* Pictures live in their own cache, which a version bump does NOT empty: each picture is downloaded
    once and then always comes from the device. Only pictures not yet stored are fetched, and a picture
    that fails to download never blocks an update. A picture is never re-fetched under the same name,
    so a changed picture needs a new file name (or bump IMG). */
 const IMG='explorer-img-1';
 const isImg=u=>/\.(webp|png|jpe?g|gif|svg)$/i.test(new URL(u,self.location).pathname);
+async function cachePicture(cache,url){
+  try{
+    if(await cache.match(url))return;
+    const response=await fetch(url);
+    if(response.ok)await cache.put(url,response);
+  }catch(e){}
+}
+async function cacheFlagPictures(cache){
+  for(let i=0;i<FLAG_ASSETS.length;i+=12){
+    await Promise.all(FLAG_ASSETS.slice(i,i+12).map(code=>cachePicture(cache,'./flags/'+code+'.png')));
+  }
+}
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([
   caches.open(CACHE).then(c=>c.addAll(FILES.filter(f=>!isImg(f)))),
-  caches.open(IMG).then(async c=>{for(const f of FILES.filter(isImg)){try{if(!(await c.match(f))){const r=await fetch(f);if(r.ok)await c.put(f,r);}}catch(err){}}})
+  caches.open(IMG).then(async c=>{for(const f of FILES.filter(isImg))await cachePicture(c,f);}),
+  caches.open(IMG).then(cacheFlagPictures)
 ]));self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==IMG).map(k=>caches.delete(k)))));self.clients.claim();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>![CACHE,IMG,TOWN_AUDIO].includes(k)).map(k=>caches.delete(k)))));self.clients.claim();});
+
+/* Safari may ask for only a few bytes before it starts a clip. The cache holds
+   the full file so we can answer that request even with the network off. */
+async function localAudio(req){
+  const cache=await caches.open(TOWN_AUDIO);
+  let cached=await cache.match(req);
+  if(!cached){
+    cached=await fetch(req.url);
+    if(!cached.ok)return cached;
+    await cache.put(req.url,cached.clone());
+  }
+  const range=/^bytes=(\d+)-(\d*)$/i.exec(req.headers.get('range')||'');
+  if(!range)return cached;
+  const bytes=await cached.arrayBuffer(),start=Number(range[1]);
+  const end=range[2]?Math.min(Number(range[2]),bytes.byteLength-1):bytes.byteLength-1;
+  if(start>=bytes.byteLength||end<start)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+bytes.byteLength}});
+  return new Response(bytes.slice(start,end+1),{status:206,headers:{
+    'Content-Type':'audio/mpeg','Content-Length':String(end-start+1),'Accept-Ranges':'bytes',
+    'Content-Range':`bytes ${start}-${end}/${bytes.byteLength}`
+  }});
+}
 self.addEventListener('fetch',e=>{
   const req=e.request;
-  if(req.method!=='GET'||new URL(req.url).origin!==location.origin)return;
+  const url=new URL(req.url);
+  if(req.method!=='GET'||url.origin!==location.origin||url.pathname.startsWith('/_voice/'))return;
+  const town=/\/town-audio\/[a-f0-9]+\.mp3$/.test(url.pathname);
+  if(town){
+    e.respondWith(localAudio(req));
+    return;
+  }
   if(isImg(req.url)){   // pictures: from the device if stored, otherwise download once and keep
     e.respondWith(caches.open(IMG).then(c=>c.match(req,{ignoreSearch:true}).then(r=>r||fetch(req).then(res=>{if(res.ok)c.put(req,res.clone());return res;}))));
     return;}

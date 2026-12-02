@@ -4,6 +4,69 @@
 const LANGTAG={es:'es-ES',en:'en-US',de:'de-DE',nb:'nb-NO'};
 const IS_ANDROID=/Android/i.test(navigator.userAgent);
 let voices=[],speechReady=false,keepAlive=null,lang='de';
+try{const saved=localStorage.getItem('sl_current_lang');if(ALL_LANGS.includes(saved))lang=saved;}catch(e){}
+let localVoiceNames={},localVoice=null;
+if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
+  fetch('./_voice/status',{cache:'no-store'}).then(response=>response.ok?response.json():{})
+    .then(names=>{localVoiceNames=names;markGear();if(activeTab==='parent')renderVoices();}).catch(()=>{});
+}
+function voiceBusy(){
+  if(localVoice||townVoice)return true;
+  try{return speechSynthesis.speaking||speechSynthesis.pending;}catch(e){return false;}
+}
+function stopVoice(){
+  if(localVoice){
+    const current=localVoice;localVoice=null;current.request.abort();
+    if(current.source){current.source.onended=null;try{current.source.stop();}catch(e){}}
+    if(current.player){
+      current.player.onended=null;current.player.onerror=null;current.player.pause();
+      current.player.removeAttribute('src');current.player.load();
+    }
+  }
+  stopTownVoice();
+  try{speechSynthesis.cancel();}catch(e){}
+}
+function speakLocal(text,rate,L,done,fallback){
+  const context=ac();
+  stopVoice();
+  const request=new AbortController(),current={request,source:null,player:null};
+  localVoice=current;
+  const speed=Math.max(0.35,Math.min(1.3,rate||0.72));
+  const started=()=>{speechReady=true;hideWarn();if(done)done('start');};
+  const ended=()=>{if(localVoice===current){stopVoice();if(done)done('local-end');}};
+  const failed=()=>{
+    if(localVoice!==current)return;
+    stopVoice();fallback();
+  };
+  async function playMedia(){
+    const query=new URLSearchParams({language:L,text,speed});
+    current.player=new Audio('./_voice/play?'+query);
+    current.player.onended=ended;current.player.onerror=failed;
+    await current.player.play();
+    if(localVoice===current)started();
+  }
+  if(!context){playMedia().catch(failed);return;}
+  async function play(bytes){
+    if(localVoice!==current)return;
+    let buffer;
+    try{buffer=await context.decodeAudioData(bytes);}catch(e){}
+    if(localVoice!==current)return;
+    if(buffer){
+      const source=context.createBufferSource();
+      current.source=source;
+      source.buffer=buffer;source.connect(context.destination);
+      source.onended=ended;source.start();started();return;
+    }
+    await playMedia();
+  }
+  fetch('./_voice/say',{
+    method:'POST',headers:{'Content-Type':'application/json'},signal:request.signal,
+    body:JSON.stringify({language:L,text,speed})
+  }).then(response=>{
+    if(!response.ok)throw new Error('Voice unavailable');
+    return response.arrayBuffer();
+  }).then(play).catch(failed);
+}
 function loadVoices(){try{voices=speechSynthesis.getVoices()||[];}catch(e){}}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
 /* Voice quality is whatever the device has installed. Prefer, in order:
@@ -35,9 +98,26 @@ function pickVoice(L){L=L||lang;
   return (want&&list.find(v=>v.voiceURI===want))||list[0]||null;
 }
 function utter(text,isRetry,rate,L,done){
-  const synth=speechSynthesis;
-  const u=new SpeechSynthesisUtterance(text);
+  L=L||lang;
+  if(typeof text!=='string'||!text.trim()){if(done)done('error');return;}
+  if(localVoiceNames[L]){
+    speakLocal(text,rate,L,done,()=>{
+      if(L==='de'&&activeTab==='city'&&townClips(text).length){
+        speakTownGerman(text,()=>{if(done)done('local-end');});
+      }else utterNative(text,isRetry,rate,L,done);
+    });
+    return;
+  }
+  utterNative(text,isRetry,rate,L,done);
+}
+function utterNative(text,isRetry,rate,L,done){
   const v=pickVoice(L);
+  if(!v||!('speechSynthesis' in window)){
+    showWarn();if(done)done('error');return;
+  }
+  const synth=speechSynthesis;
+  const tab=activeTab,language=lang,generation=bridgeGen;
+  const u=new SpeechSynthesisUtterance(text);
   u.lang=(v&&v.lang)||LANGTAG[L||lang]||'nb-NO'; u.rate=rate||0.72; u.pitch=1.0; u.volume=1;
   if(v) u.voice=v;
   u.onstart=()=>{speechReady=true;hideWarn();clearInterval(keepAlive);
@@ -49,7 +129,7 @@ function utter(text,isRetry,rate,L,done){
     showWarn(); if(typeof done==='function')done('error');};
   try{synth.resume();synth.speak(u);}catch(e){showWarn();if(typeof done==='function')done('error');return;}
   if(!isRetry) setTimeout(()=>{
-    if(!synth.speaking&&!synth.pending){loadVoices();
+    if(activeTab===tab&&lang===language&&bridgeGen===generation&&!synth.speaking&&!synth.pending){loadVoices();
       const u2=new SpeechSynthesisUtterance(text);
       u2.lang=u.lang;u2.rate=u.rate;u2.pitch=u.pitch;u2.volume=u.volume;
       if(u.voice)u2.voice=u.voice;
@@ -59,16 +139,66 @@ function utter(text,isRetry,rate,L,done){
 }
 let rewardOpen=false;                 // while the prize pop-up is up, nothing else talks over it
 let appStarted=false;                 // nothing is spoken before the "tap to start" (no letters chattering behind the start screen)
+let townVoice=null;
+function stopTownVoice(){
+  if(!townVoice)return;
+  townVoice.onended=null;townVoice.onerror=null;townVoice.pause();
+  townVoice=null;
+}
+function townClips(text){
+  if(typeof CITY_DE_CLIPS==='undefined'||typeof text!=='string')return [];
+  const words=text.trim().split(/\s+/),clips=[];
+  for(let start=0;start<words.length;){
+    let end=words.length,id;
+    for(;end>start;end--){
+      const line=words.slice(start,end).join(' ');
+      if(Object.prototype.hasOwnProperty.call(CITY_DE_CLIPS,line)){id=CITY_DE_CLIPS[line];break;}
+    }
+    if(!id)return [];
+    clips.push(id);start=end;
+  }
+  return clips;
+}
+function speakTownGerman(text,done){
+  stopTownVoice();
+  try{window.speechSynthesis?.cancel();}catch(e){}
+  const clips=townClips(text);
+  // The system is a fallback only if it can actually speak German.
+  const fallback=()=>{
+    if(activeTab==='city'&&pickVoice('de')&&'speechSynthesis' in window){
+      utterNative(text,true,0.8,'de',event=>{if(event==='end'&&done)done();});
+    }
+  };
+  if(!clips.length){fallback();return;}
+  const player=new Audio();
+  townVoice=player;
+  const failed=()=>{
+    if(townVoice!==player)return;
+    stopTownVoice();fallback();
+  };
+  function next(){
+    if(townVoice!==player)return;
+    const id=clips.shift();
+    if(!id){stopTownVoice();if(done)done();return;}
+    player.src='town-audio/'+id+'.mp3';
+    player.play().catch(failed);
+  }
+  player.onended=next;
+  player.onerror=failed;
+  next();
+}
 function sayAt(text,rate,force){
   bridgeStop();
   if(!appStarted) return;
   if(rewardOpen&&!force) return;
-  if(!('speechSynthesis' in window)){showWarn();return;}
-  const synth=speechSynthesis;
+  if(!localVoiceNames.de&&activeTab==='city'&&lang==='de'&&townClips(text).length){speakTownGerman(text);return;}
   try{
-    const busy=synth.speaking||synth.pending;
-    if(busy) synth.cancel();
-    if(busy||IS_ANDROID) setTimeout(()=>utter(text,false,rate),130); else utter(text,false,rate);
+    const busy=voiceBusy();
+    if(busy)stopVoice();
+    if(!localVoiceNames[lang]&&(busy||IS_ANDROID)){
+      const tab=activeTab,language=lang,generation=bridgeGen;
+      setTimeout(()=>{if(activeTab===tab&&lang===language&&bridgeGen===generation)utter(text,false,rate,language);},130);
+    }else utter(text,false,rate,lang);
   }catch(e){showWarn();}
 }
 function say(text){ sayAt(text,0.72); }
@@ -77,8 +207,7 @@ function say(text){ sayAt(text,0.72); }
    collecting and celebrating. sl_bridge is separate from sl_langs. */
 var BRIDGE=['de','en','es'];
 /* the flags offered next to a word: the bridge languages (set by a parent), minus the one being spoken */
-function flagLangs(){return ['de','en','es'].filter(c=>c!==lang&&(BRIDGE||[]).includes(c));}
-const BRIDGE_MARK={es:'🇪🇸',en:'🇬🇧',de:'🇩🇪',nb:'🇳🇴'};
+function flagLangs(){return ALL_LANGS.filter(c=>c!==lang&&(BRIDGE||[]).includes(c));}
 let bridgeGen=0,bridgeTimer=0,chainWatch=0;
 function bridgeStop(){bridgeGen++;clearTimeout(bridgeTimer);clearTimeout(chainWatch);const el=document.getElementById('bridgeTag');if(el)el.classList.remove('on');}
 /* How long a line may take. Generous on purpose: a new language voice on
@@ -101,8 +230,7 @@ function speakChained(text,L,rate,done,gen){
     clearTimeout(chainWatch);
     chainWatch=setTimeout(()=>{
       if(settled||gen!==bridgeGen)return;
-      let speaking=false;
-      try{speaking=speechSynthesis.speaking||speechSynthesis.pending;}catch(e){}
+      const speaking=voiceBusy();
       if(speaking&&extra<4){extra++;arm(1500);return;} // still talking: wait, never cancel
       finish();
     },ms);
@@ -111,6 +239,7 @@ function speakChained(text,L,rate,done,gen){
     if(gen!==bridgeGen||settled)return;
     if(why==='start'){didStart=true;startedAt=performance.now();return;}
     if(why==='interrupted')return;
+    if(why==='local-end'){finish();return;}
     if(why==='end'){
       const elapsed=didStart?performance.now()-startedAt:0;
       if(!didStart||elapsed<240)return; // too early to be the real end
@@ -123,10 +252,14 @@ function speakChained(text,L,rate,done,gen){
    stop that, then wait a moment: on iPhone, speak() straight after cancel()
    is itself cut off. */
 function speakFresh(text,L,rate,done){
-  let busy=false;
-  try{busy=speechSynthesis.speaking||speechSynthesis.pending;}catch(e){}
+  if(!localVoiceNames.de&&activeTab==='city'&&L==='de'&&townClips(text).length){
+    bridgeStop();if(appStarted)speakTownGerman(text,done);
+    return;
+  }
+  const busy=voiceBusy();
   bridgeStop();
-  if(busy){try{speechSynthesis.cancel();}catch(e){}}
+  if(busy)stopVoice();
+  if(localVoiceNames[L]){speakChained(text,L,rate,done,bridgeGen);return;}
   const gen=bridgeGen;
   bridgeTimer=setTimeout(()=>{
     if(gen!==bridgeGen)return;
@@ -135,10 +268,9 @@ function speakFresh(text,L,rate,done){
 }
 function bridgeOrder(prefer){
   prefer=prefer||lang;
-  const on=(BRIDGE||[]).filter(c=>c==='es'||c==='en'||c==='de');
-  const rest=['es','en','de'].filter(c=>on.includes(c)&&c!==prefer);
-  if(on.includes(prefer))return [prefer,...rest];
-  const list=['es','en','de'].filter(c=>on.includes(c));
+  const list=['es','en','de','nb'].filter(c=>(BRIDGE||[]).includes(c));
+  const rest=list.filter(c=>c!==prefer);
+  if(list.includes(prefer))return [prefer,...rest];
   return list.length?list:[prefer];
 }
 function sayWordBridge(words,opt){
@@ -155,34 +287,34 @@ function sayWordBridge(words,opt){
   });
   if(opt.lead&&!seq.some(s=>s.L===prefer))seq.unshift({L:prefer,speak:opt.lead,label:tidy(words&&words[prefer])||opt.lead});
   if(!seq.length)return;
-  let busy=false;
-  try{busy=speechSynthesis.speaking||speechSynthesis.pending;}catch(e){}
+  const busy=voiceBusy();
   bridgeStop();
   const gen=bridgeGen;
   /* Only the line he just left is cancelled, and not in the same breath as
      the next speak(): iPhone applies cancel() late and chops the new voice. */
-  if(busy){try{speechSynthesis.cancel();}catch(e){}}
+  if(busy)stopVoice();
   const tag=document.getElementById('bridgeTag');
   const step=i=>{
     if(gen!==bridgeGen)return;
     if(i>=seq.length){if(tag)tag.classList.remove('on');if(opt.then)opt.then();return;}
     const s=seq[i];
-    if(tag){tag.textContent=BRIDGE_MARK[s.L]+' '+s.label;tag.classList.add('on');}
+    if(tag){tag.innerHTML=languageFlag(s.L);tag.append(' '+s.label);tag.classList.add('on');}
     speakChained(s.speak,s.L,0.72,()=>step(i+1),gen);
   };
   bridgeTimer=setTimeout(()=>{if(gen===bridgeGen)step(0);},busy?200:0);
 }
 /* "Hund… perro": the word in the current language, then the Spanish word read by a Spanish voice */
 function sayBridge(own,es,rate){
-  sayAt(own,rate||0.72);
-  setTimeout(()=>{if(!rewardOpen)try{utter(es,true,rate||0.72,'es');}catch(e){}},IS_ANDROID?260:140);
+  if(!appStarted||rewardOpen)return;
+  speakFresh(own,lang,rate||0.72,()=>{if(!rewardOpen)speakChained(es,'es',rate||0.72);});
 }
 function showWarn(msg){
   const w=document.getElementById('voiceWarn');
   w.textContent=msg||{
     es:'🔇 Sin voz. Ajustes → Idiomas → Síntesis de voz → instala la voz. Sube el volumen multimedia.',
     en:'🔇 No voice. Settings → Languages → Text-to-speech → install voice data. Raise the media volume.',
-    de:'🔇 Keine Stimme. Einstellungen → Sprachen → Sprachausgabe → Sprachdaten installieren. Medienlautstärke erhöhen.'}[lang];
+    de:'🔇 Keine Stimme. Einstellungen → Sprachen → Sprachausgabe → Sprachdaten installieren. Medienlautstärke erhöhen.',
+    nb:'🔇 Ingen stemme. Installer en norsk stemme i enhetens innstillinger, og sjekk lydstyrken.'}[lang];
   w.style.display='block';
 }
 function hideWarn(){document.getElementById('voiceWarn').style.display='none';}

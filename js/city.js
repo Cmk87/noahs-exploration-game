@@ -1135,13 +1135,18 @@ function trigger(id,b,x,y,ref){
 /* name bubble that follows its object */
 let BUB=null;
 /* the voice speaks the app language only; small flags in the bubble say the name (and its line) in another language */
-const LIDX={de:0,en:1,es:2,nb:3},FLAG={de:'🇩🇪',nb:"🇳🇴",en:'🇬🇧',es:'🇪🇸'};
+const LIDX={de:0,en:1,es:2,nb:3};
 const bubLangs=()=>flagLangs();
 function bubble(e,b,label){
   const el=$('cityBub'),flags=!label&&e.n?bubLangs():[];
   BUB={e,b,t:T,label,life:flags.length?6:3};
-  el.innerHTML='';const nm=document.createElement('span');nm.textContent=e.ic+' '+(label||cap(e.n[li()]));el.appendChild(nm);
-  flags.forEach(L=>{const f=document.createElement('button');f.type='button';f.className='cbFlag';f.textContent=FLAG[L];
+  el.innerHTML='';const nm=document.createElement('span');nm.textContent=e.ic+' '+(label||cap(e.n[li()]));
+  if(e.animal&&FOUND.has(e.id)&&typeof stkPictureSrc==='function'){
+    const src=stkPictureSrc(e.id);
+    if(src){const img=document.createElement('img');img.className='city-sticker-art';img.src=src;img.alt='';el.appendChild(img);}
+  }
+  el.appendChild(nm);
+  flags.forEach(L=>{const f=document.createElement('button');f.type='button';f.className='cbFlag';f.innerHTML=languageFlag(L);f.setAttribute('aria-label',FLAG_NAME[L]);
     f.onclick=ev=>{ev.stopPropagation();ac();if(BUB)BUB.t=T;const i=LIDX[L];speakFresh(e.l&&e.l[i]?e.l[i]:cap(e.n[i])+'!',L,0.8);};el.appendChild(f);});
   el.classList.toggle('flags',flags.length>0);el.classList.add('on');}
 $('cityBub').addEventListener('pointerdown',ev=>ev.stopPropagation());

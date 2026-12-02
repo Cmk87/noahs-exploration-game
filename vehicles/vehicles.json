@@ -101,7 +101,13 @@
           "de": "Manche Feuerwehrautos haben eine lange Leiter, die bis zu den Fenstern eines zehnstöckigen Hauses reicht!",
           "nb": "Noen brannbiler har en lang stige som når opp til vinduene i et hus med ti etasjer!"
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es bringt die Feuerwehr zum Einsatz.",
+        "en": "It takes firefighters to emergencies.",
+        "es": "Lleva a los bomberos al rescate.",
+        "nb": "Den kjører brannfolk til utrykninger."
+      }
     },
     {
       "id": "police-car",
@@ -151,7 +157,13 @@
           "de": "Polizisten sprechen im Auto über Funk miteinander und erfahren so, wo Hilfe gebraucht wird.",
           "nb": "Politiet bruker en radio i bilen for å snakke sammen og finne ut hvor det trengs hjelp."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Damit fährt die Polizei zum Einsatz.",
+        "en": "Police officers use it to answer calls.",
+        "es": "La policía lo usa para acudir a avisos.",
+        "nb": "Politiet kjører dit de trengs."
+      }
     },
     {
       "id": "ambulance",
@@ -201,7 +213,13 @@
           "de": "Im Krankenwagen gibt es ein Bett mit Rädern, die Trage – so kann ein kranker Mensch auf dem Weg ins Krankenhaus liegen.",
           "nb": "Inni en ambulanse er det en seng på hjul som heter en båre, så en som er syk kan ligge på vei til sykehuset."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er bringt Verletzte ins Krankenhaus.",
+        "en": "It takes injured people to the hospital.",
+        "es": "Lleva a los heridos al hospital.",
+        "nb": "Den kjører skadde til sykehuset."
+      }
     },
     {
       "id": "tow-truck",
@@ -247,7 +265,13 @@
           "nb": "Bakenden på denne bergingsbilen tipper ned som en sklie, og et sterkt tau som kalles en vinsj drar bilen opp på toppen."
         }
       ],
-      "note": "Flatbed (tilt-bed) tow truck carrying a car."
+      "note": "Flatbed (tilt-bed) tow truck carrying a car.",
+      "quick": {
+        "de": "Er schleppt kaputte Autos ab.",
+        "en": "It tows broken-down cars.",
+        "es": "Remolca coches averiados.",
+        "nb": "Den tauer biler som har stoppet."
+      }
     },
     {
       "id": "snowplow",
@@ -292,7 +316,13 @@
           "de": "Viele Schneepflüge streuen auch Salz, denn Salz lässt das Eis schmelzen, damit die Autos nicht rutschen.",
           "nb": "Mange brøytebiler strør også salt, for salt får isen til å smelte så bilene ikke sklir."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er schiebt Schnee von der Straße.",
+        "en": "It pushes snow off the road.",
+        "es": "Quita la nieve de la carretera.",
+        "nb": "Den skyver snøen av veien."
+      }
     },
     {
       "id": "garbage-truck",
@@ -337,7 +367,13 @@
           "de": "In Madrid fahren viele Müllautos nachts, während die meisten Menschen schlafen!",
           "nb": "I Madrid jobber mange søppelbiler om natta, mens de fleste sover!"
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es holt den Müll ab.",
+        "en": "It picks up the trash.",
+        "es": "Recoge la basura.",
+        "nb": "Den henter søppelet."
+      }
     },
     {
       "id": "excavator",
@@ -388,7 +424,13 @@
           "nb": "Gravemaskiner kjører ofte på belter i stedet for hjul, så de ikke synker i bløt gjørme."
         }
       ],
-      "note": "English noun is 'digger' (what kids say); id kept as excavator."
+      "note": "English noun is 'digger' (what kids say); id kept as excavator.",
+      "quick": {
+        "de": "Er gräbt mit seiner großen Schaufel.",
+        "en": "It digs with its big bucket.",
+        "es": "Cava con su pala grande.",
+        "nb": "Den graver med den store skuffa."
+      }
     },
     {
       "id": "bulldozer",
@@ -438,7 +480,13 @@
           "de": "Planierraupen fahren auf Metallketten – so kommen sie über holprigen, matschigen Boden.",
           "nb": "Bulldosere kjører på metallbelter, som en tanks, så de kan kjøre på ujevn, gjørmete bakke."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Sie schiebt Erde vor sich her.",
+        "en": "It pushes piles of dirt.",
+        "es": "Empuja montones de tierra.",
+        "nb": "Den skyver jordhauger."
+      }
     },
     {
       "id": "dump-truck",
@@ -488,7 +536,13 @@
           "de": "Die größten Kipplaster der Welt haben Reifen, die viel höher sind als ein Erwachsener!",
           "nb": "De største dumperne i verden har dekk som er mye høyere enn en voksen!"
         }
-      ]
+      ],
+      "quick": {
+        "de": "Seine Ladefläche kippt nach oben.",
+        "en": "Its bed tips up to unload.",
+        "es": "Su caja se inclina para descargar.",
+        "nb": "Lasteplanet tipper opp for å losse."
+      }
     },
     {
       "id": "crane",
@@ -533,7 +587,13 @@
           "de": "Schwere Betonklötze am kurzen Arm halten den Kran im Gleichgewicht, damit er nicht umkippt.",
           "nb": "Tunge betongklosser på den korte armen holder kranen i balanse, så den ikke velter."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er hebt schwere Sachen nach oben.",
+        "en": "It lifts heavy things up high.",
+        "es": "Levanta cosas pesadas.",
+        "nb": "Den løfter tunge ting høyt opp."
+      }
     },
     {
       "id": "cement-mixer",
@@ -578,7 +638,13 @@
           "de": "Beton macht man, indem man Zement, Sand, kleine Steine und Wasser mischt.",
           "nb": "Betong lages ved å blande sement, sand, småstein og vann."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Seine Trommel dreht sich und mischt Beton.",
+        "en": "Its drum spins to mix concrete.",
+        "es": "Su tambor gira para mezclar hormigón.",
+        "nb": "Trommelen snurrer og blander betong."
+      }
     },
     {
       "id": "car",
@@ -628,7 +694,13 @@
           "de": "Elektroautos brauchen kein Benzin: Man steckt sie zum Laden ein, ein bisschen wie ein Handy.",
           "nb": "Elbiler trenger ikke bensin. De plugges inn for å lade, litt som en telefon."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es bringt uns ans Ziel.",
+        "en": "It drives us where we want to go.",
+        "es": "Nos lleva adonde queremos ir.",
+        "nb": "Den kjører oss dit vi vil."
+      }
     },
     {
       "id": "taxi",
@@ -674,7 +746,13 @@
           "nb": "Når det grønne lyset på taket av en taxi i Madrid lyser, er taxien ledig!"
         }
       ],
-      "note": "Pictured as a Madrid taxi (white, red diagonal door stripe, green roof light); no text or licence plate."
+      "note": "Pictured as a Madrid taxi (white, red diagonal door stripe, green roof light); no text or licence plate.",
+      "quick": {
+        "de": "Ein Taxi fährt dich ans Ziel.",
+        "en": "A taxi takes you where you want to go.",
+        "es": "Un taxi te lleva adonde quieras ir.",
+        "nb": "En drosje kjører deg dit du vil."
+      }
     },
     {
       "id": "school-bus",
@@ -720,7 +798,13 @@
           "nb": "Når en amerikansk skolebuss stopper, svinger et lite STOPP-skilt ut fra siden, og alle bilene må vente."
         }
       ],
-      "note": "American-style yellow school bus; facts say 'In America'."
+      "note": "American-style yellow school bus; facts say 'In America'.",
+      "quick": {
+        "de": "Er bringt Kinder zur Schule.",
+        "en": "It takes children to school.",
+        "es": "Lleva a los niños al colegio.",
+        "nb": "Den kjører barna til skolen."
+      }
     },
     {
       "id": "city-bus",
@@ -765,7 +849,13 @@
           "de": "Ein Bus fährt so viele Menschen wie ganz viele Autos – so sind die Straßen weniger voll.",
           "nb": "Én buss kan ta like mange mennesker som veldig mange biler, så gatene blir mindre fulle."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er hält an vielen Haltestellen.",
+        "en": "It stops at lots of bus stops.",
+        "es": "Para en muchas paradas.",
+        "nb": "Den stopper på mange holdeplasser."
+      }
     },
     {
       "id": "bicycle",
@@ -815,7 +905,13 @@
           "de": "Das erste Fahrrad, 1817 von Karl Drais in Deutschland gebaut, hatte keine Pedale – man stieß sich mit den Füßen ab, wie beim Laufrad!",
           "nb": "Den første sykkelen, laget av Karl Drais i Tyskland i 1817, hadde ingen pedaler. Du sparket deg fram med føttene, som på en balansesykkel!"
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es fährt, wenn du in die Pedale trittst.",
+        "en": "It moves when you push the pedals.",
+        "es": "Avanza cuando pedaleas.",
+        "nb": "Den går fremover når du tråkker."
+      }
     },
     {
       "id": "motorcycle",
@@ -865,7 +961,13 @@
           "de": "Motorradfahrer tragen immer einen Helm, damit ihr Kopf geschützt ist.",
           "nb": "De som kjører motorsykkel, har alltid hjelm for å beskytte hodet."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es hat zwei Räder und einen Motor.",
+        "en": "It has two wheels and an engine.",
+        "es": "Tiene dos ruedas y un motor.",
+        "nb": "Den har to hjul og en motor."
+      }
     },
     {
       "id": "tractor",
@@ -915,7 +1017,13 @@
           "de": "Bauern ziehen mit dem Traktor einen Pflug, der die Erde umgräbt, bevor gesät wird.",
           "nb": "Bønder bruker traktoren til å dra en plog som snur jorda før de sår frø."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er zieht Geräte über das Feld.",
+        "en": "It pulls tools across the field.",
+        "es": "Arrastra herramientas por el campo.",
+        "nb": "Den trekker redskaper over jordet."
+      }
     },
     {
       "id": "ice-cream-van",
@@ -966,7 +1074,13 @@
           "nb": "Inni er det en fryser som holder isen kald, og ofte en maskin for softis."
         }
       ],
-      "note": "Vintage-style pink/cream van, no brand or text."
+      "note": "Vintage-style pink/cream van, no brand or text.",
+      "quick": {
+        "de": "Hier kannst du ein Eis kaufen.",
+        "en": "You can buy ice cream from it.",
+        "es": "Aquí puedes comprar un helado.",
+        "nb": "Her kan du kjøpe is."
+      }
     },
     {
       "id": "high-speed-train",
@@ -1016,7 +1130,13 @@
           "de": "Spanien hat das längste Schnellzugnetz in Europa!",
           "nb": "Spania har den lengste hurtigtogbanen i Europa!"
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er fährt sehr schnell auf Schienen.",
+        "en": "It goes very fast on tracks.",
+        "es": "Va muy rápido por las vías.",
+        "nb": "Det kjører kjempefort på skinner."
+      }
     },
     {
       "id": "steam-train",
@@ -1066,7 +1186,13 @@
           "de": "Der Wagen direkt hinter der Lok, der Tender, transportiert Kohle und Wasser.",
           "nb": "Vogna rett bak lokomotivet, som heter tenderen, frakter kullet og vannet."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Dampf bringt die Lok in Fahrt.",
+        "en": "Steam makes the train go.",
+        "es": "El vapor mueve el tren.",
+        "nb": "Damp får toget til å kjøre."
+      }
     },
     {
       "id": "tram",
@@ -1116,7 +1242,13 @@
           "de": "Straßenbahnen fahren auf Schienen mitten durch die Straßen der Stadt.",
           "nb": "Trikker kjører på skinner midt i bygatene."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Sie fährt auf Schienen durch die Stadt.",
+        "en": "It runs on tracks through town.",
+        "es": "Circula por vías en la ciudad.",
+        "nb": "Den går på skinner gjennom byen."
+      }
     },
     {
       "id": "airplane",
@@ -1166,7 +1298,13 @@
           "de": "Die Flügel eines Flugzeugs biegen sich im Wind ein bisschen auf und ab – so brechen sie nicht.",
           "nb": "Vingene på et fly er laget for å bøye seg litt opp og ned i vinden, så de ikke knekker."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Seine Flügel tragen es durch die Luft.",
+        "en": "Its wings carry it through the air.",
+        "es": "Sus alas lo mantienen en el aire.",
+        "nb": "Vingene bærer det gjennom lufta."
+      }
     },
     {
       "id": "helicopter",
@@ -1216,7 +1354,13 @@
           "de": "Der kleine Propeller am Heck sorgt dafür, dass sich der Hubschrauber nicht im Kreis dreht.",
           "nb": "Den lille propellen på halen hindrer helikopteret i å snurre rundt og rundt."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Seine Rotorblätter drehen sich über ihm.",
+        "en": "Its blades spin above it.",
+        "es": "Sus aspas giran por encima.",
+        "nb": "Rotorbladene snurrer over det."
+      }
     },
     {
       "id": "hot-air-balloon",
@@ -1261,7 +1405,13 @@
           "de": "Die allerersten Passagiere eines Heißluftballons waren 1783 ein Schaf, eine Ente und ein Hahn!",
           "nb": "De aller første passasjerene i en varmluftballong, i 1783, var en sau, en and og en hane!"
         }
-      ]
+      ],
+      "quick": {
+        "de": "Warme Luft lässt ihn aufsteigen.",
+        "en": "Warm air makes it rise.",
+        "es": "El aire caliente lo hace subir.",
+        "nb": "Varm luft får den til å stige."
+      }
     },
     {
       "id": "rocket",
@@ -1311,7 +1461,13 @@
           "de": "Im All gibt es keine Luft, darum hat die Rakete ihren eigenen Sauerstoff dabei, damit der Treibstoff brennt.",
           "nb": "Det er ingen luft i verdensrommet, så raketten har med sitt eget oksygen for at drivstoffet skal brenne."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Sie fliegt bis ins Weltall.",
+        "en": "It can fly into space.",
+        "es": "Puede volar al espacio.",
+        "nb": "Den kan fly ut i verdensrommet."
+      }
     },
     {
       "id": "sailboat",
@@ -1356,7 +1512,13 @@
           "de": "Um gegen den Wind zu segeln, fährt das Segelboot im Zickzack!",
           "nb": "For å seile mot vinden går seilbåten i sikksakk!"
         }
-      ]
+      ],
+      "quick": {
+        "de": "Der Wind schiebt es übers Wasser.",
+        "en": "The wind pushes it across the water.",
+        "es": "El viento lo empuja por el agua.",
+        "nb": "Vinden skyver den over vannet."
+      }
     },
     {
       "id": "cargo-ship",
@@ -1406,7 +1568,13 @@
           "de": "Die längsten Containerschiffe sind etwa 400 Meter lang – so lang wie vier Fußballfelder hintereinander!",
           "nb": "De lengste lasteskipene er omtrent 400 meter lange, like lange som fire fotballbaner etter hverandre!"
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es trägt große Container übers Meer.",
+        "en": "It carries big containers across the sea.",
+        "es": "Lleva grandes contenedores por mar.",
+        "nb": "Det frakter store containere over havet."
+      }
     },
     {
       "id": "submarine",
@@ -1457,7 +1625,13 @@
           "nb": "Noen små ubåter brukes av forskere til å utforske havet og se på fisk og koraller."
         }
       ],
-      "note": "Small yellow research submarine over a reef (friendlier than a military sub)."
+      "note": "Small yellow research submarine over a reef (friendlier than a military sub).",
+      "quick": {
+        "de": "Es kann unter Wasser fahren.",
+        "en": "It can travel underwater.",
+        "es": "Puede navegar bajo el agua.",
+        "nb": "Den kan reise under vann."
+      }
     },
     {
       "id": "speedboat",
@@ -1507,7 +1681,13 @@
           "de": "Alle auf dem Boot tragen eine Schwimmweste – die hält dich über Wasser, wenn du hineinfällst.",
           "nb": "Alle i båten har på redningsvest, som hjelper deg å flyte hvis du faller i."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es saust übers Wasser.",
+        "en": "It zooms across the water.",
+        "es": "Va muy rápido por el agua.",
+        "nb": "Den suser over vannet."
+      }
     },
     {
       "id": "kayak",
@@ -1557,7 +1737,13 @@
           "de": "Ein Kajakpaddel hat an jedem Ende ein Blatt – man taucht erst die eine, dann die andere Seite ein.",
           "nb": "En kajakkåre har et blad i hver ende, så du dypper den ene siden og så den andre."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Du bewegst es mit einem Paddel.",
+        "en": "You move it with a paddle.",
+        "es": "Lo mueves con una pala.",
+        "nb": "Du bruker en åre for å padle."
+      }
     },
     {
       "id": "camper-van",
@@ -1602,7 +1788,13 @@
           "de": "Man kann darin kochen und schlafen, während man unterwegs ist.",
           "nb": "Du kan lage mat og sove i den mens du reiser."
         }
-      ]
+      ],
+      "quick": {
+        "de": "In ihm kannst du schlafen.",
+        "en": "You can sleep inside it.",
+        "es": "Puedes dormir dentro.",
+        "nb": "Du kan sove i den."
+      }
     },
     {
       "id": "racing-car",
@@ -1647,7 +1839,13 @@
           "de": "Der Fahrer trägt einen Helm und einen Gurt.",
           "nb": "Føreren har på hjelm og setebelte."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es fährt auf einer Rennstrecke.",
+        "en": "It goes fast around a racetrack.",
+        "es": "Corre por un circuito.",
+        "nb": "Den kjører fort på en racerbane."
+      }
     },
     {
       "id": "scooter",
@@ -1692,7 +1890,13 @@
           "de": "Man stößt sich mit einem Fuß ab und rollt dann.",
           "nb": "Du sparker fra med én fot, og så glir du."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Mit einem Fuß stößt du dich ab.",
+        "en": "You push off with one foot.",
+        "es": "Te impulsas con un pie.",
+        "nb": "Du sparker fra med én fot."
+      }
     },
     {
       "id": "quad-bike",
@@ -1737,7 +1941,13 @@
           "de": "Ein Erwachsener fährt es, und der Fahrer trägt einen Helm.",
           "nb": "En voksen kjører den, og føreren har på hjelm."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es hat vier Räder und einen Lenker.",
+        "en": "It has four wheels and handlebars.",
+        "es": "Tiene cuatro ruedas y manillar.",
+        "nb": "Den har fire hjul og et styre."
+      }
     },
     {
       "id": "forklift",
@@ -1782,7 +1992,13 @@
           "de": "Ein ausgebildeter Fahrer benutzt ihn in einem Lager.",
           "nb": "En opplært fører bruker den på et lager."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er hebt Paletten mit zwei Gabeln.",
+        "en": "It lifts pallets with two forks.",
+        "es": "Levanta palés con dos horquillas.",
+        "nb": "Den løfter paller med to gafler."
+      }
     },
     {
       "id": "road-roller",
@@ -1827,7 +2043,13 @@
           "de": "Sie drückt eine neue Straße glatt.",
           "nb": "Den presser en ny vei flat."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Ihre schwere Walze glättet die Straße.",
+        "en": "Its heavy roller smooths the road.",
+        "es": "Su rodillo pesado alisa la carretera.",
+        "nb": "Den tunge valsen gjør veien jevn."
+      }
     },
     {
       "id": "cherry-picker",
@@ -1872,7 +2094,13 @@
           "de": "Der Korb hält die Person sicher, während sie oben arbeitet.",
           "nb": "Kurven holder personen trygg mens personen jobber høyt oppe."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Ihr Korb hebt Menschen nach oben.",
+        "en": "Its basket lifts people up high.",
+        "es": "Su cesta eleva a las personas.",
+        "nb": "Kurven løfter folk høyt opp."
+      }
     },
     {
       "id": "metro",
@@ -1917,7 +2145,13 @@
           "de": "An jeder Station gehen die Türen auf, damit die Leute einsteigen können.",
           "nb": "Dørene åpnes på hver stasjon, så folk kan gå på."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Sie fährt oft unter der Stadt.",
+        "en": "It often runs under the city.",
+        "es": "A menudo va por debajo de la ciudad.",
+        "nb": "Den går ofte under byen."
+      }
     },
     {
       "id": "freight-train",
@@ -1962,7 +2196,13 @@
           "de": "Ein Zug kann so viel tragen wie viele Lastwagen.",
           "nb": "Ett tog kan frakte like mye som mange lastebiler."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Er bringt Waren von Ort zu Ort.",
+        "en": "It carries goods from place to place.",
+        "es": "Lleva mercancías de un lugar a otro.",
+        "nb": "Det frakter varer fra sted til sted."
+      }
     },
     {
       "id": "jet",
@@ -2007,7 +2247,13 @@
           "de": "Heiße Luft strömt aus den Triebwerken und schiebt ihn nach vorn.",
           "nb": "Varm luft suser ut av motorene og skyver det framover."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Seine Triebwerke machen ihn sehr schnell.",
+        "en": "Its jet engines make it go very fast.",
+        "es": "Sus motores lo hacen ir muy rápido.",
+        "nb": "Jetmotorene får det til å fly fort."
+      }
     },
     {
       "id": "glider",
@@ -2052,7 +2298,13 @@
           "de": "Es bleibt oben, indem es auf steigender Luft reitet.",
           "nb": "Det holder seg oppe ved å ri på luft som stiger."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Es gleitet ohne Motor durch die Luft.",
+        "en": "It glides through the air without an engine.",
+        "es": "Planea por el aire sin motor.",
+        "nb": "Det glir gjennom lufta uten motor."
+      }
     },
     {
       "id": "airship",
@@ -2097,7 +2349,13 @@
           "de": "Es schwebt, weil der Ballon mit einem Gas gefüllt ist, das leichter ist als Luft.",
           "nb": "Det svever fordi ballongen er full av en gass som er lettere enn luft."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Ein leichtes Gas hält es in der Luft.",
+        "en": "A light gas keeps it in the air.",
+        "es": "Un gas ligero lo mantiene en el aire.",
+        "nb": "En lett gass holder det i lufta."
+      }
     },
     {
       "id": "drone",
@@ -2142,7 +2400,13 @@
           "de": "Ein Erwachsener steuert sie vom Boden aus mit einer Fernbedienung.",
           "nb": "En voksen flyr den fra bakken med en fjernkontroll."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Du steuerst sie vom Boden aus.",
+        "en": "You can steer it from the ground.",
+        "es": "Puedes dirigirla desde el suelo.",
+        "nb": "Du kan styre den fra bakken."
+      }
     },
     {
       "id": "ferry",
@@ -2187,7 +2451,13 @@
           "de": "Sie hat ein großes Tor, damit Autos hinein- und herausfahren können.",
           "nb": "Den har en stor dør, så bilene kan kjøre på og av."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Sie bringt Menschen und Autos übers Wasser.",
+        "en": "It carries people and cars across the water.",
+        "es": "Lleva personas y coches por el agua.",
+        "nb": "Den frakter folk og biler over vannet."
+      }
     },
     {
       "id": "fishing-boat",
@@ -2232,7 +2502,13 @@
           "de": "Netze oder Angeln holen die Fische an Bord.",
           "nb": "Garn eller snører tar fisken opp i båten."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Von ihm aus fangen Fischer Fische.",
+        "en": "People use it to catch fish.",
+        "es": "Se usa para pescar.",
+        "nb": "Fiskere bruker den til å fange fisk."
+      }
     },
     {
       "id": "cruise-ship",
@@ -2277,7 +2553,13 @@
           "de": "Menschen machen damit Urlaub und besuchen verschiedene Häfen.",
           "nb": "Folk reiser med det på ferie og besøker ulike havner."
         }
-      ]
+      ],
+      "quick": {
+        "de": "An Bord kannst du Urlaub machen.",
+        "en": "People take vacations on it.",
+        "es": "La gente viaja en él de vacaciones.",
+        "nb": "Folk drar på ferie med det."
+      }
     },
     {
       "id": "hovercraft",
@@ -2322,7 +2604,13 @@
           "de": "Eine große Schürze unten hält die Luft fest.",
           "nb": "Et stort skjørt nederst holder lufta inne."
         }
-      ]
+      ],
+      "quick": {
+        "de": "Ein Luftkissen trägt es über das Wasser.",
+        "en": "A cushion of air lifts it above the water.",
+        "es": "Un cojín de aire lo eleva sobre el agua.",
+        "nb": "En luftpute løfter den over vannet."
+      }
     }
   ]
 }

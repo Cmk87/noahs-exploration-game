@@ -30,14 +30,13 @@ const OCEANS=[
  {k:'arc',lab:[[-10,79]],de:['das Nordpolarmeer','Nordpolarmeer'],nb:['Nordishavet','Nordishavet'],en:['the Arctic Ocean','Arctic Ocean'],es:['el océano Ártico','Ártico']},
  {k:'sou',lab:[[40,-62]],de:['das Südpolarmeer','Südpolarmeer'],nb:['Sørishavet','Sørishavet'],en:['the Southern Ocean','Southern Ocean'],es:['el océano Antártico','Antártico']}
 ];
-/* Countries in tiers by how well known they are (big, famous, close to home,
-   distinctive flags first). Level 1 asks only tier 1; each level adds a tier;
-   level 5 has every country that is big enough to tap. */
+/* Introduce familiar countries in this order before widening the search. */
 const TIERS=[
- ['DE','ES','GB','FR','IT','US','BR','CN','JP','AU','CA','MX','IN','RU','EG'],
- ['PT','CH','AT','NL','BE','SE','NO','DK','FI','GR','TR','IE','PL','AR','CL','CO','PE','KR','TH','SA','ZA','MA','NZ','IS','GL'],
- ['CU','VE','ID','PH','VN','MY','PK','IR','IQ','UA','RO','HU','CZ','HR','BG','RS','KE','NG','ET','TZ','DZ','TN','GH','KZ','MN','UY','PY','BO','EC','JM','MG','CD','AO','SD','LY','NP','LK','IL','JO','AE']];
-const FAMOUS1=TIERS[0],FAMOUS2=TIERS[0].concat(TIERS[1]);
+ ['CA','US','DE','FR','ES','PT','MX'],
+ ['EG','RU','CN','JP','GB','IT','BR','AU','IN'],
+ ['CH','BE','AT','NL','NO','SE','FI','DK','IE','GR','PL','TR','AR','CO','ZA','MA','NZ','KR','TH'],
+ ['CL','PE','IS','GL','CU','VE','ID','PH','VN','MY','SA','AE','IL','JO','IR','IQ','PK','UA','RO','HU','CZ','HR','BG','RS',
+  'KE','NG','ET','TZ','DZ','TN','GH','KZ','MN','UY','PY','BO','EC','JM','MG','CD','AO','SD','LY','NP','LK']];
 /* fact questions: always say that the answer is a continent */
 const GEO_Q=[
  {a:'OC',es:'¿En qué continente viven los canguros?',en:'On which continent do kangaroos live?',de:'Auf welchem Kontinent leben Kängurus?',nb:"På hvilket kontinent lever kenguruer?"},
@@ -55,20 +54,31 @@ const GEO_Q=[
 const DEG=Math.PI/180;
 const projY=lat=>-1.25*Math.log(Math.tan(Math.PI/4+0.4*Math.max(-85,Math.min(85,lat))*DEG))/DEG;
 const unprojY=y=>(Math.atan(Math.exp(-y*DEG/1.25))-Math.PI/4)/0.4/DEG;
-const flagOf=a2=>String.fromCodePoint(...[...a2].map(c=>0x1F1E6+c.charCodeAt(0)-65));
+const mapFlags=new Map();
+function mapFlag(code){
+  if(!mapFlags.has(code)){
+    const img=new Image();
+    img.onload=redraw;
+    img.src=flagPath(code);
+    mapFlags.set(code,img);
+  }
+  return mapFlags.get(code);
+}
 const COUNTRIES=WORLD_COUNTRIES.map(([a2,cont,enc])=>{
-  let bx0=1e9,by0=1e9,bx1=-1e9,by1=-1e9,best=null,bestA=-1;
+  let bx0=1e9,by0=1e9,bx1=-1e9,by1=-1e9,best=null,bestA=-1,mainBox=null;
   const rings=enc.split(';').map(r=>{
-    const v=r.split(',').map(Number),pts=new Float32Array(v.length);let x=0,y=0;
+    const v=r.split(',').map(Number),pts=new Float32Array(v.length);
+    let x=0,y=0,x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
     for(let i=0;i<v.length;i+=2){x+=v[i];y+=v[i+1];const px=x/WORLD_Q,py=projY(y/WORLD_Q);pts[i]=px;pts[i+1]=py;
-      if(px<bx0)bx0=px;if(px>bx1)bx1=px;if(py<by0)by0=py;if(py>by1)by1=py;}
+      x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py);}
+    bx0=Math.min(bx0,x0);bx1=Math.max(bx1,x1);by0=Math.min(by0,y0);by1=Math.max(by1,y1);
     let A=0,cx=0,cy=0;for(let i=0;i<pts.length;i+=2){const j=(i+2)%pts.length,c=pts[i]*pts[j+1]-pts[j]*pts[i+1];A+=c;cx+=(pts[i]+pts[j])*c;cy+=(pts[i+1]+pts[j+1])*c;}
-    if(Math.abs(A)>bestA){bestA=Math.abs(A);best=A?[cx/(3*A),cy/(3*A)]:[pts[0],pts[1]];}
+    if(Math.abs(A)>bestA){bestA=Math.abs(A);best=A?[cx/(3*A),cy/(3*A)]:[pts[0],pts[1]];mainBox=[x0,y0,x1,y1];}
     return pts;
   });
   const path=new Path2D();rings.forEach(p=>{path.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)path.lineTo(p[i],p[i+1]);path.closePath();});
   let h=0;for(const ch of a2)h=h*31+ch.charCodeAt(0);
-  return {a2,cont,rings,path,box:[bx0,by0,bx1,by1],lab:best,area:bestA/2,shade:(h%7)/7};
+  return {a2,cont,rings,path,mainBox,box:[bx0,by0,bx1,by1],lab:best,area:bestA/2,shade:(h%7)/7};
 });
 const C_BY={};for(const c of COUNTRIES)if(!C_BY[c.a2]||c.area>C_BY[c.a2].area)C_BY[c.a2]=c;   // Australia also has a tiny reef entry
 const cName=c=>(WORLD_NAMES[lang]&&WORLD_NAMES[lang][c.a2])||c.a2;
@@ -116,13 +126,46 @@ function geoQuizGaps(){
   countryPool(5).forEach(a=>{const c=C_BY[a];if(!c||!geoOnMap(c.lab[0],unprojY(c.lab[1])))bad.push(a);});
   return bad;
 }
-let FLAGS_OK=true;
 function pointIn(c,x,y){
   if(x<c.box[0]||x>c.box[2]||y<c.box[1]||y>c.box[3])return false;
   let inside=false;
   for(const p of c.rings){for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){
     const yi=p[i+1],yj=p[j+1];if((yi>y)!==(yj>y)&&x<(p[j]-p[i])*(y-yi)/(yj-yi)+p[i])inside=!inside;}}
   return inside;
+}
+const flagSlots=new WeakMap();
+function flagSlot(c){
+  if(flagSlots.has(c))return flagSlots.get(c);
+  let best=null;
+  function consider(x,y){
+    if(!pointIn(c,x,y))return null;
+    let nearest=Infinity;
+    // Scale X by 3/4 so a 4:3 flag is square. Its half-size is
+    // limited by the nearest border, measured along the square's axes.
+    for(const ring of c.rings){
+      for(let j=ring.length-2,i=0;i<ring.length;j=i,i+=2){
+        const ax=(ring[j]-x)*.75,ay=ring[j+1]-y;
+        const bx=(ring[i]-x)*.75,by=ring[i+1]-y;
+        if(Math.min(ax,bx)>nearest||Math.max(ax,bx)<-nearest||Math.min(ay,by)>nearest||Math.max(ay,by)<-nearest)continue;
+        const dx=bx-ax,dy=by-ay;
+        nearest=Math.min(nearest,Math.max(Math.abs(ax),Math.abs(ay)),Math.max(Math.abs(bx),Math.abs(by)));
+        // The closest point is an endpoint or where |X| and |Y| become equal.
+        const same=(ay-ax)/(dx-dy),opposite=(-ay-ax)/(dx+dy);
+        if(same>0&&same<1)nearest=Math.min(nearest,Math.abs(ax+same*dx));
+        if(opposite>0&&opposite<1)nearest=Math.min(nearest,Math.abs(ax+opposite*dx));
+      }
+    }
+    const slot={x,y,halfHeight:nearest};
+    if(!best||slot.halfHeight>best.halfHeight)best=slot;
+    return slot;
+  }
+  const center=consider(...c.lab);
+  const [x0,y0,x1,y1]=c.mainBox;
+  for(let row=0;row<6;row++)for(let col=0;col<6;col++){
+    consider(x0+(col+.5)*(x1-x0)/6,y0+(row+.5)*(y1-y0)/6);
+  }
+  if(center&&center.halfHeight>=best.halfHeight*.90)best=center;
+  flagSlots.set(c,best);return best;
 }
 const countryAt=(x,y)=>{let hit=null;for(const c of COUNTRIES)if(pointIn(c,x,y)&&(!hit||c.area<hit.area))hit=c;return hit;};
 /* the five oceans as lon/lat boxes, matching oceanAt() below; drawn in their own colours in the ocean game */
@@ -149,6 +192,15 @@ const mapC=$('map'),mx=mapC.getContext('2d');
 let MW=360,MH=360,CAM={x:0,y:0,k:1},camAnim=null,mapDirty=false;
 const kWorld=()=>Math.min(MW/(WX1-WX0),MH/(WY1-WY0));
 function viewOf(x0,y0,x1,y1,pad){const k=Math.min(MW/(x1-x0),MH/(y1-y0))*(pad||0.92);return {x:(x0+x1)/2-MW/2/k,y:(y0+y1)/2-MH/2/k,k};}
+/* Fit the main landmass with room for its neighbours. Overseas territories
+   and distant islands should not force a continent-sized quiz view. */
+function countryView(c,fill=.44){
+  const [x0,y0,x1,y1]=c.mainBox;
+  const view=viewOf(x0,y0,x1,y1,fill);
+  const regionalZoom=kWorld()*1.28;
+  if(view.k>=regionalZoom)return view;
+  return {x:(x0+x1)/2-MW/(2*regionalZoom),y:(y0+y1)/2-MH/(2*regionalZoom),k:regionalZoom};
+}
 const viewLL=(l0,a0,l1,a1)=>viewOf(l0,projY(a1),l1,projY(a0));
 const worldView=()=>viewOf(WX0,WY0,WX1,WY1,1);
 function clampCam(c){
@@ -212,21 +264,41 @@ function drawMap(now){
   g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
   const label=(t,x,y,size,col,italic)=>{g.font=`${italic?'italic ':''}bold ${size}px "Trebuchet MS",Verdana,sans-serif`;
     g.lineWidth=Math.max(3,size*0.28);g.strokeStyle='rgba(5,6,15,.85)';g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y);};
-  /* while a question is open, the map must not show the answer */
+  // Hide written answers during quizzes. Flags remain as visual clues.
   const asking=GEO.mode!=='explore'&&(GEO.target||GEO.glow);
+  const flags=new Map();
+  if(zoomed||((GEO.mode==='countries'||GEO.mode==='flags')&&CAM.k>kWorld()*1.25)){
+    for(const c of COUNTRIES){
+      const [x0,y0,x1,y1]=c.box;
+      if(C_BY[c.a2]!==c||x1<vx0||x0>vx1||y1<vy0||y0>vy1||(x1-x0)*CAM.k<20||(y1-y0)*CAM.k<15)continue;
+      const slot=flagSlot(c);
+      if(!slot)continue;
+      const fh=Math.min(28,2*(slot.halfHeight*CAM.k-1.25)),fw=fh*4/3;
+      if(fw<17)continue;
+      const [x,y]=S(slot.x,slot.y);
+      if(x-fw/2<1||x+fw/2>MW-1||y-fh/2<1||y+fh/2>MH-1)continue;
+      flags.set(c,{x,y,w:fw,h:fh});
+      const flag=mapFlag(c.a2);
+      if(flag.complete&&flag.naturalWidth){
+        g.drawImage(flag,x-fw/2,y-fh/2,fw,fh);
+        g.strokeStyle='rgba(16,26,52,.45)';g.lineWidth=.75;
+        g.strokeRect(x-fw/2,y-fh/2,fw,fh);
+      }
+    }
+  }
   if(!zoomed){
     if(!(asking&&GEO.mode==='oceans'))OCEANS.forEach(o=>o.lab.forEach(([lo,la])=>{const [x,y]=S(lo,projY(la));label(o[lang][1],x,y,Math.max(10,Math.min(15,MW/30)),'#BFE4FF',true);}));
     if(!(asking&&GEO.mode==='continents'))CONTINENTS.forEach(c=>{const [x,y]=S(c.lab[0],projY(c.lab[1]));label(c[lang][0].replace(/^(la|die|the)\s+/i,''),x,y,Math.max(12,Math.min(19,MW/22)),'#fff');});
   }else if(!asking){
-    const placed=[];
+    const placed=[...flags.values()].map(({x,y,w,h})=>[x-w/2,y-h/2,x+w/2,y+h/2]);
     const cand=COUNTRIES.map(c=>{const w=(c.box[2]-c.box[0])*CAM.k,h=(c.box[3]-c.box[1])*CAM.k;return {c,w,h};})
       .filter(o=>o.w>34&&o.h>16&&o.c.box[2]>vx0&&o.c.box[0]<vx1&&o.c.box[3]>vy0&&o.c.box[1]<vy1).sort((a,b)=>b.c.area-a.c.area);
     for(const {c,w} of cand){
-      const [x,y]=S(c.lab[0],c.lab[1]),fs=Math.max(15,Math.min(34,w*0.28)),ts=Math.max(10,Math.min(15,w*0.12));
-      const name=cName(c),tw=name.length*ts*0.55,bw=Math.max(fs,tw),bh=fs+ts+4,R=[x-bw/2,y-bh/2,x+bw/2,y+bh/2];
+      const ts=Math.max(10,Math.min(15,w*0.12)),flag=flags.get(c);
+      const [x,y]=flag?[flag.x,flag.y+flag.h/2+ts*.72]:S(c.lab[0],c.lab[1]);
+      const name=cName(c),tw=name.length*ts*.55,R=[x-tw/2,y-ts/2,x+tw/2,y+ts/2];
       if(placed.some(q=>R[0]<q[2]&&R[2]>q[0]&&R[1]<q[3]&&R[3]>q[1]))continue;placed.push(R);
-      if(FLAGS_OK){g.font=`${fs}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif`;g.fillText(flagOf(c.a2),x,y-ts*0.6);}
-      label(name,x,y+fs*0.45,ts,c.a2===GEO.sel?'#FFD400':'#fff');
+      label(name,x,y,ts,c.a2===GEO.sel?'#FFD400':'#fff');
     }
   }
   if(GEO.mode==='oceans'&&!asking)OCEANS.forEach(o=>o.lab.forEach(([lo,la])=>{const [x,y]=S(lo,projY(la));label(o[lang][1],x,y,Math.max(11,Math.min(16,MW/28)),'#FFFFFF',true);}));
@@ -293,7 +365,7 @@ function geoInfo(o){
   if(!o){N.textContent='🌍';T.textContent={es:'Toca un continente. Pellizca con dos dedos para el zoom.',en:'Tap a continent. Pinch with two fingers to zoom.',de:'Tippe auf einen Kontinent. Mit zwei Fingern zoomen.',nb:"Trykk på et kontinent. Klyp med to fingre for å zoome."}[lang];return;}
   if(o.cont){N.textContent=o.cont[lang][0];T.textContent=o.cont[lang][1];return;}
   if(o.ocean){N.textContent='🌊 '+o.ocean[lang][1];T.textContent=capFirst(o.ocean[lang][0]);return;}
-  if(o.country){const c=o.country;N.innerHTML=`<span class="geoFlag">${FLAGS_OK?flagOf(c.a2):''}</span> ${cName(c)}`;T.textContent=contOf(c.cont)[lang][0].replace(/^(la|die|the)\s+/i,'');}
+  if(o.country){const c=o.country;N.innerHTML=flagHTML(c.a2)+' '+cName(c);T.textContent=contOf(c.cont)[lang][0].replace(/^(la|die|the)\s+/i,'');}
 }
 
 /* ---------- quizzes ---------- */
@@ -301,8 +373,9 @@ const GEO_MODES=[['explore','🔍'],['continents','🌍'],['countries','📍'],[
 function buildGeoModes(){
   const box=$('geoModes');box.innerHTML='';
   GEO_MODES.forEach(([m,ic])=>{const b=document.createElement('button');b.className='seg modeBtn'+(GEO.mode===m?' on':'');b.textContent=ic;
-    b.title={explore:{es:'Explorar',en:'Explore',de:'Entdecken'},continents:{es:'Continentes',en:'Continents',de:'Kontinente'},countries:{es:'Países',en:'Countries',de:'Länder'},
-      flags:{es:'Banderas',en:'Flags',de:'Flaggen'},oceans:{es:'Océanos',en:'Oceans',de:'Ozeane'}}[m][lang];
+    b.title={explore:{es:'Explorar',en:'Explore',de:'Entdecken',nb:'Utforsk'},continents:{es:'Continentes',en:'Continents',de:'Kontinente',nb:'Verdensdeler'},countries:{es:'Países',en:'Countries',de:'Länder',nb:'Land'},
+      flags:{es:'Banderas',en:'Flags',de:'Flaggen',nb:'Flagg'},oceans:{es:'Océanos',en:'Oceans',de:'Ozeane',nb:'Verdenshav'}}[m][lang];
+    b.setAttribute('aria-label',b.title);
     b.onclick=()=>{ac();setGeoMode(m);};box.appendChild(b);});
 }
 function setGeoMode(m){
@@ -310,31 +383,50 @@ function setGeoMode(m){
   $('geoLevel').style.visibility=m==='explore'?'hidden':'visible';
   if(m==='explore'){$('geoQ').textContent='';$('geoQ').classList.remove('on');flyTo(worldView());geoInfo(null);
     say({es:'¡Explora el mundo!',en:'Explore the world!',de:'Entdecke die Welt!',nb:"Utforsk verden!"}[lang]);return;}
-  geoAsk();
+  fitMap();geoAsk();
 }
 function geoQSet(q){GEO.q=q;$('geoQ').textContent=q;$('geoQ').classList.add('on');say(q);}
-function countryPool(L){
-  let list=TIERS.slice(0,Math.min(3,L)).flat();
-  if(L===4)list=list.concat(COUNTRIES.filter(c=>c.area>20&&c.cont!=='AN').map(c=>c.a2));
-  if(L>=5)list=list.concat(COUNTRIES.filter(c=>c.area>4&&c.cont!=='AN').map(c=>c.a2));
-  return [...new Set(list)].filter(a=>C_BY[a]);
+const COUNTRY_COURSE=TIERS.map(tier=>tier.filter(id=>C_BY[id]));
+const introducedCountries=new Set(COUNTRY_COURSE.flat());
+COUNTRY_COURSE.push(Object.values(C_BY).filter(c=>c.area>4&&c.cont!=='AN'&&!introducedCountries.has(c.a2))
+  .sort((a,b)=>b.area-a.area).map(c=>c.a2));
+const countryPool=tier=>COUNTRY_COURSE.slice(0,tier).flat();
+const countryPractice=(mode,id,language=lang)=>PJ[mode+'|'+language+'|'+id];
+function countryTier(mode,language=lang){
+  // Use saved per-country answers, so an old high difficulty score alone
+  // cannot skip the introduction. Learning flags has its own progress.
+  const firstUnfinished=COUNTRY_COURSE.findIndex(tier=>tier.some(id=>!countryPractice(mode,id,language)?.ok1));
+  return firstUnfinished<0?COUNTRY_COURSE.length:firstUnfinished+1;
 }
-/* mostly ask the newest tier, sometimes an easier one */
-function pickCountry(L,avoid){const all=countryPool(L).filter(a=>a!==avoid),fresh=L>1?all.filter(a=>!countryPool(L-1).includes(a)):all;
-  return Math.random()<0.6&&fresh.length?pick(fresh):pick(all);}
+const lastCountry={};
+function pickCountry(mode,tier){
+  const session=mode+'|'+lang,last=lastCountry[session],pool=countryPool(tier);
+  const due=comeBack(mode,id=>id!==last&&pool.includes(id));
+  if(due)return lastCountry[session]=due;
+  const stage=COUNTRY_COURSE[tier-1];
+  const active=stage.filter(id=>id!==last);
+  const review=tier>1&&stage.some(id=>countryPractice(mode,id)?.seen)&&skillRec(mode).n%4===3;
+  const oldest=ids=>ids.sort((a,b)=>(countryPractice(mode,a)?.at||0)-(countryPractice(mode,b)?.at||0))[0];
+  const earlier=review?countryPool(tier-1).filter(id=>id!==last):[];
+  const upcoming=active.find(id=>!countryPractice(mode,id)?.seen);
+  const unfinished=active.filter(id=>!countryPractice(mode,id)?.ok1);
+  const next=oldest(earlier)||upcoming||oldest(unfinished)||oldest(active)||pool[0];
+  return lastCountry[session]=next;
+}
 const GEO_KEY={continents:'geoC',countries:'geoK',flags:'geoF',oceans:'geoO'};
 function geoAsk(){
-  const key=GEO_KEY[GEO.mode]||'geoK',L=level(key,SKILL_MAX[key]);GEO.miss=0;GEO.sel=null;GEO.glow=null;GEO.hint=null;GEO.selCont=null;$('geoLevel').textContent='🎯 '+L;GEO.pj=null;
+  const key=GEO_KEY[GEO.mode]||'geoK';
+  const L=key==='geoK'||key==='geoF'?countryTier(key):level(key,SKILL_MAX[key]);
+  GEO.miss=0;GEO.sel=null;GEO.glow=null;GEO.hint=null;GEO.selCont=null;$('geoLevel').textContent='🎯 '+L;GEO.pj=null;
   const W=(n,de)=>lang==='es'?`¿Dónde está ${n}?`:lang==='de'?`Wo ist ${n}?`:lang==='nb'?`Hvor er ${n}?`:`Where is ${n}?`;
   if(GEO.mode==='continents'){
     if(L>=2&&Math.random()<0.5){const q=pick(GEO_Q.filter(q=>q.a!==GEO.target));GEO.target=q.a;flyTo(worldView());geoInfo(null);geoQSet(q[lang]);return;}
     const cb=comeBack('geoC',k=>CONTINENTS.some(c=>c.k===k)),ct=cb?CONTINENTS.find(c=>c.k===cb):pick(CONTINENTS.filter(c=>c.k!==GEO.target));GEO.target=ct.k;GEO.pj=[ct.k,ct[lang][0]];flyTo(worldView());geoInfo(null);geoQSet(W(ct[lang][0]));return;
   }
   if(GEO.mode==='oceans'){const cb=comeBack('geoO',k=>OCEANS.some(o=>o.k===k)),o=cb?OCEANS.find(o=>o.k===cb):pick(OCEANS.filter(o=>o.k!==GEO.target));GEO.target=o.k;GEO.pj=[o.k,o[lang][0]];flyTo(worldView());geoInfo(null);geoQSet(W(o[lang][0]));return;}
-  const cb=comeBack(key,a=>a!==GEO.target&&countryPool(L).includes(a));   // a country he missed comes back soon
-  const c=C_BY[cb||pickCountry(L,GEO.target)];GEO.target=c.a2;GEO.pj=[c.a2,cNP(c).np];
-  const ct=contOf(c.cont);flyTo(viewLL(...ct.view));
-  if(GEO.mode==='countries'){geoInfo(null);$('geoName').innerHTML=L===1&&FLAGS_OK?`<span class="geoFlag">${flagOf(c.a2)}</span>`:'📍';
+  const c=C_BY[pickCountry(key,L)];GEO.target=c.a2;GEO.pj=[c.a2,cNP(c).np];
+  const ct=contOf(c.cont);flyTo(countryView(c));
+  if(GEO.mode==='countries'){geoInfo(null);$('geoName').innerHTML=L===1?flagHTML(c.a2):'📍';
     $('geoText').textContent=ct[lang][0].replace(/^(la|die|the)\s+/i,'');const n=cNP(c);
     geoQSet(n.pl?(lang==='es'?`¿Dónde están ${n.np}?`:lang==='de'?`Wo sind ${n.np}?`:lang==='nb'?`Hvor er ${n.np}?`:`Where are ${n.np}?`):W(n.np));return;}
   /* flags: the country glows on the map; pick its flag */
@@ -343,24 +435,32 @@ function geoAsk(){
   let others=shuffle(countryPool(L).filter(a=>a!==c.a2&&(!same||C_BY[a].cont===c.cont)));if(others.length<n-1)others=shuffle(countryPool(L).filter(a=>a!==c.a2));
   const opts=shuffle([c.a2,...others.slice(0,n-1)]);
   const box=$('geoFlags');box.innerHTML='';box.classList.add('on');
-  opts.forEach(a=>{const b=document.createElement('button');b.className='flagBtn';b.dataset.a=a;b.textContent=FLAGS_OK?flagOf(a):a;b.onclick=()=>answerFlag(a,b);box.appendChild(b);});
+  opts.forEach(a=>{
+    const b=document.createElement('button');b.type='button';b.className='flagBtn';b.dataset.a=a;
+    b.innerHTML=flagHTML(a);b.setAttribute('aria-label',cName(C_BY[a]));b.onclick=()=>answerFlag(a,b);box.appendChild(b);
+  });
   const fn=cNP(c);
   geoQSet(lang==='es'?deDel(`¿Cuál es la bandera de ${fn.np}?`):lang==='de'?`Welche Flagge ${fn.pl?'haben':'hat'} ${fn.np}?`:lang==='nb'?`Hvilket flagg har ${fn.np}?`:`Which flag belongs to ${fn.np}?`);
 }
 const isNow=(lg,pl)=>pl?{es:'Estos son ',en:'These are ',de:'Das sind ',nb:"Disse er "}[lg]:{es:'Esto es ',en:'This is ',de:'Das ist ',nb:"Dette er "}[lg];
 let geoT=null;
-function geoRight(){const key=GEO_KEY[GEO.mode]||'geoK',m=GEO.mode;GEO.hint=null;bigWin();award(GEO.miss);if(GEO.pj)practice(key,GEO.pj[0],GEO.pj[1],GEO.miss===0);levelFx($('geoLevel'),adapt(key,SKILL_MAX[key],GEO.miss===0));
+function geoRight(){const key=GEO_KEY[GEO.mode]||'geoK',m=GEO.mode,ok=GEO.miss===0,course=key==='geoK'||key==='geoF';
+  const previous=course?countryTier(key):null;
+  GEO.hint=null;bigWin();award(GEO.miss);if(GEO.pj)practice(key,GEO.pj[0],GEO.pj[1],ok);
+  const tier=course?countryTier(key):null;
+  const change=adapt(key,SKILL_MAX[key],ok,tier);
+  levelFx($('geoLevel'),course?tier-previous:change);
   clearTimeout(geoT);geoT=setTimeout(()=>{if(activeTab==='geo'&&GEO.mode===m&&m!=='explore')geoAsk();},2600);}
 function geoWrong(what,pl){GEO.miss++;nope();if(what)say(isNow(lang,pl)+what+'. '+GEO.q);else if(GEO.miss>=2)say(GEO.q);
   if(GEO.miss>=2&&(GEO.mode==='continents'||GEO.mode==='oceans')){GEO.hint=GEO.target;redraw();}}
 function answerCountry(c){
-  if(!c)return geoWrong(null);
-  if(c.a2===GEO.target){GEO.sel=c.a2;GEO.flash={a2:c.a2,ok:true,until:performance.now()+900};geoInfo({country:c});say(cName(c)+'!');
-    flyTo(viewOf(c.box[0],c.box[1],c.box[2],c.box[3],0.5));GEO.target=null;geoRight();}
-  else{GEO.flash={a2:c.a2,ok:false,until:performance.now()+900};redraw();const n=cNP(c);geoWrong(n.np,n.pl);
-    const t=C_BY[GEO.target];
-    if(GEO.miss===1&&t){const w=t.box[2]-t.box[0],h=t.box[3]-t.box[1],p=Math.max(w,h)*2.5+12,cx=(t.box[0]+t.box[2])/2,cy=(t.box[1]+t.box[3])/2;flyTo(viewOf(cx-p,cy-p,cx+p,cy+p,1));}
-    if(GEO.miss>=2){GEO.glow=GEO.target;redraw();}}
+  if(c&&c.a2===GEO.target){GEO.sel=c.a2;GEO.flash={a2:c.a2,ok:true,until:performance.now()+900};geoInfo({country:c});say(cName(c)+'!');
+    flyTo(countryView(c,.60));GEO.target=null;geoRight();return;}
+  if(c){GEO.flash={a2:c.a2,ok:false,until:performance.now()+900};redraw();const n=cNP(c);geoWrong(n.np,n.pl);}
+  else geoWrong(null);
+  const target=C_BY[GEO.target];
+  if(GEO.miss===1&&target)flyTo(countryView(target,.58));
+  if(GEO.miss>=2){GEO.glow=GEO.target;redraw();}
 }
 function answerContinent(k){
   if(!k)return geoWrong(null);
@@ -378,7 +478,7 @@ function answerOcean(k,c){
 function answerFlag(a,b){
   ac();if(!GEO.glow)return;
   if(a===GEO.glow){b.classList.add('right');GEO.sel=a;const c=C_BY[a];GEO.glow=null;say(cName(c)+'!');geoInfo({country:c});
-    flyTo(viewOf(c.box[0],c.box[1],c.box[2],c.box[3],0.5));geoRight();}
+    flyTo(countryView(c,.60));geoRight();}
   else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong','gone');GEO.miss++;nope();
     const bs=[...$('geoFlags').children];
     if(GEO.miss===1){const other=bs.find(x=>x!==b&&!x.classList.contains('gone')&&x.dataset.a!==GEO.glow);if(other&&bs.filter(x=>!x.classList.contains('gone')).length>2)other.classList.add('gone');}
@@ -387,7 +487,7 @@ function answerFlag(a,b){
 }
 $('geoSay').onclick=()=>{ac();if(GEO.mode!=='explore'&&GEO.q)say(GEO.q);else{const t=$('geoName').textContent+'. '+$('geoText').textContent;say(t);}};
 function showGeo(quiz){clearTimeout(geoT);
-  FLAGS_OK=emojiOK('🇩🇪');buildGeoModes();fitMap();
+  buildGeoModes();fitMap();
   if(quiz){setGeoMode('countries');return;}
   if(GEO.mode==='explore'){geoInfo(GEO.sel&&C_BY[GEO.sel]?{country:C_BY[GEO.sel]}:null);$('geoLevel').style.visibility='hidden';}
   else if(GEO.mode==='flags'?!GEO.glow:!GEO.target)geoAsk();   // answered just before leaving: next question

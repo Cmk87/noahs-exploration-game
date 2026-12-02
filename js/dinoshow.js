@@ -966,7 +966,7 @@ let recStarting=false;
 async function startRec(){
   if(recorder||recStarting)return;recStarting=true;
   if(!navigator.mediaDevices||!window.MediaRecorder){recStarting=false;parrotMsg('nomic');return;}
-  try{speechSynthesis.cancel();}catch(e){}
+  bridgeStop();stopVoice();
   try{
     unCall();setAudioSession('play-and-record');
     const stream=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:true,noiseSuppression:true,echoCancellation:false}});

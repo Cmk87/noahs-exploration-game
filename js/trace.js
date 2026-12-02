@@ -351,7 +351,7 @@ function renderWordFlags(){
   ['es','en','de','nb'].filter(c=>LANGS_ON.includes(c)).forEach(c=>{
     const b=document.createElement('button');
     b.type='button';b.className='wflag'+(c===lang?' on':'');b.dataset.lang=c;
-    b.textContent=BRIDGE_MARK[c];
+    b.innerHTML=languageFlag(c);
     b.setAttribute('aria-label',FLAG_NAME[c]);
     b.onclick=()=>{ac();if(c!==lang)setLang(c,document.getElementById(c));else if(writeCur)say(writeCur[lang]);};
     box.appendChild(b);

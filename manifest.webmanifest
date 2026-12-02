@@ -1,7 +1,7 @@
 {
   "name": "The Little Explorer",
   "short_name": "Little Explorer",
-  "description": "Letters, words, verbs and exploration in Spanish, English and German",
+  "description": "Letters, words, verbs and exploration in German, English, Norwegian and Spanish",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,8 +1,19 @@
 # The Little Explorer
 
-A trilingual (🇪🇸 Spanish · 🇬🇧 English · 🇩🇪 German) learning app for a four-year-old, in a single
-self-contained `index.html`. No build step and no server: open the file in Chrome (Android/desktop) or
+A multilingual learning app for a four-year-old. For the static version, open `index.html` in Chrome (Android/desktop) or
 Safari (iOS). On a phone, use **Add to Home Screen** so it runs full-screen.
+
+## Local natural voices
+
+The local preview uses Thorsten for German, LJ Speech for English, and Talesyntese for Norwegian.
+The same voices read prompts, answers, and language-bridge buttons across the game. Speech is generated
+on this computer. The static version uses installed matching-language voices and has bundled German
+clips for Town. Spanish continues to use the device's Spanish voice.
+
+To run the preview on another computer, install `piper-tts==1.8.0` and `lameenc==1.9.0`, then run
+`python tools/fetch-voices.py ./local-voice-models` and
+`python tools/serve-voices.py --models ./local-voice-models`. Open **http://127.0.0.1:4173/**.
+Model downloads are only needed once. The server listens on localhost.
 
 ## Tabs
 
@@ -16,13 +27,22 @@ The tabs are big icons that all fit on one row; tapping one also says its name.
 | 👂 Listen | Hear a word, tap the picture, 6 levels up to sound-alike distractors |
 | 🦖 Dino Show | Verbs and adjectives acted out by an animated dino (43 verbs, 22 adjectives); "how many dinos…?" (plural verbs) and "who is NOT…?" (negation) rounds; answers echoed as full sentences; 🎮 free-play sentence builder; act-it-out breaks |
 | 🪐 Space | Orrery of the solar system, plus a planets grid and famous space pictures, with a quiz |
-| 🌍 World | Opens on "Where is Germany?". The map still zooms, and the other quizzes (continents, flags, oceans, explore) stay on the buttons above it. Antarctica is a tappable ice cap |
+| 🌍 World | Starts with familiar countries and frames the country and its neighbors. The map can still be zoomed and explored, and the continent, flag, and ocean quizzes have their own buttons. Antarctica is a tappable ice cap |
 | 🎁 Prizes | Spend 40 ⚡ on a prize game: dig, pairs, balloons, fireworks, digger, aquarium, feed, caterpillar, Superman sling, or draw a road |
 | ⚙ (top bar, hold 1 s) | Parent panel: weekly report, play-time limit, adventure length, voice, backup/restore, levels, most-missed words, prize points |
 
 ## Home screen and City
 
-The app opens on a home screen with one big card per section; 🏠 in the header always comes back to it.
+The country and flag quizzes begin with Canada, the US, Germany, France, Spain, Portugal, and Mexico.
+Answer each one correctly on the first try at least once to open the next group. Previously learned
+countries come back for review. Each question frames the country's main landmass so small countries
+are easy to tap and distant islands do not make the view too wide.
+
+The app opens on the original activity grid with icons and small illustrations for Town and Sticker Book. 🏠 in the
+header always comes back to it. **Tierbabys** lives inside **Tiere**.
+
+Vehicles and Things introduce each picture with its name and one short fact in the current language.
+Vehicle sounds are available from the speaker button on the selected card.
 🏙️ **Stadt / Town** (`js/city.js`) is an explorable little town: pinch and drag the map, tap anything to
 hear its name (with article) and watch it react — fire engine, police car and ambulance drive out with
 sirens, the helicopter takes off, the train comes in, the power station lights every window. 14 animals
@@ -67,7 +87,7 @@ A small rocket still appears under the picture when a word is finished in Writin
 
 📒 on the home screen (`js/stickers.js`): all town animals grouped by area (town, forest, farm,
 mountains, dino valley, castle, beach and sea, North Pole, spooky corner, Wild West, space centre,
-industrial area). Found animals are colourful stickers (tap: hear the name and sentence, or fly to it
+industrial area). Finding an animal reveals its picture in Town and in the book (tap: hear the name and sentence, or fly to it
 in the town); missing ones are grey silhouettes that say which area to search and can fly there. New
 stickers carry a "neu" badge until the book is opened; complete areas get a 🏆.
 
