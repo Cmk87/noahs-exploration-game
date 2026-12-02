@@ -188,6 +188,25 @@ const DVERBS=[
  {k:'smell', ic:'🌸',es:'oliendo la flor',   en:'smelling the flower',de:['riecht an der Blume','an der Blume riecht'],dp:'riechen an der Blume',dn:'riecht nicht an der Blume'},
  {k:'guitar',ic:'🎸',es:'tocando la guitarra',en:'playing the guitar',de:['spielt Gitarre','Gitarre spielt'],dp:'spielen Gitarre',dn:'spielt nicht Gitarre',imp:{es:'Toca la guitarra',en:'Play the guitar',de:'Spiel Gitarre'}}
 ];
+const NB_ACTIONS={
+  throw:'kaster ballen',catch:'fanger ballen',bike:'sykler',teeth:'pusser tennene',
+  bubbles:'blåser såpebobler',skate:'står på skateboard',ski:'går på ski',
+  kick:'sparker ballen',water:'vanner blomstene',carry:'bærer en kasse',
+  push:'skyver vogna',pull:'trekker vogna',spin:'snurrer',hide:'gjemmer seg',
+  smell:'lukter på blomsten',guitar:'spiller gitar'
+};
+const NB_COMMANDS={
+  jump:'Hopp',run:'Løp',walk:'Gå',sleep:'Sov',swim:'Svøm',dance:'Dans',sing:'Syng',
+  laugh:'Le',wave:'Vink',fly:'Fly',climb:'Klatre',sit:'Sett deg',sneeze:'Nys',
+  yawn:'Gjesp',drum:'Spill tromme',teeth:'Puss tennene',sweep:'Fei',
+  spin:'Snurr',hide:'Gjem deg',guitar:'Spill gitar'
+};
+const nbAction=v=>v.nb?.[0]||NB_ACTIONS[v.k];
+const nbNegation=v=>{
+  const phrase=nbAction(v),space=phrase.indexOf(' ');
+  if(v.k==='hide')return 'gjemmer seg ikke';
+  return space<0?phrase+' ikke':phrase.slice(0,space)+' ikke'+phrase.slice(space);
+};
 /* es: [word, copula] — ser for what it IS, estar for how it IS RIGHT NOW.
    de: the stem; endings are added for "der kleine" / "den kleinen". */
 const DADJ=[
@@ -617,11 +636,11 @@ function drawCrowd(g,W,H,slots,t){
 }
 
 /* ---------- prepositions: where is the dino? ---------- */
-const PREPS={on:{de:'auf',en:'on',es:'encima de'},under:{de:'unter',en:'under',es:'debajo de'},in:{de:'in',en:'in',es:'dentro de'},
-  next:{de:'neben',en:'next to',es:'al lado de'},behind:{de:'hinter',en:'behind',es:'detrás de'},front:{de:'vor',en:'in front of',es:'delante de'}};
+const PREPS={on:{de:'auf',en:'on',es:'encima de',nb:'på'},under:{de:'unter',en:'under',es:'debajo de',nb:'under'},in:{de:'in',en:'in',es:'dentro de',nb:'i'},
+  next:{de:'neben',en:'next to',es:'al lado de',nb:'ved siden av'},behind:{de:'hinter',en:'behind',es:'detrás de',nb:'bak'},front:{de:'vor',en:'in front of',es:'delante de',nb:'foran'}};
 /* German takes the dative here: die Kiste → in der Kiste, der Tisch → unter dem Tisch */
-const POBJ={box:{preps:['on','in','next','behind','front'],de:'der Kiste',en:'the box',es:'la caja'},
-            table:{preps:['on','under','next','front'],de:'dem Tisch',en:'the table',es:'la mesa'}};
+const POBJ={box:{preps:['on','in','next','behind','front'],de:'der Kiste',en:'the box',es:'la caja',nb:'kassa'},
+            table:{preps:['on','under','next','front'],de:'dem Tisch',en:'the table',es:'la mesa',nb:'bordet'}};
 function drawPrep(g,W,H,obj,pk,t,seed){
   g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,g.canvas.width,g.canvas.height);g.restore();
   g.save();g.scale(W/100,H/100);g.lineJoin='round';g.lineCap='round';
@@ -658,7 +677,7 @@ const capFirst=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const deAdj=(stem,acc)=>stem+(stem.endsWith('e')?(acc?'n':''):(acc?'en':'e'));
 const ADJ_ORDER={mood:0,size:1,age:2,wet:3,dirt:3,color:4,speed:5,loud:5};
 const aW=a=>lang==='es'?a.es[0]:a[lang];
-const vW=v=>lang==='de'?v.de[0]:v[lang];
+const vW=v=>lang==='de'?v.de[0]:lang==='nb'?nbAction(v):v[lang];
 function nounPhrase(adjs,acc,hl,cap){
   const html=!!hl;hl=hl||(x=>x);adjs=adjs.slice().sort((a,b)=>ADJ_ORDER[a.dim]-ADJ_ORDER[b.dim]);
   const C=w=>cap?capFirst(w):w,T=w=>html&&lang!=='en'?`<span class="art g-m">${C(w)}</span>`:C(w);
@@ -673,7 +692,7 @@ function dSentence(adjs,v,hl){
   const np=nounPhrase(adjs,false,hl,true);hl=hl||(x=>x);
   if(!v)return '';
   if(lang==='de')return `${np} ${hl(v.de[0])}!`;
-  if(lang==='nb')return `${np} ${hl((v.nb&&v.nb[0])||v.en)}!`;
+  if(lang==='nb')return `${np} ${hl(nbAction(v))}!`;
   if(lang==='en')return `${np} is ${hl(v.en)}!`;
   return `¡${np} está ${hl(v.es)}!`;
 }
@@ -782,6 +801,17 @@ function newActRound(){
 }
 function actQuestion(){
   const T=actTarget;
+  if(lang==='nb'){
+    if(T.kind==='tpr')return `${NB_COMMANDS[T.v.k]} som dinoen!`;
+    if(T.kind==='verb')return `Hvem ${nbAction(T.v)}?`;
+    if(T.kind==='adj')return `Hvilken dino er ${aW(T.a)}?`;
+    if(T.kind==='opp')return `Hva er det motsatte av «${aW(T.from)}»?`;
+    if(T.kind==='prep')return `Hvilken dino er ${PREPS[T.p].nb} ${POBJ[T.obj].nb}?`;
+    if(T.kind==='neg')return `Hvem ${nbNegation(T.v)}?`;
+    if(T.kind==='count')return `Hvor mange dinoer ${nbAction(T.v)}?`;
+    if(T.kind==='obj')return T.def.plural?`Hvor er det ${T.word}?`:`Hvilken er ${T.word}?`;
+    return `Finn ${nounPhrase(T.adjs,true)} som ${nbAction(T.v)}!`;
+  }
   if(T.kind==='tpr'){const im=T.v.imp[lang];return lang==='de'?`${im} wie der Dino!`:lang==='en'?`${im} like the dino!`:`¡${im} como el dino!`;}
   if(T.kind==='verb'){const v=T.v;return lang==='de'?`Wer ${v.de[0]}?`:lang==='en'?`Who is ${v.en}?`:`¿Quién está ${v.es}?`;}
   if(T.kind==='adj'){const a=T.a;return lang==='de'?`Welcher Dino ist ${a.de}?`:lang==='en'?`Which dino is ${a.en}?`:`¿Qué dino ${a.es[1]} ${a.es[0]}?`;}
@@ -806,18 +836,22 @@ function actAnswerHTML(){
   if(T.kind==='verb'||T.kind==='combo'||T.kind==='combo3')return dSentence(T.adjs,T.v,hl);
   if(T.kind==='adj')return dIs(T.a,hl);
   if(T.kind==='opp'){const f=aW(T.from),o=aW(T.a);
+    if(lang==='nb')return `Det motsatte av ${hl(f)} er ${hl(o)}!`;
     return lang==='de'?`Das Gegenteil von ${hl(f)} ist ${hl(o)}!`:lang==='en'?`The opposite of ${hl(f)} is ${hl(o)}!`:`¡Lo contrario de ${hl(f)} es ${hl(o)}!`;}
   if(T.kind==='prep'){const P=PREPS[T.p][lang],O=POBJ[T.obj][lang],A=w=>`<span class="art g-m">${w}</span>`;
     if(lang==='de')return `${A('Der')} Dino ist ${hl(P+' '+O)}!`;
     if(lang==='en')return `The dino is ${hl(P)} ${O}!`;
+    if(lang==='nb')return `Dinoen er ${hl(P+' '+O)}!`;
     return `¡${A('El')} dino está ${hl(P)} ${O}!`;}
   if(T.kind==='neg'){const v=T.v,o=T.o;
     if(lang==='de')return `Er ${hl(v.dn||v.de[0]+' nicht')} – er ${hl(o.de[0])}!`;
     if(lang==='en')return `It is ${hl('not '+v.en)} – it is ${hl(o.en)}!`;
+    if(lang==='nb')return `Den ${hl(nbNegation(v))} – den ${hl(nbAction(o))}!`;
     return `¡${hl('No está '+v.es)}, está ${hl(o.es)}!`;}
-  if(T.kind==='count'){const v=T.v,k=T.k,N={de:['','Ein','Zwei','Drei','Vier','Fünf'],en:['','One','Two','Three','Four','Five'],es:['','Un','Dos','Tres','Cuatro','Cinco']}[lang][k];
+  if(T.kind==='count'){const v=T.v,k=T.k,N={de:['','Ein','Zwei','Drei','Vier','Fünf'],en:['','One','Two','Three','Four','Five'],nb:['','Én','To','Tre','Fire','Fem'],es:['','Un','Dos','Tres','Cuatro','Cinco']}[lang][k];
     if(lang==='de')return k===1?`${hl(N)} Dino ${hl(v.de[0])}!`:`${hl(N)} Dinos ${hl(v.dp)}!`;
     if(lang==='en')return k===1?`${hl(N)} dino is ${hl(v.en)}!`:`${hl(N)} dinos are ${hl(v.enp||v.en)}!`;
+    if(lang==='nb')return `${hl(N)} ${k===1?'dino':'dinoer'} ${hl(nbAction(v))}!`;
     return k===1?`¡${hl(N)} dino está ${hl(v.es)}!`:`¡${hl(N)} dinos están ${hl(v.ep||v.es)}!`;}
   return hl(T.word);
 }
@@ -904,6 +938,8 @@ function storyLine(i,hl){
   if(lang==='de'){const w=v.de[0],k=w.indexOf(' ');const fin=k<0?w:w.slice(0,k),rest=k<0?'':' '+w.slice(k+1);
     return `${hl(T)} ${hl(fin)} Rexi${rest?' '+hl(rest.trim()):''}.`;}
   if(lang==='en')return `${hl(T)}, Rexi is ${hl(v.en)}.`;
+  if(lang==='nb'){const [verb,...rest]=nbAction(v).split(' ');
+    return `${hl(T)} ${hl(verb)} Rexi${rest.length?' '+hl(rest.join(' ')):''}.`;}
   return `${hl(T)}, Rexi está ${hl(v.es)}.`;
 }
 function storyNew(){
@@ -936,7 +972,7 @@ function storyPick(i,el){
     setTimeout(()=>{if(STORY!==S||actMode!=='story')return;
       if(activeTab!=='act'){STORY=null;return;}           // left mid-story: a fresh one next time
       if(S.phase==='between')storyQuiz();else{$('storyNext').textContent='📖';
-        say({es:'¡Fin! ¿Otra historia?',en:'The end! Another story?',de:'Ende! Noch eine Geschichte?'}[lang]);}},3200);
+        say({es:'¡Fin! ¿Otra historia?',en:'The end! Another story?',de:'Ende! Noch eine Geschichte?',nb:'Slutt! En historie til?'}[lang]);}},3200);
   }else{S.miss++;nope();el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');
     if(S.miss>=2){const T=STORY_T[lang];say(S.v.map((v,k)=>storyLine(k)).join(' '));}else say(STORY_Q[lang][S.q]);}
 }

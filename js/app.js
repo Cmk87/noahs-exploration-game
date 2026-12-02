@@ -50,7 +50,11 @@ function buildHome(){
     const visual=`<span class="hi home-icon" aria-hidden="true">${illustration?`<img src="${illustration}" alt="" decoding="async">`:t.icon}</span>`;
     b.innerHTML=`${visual}<span class="hcard-copy"><span class="hl">${t[lang]}</span>${extra?`<span class="hx">${extra}</span>`:''}</span>`;
     b.setAttribute('aria-label',t[lang]);
-    b.onclick=()=>{ac();say(t[lang]);showTab(t.id);};
+    b.onclick=()=>{
+      ac();const cue=voiceCue;
+      showTab(t.id);
+      if(voiceCue===cue)say(t[lang]);
+    };
     box.appendChild(b);
   });
 }
@@ -297,7 +301,7 @@ $('pZero').onclick=()=>{power=0;savePower();renderPower(true);renderParent();};
 const VC_NAME={de:'Deutsch',nb:'Norsk',en:'English',es:'Español'};
 const VC_SAMPLE={de:'Hallo! Ich spreche Deutsch.',nb:"Hei! Jeg snakker norsk.",en:'Hello! I speak English.',es:'¡Hola! Hablo español.'};
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function voiceGaps(){return LANGS_ON.filter(L=>!localVoiceNames[L]&&!langVoices(L).length);}
+function voiceGaps(){return LANGS_ON.filter(L=>!voiceName(L)&&!langVoices(L).length);}
 function markGear(){const m=voiceGaps();$('gearBtn').classList.toggle('warn',!!(m&&m.length));}
 function renderVoiceCheck(){
   const ui=lang==='nb'?'en':lang;
@@ -317,8 +321,8 @@ function renderVoiceCheck(){
       es:'Las voces vienen del dispositivo. Instala el idioma que falta en los ajustes del sistema, en idioma / síntesis de voz.'},
     store:{de:'Google-Sprachdienste im Play Store',en:'Google speech services in the Play Store',es:'Servicios de voz de Google en Play Store'}};
   let h=`<h3>${T.title[ui]}</h3>`;
-  h+=LANGS_ON.map(L=>{const local=localVoiceNames[L],n=langVoices(L).length,ready=local||n;
-    return `<div class="vcRow ${ready?'ok':'no'}"><span>${languageFlag(L)} ${VC_NAME[L]}</span><span class="vcState">${local?local+' · '+T.ok[ui]:n?T.ok[ui]+' ('+n+')':T.no[ui]}</span>${ready?`<button class="btn vcTest" data-l="${L}" aria-label="${VC_NAME[L]}">▶</button>`:''}</div>`;}).join('');
+  h+=LANGS_ON.map(L=>{const bundled=voiceName(L),n=langVoices(L).length,ready=bundled||n;
+    return `<div class="vcRow ${ready?'ok':'no'}"><span>${languageFlag(L)} ${VC_NAME[L]}</span><span class="vcState">${bundled?bundled+' · '+T.ok[ui]:n?T.ok[ui]+' ('+n+')':T.no[ui]}</span>${ready?`<button class="btn vcTest" data-l="${L}" aria-label="${VC_NAME[L]}">▶</button>`:''}</div>`;}).join('');
   if(!miss.length)h+=`<div class="vcNote">${T.all[ui]}</div>`;
   else h+=`<div class="vcHelp">${IS_ANDROID?T.andr[ui]:IS_IOS?T.ios[ui]:T.other[ui]}</div>`+
     (IS_ANDROID?`<a class="btn vcStore" href="https://play.google.com/store/apps/details?id=com.google.android.tts" target="_blank" rel="noopener">▶ ${T.store[ui]}</a>`:'');
@@ -330,10 +334,11 @@ function renderVoices(){
   renderVoiceCheck();
   const sel=$('voiceSel'),list=langVoices(),cur=pickVoice();
   $('pVoiceTitle').textContent={es:'🔊 Voz (español)',en:'🔊 Voice (English)',de:'🔊 Stimme (Deutsch)',nb:"🔊 Stemme (norsk)"}[lang];
-  sel.disabled=!!localVoiceNames[lang];
-  if(localVoiceNames[lang]){
-    sel.replaceChildren(new Option(localVoiceNames[lang]));
-    $('voiceTip').textContent={de:'Diese Stimme läuft auf diesem Computer.',en:'This voice runs on this computer.',nb:'Denne stemmen kjører på denne datamaskinen.'}[lang];
+  const bundled=voiceName(lang);
+  sel.disabled=!!bundled;
+  if(bundled){
+    sel.replaceChildren(new Option(bundled));
+    $('voiceTip').textContent={de:'Diese Stimme wird automatisch verwendet.',en:'This voice is selected automatically.',nb:'Denne stemmen velges automatisk.'}[lang];
     return;
   }
   sel.innerHTML=list.length?list.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}">${v.name} (${v.lang})${v.localService?'':' ☁'}</option>`).join('')
@@ -567,14 +572,14 @@ function renderAdv(){
   const r=document.createElement('div');r.className='advRexi';r.id='advRexi';r.textContent='🦕';m.appendChild(r);advPlace(ADVP[cur]);
   if(!ADV.done){const h=document.createElement('div');h.className='advHand';h.id='advHand';h.textContent='👆';m.appendChild(h);
     r.addEventListener('pointerdown',advDown);}
-  $('advGo').textContent=ADV.done?{es:'🏆 ¡Lo has conseguido!',en:'🏆 You did it!',de:'🏆 Geschafft!'}[lang]
-    :ADV.idx?{es:'▶ ¡Seguimos!',en:'▶ Keep going!',de:'▶ Weiter!'}[lang]:{es:'▶ ¡Vamos!',en:"▶ Let's go!",de:"▶ Los geht's!"}[lang];
+  $('advGo').textContent=ADV.done?{es:'🏆 ¡Lo has conseguido!',en:'🏆 You did it!',de:'🏆 Geschafft!',nb:'🏆 Du klarte det!'}[lang]
+    :ADV.idx?{es:'▶ ¡Seguimos!',en:'▶ Keep going!',de:'▶ Weiter!',nb:'▶ Fortsett!'}[lang]:{es:'▶ ¡Vamos!',en:"▶ Let's go!",de:"▶ Los geht's!",nb:'▶ Kom igjen!'}[lang];
   $('advAgain').style.display=ADV.done?'block':'none';
-  $('advAgain').textContent={es:'🔁 Otra aventura',en:'🔁 Another adventure',de:'🔁 Noch ein Abenteuer'}[lang];
+  $('advAgain').textContent={es:'🔁 Otra aventura',en:'🔁 Another adventure',de:'🔁 Noch ein Abenteuer',nb:'🔁 Et nytt eventyr'}[lang];
   requestAnimationFrame(()=>{const v=$('v-adv');v.scrollTop=Math.max(0,m.offsetTop+ADVP[cur][1]-v.clientHeight*0.3);});
   advHintT=performance.now();
   if(!ADV.done&&!ADV.started)setTimeout(()=>{if(activeTab==='adv'&&!ADVDRAG&&!ADV.started)
-    say({es:'¡Lleva a Rexi con el dedo por el camino hasta la primera parada!',en:'Drag Rexi along the path to the first stop!',de:'Zieh Rexi mit dem Finger den Weg entlang zur ersten Station!'}[lang]);},1400);
+    say({es:'¡Lleva a Rexi con el dedo por el camino hasta la primera parada!',en:'Drag Rexi along the path to the first stop!',de:'Zieh Rexi mit dem Finger den Weg entlang zur ersten Station!',nb:'Dra Rexi langs stien til det første stoppet!'}[lang]);},1400);
 }
 function advPlace(p){const r=$('advRexi');if(r){r.style.left=p[0]+'%';r.style.top=p[1]+'px';}}
 function advDown(e){
@@ -599,7 +604,7 @@ setInterval(()=>{const h=$('advHand');if(!h||activeTab!=='adv'||!ADV||ADV.done)r
   const ph=((performance.now()-advHintT-1500)%2400)/2400,t=Math.min(1,ph/0.7),p=advBez(ADVP[ADV.idx],ADVP[ADV.idx+1],t*t*(3-2*t));
   h.style.left=p[0]+'%';h.style.top=p[1]+'px';h.style.opacity=ph<0.85?1:0;},40);
 function advGo(){
-  if(ADV.done){say({es:'¡Lo has conseguido! ¡Hasta mañana!',en:'You did it! See you tomorrow!',de:'Geschafft! Bis morgen!'}[lang]);return;}
+  if(ADV.done){say({es:'¡Lo has conseguido! ¡Hasta mañana!',en:'You did it! See you tomorrow!',de:'Geschafft! Bis morgen!',nb:'Du klarte det! Vi ses i morgen!'}[lang]);return;}
   ADV.started=true;advSave();
   const st=advCur();if(st.tab==='act'&&typeof actMode!=='undefined'&&actMode!=='quiz')actMode='quiz';
   showTab(st.tab);
@@ -622,7 +627,7 @@ function advArrive(tab){
   if(tab==='jobs'&&jobBusy()){setTimeout(()=>advArrive(tab),400);return;}   // don't pull him off a job he is still playing
   rainEmoji(['⭐','🗺️','✨'],16);[784,988,1175,1568].forEach((f,i)=>beep(f,i*0.09,0.2,'triangle',0.16));
   if(ADV.done){showTab('adv');setTimeout(advFinish,600);}
-  else{say({es:'¡Parada conseguida! ¡Sigamos!',en:'Stop done! On we go!',de:'Station geschafft! Weiter geht\'s!'}[lang]);showTab('adv');}
+  else{say({es:'¡Parada conseguida! ¡Sigamos!',en:'Stop done! On we go!',de:'Station geschafft! Weiter geht\'s!',nb:'Stoppet er fullført! Vi går videre!'}[lang]);showTab('adv');}
 }
 function advFinish(){
   fanfare();rainEmoji(['🏆','⭐','🦖','🎉','✨'],34);

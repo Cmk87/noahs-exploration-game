@@ -3,17 +3,28 @@
 A multilingual learning app for a four-year-old. For the static version, open `index.html` in Chrome (Android/desktop) or
 Safari (iOS). On a phone, use **Add to Home Screen** so it runs full-screen.
 
-## Local natural voices
+## Narration
 
-The local preview uses Thorsten for German, LJ Speech for English, and Talesyntese for Norwegian.
-The same voices read prompts, answers, and language-bridge buttons across the game. Speech is generated
-on this computer. The static version uses installed matching-language voices and has bundled German
-clips for Town. Spanish continues to use the device's Spanish voice.
+The web app automatically uses recordings from Thorsten for German, LJ Speech for English, and
+Talesyntese for Norwegian. It downloads audio as the child plays and keeps previously downloaded
+recordings for offline use. The device's matching-language voice reads Spanish and any lines
+without a recording, such as a custom sentence assembled in Dino Show.
 
-To run the preview on another computer, install `piper-tts==1.8.0` and `lameenc==1.9.0`, then run
-`python tools/fetch-voices.py ./local-voice-models` and
-`python tools/serve-voices.py --models ./local-voice-models`. Open **http://127.0.0.1:4173/**.
-Model downloads are only needed once. The server listens on localhost.
+The recordings use [Thorsten CC0](https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0),
+[LJ Speech](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD),
+and [Talesyntese](https://huggingface.co/rhasspy/piper-voices/blob/main/no/no_NO/talesyntese/medium/MODEL_CARD).
+
+To regenerate recordings after changing lesson text, install `piper-tts==1.8.0` and
+`lameenc==1.9.0`. Run `npm ci` and `npx playwright install chromium` before building the pack.
+
+```sh
+python tools/fetch-voices.py ./local-voice-models
+node tools/voice-lines.cjs > voice-lines.json
+python tools/build-voice-pack.py --models ./local-voice-models --lines voice-lines.json --cache ./local-voice-models/clips
+```
+
+`python tools/serve-voices.py --models ./local-voice-models` still offers live synthesis for
+testing at **http://127.0.0.1:4173/**.
 
 ## Tabs
 

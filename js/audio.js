@@ -6,17 +6,32 @@ const IS_ANDROID=/Android/i.test(navigator.userAgent);
 let voices=[],speechReady=false,keepAlive=null,lang='de';
 try{const saved=localStorage.getItem('sl_current_lang');if(ALL_LANGS.includes(saved))lang=saved;}catch(e){}
 let localVoiceNames={},localVoice=null;
+const PACK_VOICE_NAMES={de:'Thorsten',en:'LJ Speech',nb:'Talesyntese'};
+const voicePack=typeof RECORDED_VOICES!=='undefined'&&/^https?:$/.test(location.protocol)?RECORDED_VOICES:{};
+const voiceName=L=>localVoiceNames[L]||(voicePack[L]&&PACK_VOICE_NAMES[L]);
+let recordedVoice=null;
+let voiceCue=0;
 if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
   fetch('./_voice/status',{cache:'no-store'}).then(response=>response.ok?response.json():{})
     .then(names=>{localVoiceNames=names;markGear();if(activeTab==='parent')renderVoices();}).catch(()=>{});
 }
 function voiceBusy(){
-  if(localVoice||townVoice)return true;
+  if(localVoice||townVoice||recordedVoice)return true;
   try{return speechSynthesis.speaking||speechSynthesis.pending;}catch(e){return false;}
 }
 function stopVoice(){
   if(localVoice){
     const current=localVoice;localVoice=null;current.request.abort();
+    if(current.source){current.source.onended=null;try{current.source.stop();}catch(e){}}
+    if(current.player){
+      current.player.onended=null;current.player.onerror=null;current.player.pause();
+      current.player.removeAttribute('src');current.player.load();
+    }
+  }
+  if(recordedVoice){
+    const current=recordedVoice;recordedVoice=null;
+    clearTimeout(current.timeout);
+    current.request?.abort();
     if(current.source){current.source.onended=null;try{current.source.stop();}catch(e){}}
     if(current.player){
       current.player.onended=null;current.player.onerror=null;current.player.pause();
@@ -67,6 +82,65 @@ function speakLocal(text,rate,L,done,fallback){
     return response.arrayBuffer();
   }).then(play).catch(failed);
 }
+function recordedClips(text,L){
+  const bank=voicePack[L];
+  if(!bank)return [];
+  const lookup=line=>{
+    const clip=Object.prototype.hasOwnProperty.call(bank,line)&&bank[line];
+    if(clip)return 'voice-pack/'+clip;
+    const town=L==='de'&&typeof CITY_DE_CLIPS!=='undefined'&&Object.prototype.hasOwnProperty.call(CITY_DE_CLIPS,line)&&CITY_DE_CLIPS[line];
+    return town?'town-audio/'+town+'.mp3':null;
+  };
+  const line=text.trim().replace(/\s+/g,' '),exact=lookup(line);
+  if(exact)return [exact];
+  // Feedback sometimes joins two independently recorded sentences.
+  const sentences=line.match(/[^.!?…]+(?:[.!?…]+|$)/g);
+  if(!sentences||sentences.length<2)return [];
+  const clips=sentences.map(sentence=>lookup(sentence.trim()));
+  return clips.every(Boolean)?clips:[];
+}
+function speakRecorded(clips,rate,done,fallback){
+  const context=ac();
+  stopVoice();
+  const state={timeout:null,source:null,player:null,request:null};
+  recordedVoice=state;
+  const speed=Math.max(0.5,Math.min(1.6,(rate||0.72)/0.8));
+  const failed=()=>{
+    if(recordedVoice!==state)return;
+    stopVoice();fallback();
+  };
+  const next=async index=>{
+    if(recordedVoice!==state)return;
+    if(index>=clips.length){stopVoice();if(done)done('local-end');return;}
+    state.source=null;
+    state.timeout=setTimeout(failed,2500);
+    let buffer;
+    if(context&&context.state==='running'){
+      state.request=new AbortController();
+      try{
+        const response=await fetch(clips[index],{signal:state.request.signal});
+        if(response.ok)buffer=await context.decodeAudioData(await response.arrayBuffer());
+      }catch(e){}
+    }
+    if(recordedVoice!==state)return;
+    const onend=()=>next(index+1).catch(failed);
+    if(buffer){
+      const source=context.createBufferSource();
+      state.source=source;
+      source.buffer=buffer;source.playbackRate.value=speed;source.connect(context.destination);
+      source.onended=onend;source.start();
+    }else{
+      const player=state.player||new Audio();
+      state.player=player;player.src=clips[index];
+      player.playbackRate=speed;player.onended=onend;player.onerror=failed;
+      await player.play();
+    }
+    if(recordedVoice!==state)return;
+    clearTimeout(state.timeout);
+    speechReady=true;hideWarn();if(index===0&&done)done('start');
+  };
+  next(0).catch(failed);
+}
 function loadVoices(){try{voices=speechSynthesis.getVoices()||[];}catch(e){}}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
 /* Voice quality is whatever the device has installed. Prefer, in order:
@@ -100,15 +174,16 @@ function pickVoice(L){L=L||lang;
 function utter(text,isRetry,rate,L,done){
   L=L||lang;
   if(typeof text!=='string'||!text.trim()){if(done)done('error');return;}
-  if(localVoiceNames[L]){
-    speakLocal(text,rate,L,done,()=>{
-      if(L==='de'&&activeTab==='city'&&townClips(text).length){
-        speakTownGerman(text,()=>{if(done)done('local-end');});
-      }else utterNative(text,isRetry,rate,L,done);
-    });
-    return;
-  }
-  utterNative(text,isRetry,rate,L,done);
+  const native=()=>utterNative(text,isRetry,rate,L,done);
+  const packaged=()=>{
+    const clips=recordedClips(text,L);
+    if(clips.length)speakRecorded(clips,rate,done,native);
+    else if(L==='de'&&activeTab==='city'&&townClips(text).length){
+      speakTownGerman(text,()=>{if(done)done('local-end');});
+    }else native();
+  };
+  if(localVoiceNames[L])speakLocal(text,rate,L,done,packaged);
+  else packaged();
 }
 function utterNative(text,isRetry,rate,L,done){
   const v=pickVoice(L);
@@ -191,11 +266,12 @@ function sayAt(text,rate,force){
   bridgeStop();
   if(!appStarted) return;
   if(rewardOpen&&!force) return;
-  if(!localVoiceNames.de&&activeTab==='city'&&lang==='de'&&townClips(text).length){speakTownGerman(text);return;}
+  voiceCue++;
   try{
     const busy=voiceBusy();
     if(busy)stopVoice();
-    if(!localVoiceNames[lang]&&(busy||IS_ANDROID)){
+    const usesRecording=typeof text==='string'&&recordedClips(text,lang).length;
+    if(!localVoiceNames[lang]&&!usesRecording&&(busy||IS_ANDROID)){
       const tab=activeTab,language=lang,generation=bridgeGen;
       setTimeout(()=>{if(activeTab===tab&&lang===language&&bridgeGen===generation)utter(text,false,rate,language);},130);
     }else utter(text,false,rate,lang);
@@ -252,14 +328,14 @@ function speakChained(text,L,rate,done,gen){
    stop that, then wait a moment: on iPhone, speak() straight after cancel()
    is itself cut off. */
 function speakFresh(text,L,rate,done){
-  if(!localVoiceNames.de&&activeTab==='city'&&L==='de'&&townClips(text).length){
-    bridgeStop();if(appStarted)speakTownGerman(text,done);
-    return;
-  }
+  if(!appStarted)return;
+  voiceCue++;
   const busy=voiceBusy();
   bridgeStop();
   if(busy)stopVoice();
-  if(localVoiceNames[L]){speakChained(text,L,rate,done,bridgeGen);return;}
+  if(localVoiceNames[L]||(typeof text==='string'&&recordedClips(text,L).length)){
+    speakChained(text,L,rate,done,bridgeGen);return;
+  }
   const gen=bridgeGen;
   bridgeTimer=setTimeout(()=>{
     if(gen!==bridgeGen)return;
@@ -287,6 +363,7 @@ function sayWordBridge(words,opt){
   });
   if(opt.lead&&!seq.some(s=>s.L===prefer))seq.unshift({L:prefer,speak:opt.lead,label:tidy(words&&words[prefer])||opt.lead});
   if(!seq.length)return;
+  voiceCue++;
   const busy=voiceBusy();
   bridgeStop();
   const gen=bridgeGen;

@@ -193,7 +193,7 @@ function startGame(k,card){
   if(power<DIG_COST){
     nope();if(card){card.classList.remove('wrong');void card.offsetWidth;card.classList.add('wrong');}
     const n=DIG_COST-power;
-    say({es:`Te faltan ${n} puntos`,en:`You need ${n} more points`,de:`Dir fehlen noch ${n} Punkte`}[lang]);
+    say({es:`Te faltan ${n} puntos`,en:`You need ${n} more points`,de:`Dir fehlen noch ${n} Punkte`,nb:`Du trenger ${n} poeng til`}[lang]);
     return;
   }
   spendPower(DIG_COST);pgMark(k);
