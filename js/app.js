@@ -73,11 +73,6 @@ function buildHome(){
       }
       if(t.id==='city'&&window.CITY)extra='🐾 '+CITY.FOUND.size+' / '+CITY.total();
       if(t.id==='stickers'&&window.CITY){const nw=stickersNew();extra=nw?`✨ ${nw} ${{es:'nuevos',en:'new',de:'neu',nb:'nye'}[lang]}`:CITY.FOUND.size+' / '+CITY.total();}
-      if(t.id==='king'&&typeof photoCount==='function'&&photoCount('a'))extra='🛂 '+photoCount('a');
-      if(t.id==='things'&&typeof photoCount==='function'&&photoCount('t'))extra='🛂 '+photoCount('t');
-      if(t.id==='folk'&&typeof photoCount==='function'&&photoCount('p'))extra='🛂 '+photoCount('p');
-      if(t.id==='ride'&&typeof photoCount==='function'&&photoCount('v'))extra='🛂 '+photoCount('v');
-      if(t.id==='body'&&typeof photoCount==='function'&&photoCount('y'))extra='🛂 '+photoCount('y');
       b.classList.toggle('has-count',!!extra);
       const cls=HOME_FRAMED.has(t.id)?'framed':'clay-cut';
       const visual=`<span class="hi home-icon ${cls}" aria-hidden="true">${illustration?`<img src="${illustration}" alt="">`:t.icon}</span>`;

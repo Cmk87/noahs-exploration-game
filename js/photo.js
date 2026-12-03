@@ -302,7 +302,7 @@ function toolsHTML(){
   const hide=PH.kind==='b'?'':'<button type="button" class="phTool phHide" data-act="hide" aria-label="find">👂</button>';
   const grow=PH.kind==='b'?'<button type="button" class="phTool phGrow" data-act="grow" aria-label="match">🐣</button>':'';
   const touch=PH.kind==='y'?'<button type="button" class="phTool phTouch" data-act="touch" aria-label="touch">👆</button>':'';
-  return `<div class="phTools">${hide}${grow}${touch}${animalFamilyLink()}<button type="button" class="phTool" data-act="pass" aria-label="passport">🛂</button></div>`;
+  return `<div class="phTools">${hide}${grow}${touch}${animalFamilyLink()}</div>`;
 }
 function animalFamilyLink(){
   if(PH.kind!=='a'&&PH.kind!=='b')return '';
@@ -347,7 +347,7 @@ function renderPick(){
   }
 }
 function renderBabyCard(pair,fresh){
-  photoRoot().innerHTML=`${barHTML(fresh?'🛂':'')}
+  photoRoot().innerHTML=`${barHTML(fresh?'⭐':'')}
     <div class="phMorph">
       <img class="phHero phAdult" src="${pair.adult.image}" alt="${photoEsc(pair.adult.names[lang].full)}" draggable="false">
       <img class="phHero phMorphTop" src="${pair.baby.image}" alt="${photoEsc(pair.baby.names[lang].full)}" draggable="false">
@@ -546,7 +546,7 @@ function renderList(){
   if(inline){const item=PH.playId&&photoList().find(x=>x.id===PH.playId);if(item)fillNow(item);else fillGroupTitle();}
 }
 function renderCard(item,fresh){
-  photoRoot().innerHTML=`${barHTML(fresh?'🛂':'')}
+  photoRoot().innerHTML=`${barHTML(fresh?'⭐':'')}
     <img class="phHero${fresh?' fresh':''}" src="${item.image}" alt="${photoEsc(item.names[lang].full)}" draggable="false">
     <div class="phName">${photoEsc(item.names[lang].full)}</div>${langsHTML(item)}
     <div class="phNav">

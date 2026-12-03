@@ -201,6 +201,15 @@ function countryView(c,fill=.44){
   if(view.k>=regionalZoom)return view;
   return {x:(x0+x1)/2-MW/(2*regionalZoom),y:(y0+y1)/2-MH/(2*regionalZoom),k:regionalZoom};
 }
+/* Country-guessing view: show surrounding neighbours and sea/region context
+   so island nations (like Japan) and smaller countries are not zoomed in too tightly. */
+function countryGuessView(c){
+  const [x0,y0,x1,y1]=c.mainBox;
+  const view=countryView(c,.24);
+  const maxZoom=kWorld()*12;
+  if(view.k<=maxZoom)return view;
+  return {x:(x0+x1)/2-MW/(2*maxZoom),y:(y0+y1)/2-MH/(2*maxZoom),k:maxZoom};
+}
 const viewLL=(l0,a0,l1,a1)=>viewOf(l0,projY(a1),l1,projY(a0));
 const worldView=()=>viewOf(WX0,WY0,WX1,WY1,1);
 function clampCam(c){
@@ -425,7 +434,7 @@ function geoAsk(){
   }
   if(GEO.mode==='oceans'){const cb=comeBack('geoO',k=>OCEANS.some(o=>o.k===k)),o=cb?OCEANS.find(o=>o.k===cb):pick(OCEANS.filter(o=>o.k!==GEO.target));GEO.target=o.k;GEO.pj=[o.k,o[lang][0]];flyTo(worldView());geoInfo(null);geoQSet(W(o[lang][0]));return;}
   const c=C_BY[pickCountry(key,L)];GEO.target=c.a2;GEO.pj=[c.a2,cNP(c).np];
-  const ct=contOf(c.cont);flyTo(countryView(c));
+  const ct=contOf(c.cont);flyTo(GEO.mode==='countries'?countryGuessView(c):countryView(c));
   if(GEO.mode==='countries'){geoInfo(null);$('geoName').innerHTML=L===1?flagHTML(c.a2):'📍';
     $('geoText').textContent=ct[lang][0].replace(/^(la|die|the)\s+/i,'');const n=cNP(c);
     geoQSet(n.pl?(lang==='es'?`¿Dónde están ${n.np}?`:lang==='de'?`Wo sind ${n.np}?`:lang==='nb'?`Hvor er ${n.np}?`:`Where are ${n.np}?`):W(n.np));return;}
@@ -455,11 +464,11 @@ function geoWrong(what,pl){GEO.miss++;nope();if(what)say(isNow(lang,pl)+what+'. 
   if(GEO.miss>=2&&(GEO.mode==='continents'||GEO.mode==='oceans')){GEO.hint=GEO.target;redraw();}}
 function answerCountry(c){
   if(c&&c.a2===GEO.target){GEO.sel=c.a2;GEO.flash={a2:c.a2,ok:true,until:performance.now()+900};geoInfo({country:c});say(cName(c)+'!');
-    flyTo(countryView(c,.60));GEO.target=null;geoRight();return;}
+    flyTo(countryView(c,.48));GEO.target=null;geoRight();return;}
   if(c){GEO.flash={a2:c.a2,ok:false,until:performance.now()+900};redraw();const n=cNP(c);geoWrong(n.np,n.pl);}
   else geoWrong(null);
   const target=C_BY[GEO.target];
-  if(GEO.miss===1&&target)flyTo(countryView(target,.58));
+  if(GEO.miss===1&&target)flyTo(countryView(target,.40));
   if(GEO.miss>=2){GEO.glow=GEO.target;redraw();}
 }
 function answerContinent(k){

@@ -718,3 +718,58 @@ header .lang .flag-image{width:1.28em;height:.96em;vertical-align:middle}
 .phQuick{margin:2px 0 0;color:#354565;font-size:clamp(.75rem,2.5vw,.95rem);line-height:1.2}
 .phNow .phVehicleSound{flex:none}
 #v-ride .phNow,#v-things .phNow{flex-wrap:wrap}
+
+/* =====================================================================
+   JOBS — 3 LARGE, INTUITIVE VISUAL MODE CARDS
+===================================================================== */
+#jobModes{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  width:100%;
+  max-width:560px;
+  padding:4px 14px 4px;
+}
+#jobModes .job-mode-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:78px;
+  padding:8px 6px 9px;
+  border-radius:18px;
+  border:2px solid rgba(255,255,255,.85);
+  background:rgba(255,255,255,.94);
+  color:#1E2A52;
+  font:800 clamp(.78rem,3.1vw,.96rem)/1.12 'Baloo 2',Nunito,sans-serif;
+  box-shadow:0 4px 0 rgba(16,25,64,.24),0 8px 16px rgba(10,16,44,.22);
+  cursor:pointer;
+  transition:transform .14s ease,box-shadow .14s ease,background .14s ease;
+}
+#jobModes .job-mode-btn[data-mode="need"]{background:linear-gradient(180deg,#FFF5F3 0%,#FFE6E2 100%);border-color:#FFC5BD}
+#jobModes .job-mode-btn[data-mode="thing"]{background:linear-gradient(180deg,#FFF9EB 0%,#FFEFCA 100%);border-color:#FFD98E}
+#jobModes .job-mode-btn[data-mode="play"]{background:linear-gradient(180deg,#F1FDF6 0%,#DDF8E9 100%);border-color:#A8E8C7}
+#jobModes .job-mode-btn .jm-vis{display:flex;align-items:center;justify-content:center}
+#jobModes .job-mode-btn .jm-ico{width:clamp(40px,10.5vw,48px);height:clamp(40px,10.5vw,48px);display:block;filter:drop-shadow(0 2px 3px rgba(16,25,64,.22))}
+#jobModes .job-mode-btn .jm-lbl{display:block;text-align:center;letter-spacing:.01em}
+#jobModes .job-mode-btn.on{
+  color:#fff;
+  transform:translateY(-2px);
+  border-color:#FFE58F;
+  text-shadow:0 1px 2px rgba(16,25,64,.35);
+}
+#jobModes .job-mode-btn[data-mode="need"].on{
+  background:linear-gradient(180deg,#FF6F61 0%,#E5483F 100%);
+  box-shadow:0 0 0 3px rgba(255,229,143,.95),0 5px 0 #A82A24,0 10px 20px rgba(10,16,44,.32);
+}
+#jobModes .job-mode-btn[data-mode="thing"].on{
+  background:linear-gradient(180deg,#FFB938 0%,#E68A12 100%);
+  box-shadow:0 0 0 3px rgba(255,229,143,.95),0 5px 0 #A85E08,0 10px 20px rgba(10,16,44,.32);
+}
+#jobModes .job-mode-btn[data-mode="play"].on{
+  background:linear-gradient(180deg,#33CF80 0%,#1EA460 100%);
+  box-shadow:0 0 0 3px rgba(255,229,143,.95),0 5px 0 #127040,0 10px 20px rgba(10,16,44,.32);
+}
+#jobModes .job-mode-btn:active{transform:translateY(2px)}
+

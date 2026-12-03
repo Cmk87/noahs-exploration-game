@@ -134,9 +134,16 @@ function workerCard(j,fem,skin,onTap){
 /* ---------- state ---------- */
 let JM='need',JR=null,jobT=null;
 const jLive=r=>JR===r&&activeTab==='jobs';
+const JOB_MODE_ICONS={
+  need:`<svg class="jm-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#FF6B5E" stroke="#FFFFFF" stroke-width="2.4"/><path d="M20 8.5c3.5 4.2 6.5 7.2 6.5 11.4a6.5 6.5 0 0 1-13 0c0-2.5 1.1-4.8 2.9-6.8.3 2 1.5 3 2.6 3.1-.7-2.8-.1-5.5 1-7.7Z" fill="#FFE052"/><path d="M20 15.8c1.8 2.1 3 3.6 3 5.6a3 3 0 1 1-6 0c0-1.4.8-2.8 3-5.6Z" fill="#FFF7C8"/><circle cx="30" cy="30" r="7.5" fill="#FFFFFF" stroke="#E8443A" stroke-width="1.2"/><path d="M30 26.4v7.2M26.4 30h7.2" stroke="#E8443A" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  thing:`<svg class="jm-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#FFB830" stroke="#FFFFFF" stroke-width="2.4"/><rect x="9.5" y="16.2" width="21" height="13.5" rx="3.4" fill="#E64A3B"/><path d="M15.8 16.2v-2.1a2.4 2.4 0 0 1 2.4-2.4h3.6a2.4 2.4 0 0 1 2.4 2.4v2.1" fill="none" stroke="#FFF4D6" stroke-width="2.6" stroke-linecap="round"/><rect x="9.5" y="21.2" width="21" height="2.5" fill="#B82C22"/><rect x="17.6" y="20" width="4.8" height="4.8" rx="1.2" fill="#FFE484"/></svg>`,
+  play:`<svg class="jm-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#2CC77B" stroke="#FFFFFF" stroke-width="2.4"/><path d="M11.5 22.8a8.5 8.5 0 0 1 17 0Z" fill="#FFD43B"/><rect x="9" y="22.3" width="22" height="3.6" rx="1.8" fill="#F29F05"/><path d="M17.6 14.8h4.8v7.6h-4.8z" fill="#FFF1A8"/><circle cx="29.5" cy="29.5" r="7.2" fill="#FFFFFF" stroke="#1EA460" stroke-width="1.2"/><path d="M27.6 26.3l5.2 3.2-5.2 3.2z" fill="#1EA460"/></svg>`
+};
 function buildJobModes(){const box=$('jobModes');box.innerHTML='';
-  [['need','🆘'],['thing','🔧'],['play','🎮']].forEach(([m,ic])=>{const b=document.createElement('button');b.className='seg modeBtn'+(JM===m?' on':'');
-    b.textContent=ic+' '+JT.modes[m][lang];b.onclick=()=>{ac();JM=m;jobRound();};box.appendChild(b);});}
+  ['need','thing','play'].forEach(m=>{const b=document.createElement('button');b.type='button';
+    b.className='seg modeBtn job-mode-btn'+(JM===m?' on':'');b.dataset.mode=m;b.setAttribute('aria-pressed',JM===m?'true':'false');
+    b.innerHTML=`<span class="jm-vis" aria-hidden="true">${JOB_MODE_ICONS[m]}</span><span class="jm-lbl">${JT.modes[m][lang]}</span>`;
+    b.onclick=()=>{ac();JM=m;jobRound();};box.appendChild(b);});}
 function jobRound(){
   clearTimeout(jobT);buildJobModes();const st=$('jobStage');st.innerHTML='';st.className='';$('jobPlay').style.display='none';
   if(JM==='play'){jobPicker();return;}

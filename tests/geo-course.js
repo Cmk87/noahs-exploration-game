@@ -40,7 +40,11 @@ const { chromium } = require('playwright');
         const c=C_BY[id],view=clampCam(countryView(c)),[x0,y0,x1,y1]=c.mainBox;
         return {id,width:MW/view.k,share:Math.max((x1-x0)*view.k/MW,(y1-y0)*view.k/MH)};
       });
-      return {introductory,next,tier,flagStart,missCount:countryPractice('geoK',missTarget).ok1,all:all.length,outside,spans};
+      const jpGuess=(()=>{
+        const c=C_BY.JP,view=clampCam(countryGuessView(c)),[x0,y0,x1,y1]=c.mainBox;
+        return {width:MW/view.k,share:Math.max((x1-x0)*view.k/MW,(y1-y0)*view.k/MH)};
+      })();
+      return {introductory,next,tier,flagStart,missCount:countryPractice('geoK',missTarget).ok1,all:all.length,outside,spans,jpGuess};
     });
     assert.deepEqual(results.introductory,['CA','US','DE','FR','ES','PT','MX']);
     assert.equal(results.next,'EG');
@@ -53,6 +57,7 @@ const { chromium } = require('playwright');
       assert.ok(entry.width<(entry.id==='ES'?40:14),JSON.stringify(entry));
       assert.ok(entry.share>.38&&entry.share<.52,JSON.stringify(entry));
     }
+    assert.ok(results.jpGuess.width>=40&&results.jpGuess.share<.30,JSON.stringify(results.jpGuess));
     await page.reload();
     assert.equal(await page.evaluate(()=>countryTier('geoK','de')),2);
     assert.deepEqual(errors,[]);
