@@ -10,25 +10,20 @@ let failures = 0;
 const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if (!ok) failures++; };
 
 const FAKE = () => {
-  if (!window.speechSynthesis) window.speechSynthesis = {};
   window.SpeechSynthesisUtterance = class {
     constructor(text) { this.text = text; }
   };
   const DUR = 1600;
   window.__SPEECH = [];
   let current = null;
-  const install = () => {
-    const synth = window.speechSynthesis;
-    if (!synth || synth.__fake) return;
-    synth.__fake = true;
-    try {
-      Object.defineProperty(synth, 'speaking', { configurable: true, get() { return !!(current && !current.done); } });
-      Object.defineProperty(synth, 'pending', { configurable: true, get() { return false; } });
-    } catch (e) { window.__SPEECH_LOCK = String(e); }
-    synth.getVoices = () => ['de-DE','en-GB','nb-NO','es-ES'].map(lang =>
-      ({name:lang,lang,voiceURI:lang,localService:true}));
-    synth.resume = () => {};
-    synth.cancel = () => {
+  const fakeSynth = {
+    __fake: true,
+    get speaking() { return !!(current && !current.done); },
+    get pending() { return false; },
+    getVoices: () => ['de-DE', 'en-GB', 'nb-NO', 'es-ES'].map(lang =>
+      ({ name: lang, lang, voiceURI: lang, localService: true })),
+    resume: () => {},
+    cancel: () => {
       const now = performance.now();
       if (current && !current.done) {
         const early = now < current.endAt - 30;
@@ -39,8 +34,8 @@ const FAKE = () => {
         current = null;
         try { if (u.onerror) u.onerror({ error: 'interrupted', utterance: u }); } catch (e) {}
       }
-    };
-    synth.speak = (u) => {
+    },
+    speak: (u) => {
       const now = performance.now();
       const rec = { text: String(u.text), lang: u.lang || '', u, start: now, endAt: now + DUR, done: false };
       window.__SPEECH.push({ ev: 'speak', text: rec.text, lang: rec.lang, at: now, endAt: rec.endAt });
@@ -54,11 +49,18 @@ const FAKE = () => {
         if (current === rec) current = null;
         try { if (u.onend) u.onend(); } catch (e) {}
       }, DUR);
-    };
+    }
   };
-  install();
-  const wait = setInterval(() => { if (window.speechSynthesis) { install(); clearInterval(wait); } }, 20);
-  setTimeout(() => clearInterval(wait), 5000);
+  try {
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      enumerable: true,
+      get() { return fakeSynth; }
+    });
+  } catch (e) {
+    window.__SPEECH_LOCK = String(e);
+    window.speechSynthesis = fakeSynth;
+  }
 };
 
 (async () => {
