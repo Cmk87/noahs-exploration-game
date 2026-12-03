@@ -187,8 +187,10 @@ function jobOnLang(){
     $('jobPrompt').textContent=T.done[lang];return;}
   if(T.houses)$('jobPrompt').textContent=mailAsk(r.want);
   else if(T.letters){const L=document.querySelector('.jBoard');
-    if(L){const c=L.textContent.toLowerCase();L.textContent=lang==='de'?c.toUpperCase():c;}
-    $('jobPrompt').textContent=T.go[lang]+(L?' '+L.textContent:'');}
+    const c=L?L.textContent.toLowerCase():'';
+    if(L)L.textContent=lang==='de'?c.toUpperCase():c;
+    $('jobPrompt').textContent=T.go[lang]+(L?' '+L.textContent:'');
+    say(T.go[lang]+(c?' '+letterSpoken(c):''));return;}
   else $('jobPrompt').textContent=T.go[lang];
   say($('jobPrompt').textContent);
 }
@@ -249,7 +251,7 @@ function jobTask(j,fem,skin){
       const pick3=shuffle(words).slice(0,3),[L,w]=pick3[0];board.textContent=lang==='de'?L.toUpperCase():L;
       r.lock=false;shuffle(pick3).forEach(([l2,w2],i)=>tgt(w2[0],22+i*28,70,b=>{if(r.lock)return;if(l2===L){r.lock=true;b.classList.add('ok');beep(880,0,0.12,'triangle',0.16);sayAt(w2[1],0.75);round++;setTimeout(ask,1300);}
         else{nope();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');sayAt(w2[1],0.75);}}));
-      const q=T.go[lang]+' '+(lang==='de'?L.toUpperCase():L);$('jobPrompt').textContent=q;say(q);};
+      const showL=lang==='de'?L.toUpperCase():L;$('jobPrompt').textContent=T.go[lang]+' '+showL;say(T.go[lang]+' '+letterSpoken(L));};
     ask();return;}
   if(T.houses){    // the mail carrier: bring each letter to the house with the right number
     const houses=[];for(let i=1;i<=T.houses;i++){const h=tgt('🏠',10+(i-1)*20,62,b=>{if(r.lock)return;if(r.want===i){r.lock=true;b.classList.add('ok');beep(880,0,0.12,'triangle',0.16);sayAt(jNum(i),0.8);r.n++;setTimeout(next,1200);}

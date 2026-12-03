@@ -103,6 +103,10 @@ function recordedClips(text,L){
       const hit=exact(cand);
       if(hit)return [hit];
     }
+    if(typeof NUMWORD!=='undefined'&&NUMWORD[L]){
+      const di=NUMWORD[L].indexOf(bare.toLowerCase());
+      if(di>=0){const dh=exact(String(di));if(dh)return [dh];}
+    }
     const words=clean.split(/\s+/);
     if(words.length>=3){
       const head=exact(words.slice(0,2).join(' '));

@@ -193,7 +193,7 @@ function applyLangs(){
 }
 
 /* the weekly note: plain words for a parent, from the practice journal (learn.js) and the day log */
-const PJ_ICON={words:'🖼️',ear:'👂',art:'der/die/das',read:'📚',geoK:'🌍',geoF:'🏳️',geoC:'🗺️',geoO:'🌊',space:'🪐','jobs:need':'👷','jobs:thing':'👷','find:a':'🦁','find:p':'👥','find:v':'🚗','find:y':'🧒'};
+const PJ_ICON={words:'🖼️',ear:'👂',art:'der/die/das',read:'📚',geoK:'🌍',geoF:'🏳️',geoC:'🗺️',geoO:'🌊',space:'🪐','jobs:need':'👷','jobs:thing':'👷','find:a':'🦁','find:p':'👥','find:v':'🚗','find:t':'🧰','find:y':'🧒'};
 function renderNote(recs){
   let box=$('repNote');if(!box){box=document.createElement('div');box.id='repNote';$('repWords').after(box);}
   const T={es:{title:'📝 Nota de la semana',none:'Todavía nada: la nota se llena mientras juega.',tricky:'🔁 Todavía le cuesta',trickyI:'falladas estos 7 días y aún no acertadas dos veces seguidas; vuelven a salir enseguida',
@@ -228,14 +228,15 @@ function renderNote(recs){
   box.innerHTML=h;
 }
 function renderParent(){
-  const ui=lang==='nb'?'en':lang;
+  const ui=lang;
   const L={es:['Su nombre','Niveles','Palabras que más falla','Borrar'],
            en:['His name','Levels','Most-missed words','Reset'],
-           de:['Sein Name','Level','Meist verfehlte Wörter','Zurücksetzen']}[ui];
+           de:['Sein Name','Level','Meist verfehlte Wörter','Zurücksetzen'],
+           nb:['Navnet hans','Nivåer','Ord som ofte bommes','Nullstill']}[ui];
   document.getElementById('pNameTitle').textContent=L[0];
   renderVoices();
   /* ---- this week ---- */
-  $('pReportTitle').textContent={es:'📊 Esta semana',en:'📊 This week',de:'📊 Diese Woche'}[ui];
+  $('pReportTitle').textContent={es:'📊 Esta semana',en:'📊 This week',de:'📊 Diese Woche',nb:'📊 Denne uka'}[ui];
   const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d);}
   const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
   const recs=days.map(d=>LOG[key(d)]||{sec:0,ok:0,miss:0,adv:0}),maxMin=Math.max(10,...recs.map(r=>r.sec/60));
@@ -247,13 +248,13 @@ function renderParent(){
     return `<div>${days[i].toLocaleDateString(loc,{weekday:'short'})}<br><small>${acc}</small></div>`;}).join('');
   let lab=$('repLabels');if(!lab){lab=document.createElement('div');lab.id='repLabels';$('repBars').after(lab);}lab.innerHTML=labels;
   const wk=recs.reduce((a,r)=>({min:a.min+r.sec/60,adv:a.adv+(r.adv||0)}),{min:0,adv:0});
-  const W={es:['seguras','aprendiendo','min en total','aventuras'],en:['known','learning','min in total','adventures'],de:['sicher','am Lernen','Min. insgesamt','Abenteuer']}[ui];
+  const W={es:['seguras','aprendiendo','min en total','aventuras'],en:['known','learning','min in total','adventures'],de:['sicher','am Lernen','Min. insgesamt','Abenteuer'],nb:['kan','lærer','min totalt','eventyr']}[ui];
   $('repWords').innerHTML=`<b>${Math.round(wk.min)} ${W[2]} · 🗺️ ${wk.adv} ${W[3]}</b><br>`+
     ['de','en','es','nb'].map(c=>{const R=Object.values(SRS[c]||{});
       return `${languageFlag(c)} ${W[0]}: <b>${R.filter(r=>r.b>=4).length}</b> · ${W[1]}: <b>${R.filter(r=>r.b>0&&r.b<=2).length}</b>`;}).join('<br>')+
-    `<br><small>${{es:'% = acertadas a la primera',en:'% = right on the first try',de:'% = beim ersten Versuch richtig'}[ui]}</small>`;
+    `<br><small>${{es:'% = acertadas a la primera',en:'% = right on the first try',de:'% = beim ersten Versuch richtig',nb:'% = riktig på første forsøk'}[ui]}</small>`;
   renderNote(recs);
-  $('pLangTitle').textContent={es:'🗣️ Idiomas disponibles',en:'🗣️ Languages to choose from',de:'🗣️ Sprachen zur Auswahl'}[ui];
+  $('pLangTitle').textContent={es:'🗣️ Idiomas disponibles',en:'🗣️ Languages to choose from',de:'🗣️ Sprachen zur Auswahl',nb:'🗣️ Språk å velge mellom'}[ui];
   const lgb=$('langBtns');lgb.innerHTML='';
   const languageNames=[
     ['de',{es:'Alemán',en:'German',de:'Deutsch',nb:'Tysk'}],
@@ -264,47 +265,48 @@ function renderParent(){
   languageNames.forEach(([c,n])=>{
     const b=document.createElement('button'),on=LANGS_ON.includes(c);b.className='seg'+(on?' on':'');b.dataset.l=c;
     b.innerHTML=(on?'✅ ':'⛔ ')+languageFlag(c);b.append(' '+n[lang]);
-    b.onclick=()=>{ac();if(on&&LANGS_ON.length===1){$('langInfo').textContent={es:'Al menos un idioma tiene que quedar activo.',en:'At least one language has to stay on.',de:'Mindestens eine Sprache muss an bleiben.'}[ui];return;}
+    b.onclick=()=>{ac();if(on&&LANGS_ON.length===1){$('langInfo').textContent={es:'Al menos un idioma tiene que quedar activo.',en:'At least one language has to stay on.',de:'Mindestens eine Sprache muss an bleiben.',nb:'Minst ett språk må være på.'}[ui];return;}
       LANGS_ON=on?LANGS_ON.filter(x=>x!==c):ALL_LANGS.filter(x=>x===c||LANGS_ON.includes(x));
       try{localStorage.setItem('sl_langs',LANGS_ON.join(','));}catch(e){}applyLangs();renderParent();};
     lgb.appendChild(b);});
-  $('langInfo').textContent={es:'Los idiomas apagados desaparecen de arriba.',en:'Languages switched off disappear from the top bar.',de:'Ausgeschaltete Sprachen verschwinden oben aus der Leiste.'}[ui];
-  $('pBridgeTitle').textContent={es:'🌉 Banderitas: otros idiomas',en:'🌉 Little flags: other languages',de:'🌉 Fähnchen: andere Sprachen'}[ui];
+  $('langInfo').textContent={es:'Los idiomas apagados desaparecen de arriba.',en:'Languages switched off disappear from the top bar.',de:'Ausgeschaltete Sprachen verschwinden oben aus der Leiste.',nb:'Språk som slås av forsvinner fra linjen øverst.'}[ui];
+  $('pBridgeTitle').textContent={es:'🌉 Banderitas: otros idiomas',en:'🌉 Little flags: other languages',de:'🌉 Fähnchen: andere Sprachen',nb:'🌉 Små flagg: andre språk'}[ui];
   const bgb=$('bridgeBtns');bgb.innerHTML='';
   languageNames.forEach(([c,n])=>{
     const b=document.createElement('button'),on=BRIDGE.includes(c);b.className='seg'+(on?' on':'');b.dataset.l=c;
     b.innerHTML=(on?'✅ ':'⛔ ')+languageFlag(c);b.append(' '+n[lang]);
     b.onclick=()=>{ac();
-      if(on&&BRIDGE.length===1){$('bridgeInfo').textContent={es:'Al menos un idioma tiene que quedar en el puente.',en:'At least one language has to stay in the bridge.',de:'Mindestens eine Sprache muss in der Brücke bleiben.'}[ui];return;}
+      if(on&&BRIDGE.length===1){$('bridgeInfo').textContent={es:'Al menos un idioma tiene que quedar en el puente.',en:'At least one language has to stay in the bridge.',de:'Mindestens eine Sprache muss in der Brücke bleiben.',nb:'Minst ett språk må være valgt her.'}[ui];return;}
       const next=on?BRIDGE.filter(x=>x!==c):ALL_LANGS.filter(x=>x===c||BRIDGE.includes(x));
       BRIDGE=next;try{localStorage.setItem('sl_bridge',BRIDGE.join(','));}catch(e){}renderParent();};
     bgb.appendChild(b);});
-  $('bridgeInfo').textContent={es:'La voz habla en el idioma elegido arriba. En las fotos, las pegatinas y la ciudad, una banderita de cada idioma marcado aquí repite la palabra en ese idioma cuando él la toca. Es independiente de los idiomas de arriba.',en:'The voice speaks the language chosen at the top. On photos, stickers and in the town, a little flag for each language ticked here says the word in that language when he taps it. This is separate from the languages above.',de:'Die Stimme spricht die oben gewählte Sprache. Bei Fotos, Stickern und in der Stadt sagt ein Fähnchen für jede hier angehakte Sprache das Wort in dieser Sprache, wenn er es antippt. Unabhängig von den Sprachen oben.'}[ui];
-  $('pLimitTitle').textContent={es:'⏰ Tiempo de juego al día',en:'⏰ Play time per day',de:'⏰ Spielzeit pro Tag'}[ui];
+  $('bridgeInfo').textContent={es:'La voz habla en el idioma elegido arriba. En las fotos, las pegatinas y la ciudad, una banderita de cada idioma marcado aquí repite la palabra en ese idioma cuando él la toca. Es independiente de los idiomas de arriba.',en:'The voice speaks the language chosen at the top. On photos, stickers and in the town, a little flag for each language ticked here says the word in that language when he taps it. This is separate from the languages above.',de:'Die Stimme spricht die oben gewählte Sprache. Bei Fotos, Stickern und in der Stadt sagt ein Fähnchen für jede hier angehakte Sprache das Wort in dieser Sprache, wenn er es antippt. Unabhängig von den Sprachen oben.',nb:'Stemmen snakker språket som er valgt øverst. På bilder, klistremerker og i byen sier et lite flagg for hvert språk som er huket av her ordet på det språket når han trykker på det. Dette er uavhengig av språkene over.'}[ui];
+  $('pLimitTitle').textContent={es:'⏰ Tiempo de juego al día',en:'⏰ Play time per day',de:'⏰ Spielzeit pro Tag',nb:'⏰ Spilletid per dag'}[ui];
   const lb=$('limitBtns');lb.innerHTML='';
   [0,15,20,30,45].forEach(m=>{const b=document.createElement('button');b.className='seg'+(timeLimit===m?' on':'');
-    b.textContent=m?m+' min':{es:'Sin límite',en:'No limit',de:'Kein Limit'}[ui];
+    b.textContent=m?m+' min':{es:'Sin límite',en:'No limit',de:'Kein Limit',nb:'Ingen grense'}[ui];
     b.onclick=()=>{timeLimit=m;warned5=false;try{localStorage.setItem('sl_limit',String(m));}catch(e){}renderParent();};lb.appendChild(b);});
-  $('limitInfo').textContent={es:'Hoy: ',en:'Today: ',de:'Heute: '}[ui]+Math.round(logDay().sec/60)+' min';
-  $('pAdvTitle').textContent={es:'🗺️ Largo de la aventura diaria',en:'🗺️ Daily adventure length',de:'🗺️ Länge des täglichen Abenteuers'}[ui];
+  $('limitInfo').textContent={es:'Hoy: ',en:'Today: ',de:'Heute: ',nb:'I dag: '}[ui]+Math.round(logDay().sec/60)+' min';
+  $('pAdvTitle').textContent={es:'🗺️ Largo de la aventura diaria',en:'🗺️ Daily adventure length',de:'🗺️ Länge des täglichen Abenteuers',nb:'🗺️ Lengde på dagens eventyr'}[ui];
   const sz=$('advSizes');sz.innerHTML='';
-  [['short',{es:'Corta (4)',en:'Short (4)',de:'Kurz (4)'}],['normal',{es:'Normal (6)',en:'Normal (6)',de:'Normal (6)'}],['long',{es:'Larga (8)',en:'Long (8)',de:'Lang (8)'}]].forEach(([k,l])=>{
+  [['short',{es:'Corta (4)',en:'Short (4)',de:'Kurz (4)',nb:'Kort (4)'}],['normal',{es:'Normal (6)',en:'Normal (6)',de:'Normal (6)',nb:'Normal (6)'}],['long',{es:'Larga (8)',en:'Long (8)',de:'Lang (8)',nb:'Lang (8)'}]].forEach(([k,l])=>{
     const b=document.createElement('button');b.className='seg'+(advSize===k?' on':'');b.textContent=l[ui];
     b.onclick=()=>{advSize=k;try{localStorage.setItem('sl_advsize',k);}catch(e){}if(ADV&&!ADV.started)advEnsure(true);renderParent();};sz.appendChild(b);});
-  $('pBackupTitle').textContent={es:'💾 Copia de seguridad',en:'💾 Backup',de:'💾 Sicherung'}[ui];
+  $('pBackupTitle').textContent={es:'💾 Copia de seguridad',en:'💾 Backup',de:'💾 Sicherung',nb:'💾 Sikkerhetskopi'}[ui];
   $('pBackupText').textContent={es:'Todo el progreso vive solo en este móvil. Guarda una copia de vez en cuando (Archivos, Drive, WhatsApp…) y cárgala en un móvil nuevo.',
     en:'All progress lives only on this phone. Save a copy now and then (Files, Drive, WhatsApp…) and load it on a new phone.',
-    de:'Der ganze Fortschritt liegt nur auf diesem Handy. Ab und zu eine Kopie speichern (Dateien, Drive, WhatsApp…) und auf einem neuen Handy laden.'}[ui];
-  $('pBackupText').textContent+=' '+(storageSafe?{es:'✅ Este móvil guarda el progreso de forma protegida.',en:'✅ This phone keeps the progress in protected storage.',de:'✅ Dieses Handy speichert den Fortschritt geschützt.'}[ui]:'');
-  $('backupSave').textContent={es:'💾 Guardar',en:'💾 Save',de:'💾 Speichern'}[ui];
-  $('backupLoad').textContent={es:'📂 Cargar',en:'📂 Load',de:'📂 Laden'}[ui];
-  $('pLevelTitle').textContent={es:'Niveles automáticos (aciertos a la primera, últimas 20)',en:'Automatic levels (first-try right, last 20)',de:'Automatische Level (beim ersten Versuch richtig, letzte 20)'}[ui];
+    de:'Der ganze Fortschritt liegt nur auf diesem Handy. Ab und zu eine Kopie speichern (Dateien, Drive, WhatsApp…) und auf einem neuen Handy laden.',
+    nb:'All fremgang lagres på denne enheten. Lagre en kopi av og til (Filer, Drive, WhatsApp…) og last den inn på en ny enhet.'}[ui];
+  $('pBackupText').textContent+=' '+(storageSafe?{es:'✅ Este móvil guarda el progreso de forma protegida.',en:'✅ This phone keeps the progress in protected storage.',de:'✅ Dieses Handy speichert den Fortschritt geschützt.',nb:'✅ Denne enheten lagrer fremgangen trygt.'}[ui]:'');
+  $('backupSave').textContent={es:'💾 Guardar',en:'💾 Save',de:'💾 Speichern',nb:'💾 Lagre'}[ui];
+  $('backupLoad').textContent={es:'📂 Cargar',en:'📂 Load',de:'📂 Last inn',nb:'📂 Last inn'}[ui];
+  $('pLevelTitle').textContent={es:'Niveles automáticos (aciertos a la primera, últimas 20)',en:'Automatic levels (first-try right, last 20)',de:'Automatische Level (beim ersten Versuch richtig, letzte 20)',nb:'Automatiske nivåer (riktig på første forsøk, siste 20)'}[ui];
   document.getElementById('pMissTitle').textContent=L[2];
   document.getElementById('resetStats').textContent=L[3];
-  document.getElementById('backBtn').textContent={es:'← Volver al juego',en:'← Back to the game',de:'← Zurück zum Spiel'}[ui];
+  document.getElementById('backBtn').textContent={es:'← Volver al juego',en:'← Back to the game',de:'← Zurück zum Spiel',nb:'← Tilbake til spillet'}[ui];
   document.getElementById('nameInput').value=kidName;
   if (typeof syncRender === 'function') syncRender();
-  $('pPowerTitle').textContent={es:'Puntos de premio (40 ⚡ = 1 premio)',en:'Prize points (40 ⚡ = 1 prize)',de:'Preispunkte (40 ⚡ = 1 Preis)'}[ui];
+  $('pPowerTitle').textContent={es:'Puntos de premio (40 ⚡ = 1 premio)',en:'Prize points (40 ⚡ = 1 prize)',de:'Preispunkte (40 ⚡ = 1 Preis)',nb:'Premiepoeng (40 ⚡ = 1 premie)'}[ui];
   $('pPowerVal').textContent='⚡ '+power;
   const lr=document.getElementById('levelRows');lr.innerHTML='';
   const MN={read:'📚',words:'🖼️',ear:'👂',act:'🦖',space:'🪐',geoK:'🌍',geoF:'🏳️',jobs:'👷',find:'👂📷'};
@@ -336,22 +338,25 @@ const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==
 function voiceGaps(){return LANGS_ON.filter(L=>!voiceName(L)&&!langVoices(L).length);}
 function markGear(){const m=voiceGaps();$('gearBtn').classList.toggle('warn',!!(m&&m.length));}
 function renderVoiceCheck(){
-  const ui=lang==='nb'?'en':lang;
+  const ui=lang;
   const box=$('voiceCheck'),miss=voiceGaps(),T={
-    title:{de:'🔊 Stimmen-Check',en:'🔊 Voice check',es:'🔊 Comprobar voces'},
-    ok:{de:'✓ bereit',en:'✓ ready',es:'✓ lista'},no:{de:'✗ fehlt',en:'✗ missing',es:'✗ falta'},
-    wait:{de:'Stimmen werden geladen …',en:'Loading voices …',es:'Cargando voces …'},
-    all:{de:'Alle Sprachen haben eine Stimme.',en:'Every language has a voice.',es:'Todos los idiomas tienen voz.'},
+    title:{de:'🔊 Stimmen-Check',en:'🔊 Voice check',es:'🔊 Comprobar voces',nb:'🔊 Stemmesjekk'},
+    ok:{de:'✓ bereit',en:'✓ ready',es:'✓ lista',nb:'✓ klar'},no:{de:'✗ fehlt',en:'✗ missing',es:'✗ falta',nb:'✗ mangler'},
+    wait:{de:'Stimmen werden geladen …',en:'Loading voices …',es:'Cargando voces …',nb:'Laster stemmer …'},
+    all:{de:'Alle Sprachen haben eine Stimme.',en:'Every language has a voice.',es:'Todos los idiomas tienen voz.',nb:'Alle språk har en stemme.'},
     andr:{de:'So geht’s: Einstellungen → nach „Text-in-Sprache“ suchen → Bevorzugtes Modul: „Sprachdienste von Google“ → Zahnrad daneben → „Sprachdaten installieren“ → Deutsch, Englisch und Spanisch laden. Danach die App neu öffnen.',
       en:'How to: Settings → search “Text-to-speech” → Preferred engine: “Speech Services by Google” → the gear next to it → “Install voice data” → download German, English and Spanish. Then reopen the app.',
-      es:'Así se hace: Ajustes → busca «Síntesis de voz» → Motor preferido: «Servicios de voz de Google» → la rueda de al lado → «Instalar datos de voz» → descarga alemán, inglés y español. Después vuelve a abrir la app.'},
+      es:'Así se hace: Ajustes → busca «Síntesis de voz» → Motor preferido: «Servicios de voz de Google» → la rueda de al lado → «Instalar datos de voz» → descarga alemán, inglés y español. Después vuelve a abrir la app.',
+      nb:'Slik gjør du det: Innstillinger → søk etter «Tekst-til-tale» → Foretrukket motor: «Taletjenester fra Google» → tannhjulet ved siden av → «Installer taledata» → last ned språket som mangler. Åpne deretter appen på nytt.'},
     ios:{de:'So geht’s: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → die fehlende Sprache wählen und eine Stimme laden (am besten „Erweitert“ oder „Premium“).',
       en:'How to: Settings → Accessibility → Spoken Content → Voices → pick the missing language and download a voice (“Enhanced” or “Premium” sound best).',
-      es:'Así se hace: Ajustes → Accesibilidad → Contenido leído → Voces → elige el idioma que falta y descarga una voz (las «Mejoradas» o «Premium» suenan mejor).'},
+      es:'Así se hace: Ajustes → Accesibilidad → Contenido leído → Voces → elige el idioma que falta y descarga una voz (las «Mejoradas» o «Premium» suenan mejor).',
+      nb:'Slik gjør du det: Innstillinger → Tilgjengelighet → Opplest innhold → Stemmer → velg språket som mangler og last ned en stemme («Forbedret» eller «Premium» høres best ut).'},
     other:{de:'Die Stimmen kommen vom Gerät. In den Systemeinstellungen unter Sprache/Sprachausgabe die fehlende Sprache installieren.',
       en:'Voices come from the device. Install the missing language in the system settings under language / text-to-speech.',
-      es:'Las voces vienen del dispositivo. Instala el idioma que falta en los ajustes del sistema, en idioma / síntesis de voz.'},
-    store:{de:'Google-Sprachdienste im Play Store',en:'Google speech services in the Play Store',es:'Servicios de voz de Google en Play Store'}};
+      es:'Las voces vienen del dispositivo. Instala el idioma que falta en los ajustes del sistema, en idioma / síntesis de voz.',
+      nb:'Stemmene kommer fra enheten. Installer språket som mangler i systeminnstillingene under språk / tekst-til-tale.'},
+    store:{de:'Google-Sprachdienste im Play Store',en:'Google speech services in the Play Store',es:'Servicios de voz de Google en Play Store',nb:'Google taletjenester i Play Store'}};
   let h=`<h3>${T.title[ui]}</h3>`;
   h+=LANGS_ON.map(L=>{const bundled=voiceName(L),n=langVoices(L).length,ready=bundled||n;
     return `<div class="vcRow ${ready?'ok':'no'}"><span>${languageFlag(L)} ${VC_NAME[L]}</span><span class="vcState">${bundled?bundled+' · '+T.ok[ui]:n?T.ok[ui]+' ('+n+')':T.no[ui]}</span>${ready?`<button class="btn vcTest" data-l="${L}" aria-label="${VC_NAME[L]}">▶</button>`:''}</div>`;}).join('');
@@ -370,7 +375,7 @@ function renderVoices(){
   sel.disabled=!!bundled;
   if(bundled){
     sel.replaceChildren(new Option(bundled));
-    $('voiceTip').textContent={de:'Diese Stimme wird automatisch verwendet.',en:'This voice is selected automatically.',nb:'Denne stemmen velges automatisk.'}[lang];
+    $('voiceTip').textContent={es:'Esta voz se selecciona automáticamente.',de:'Diese Stimme wird automatisch verwendet.',en:'This voice is selected automatically.',nb:'Denne stemmen velges automatisk.'}[lang];
     return;
   }
   sel.innerHTML=list.length?list.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}">${v.name} (${v.lang})${v.localService?'':' ☁'}</option>`).join('')

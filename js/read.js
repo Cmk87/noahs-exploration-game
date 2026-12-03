@@ -119,7 +119,7 @@ function buildTrack(w){
     t.el.onpointermove=e=>{const D=RD.drag;if(!D||D.i!==i)return;const dx=e.clientX-D.x0;if(Math.abs(dx)>6)D.moved=true;if(!D.moved)return;readMove(i,dx);};
     t.el.onpointerup=t.el.onpointercancel=()=>{const D=RD.drag;if(!D||D.i!==i)return;RD.drag=null;
       if(!D.moved){const grp=RD.tiles.filter(q=>q.g===t.g),lw=(LETTERWORD[lang]||{})[t.p.t];
-        if(t.p.cons&&grp.length===1&&lw)sayAt(lang==='de'?`${t.p.t.toUpperCase()} wie ${lw[1]}`:lang==='nb'?`${letterName(t.p.t,'nb')} som i ${lw[1]}`:`${t.p.t}, de ${lw[1]}`,0.75);
+        if(t.p.cons&&grp.length===1&&lw)sayAt(lang==='de'?`${t.p.t.toUpperCase()} wie ${lw[1]}`:lang==='en'?`${t.p.t.toUpperCase()} for ${lw[1]}`:lang==='nb'?`${letterName(t.p.t,'nb')} som i ${lw[1]}`:`${letterName(t.p.t,'es')}, de ${lw[1]}`,0.75);
         else sayAt(grp.map(q=>q.p.say).join(''),0.6);                                                                     // a tap reads the piece
         t.el.classList.remove('hop');void t.el.offsetWidth;t.el.classList.add('hop');}
       if(D.moved)readSnap();};});                      // a plain tap only reads the piece

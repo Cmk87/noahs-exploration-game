@@ -1018,7 +1018,7 @@ async function startRec(){
       if(recorder===null&&recT0<0)return;                    // cancelled
       if(dur<500||!chunks.length){parrotMsg('short');return;}
       let done=false;const cheer=()=>{if(done||!PARROT)return;done=true;PARROT.cheer=performance.now();bigWin();
-        say({es:'¡Muy bien!',en:'Well done!',de:'Super gemacht!',nb:'Kjempebra!'}[lang]);
+        say({es:'¡Muy bien!',en:'Well done!',de:'Super gemacht!',nb:'Du klarte det!'}[lang]);
         if(!PARROT.paid){PARROT.paid=1;addPower(1);}};
       playLoud(new Blob(chunks,{type}),dur,cheer);
     };

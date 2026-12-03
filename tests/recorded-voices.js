@@ -93,15 +93,18 @@ const server = http.createServer(async (req, res) => {
     assert.match(await page.locator('#readPrompt').textContent(), /Skyv|Hvilken/);
     await page.evaluate(()=>showTab('parent'));
     assert.equal(await page.locator('#voiceSel').textContent(),'Talesyntese');
-    for (const sample of [
-      'Sehr gut! der Bär!',
-      'Ja! das Feuerwehrauto! Es bringt die Feuerwehr zum Einsatz.',
-      'Das ist der Feuerwehrmann. Oh nein, das Haus brennt! Wer hilft?',
-      'Das ist Kanada. Welche Flagge hat Spanien?',
-      'Ja! Rot! Super!'
+    for (const [language, sample, minClips] of [
+      ['de', 'Sehr gut! der Bär!', 2],
+      ['de', 'Ja! das Feuerwehrauto! Es bringt die Feuerwehr zum Einsatz.', 2],
+      ['de', 'Das ist der Feuerwehrmann. Oh nein, das Haus brennt! Wer hilft?', 3],
+      ['de', 'Das ist Kanada. Welche Flagge hat Spanien?', 2],
+      ['de', 'Ja! Rot! Super!', 3],
+      ['en', 'three', 1],
+      ['nb', 'fire', 1],
+      ['nb', 'Du klarte det!', 1]
     ]) {
-      const clips = await page.evaluate(text => recordedClips(text, 'de'), sample);
-      assert.ok(clips.length >= 2, `Expected recorded clips for: ${sample}`);
+      const clips = await page.evaluate(({language, sample}) => recordedClips(sample, language), {language, sample});
+      assert.ok(clips.length >= minClips, `Expected >=${minClips} recorded clips for [${language}]: ${sample}`);
     }
     await page.evaluate(()=>{stopVoice();utter('Hola',true,0.8,'es');});
     await page.waitForFunction(()=>window.deviceLines.includes('Hola'));
