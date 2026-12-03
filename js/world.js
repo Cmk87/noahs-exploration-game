@@ -492,7 +492,8 @@ function answerFlag(a,b){
     const bs=[...$('geoFlags').children];
     if(GEO.miss===1){const other=bs.find(x=>x!==b&&!x.classList.contains('gone')&&x.dataset.a!==GEO.glow);if(other&&bs.filter(x=>!x.classList.contains('gone')).length>2)other.classList.add('gone');}
     if(GEO.miss>=2){const r=bs.find(x=>x.dataset.a===GEO.glow);if(r)r.classList.add('hint');}
-    say(deDel(isNow(lang)+({es:'la bandera de ',en:'the flag of ',de:'die Flagge von ',nb:"flagget til "}[lang])+cNP(C_BY[a]).np)+'. '+GEO.q);}
+    const wn=cNP(C_BY[a]);
+    say(isNow(lang,wn.pl)+wn.np+'. '+GEO.q);}
 }
 $('geoSay').onclick=()=>{ac();if(GEO.mode!=='explore'&&GEO.q)say(GEO.q);else{const t=$('geoName').textContent+'. '+$('geoText').textContent;say(t);}};
 function showGeo(quiz){clearTimeout(geoT);

@@ -85,19 +85,51 @@ function speakLocal(text,rate,L,done,fallback){
 function recordedClips(text,L){
   const bank=voicePack[L];
   if(!bank)return [];
-  const lookup=line=>{
+  const exact=line=>{
     const clip=Object.prototype.hasOwnProperty.call(bank,line)&&bank[line];
     if(clip)return 'voice-pack/'+clip;
     const town=L==='de'&&typeof CITY_DE_CLIPS!=='undefined'&&Object.prototype.hasOwnProperty.call(CITY_DE_CLIPS,line)&&CITY_DE_CLIPS[line];
     return town?'town-audio/'+town+'.mp3':null;
   };
-  const line=text.trim().replace(/\s+/g,' '),exact=lookup(line);
-  if(exact)return [exact];
-  // Feedback sometimes joins two independently recorded sentences.
-  const sentences=line.match(/[^.!?…]+(?:[.!?…]+|$)/g);
-  if(!sentences||sentences.length<2)return [];
-  const clips=sentences.map(sentence=>lookup(sentence.trim()));
-  return clips.every(Boolean)?clips:[];
+  const flipCase=s=>s?(s[0]===s[0].toUpperCase()?s[0].toLowerCase():s[0].toUpperCase())+s.slice(1):'';
+  const lookup=line=>{
+    const clean=line.trim();
+    if(!clean)return null;
+    const direct=exact(clean);
+    if(direct)return [direct];
+    const bare=clean.replace(/[.!…]+$/,'').trim();
+    for(const cand of [bare,flipCase(clean),flipCase(bare)]){
+      if(!cand||cand===clean)continue;
+      const hit=exact(cand);
+      if(hit)return [hit];
+    }
+    const words=clean.split(/\s+/);
+    if(words.length>=3){
+      const head=exact(words.slice(0,2).join(' '));
+      const tail=head&&lookup(words.slice(2).join(' '));
+      if(head&&tail)return [head,...tail];
+    }
+    return null;
+  };
+  const line=text.trim().replace(/\s+/g,' '),hit=lookup(line);
+  if(hit)return hit;
+  // Feedback sometimes joins independently recorded sentences (or a praise + multi-sentence clip).
+  const sentences=(line.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[]).map(s=>s.trim()).filter(Boolean);
+  if(sentences.length<2)return [];
+  const clips=[];
+  for(let i=0;i<sentences.length;){
+    let matched=null,next=i+1;
+    for(let j=sentences.length;j>i+1;j--){
+      const joined=sentences.slice(i,j).join(' ');
+      const direct=exact(joined)||(j===i+2&&exact(sentences[i].replace(/!+$/,'.')+' '+sentences[i+1]));
+      if(direct){matched=[direct];next=j;break;}
+    }
+    if(!matched)matched=lookup(sentences[i]);
+    if(!matched)return [];
+    clips.push(...matched);
+    i=next;
+  }
+  return clips;
 }
 function speakRecorded(clips,rate,done,fallback){
   const context=ac();

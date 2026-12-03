@@ -81,7 +81,7 @@ function photoAfter(text,L,done){
   speakChained(text,L||lang,0.82,done||function(){},bridgeGen);
 }
 function photoYay(){
-  const a={es:['¡Muy bien!','¡Genial!','¡Sí!','¡Bravo!'],en:['Well done!','Great!','Yes!','Bravo!'],de:['Sehr gut!','Super!','Ja!','Bravo!'],nb:['Så bra!','Supert!','Ja!','Bravo!']}[lang];
+  const a={es:['¡Muy bien!','¡Genial!','¡Sí!','¡Bravo!'],en:['Well done!','Yay!'],de:['Sehr gut!','Super!','Ja!','Bravo!'],nb:['Så bra!','Supert!','Ja!','Bravo!']}[lang];
   return a[Math.floor(Math.random()*a.length)];
 }
 function photoLook(){return {es:'Mira otra vez',en:'Look again',de:'Schau noch mal',nb:'Se en gang til'}[lang];}
@@ -682,7 +682,9 @@ function findAnswer(id,btn){
   if(typeof award==='function')award(PUZ.miss?1:0);
   adapt('find',3,PUZ.miss===0);practice('find:'+PH.kind,PUZ.item.id,partNames(PUZ.item)[lang].full,PUZ.miss===0);
   [523,659,784].forEach((f,i)=>beep(f,i*0.07,0.15,'triangle',0.15));
-  const item=PUZ.item,got=PUZ.got,f=photoFact(item),answer=photoYay()+' '+partNames(item)[lang].full+'!';
+  const item=PUZ.item,got=PUZ.got,f=photoFact(item),name=partNames(item)[lang].full;
+  const label=(typeof recordedClips==='function'&&!recordedClips(name,lang).length&&recordedClips(findThat(item),lang).length)?findThat(item):name+'!';
+  const answer=photoYay()+' '+label;
   photoSeq(item.quick?[answer+' '+item.quick[lang]]:[answer,f&&f[lang]],lang,()=>{
     if(!PUZ)return;
     PUZ.got=got+1;

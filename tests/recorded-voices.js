@@ -93,6 +93,16 @@ const server = http.createServer(async (req, res) => {
     assert.match(await page.locator('#readPrompt').textContent(), /Skyv|Hvilken/);
     await page.evaluate(()=>showTab('parent'));
     assert.equal(await page.locator('#voiceSel').textContent(),'Talesyntese');
+    for (const sample of [
+      'Sehr gut! der Bär!',
+      'Ja! das Feuerwehrauto! Es bringt die Feuerwehr zum Einsatz.',
+      'Das ist der Feuerwehrmann. Oh nein, das Haus brennt! Wer hilft?',
+      'Das ist Kanada. Welche Flagge hat Spanien?',
+      'Ja! Rot! Super!'
+    ]) {
+      const clips = await page.evaluate(text => recordedClips(text, 'de'), sample);
+      assert.ok(clips.length >= 2, `Expected recorded clips for: ${sample}`);
+    }
     await page.evaluate(()=>{stopVoice();utter('Hola',true,0.8,'es');});
     await page.waitForFunction(()=>window.deviceLines.includes('Hola'));
     await page.evaluate(()=>{stopVoice();utter('Diese Zeile ist absichtlich nicht im Paket.',true,0.8,'de');});

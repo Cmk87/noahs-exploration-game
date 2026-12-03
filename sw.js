@@ -2,7 +2,7 @@
    up the newest version from the server; the cached copy is only used
    when there is no network (car, plane, flaky Wi-Fi). */
 importScripts('./flags/catalog.js');
-const CACHE='explorer-v90';
+const CACHE='explorer-v91';
 const TOWN_AUDIO='explorer-town-audio-1';
 const VOICE_PACK='explorer-voice-pack-1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-180.png','./icons/maskable-icon-512.png','./css/app.css','./fonts/baloo-2-latin-700-normal.woff2','./fonts/baloo-2-latin-800-normal.woff2','./fonts/nunito-latin-600-normal.woff2','./fonts/nunito-latin-800-normal.woff2',
@@ -28,7 +28,7 @@ FILES.push('./css/polish.css','./town-audio/index.js','./voice-pack/index.js','.
    once and then always comes from the device. Only pictures not yet stored are fetched, and a picture
    that fails to download never blocks an update. A picture is never re-fetched under the same name,
    so a changed picture needs a new file name (or bump IMG). */
-const IMG='explorer-img-1';
+const IMG='explorer-img-2';
 const isImg=u=>/\.(webp|png|jpe?g|gif|svg)$/i.test(new URL(u,self.location).pathname);
 async function cachePicture(cache,url){
   try{
