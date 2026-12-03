@@ -2,7 +2,7 @@
    up the newest version from the server; the cached copy is only used
    when there is no network (car, plane, flaky Wi-Fi). */
 importScripts('./flags/catalog.js');
-const CACHE='explorer-v88';
+const CACHE='explorer-v89';
 const TOWN_AUDIO='explorer-town-audio-1';
 const VOICE_PACK='explorer-voice-pack-1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-180.png','./icons/maskable-icon-512.png','./css/app.css','./fonts/baloo-2-latin-700-normal.woff2','./fonts/baloo-2-latin-800-normal.woff2','./fonts/nunito-latin-600-normal.woff2','./fonts/nunito-latin-800-normal.woff2',

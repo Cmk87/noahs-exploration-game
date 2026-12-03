@@ -51,7 +51,7 @@ body::before{
 
 button.card{min-width:0;padding:0;font-family:inherit}
 button.card:focus-visible{outline:3px solid #ffe29a;outline-offset:2px}
-button#gate{width:100%;border:0;padding:0;font:inherit}
+button#gate{width:100%;height:100%;border:0;padding:0;font:inherit}
 button#gate span{display:block}
 button#gate:focus-visible{outline:3px solid #ffe29a;outline-offset:-6px}
 

@@ -46,7 +46,8 @@ function photoEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&a
 function photoFact(item){
   if(item.quick)return item.quick;
   const n=(item.facts||[]).length;if(!n)return null;
-  const i=factN[item.id]||0;factN[item.id]=(i+1)%n;return item.facts[i];
+  const k=PH.kind+':'+item.id;
+  const i=(factN[k]||0)%n;factN[k]=(i+1)%n;return item.facts[i];
 }
 function photoList(){
   if(PH.kind==='a')return PHOTO_PACK.animals.filter(a=>a.habitat===PH.hab);

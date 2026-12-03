@@ -70,8 +70,11 @@ const FAKE = () => {
   page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(FAKE);
   await page.goto(URL);
+  const gateBox = await page.locator('#gate').boundingBox();
   await page.mouse.click(195, 500);
   await page.waitForTimeout(1000);
+  const started = await page.evaluate(() => appStarted);
+  check(!!(gateBox && gateBox.height >= 800 && started), 'tapping the start screen covers the viewport and unlocks audio');
 
   const runCard = async (label) => page.evaluate(async (label) => {
     window.__SPEECH.length = 0;

@@ -36,7 +36,7 @@ const server = http.createServer(async (req, res) => {
   const live = process.env.EXPLORER_VOICE_URL;
   if (!live) await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const engine = process.env.EXPLORER_TEST_BROWSER === 'webkit' ? webkit : chromium;
-  const browser = await engine.launch();
+  const browser = await engine.launch(engine === chromium && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   try {
     const page = await browser.newPage({viewport:{width:390,height:700},isMobile:true,hasTouch:true});
     const errors = [];
