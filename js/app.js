@@ -76,7 +76,7 @@ function showTab(id, opt){
   if(id==='words'){buildChips();if(!target)newRound();else sayPrompt();}
   if(id==='ear'){newEarRound();}
   if(id==='act'){showAct();}
-  if(id==='space'){if(typeof spaceHome==='function')spaceHome();spaceQuiz=false;selectPlanet(selected);}
+  if(id==='space'){if(typeof spaceHome==='function')spaceHome();spaceQuiz=false;selectPlanet(selected);if(typeof skyKick==='function')skyKick();}
   if(id==='geo'){showGeo(true);}
   if(id==='city'){CITY.show();}
   if(id==='stickers'){showStickers();}
@@ -89,6 +89,7 @@ function showTab(id, opt){
   if(id==='body'){showBody();}
   if(id==='dig'){if(pane==='digLock')showDigLock();else resumeGame();}
   if(id==='parent'){renderParent();}
+  if(typeof mascotKick==='function')mascotKick();
 }
 function setLang(code,btn){
   bridgeStop();stopVoice();
@@ -373,11 +374,11 @@ $('backupFile').onchange=e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!['the-little-explorer','noahs-exploration-game'].includes(d.app)||!d.data)throw 0;
-      if(!confirm({es:'¿Reemplazar el progreso actual con esta copia?',en:'Replace the current progress with this backup?',de:'Aktuellen Fortschritt durch diese Sicherung ersetzen?'}[lang]))return;
+      if(!confirm({es:'¿Reemplazar el progreso actual con esta copia?',en:'Replace the current progress with this backup?',de:'Aktuellen Fortschritt durch diese Sicherung ersetzen?',nb:'Erstatte nåværende fremgang med denne sikkerhetskopien?'}[lang]))return;
       Object.keys(localStorage).filter(k=>k.startsWith('sl_')).forEach(k=>localStorage.removeItem(k));
       Object.entries(d.data).forEach(([k,v])=>{if(k.startsWith('sl_'))localStorage.setItem(k,v);});
       location.reload();
-    }catch(err){$('backupMsg').textContent={es:'❌ Ese archivo no es una copia válida',en:'❌ That file is not a valid backup',de:'❌ Das ist keine gültige Sicherung'}[lang];}};
+    }catch(err){$('backupMsg').textContent={es:'❌ Ese archivo no es una copia válida',en:'❌ That file is not a valid backup',de:'❌ Das ist keine gültige Sicherung',nb:'❌ Den filen er ikke en gyldig sikkerhetskopi'}[lang];}};
   r.readAsText(f);e.target.value='';
 };
 $('resetLevels').onclick=()=>{SKILL={};try{localStorage.removeItem('sl_skill');}catch(e){}renderParent();};
@@ -470,7 +471,7 @@ function unlock(e){
   const hello=ADV.done?{es:'¡Hola! Ya has hecho tu aventura de hoy.',en:'Hi! You already did today\'s adventure.',de:'Hallo! Dein Abenteuer heute hast du schon geschafft.',nb:'Hei! Du har allerede gjort dagens eventyr.'}[lang]
     :{es:'¡Hola! ¿Empezamos la aventura?',en:'Hi! Shall we start the adventure?',de:'Hallo! Wollen wir das Abenteuer starten?',nb:'Hei! Skal vi starte eventyret?'}[lang];
   say(hello);
-  if(pgRefunded)setTimeout(()=>{flyBolt(DIG_COST,'+'+DIG_COST+'⚡');renderPower(true);say({es:'Tu juego se interrumpió. ¡Te devuelvo tus puntos!',en:'Your game was interrupted. Here are your points back!',de:'Dein Spiel wurde unterbrochen. Du bekommst deine Punkte zurück!'}[lang]);},2600);
+  if(pgRefunded)setTimeout(()=>{flyBolt(DIG_COST,'+'+DIG_COST+'⚡');renderPower(true);say({es:'Tu juego se interrumpió. ¡Te devuelvo tus puntos!',en:'Your game was interrupted. Here are your points back!',de:'Dein Spiel wurde unterbrochen. Du bekommst deine Punkte zurück!',nb:'Spillet ditt ble avbrutt. Her får du poengene dine tilbake!'}[lang]);},2600);
   setTimeout(()=>{loadVoices();if(activeTab==='home'&&!speechReady&&!voiceBusy())say(hello);},900);
   setTimeout(()=>{if(activeTab==='home'&&!speechReady&&!voiceBusy())showWarn();},3000);
   fit();fitSky();
@@ -549,7 +550,7 @@ const advBez=(a,b,t)=>{const my=(a[1]+b[1])/2,u=1-t,P1=[a[0],my],P2=[b[0],my];
 const advSegD=(a,b,t1)=>{let d=`M ${a[0]} ${a[1]}`;for(let k=1;k<=24;k++){const p=advBez(a,b,k/24*(t1===undefined?1:t1));d+=` L ${p[0]} ${p[1]}`;}return d;};
 function renderAdv(){
   advEnsure();ADVDRAG=null;
-  $('advTitle').textContent={es:'Tu aventura de hoy',en:"Today's adventure",de:'Dein Abenteuer heute'}[lang];
+  $('advTitle').textContent={es:'Tu aventura de hoy',en:"Today's adventure",de:'Dein Abenteuer heute',nb:'Dagens eventyr'}[lang];
   /* the path shrinks to the screen height (a tablet on its side), so the ▶ button stays in view */
   const vh=$('v-adv').clientHeight||0,room=vh?vh-170:0;
   const m=$('advMap'),n=ADV.plan.length,X=[28,72,34,70,30,68,36,70,50];
@@ -664,15 +665,15 @@ setInterval(()=>{
   if(!timeLimit)return;
   const left=(timeLimit+(d.extra||0))*60-d.sec;
   if(left<=300&&left>295-5&&!warned5){warned5=true;mascot('wave',2500);
-    say({es:'¡Quedan cinco minutos!',en:'Five more minutes!',de:'Noch fünf Minuten!'}[lang]);}
+    say({es:'¡Quedan cinco minutos!',en:'Five more minutes!',de:'Noch fünf Minuten!',nb:'Fem minutter igjen!'}[lang]);}
   if(left<=0)goToSleep();
 },5000);
 function goToSleep(){
   if($('sleep').classList.contains('on'))return;
   closeRewardIfOpen();$('sleep').classList.add('on');
-  $('sleepTitle').textContent={es:'¡Buenas noches!',en:'Good night!',de:'Gute Nacht!'}[lang];
-  $('sleepSub').textContent={es:'Rexi está cansado. ¡Hasta mañana!',en:'Rexi is tired. See you tomorrow!',de:'Rexi ist müde. Bis morgen!'}[lang];
-  $('sleepMore').textContent={es:'⚙ Padres: mantener 2 s para +15 min',en:'⚙ Parents: hold 2 s for +15 min',de:'⚙ Eltern: 2 s halten für +15 Min.'}[lang];
+  $('sleepTitle').textContent={es:'¡Buenas noches!',en:'Good night!',de:'Gute Nacht!',nb:'God natt!'}[lang];
+  $('sleepSub').textContent={es:'Rexi está cansado. ¡Hasta mañana!',en:'Rexi is tired. See you tomorrow!',de:'Rexi ist müde. Bis morgen!',nb:'Rexi er trøtt. Vi ses i morgen!'}[lang];
+  $('sleepMore').textContent={es:'⚙ Padres: mantener 2 s para +15 min',en:'⚙ Parents: hold 2 s for +15 min',de:'⚙ Eltern: 2 s halten für +15 Min.',nb:'⚙ Foreldre: hold i 2 s for +15 min'}[lang];
   say({es:'¡Buenas noches! Rexi está cansado. ¡Hasta mañana!',en:'Good night! Rexi is tired. See you tomorrow!',de:'Gute Nacht! Rexi ist müde. Bis morgen!',nb:"God natt! Rexi er trøtt. Vi ses i morgen!"}[lang]);
   [523,440,392,330].forEach((f,i)=>beep(f,i*0.45,0.6,'sine',0.12));
   const cn=$('sleepCv');(function loop(){if(!$('sleep').classList.contains('on'))return;
@@ -691,27 +692,31 @@ function closeRewardIfOpen(){if(rewardOpen)closeReward(false);}
 
 /* ---- Rexi, the mascot: cheers on right answers, puzzles on misses, waves when tapped ---- */
 const mascotCv=$('mascot'),mascotG=mascotCv.getContext('2d');
-let mascotState='idle',mascotUntil=0,mascotRun=false;
+let mascotState='idle',mascotUntil=0,mascotRaf=0;
 const MASCOT_TABS=[];               // Rexi is switched off for now (too busy on screen); list tabs here to bring him back
-function mascot(state,ms){mascotState=state;mascotUntil=performance.now()+(ms||1700);}
-function mascotLoop(){
+function mascotKick(){
   const show=MASCOT_TABS.includes(activeTab)&&gate.style.display==='none'&&!rewardOpen;
   mascotCv.classList.toggle('on',show);
-  if(show){
-    const dpr=DPRX(2.5),W=78,w=Math.round(W*dpr);
-    if(mascotCv.width!==w){mascotCv.width=w;mascotCv.height=w;}
-    const g=mascotG,now=performance.now(),t=now/1000;
-    if(now>mascotUntil)mascotState='idle';
-    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,w);g.setTransform(dpr*W/100,0,0,dpr*W/100,0,0);
-    g.save();g.translate(-8,-14);g.scale(1.16,1.16);
-    const st={verb:{cheer:'jump',wave:'wave',hmm:'stand',idle:'stand'}[mascotState],noScene:1,seed:0,
-              mood:mascotState==='hmm'?'surprised':mascotState==='cheer'?'happy':''};
-    drawDino(g,100,100,st,t,true);g.restore();
-    if(mascotState==='hmm')txt(g,'?',84,20,22,'#FFD400',0.15);
-  }
-  requestAnimationFrame(mascotLoop);
+  if(show&&!mascotRaf)mascotRaf=requestAnimationFrame(mascotLoop);
 }
-requestAnimationFrame(mascotLoop);
+function mascot(state,ms){mascotState=state;mascotUntil=performance.now()+(ms||1700);mascotKick();}
+function mascotLoop(){
+  mascotRaf=0;
+  const show=MASCOT_TABS.includes(activeTab)&&gate.style.display==='none'&&!rewardOpen;
+  mascotCv.classList.toggle('on',show);
+  if(!show)return;
+  const dpr=DPRX(2.5),W=78,w=Math.round(W*dpr);
+  if(mascotCv.width!==w){mascotCv.width=w;mascotCv.height=w;}
+  const g=mascotG,now=performance.now(),t=now/1000;
+  if(now>mascotUntil)mascotState='idle';
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,w);g.setTransform(dpr*W/100,0,0,dpr*W/100,0,0);
+  g.save();g.translate(-8,-14);g.scale(1.16,1.16);
+  const st={verb:{cheer:'jump',wave:'wave',hmm:'stand',idle:'stand'}[mascotState],noScene:1,seed:0,
+            mood:mascotState==='hmm'?'surprised':mascotState==='cheer'?'happy':''};
+  drawDino(g,100,100,st,t,true);g.restore();
+  if(mascotState==='hmm')txt(g,'?',84,20,22,'#FFD400',0.15);
+  mascotRaf=requestAnimationFrame(mascotLoop);
+}
 mascotCv.addEventListener('pointerdown',e=>{e.preventDefault();ac();mascot('wave',2200);
   say(pick({es:['¡Hola! Soy Rexi.','¡Tú puedes!','¡Sigue así!','¡Qué bien lo haces!'],
             en:['Hi! I am Rexi!','You can do it!','Keep going!','You are doing great!'],
@@ -723,4 +728,4 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))
 
 /* ---- boot ---- */
 applyLangs();          // at the end, once every section's code is loaded
-gateText();renderPower(false);setMode('abc');fit();fitSky();draw();drawSky();
+gateText();renderPower(false);setMode('abc');fit();fitSky();traceKick();skyKick();

@@ -1236,7 +1236,7 @@ $('cNight').onclick=()=>{ac();nightOn=!nightOn;setNightBtn();
 /* called by the app when the language changes or the tab opens */
 function onLang(){if(FIND){showQ();say(W.where(ENT[FIND.id].n[li()]));}else if(BUB)bubble(BUB.e,BUB.b,BUB.label);}
 let pendingFocus=null;
-function show(){fit();paws();
+function show(){fit();paws();cityKick();
   if(pendingFocus){const {id,c,ids}=pendingFocus;pendingFocus=null;TRAIN.ride=false;if(!primed)primeAt();
     const e=ENT[id],known=FOUND.has(id)&&e.at;let b=known,R=260;
     if(!known){   // not found yet: show the whole area where this group of animals lives, not the animal itself
@@ -1312,9 +1312,11 @@ function render(now){
     g.globalAlpha=1;g.globalCompositeOperation='source-over';}
   placeBubble();
 }
-let last=performance.now();
-function frame(now){requestAnimationFrame(frame);if(document.hidden||activeTab!=='city'){last=now;return;}
-  const dt=Math.min(0.05,(now-last)/1000);last=now;T+=dt;update(dt);render(now);}
+let last=performance.now(),cityRaf=0;
+function cityKick(){if(!document.hidden&&activeTab==='city'&&!cityRaf){last=performance.now();cityRaf=requestAnimationFrame(frame);}}
+function frame(now){cityRaf=0;if(document.hidden||activeTab!=='city'){last=now;return;}
+  const dt=Math.min(0.05,(now-last)/1000);last=now;T+=dt;update(dt);render(now);cityRaf=requestAnimationFrame(frame);}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cityKick();});
 const K={rr,circ,ell,poly,ln,star,shade,FONT,sign,win,gableB,flatB,kid,SKIN,HAIR,ent,ENT,ANIMALS,S,hit,fx,act,later,puff,burst,textP,PARTS,LIT,LIGHTS,
   SND,swp,tree,TCOL,sr,sm,li,ST,TAP,VIEW,TAU,wheel,shakeTree,g,rideTrain,TRAIN,STOP_WEST,flyTo,viewOf,
   GROUND0:[],GROUND1:[],UPDATE:[],DYN:[],TOP:[],ZONES:[],shake:0,FIND:()=>FIND,FOUND:()=>FOUND,setDY:v=>{HDY=v;},LIT};
@@ -1325,7 +1327,6 @@ if(typeof cityIndustry==='function')cityIndustry(K);
 if(typeof cityEdge==='function')cityEdge(K);
 paws();
 if(document.fonts)document.fonts.load(FONT(20)).catch(()=>{});
-requestAnimationFrame(frame);
 window.CITY={STATIC:()=>STATIC,newRound,round:()=>SAVE.round||1,done:()=>SAVE.done||0,total:()=>ANIMALS.length,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,viewOf,CAM,TRAIN,VEH,
   setNight:v=>{nightOn=v;NIGHT=v?1:0;},act,FIND:()=>FIND,findNext,callTrain};
 })();

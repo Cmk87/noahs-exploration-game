@@ -241,9 +241,9 @@ function quitGuard(btn){
   btn.onclick=()=>{ac();
     if(!gameLive()){showDigLock();return;}
     const refund=gameProgress()<0.5,sh=$('quitSheet');
-    $('qsTitle').textContent={es:'¿Quieres jugar a otra cosa?',en:'Do you want to play something else?',de:'Möchtest du etwas anderes spielen?'}[lang];
-    $('qsLeave').textContent='↩️ '+{es:'Otros juegos',en:'Other games',de:'Andere Spiele'}[lang]+(refund?` (+${DIG_COST} ⚡)`:'');
-    $('qsStay').textContent='▶ '+{es:'Seguir jugando',en:'Keep playing',de:'Weiterspielen'}[lang];
+    $('qsTitle').textContent={es:'¿Quieres jugar a otra cosa?',en:'Do you want to play something else?',de:'Möchtest du etwas anderes spielen?',nb:'Vil du spille noe annet?'}[lang];
+    $('qsLeave').textContent='↩️ '+{es:'Otros juegos',en:'Other games',de:'Andere Spiele',nb:'Andre spill'}[lang]+(refund?` (+${DIG_COST} ⚡)`:'');
+    $('qsStay').textContent='▶ '+{es:'Seguir jugando',en:'Keep playing',de:'Weiterspielen',nb:'Fortsett å spille'}[lang];
     sh.classList.add('on');say($('qsTitle').textContent);
     $('qsStay').onclick=()=>{ac();sh.classList.remove('on');};
     $('qsLeave').onclick=()=>{ac();sh.classList.remove('on');pgClear();
@@ -456,87 +456,103 @@ const DINOS=[
  {k:'trex',big:1,b:()=>biped({skull:'trex',tail:0.62,tailDrop:0.1,arm:0.42,leg:1}),
   es:['el Tiranosaurio Rex','Tenía dientes tan grandes como plátanos y unos brazos pequeñitos.'],
   en:['the Tyrannosaurus Rex','It had teeth as big as bananas and tiny little arms.'],
-  de:['der Tyrannosaurus Rex','Er hatte Zähne so groß wie Bananen und winzige Ärmchen.']},
+  de:['der Tyrannosaurus Rex','Er hatte Zähne so groß wie Bananen und winzige Ärmchen.'],
+  nb:['en Tyrannosaurus rex','Den hadde tenner like store som bananer og bittesmå armer.']},
  {k:'raptor',b:()=>biped({skull:'raptor',skullS:0.85,neckEnd:[-0.31,-0.2],neckC:[-0.22,-0.17],tail:0.62,tailDrop:-0.01,arm:0.95,leg:0.92,sickle:1}),
   es:['el Velociraptor','Era del tamaño de un pavo, tenía plumas y una garra curva en cada pie.'],
   en:['the Velociraptor','It was as big as a turkey, had feathers and a curved claw on each foot.'],
-  de:['der Velociraptor','Er war so groß wie ein Truthahn, hatte Federn und eine gebogene Kralle an jedem Fuß.']},
+  de:['der Velociraptor','Er war so groß wie ein Truthahn, hatte Federn und eine gebogene Kralle an jedem Fuß.'],
+  nb:['en Velociraptor','Den var omtrent så stor som en kalkun, hadde fjær og en buet klo på hver fot.']},
  {k:'trike',big:1,b:()=>quad({skull:'trike',skullS:1.1,neckEnd:[-0.27,0],neckC:[-0.24,0],neckN:3,fl:0.85,bl:1,tail:0.38,tailDrop:0.13,arch:-0.06,belly:1.1,thick:1.15}),
   es:['el Triceratops','Tenía tres cuernos y un gran escudo detrás de la cabeza.'],
   en:['the Triceratops','It had three horns and a big shield behind its head.'],
-  de:['der Triceratops','Er hatte drei Hörner und einen großen Schild hinter dem Kopf.']},
+  de:['der Triceratops','Er hatte drei Hörner und einen großen Schild hinter dem Kopf.'],
+  nb:['en Triceratops','Den hadde tre horn og et stort skjold bak hodet.']},
  {k:'stego',big:1,b:()=>quad({skull:'stego',neckEnd:[-0.36,0.07],neckC:[-0.3,0],neckN:4,fl:0.72,bl:1.05,tail:0.5,tailDrop:0.06,arch:-0.16,plates:1,spikes:1}),
   es:['el Estegosaurio','Tenía placas en la espalda y pinchos en la cola.'],
   en:['the Stegosaurus','It had plates on its back and spikes on its tail.'],
-  de:['der Stegosaurus','Er hatte Platten auf dem Rücken und Stacheln am Schwanz.']},
+  de:['der Stegosaurus','Er hatte Platten auf dem Rücken und Stacheln am Schwanz.'],
+  nb:['en Stegosaurus','Den hadde plater på ryggen og pigger på halen.']},
  {k:'brachio',big:1,b:()=>quad({skull:'brachio',skullS:0.9,neckEnd:[-0.38,-0.62],neckC:[-0.33,-0.28],neckN:9,fl:1.25,bl:1,tail:0.45,tailDrop:0.14,arch:-0.03,thick:1.3}),
   es:['el Braquiosaurio','Era más alto que una casa y comía hojas de los árboles altos.'],
   en:['the Brachiosaurus','It was taller than a house and ate leaves from tall trees.'],
-  de:['der Brachiosaurus','Er war größer als ein Haus und fraß Blätter von hohen Bäumen.']},
+  de:['der Brachiosaurus','Er war größer als ein Haus und fraß Blätter von hohen Bäumen.'],
+  nb:['en Brachiosaurus','Den var høyere enn et hus og spiste blader fra høye trær.']},
  {k:'diplo',big:1,b:()=>quad({skull:'diplo',skullS:0.9,neckEnd:[-0.64,-0.2],neckC:[-0.45,-0.09],neckN:10,fl:0.92,bl:1.02,tail:0.85,tailDrop:0.12,tailN:20,arch:-0.06,thick:1.25}),
   es:['el Diplodocus','Era tan largo como dos autobuses y su cola era como un látigo.'],
   en:['the Diplodocus','It was as long as two buses and its tail was like a whip.'],
-  de:['der Diplodocus','Er war so lang wie zwei Busse und sein Schwanz war wie eine Peitsche.']},
+  de:['der Diplodocus','Er war so lang wie zwei Busse und sein Schwanz war wie eine Peitsche.'],
+  nb:['en Diplodocus','Den var like lang som to busser, og halen var som en pisk.']},
  {k:'anky',big:1,b:()=>quad({skull:'anky',neckEnd:[-0.29,0.05],neckC:[-0.26,0.02],neckN:3,fl:0.62,bl:0.68,tail:0.5,tailDrop:0.02,arch:-0.05,armor:1,club:1,belly:0.9,thick:1.2}),
   es:['el Anquilosaurio','Tenía una armadura en la espalda y un mazo en la punta de la cola.'],
   en:['the Ankylosaurus','It had armour on its back and a club at the end of its tail.'],
-  de:['der Ankylosaurus','Er hatte einen Panzer auf dem Rücken und eine Keule am Schwanzende.']},
+  de:['der Ankylosaurus','Er hatte einen Panzer auf dem Rücken und eine Keule am Schwanzende.'],
+  nb:['en Ankylosaurus','Den hadde panser på ryggen og en klubbe ytterst på halen.']},
  {k:'para',big:1,b:()=>biped({skull:'para',neckEnd:[-0.34,-0.2],neckC:[-0.3,-0.06],tail:0.55,tailDrop:0.06,arm:0.85,leg:1}),
   es:['el Parasaurolophus','Tenía una cresta hueca en la cabeza y hacía sonidos como una trompeta.'],
   en:['the Parasaurolophus','It had a hollow crest on its head and made sounds like a trumpet.'],
-  de:['der Parasaurolophus','Er hatte einen hohlen Kamm auf dem Kopf und tönte wie eine Trompete.']},
+  de:['der Parasaurolophus','Er hatte einen hohlen Kamm auf dem Kopf und tönte wie eine Trompete.'],
+  nb:['en Parasaurolophus','Den hadde en lang, hul kam på hodet og lagde lyder som en trompet.']},
  {k:'spino',big:1,b:()=>biped({skull:'spino',neckEnd:[-0.33,-0.15],tail:0.62,tailDrop:0.08,arm:0.8,leg:0.85,sail:0.3}),
   es:['el Espinosaurio','Tenía una vela enorme en la espalda y comía peces.'],
   en:['the Spinosaurus','It had a huge sail on its back and ate fish.'],
-  de:['der Spinosaurus','Er hatte ein riesiges Segel auf dem Rücken und fraß Fische.']},
+  de:['der Spinosaurus','Er hatte ein riesiges Segel auf dem Rücken und fraß Fische.'],
+  nb:['en Spinosaurus','Den hadde et digert seil på ryggen og spiste fisk.']},
  {k:'pachy',b:()=>biped({skull:'pachy',neckEnd:[-0.32,-0.15],tail:0.5,tailDrop:0.05,arm:0.6,leg:1}),
   es:['el Paquicefalosaurio','Tenía la cabeza muy dura, como un casco.'],
   en:['the Pachycephalosaurus','It had a very hard head, like a helmet.'],
-  de:['der Pachycephalosaurus','Er hatte einen sehr harten Kopf, wie ein Helm.']},
+  de:['der Pachycephalosaurus','Er hatte einen sehr harten Kopf, wie ein Helm.'],
+  nb:['en Pachycephalosaurus','Den hadde et veldig hardt, rundt hode, som en hjelm.']},
  {k:'ptera',b:ptera,
   es:['el Pteranodon','No era un dinosaurio: era un reptil volador con alas enormes.'],
   en:['the Pteranodon','It was not a dinosaur: it was a flying reptile with huge wings.'],
-  de:['der Pteranodon','Er war kein Dinosaurier, sondern ein Flugsaurier mit riesigen Flügeln.']},
+  de:['der Pteranodon','Er war kein Dinosaurier, sondern ein Flugsaurier mit riesigen Flügeln.'],
+  nb:['en Pteranodon','Den var ikke en dinosaur, men en flygeøgle med digre vinger.']},
  {k:'carno',big:1,b:()=>biped({skull:'carno',skullS:1.05,neckEnd:[-0.32,-0.15],tail:0.6,tailDrop:0.08,arm:0.25,leg:1.05}),
   es:['el Carnotauro','Su nombre significa «toro carnívoro». Tenía dos cuernos y brazos aún más pequeños que el T-Rex.'],
   en:['the Carnotaurus','Its name means "meat-eating bull". It had two horns and even tinier arms than the T-Rex.'],
-  de:['der Carnotaurus','Sein Name heißt „Fleisch-Stier“. Er hatte zwei Hörner und noch kleinere Ärmchen als der T-Rex.']},
+  de:['der Carnotaurus','Sein Name heißt „Fleisch-Stier“. Er hatte zwei Hörner und noch kleinere Ärmchen als der T-Rex.'],
+  nb:['en Carnotaurus','Den hadde to horn over øynene og enda mindre armer enn Tyrannosaurus.']},
  {k:'dilo',big:1,b:()=>biped({skull:'dilo',skullS:0.9,neckEnd:[-0.33,-0.19],neckC:[-0.28,-0.08],tail:0.62,tailDrop:0.05,arm:0.8,leg:1}),
   es:['el Dilofosaurio','Tenía dos crestas finas en la cabeza, como dos abanicos.'],
   en:['the Dilophosaurus','It had two thin crests on its head, like two fans.'],
-  de:['der Dilophosaurus','Er hatte zwei dünne Kämme auf dem Kopf, wie zwei Fächer.']},
+  de:['der Dilophosaurus','Er hatte zwei dünne Kämme auf dem Kopf, wie zwei Fächer.'],
+  nb:['en Dilophosaurus','Den hadde to tynne kammer på hodet, som to vifter.']},
  {k:'styraco',big:1,b:()=>quad({skull:'styraco',neckEnd:[-0.27,0],neckC:[-0.24,0],neckN:3,fl:0.82,bl:1,tail:0.38,tailDrop:0.13,arch:-0.06,belly:1.05,thick:1.1}),
   es:['el Estiracosaurio','Tenía un cuerno largo en la nariz y un escudo con muchos pinchos.'],
   en:['the Styracosaurus','It had a long horn on its nose and a shield with lots of spikes.'],
-  de:['der Styracosaurus','Er hatte ein langes Horn auf der Nase und einen Schild mit vielen Stacheln.']},
+  de:['der Styracosaurus','Er hatte ein langes Horn auf der Nase und einen Schild mit vielen Stacheln.'],
+  nb:['en Styracosaurus','Den hadde et langt horn på nesen og et skjold med mange pigger.']},
  {k:'iguano',big:1,b:()=>biped({skull:'iguano',neckEnd:[-0.33,-0.17],neckC:[-0.29,-0.06],tail:0.6,tailDrop:0.08,arm:1.3,leg:1.05,belly:1.05,thumb:1}),
   es:['el Iguanodonte','Tenía un pincho en cada pulgar. Fue uno de los primeros dinosaurios descubiertos.'],
   en:['the Iguanodon','It had a spike on each thumb. It was one of the very first dinosaurs ever found.'],
-  de:['der Iguanodon','Er hatte einen Stachel an jedem Daumen. Er war einer der allerersten Dinos, die man gefunden hat.']},
+  de:['der Iguanodon','Er hatte einen Stachel an jedem Daumen. Er war einer der allerersten Dinos, die man gefunden hat.'],
+  nb:['en Iguanodon','Den hadde en pigg på hver tommel. Den var en av de aller første dinosaurene man fant.']},
  {k:'theriz',big:1,b:()=>biped({skull:'theriz',neckEnd:[-0.36,-0.33],neckC:[-0.3,-0.13],neckN:6,tail:0.4,tailDrop:0.1,arm:1.15,leg:1.05,belly:1.35,claws:1}),
   es:['el Terizinosaurio','Tenía garras enormes, más largas que tu brazo. ¡Y aun así comía plantas!'],
   en:['the Therizinosaurus','It had giant claws, longer than your arm. And still it ate plants!'],
-  de:['der Therizinosaurus','Er hatte riesige Krallen, länger als dein Arm. Und trotzdem fraß er Pflanzen!']}
+  de:['der Therizinosaurus','Er hatte riesige Krallen, länger als dein Arm. Und trotzdem fraß er Pflanzen!'],
+  nb:['en Therizinosaurus','Den hadde digre klør, lengre enn armen din, og den spiste planter!']}
 ];
 /* from round 2 on, the bones come out of the ground in gold */
 const GOLD_BONES={fill:'#FFD95A',line:'#8A5A00',hole:'#A86E00',mem:'rgba(255,200,60,.45)'};
 /* every bone found gets named — body vocabulary for free */
 const BONEWORD={
- head:{es:'¡La cabeza!',en:'The head!',de:'Der Kopf!'},   jaw:{es:'¡La mandíbula!',en:'The jaw!',de:'Der Kiefer!'},
- neck:{es:'¡El cuello!',en:'The neck!',de:'Der Hals!'},   back:{es:'¡La espalda!',en:'The back!',de:'Der Rücken!'},
- ribs:{es:'¡Las costillas!',en:'The ribs!',de:'Die Rippen!'}, hip:{es:'¡La cadera!',en:'The hip!',de:'Die Hüfte!'},
- tail:{es:'¡La cola!',en:'The tail!',de:'Der Schwanz!'},  leg:{es:'¡Una pata!',en:'A leg!',de:'Ein Bein!'},
- arm:{es:'¡Los brazos!',en:'The arms!',de:'Die Arme!'},   plates:{es:'¡Las placas!',en:'The plates!',de:'Die Platten!'},
- sail:{es:'¡La vela!',en:'The sail!',de:'Das Segel!'},    armor:{es:'¡La armadura!',en:'The armour!',de:'Der Panzer!'},
- wing:{es:'¡Un ala!',en:'A wing!',de:'Ein Flügel!'}
+ head:{es:'¡La cabeza!',en:'The head!',de:'Der Kopf!',nb:'Hodet!'},   jaw:{es:'¡La mandíbula!',en:'The jaw!',de:'Der Kiefer!',nb:'Kjeven!'},
+ neck:{es:'¡El cuello!',en:'The neck!',de:'Der Hals!',nb:'Halsen!'},   back:{es:'¡La espalda!',en:'The back!',de:'Der Rücken!',nb:'Ryggen!'},
+ ribs:{es:'¡Las costillas!',en:'The ribs!',de:'Die Rippen!',nb:'Ribbeina!'}, hip:{es:'¡La cadera!',en:'The hip!',de:'Die Hüfte!',nb:'Hofta!'},
+ tail:{es:'¡La cola!',en:'The tail!',de:'Der Schwanz!',nb:'Halen!'},  leg:{es:'¡Una pata!',en:'A leg!',de:'Ein Bein!',nb:'Et bein!'},
+ arm:{es:'¡Los brazos!',en:'The arms!',de:'Die Arme!',nb:'Armene!'},   plates:{es:'¡Las placas!',en:'The plates!',de:'Die Platten!',nb:'Platene!'},
+ sail:{es:'¡La vela!',en:'The sail!',de:'Das Segel!',nb:'Seilet!'},    armor:{es:'¡La armadura!',en:'The armour!',de:'Der Panzer!',nb:'Panseret!'},
+ wing:{es:'¡Un ala!',en:'A wing!',de:'Ein Flügel!',nb:'En vinge!'}
 };
 const TREASURES=[
- {k:'amm',  ic:'🐚',es:'¡Un amonites!',en:'An ammonite!',de:'Ein Ammonit!'},
- {k:'amber',ic:'🟠',es:'¡Ámbar!',en:'Amber!',de:'Bernstein!'},
- {k:'gem',  ic:'💎',es:'¡Un cristal!',en:'A crystal!',de:'Ein Kristall!'},
- {k:'tooth',ic:'🦈',es:'¡Un diente de tiburón!',en:'A shark tooth!',de:'Ein Haizahn!'},
- {k:'tri',  ic:'🪲',es:'¡Un trilobites!',en:'A trilobite!',de:'Ein Trilobit!'},
- {k:'gold', ic:'🪙',es:'¡Oro!',en:'Gold!',de:'Gold!'}
+ {k:'amm',  ic:'🐚',es:'¡Un amonites!',en:'An ammonite!',de:'Ein Ammonit!',nb:'En ammonitt!'},
+ {k:'amber',ic:'🟠',es:'¡Ámbar!',en:'Amber!',de:'Bernstein!',nb:'Rav!'},
+ {k:'gem',  ic:'💎',es:'¡Un cristal!',en:'A crystal!',de:'Ein Kristall!',nb:'En krystall!'},
+ {k:'tooth',ic:'🦈',es:'¡Un diente de tiburón!',en:'A shark tooth!',de:'Ein Haizahn!',nb:'En haitann!'},
+ {k:'tri',  ic:'🪲',es:'¡Un trilobites!',en:'A trilobite!',de:'Ein Trilobit!',nb:'En trilobitt!'},
+ {k:'gold', ic:'🪙',es:'¡Oro!',en:'Gold!',de:'Gold!',nb:'Gull!'}
 ];
 
 /* ---------- bone rendering ---------- */
@@ -760,10 +776,10 @@ function startDig(){
   DIG.covG=DIG.cov.getContext('2d');
   $('dinoCard').classList.remove('on');
   const live0=$('dinoLive');if(live0){live0.removeAttribute('src');live0.hidden=true;}
-  $('digPrompt').textContent={es:'Frota para excavar',en:'Rub to dig',de:'Reibe zum Graben'}[lang];
+  $('digPrompt').textContent={es:'Frota para excavar',en:'Rub to dig',de:'Reibe zum Graben',nb:'Gni for å grave'}[lang];
   boneCount(false);
-  say(fresh?{es:`¡Ronda ${dinoRound}! El museo está vacío otra vez. ¡Vamos a desenterrar todos los dinosaurios de nuevo!`,en:`Round ${dinoRound}! The museum is empty again. Let us dig up all the dinosaurs once more!`,de:`Runde ${dinoRound}! Das Museum ist wieder leer. Wir graben alle Dinos nochmal aus!`}[lang]
-    :{es:'¡A excavar! ¿Qué dinosaurio habrá?',en:'Let us dig! Which dinosaur is hiding?',de:'Lass uns graben! Welcher Dino versteckt sich?'}[lang]);
+  say(fresh?{es:`¡Ronda ${dinoRound}! El museo está vacío otra vez. ¡Vamos a desenterrar todos los dinosaurios de nuevo!`,en:`Round ${dinoRound}! The museum is empty again. Let us dig up all the dinosaurs once more!`,de:`Runde ${dinoRound}! Das Museum ist wieder leer. Wir graben alle Dinos nochmal aus!`,nb:`Runde ${dinoRound}! Museet er tomt igjen. La oss grave opp alle dinosaurene på nytt!`}[lang]
+    :{es:'¡A excavar! ¿Qué dinosaurio habrá?',en:'Let us dig! Which dinosaur is hiding?',de:'Lass uns graben! Welcher Dino versteckt sich?',nb:'La oss grave! Hvilken dinosaur gjemmer seg?'}[lang]);
   requestAnimationFrame(digLoop);
 }
 function boneCount(pop){
@@ -834,8 +850,8 @@ function finishDig(){
   const D=DIG;if(D.phase!=='dig')return;
   D.phase='reveal';D.revealT=performance.now();
   sweep(300,1200,0.6,'triangle',0.12);
-  say({es:'¡Lo encontraste todo!',en:'You found everything!',de:'Du hast alles gefunden!'}[lang]);
-  $('digPrompt').textContent={es:'¡Mira cómo se monta!',en:'Watch it come together!',de:'Schau, wie er zusammenpasst!'}[lang];
+  say({es:'¡Lo encontraste todo!',en:'You found everything!',de:'Du hast alles gefunden!',nb:'Du fant alt sammen!'}[lang]);
+  $('digPrompt').textContent={es:'¡Mira cómo se monta!',en:'Watch it come together!',de:'Schau, wie er zusammenpasst!',nb:'Se hvordan den settes sammen!'}[lang];
 }
 function goAlive(){
   const D=DIG;D.phase='alive';D.aliveT=performance.now();D.roarT=0;D.done=true;pgClear();
@@ -846,15 +862,15 @@ function goAlive(){
   const live=$('dinoLive');if(live){live.src=dinoSrc(D.sp.k);live.alt=nm[0];live.hidden=false;}
   $('dinoName').textContent=nm[0];$('dinoFact').textContent=nm[1];$('dinoCard').classList.add('on');
   $('digPrompt').textContent=D.sp.k==='ptera'
-    ?{es:'¡Tócalo para que chille!',en:'Tap it to make it screech!',de:'Tippe, damit er kreischt!'}[lang]
+    ?{es:'¡Tócalo para que chille!',en:'Tap it to make it screech!',de:'Tippe, damit er kreischt!',nb:'Trykk på den så den skriker!'}[lang]
     :{es:'¡Tócalo para que ruja!',en:'Tap it to make it roar!',de:'Tippe, damit er brüllt!',nb:"Trykk på den så den brøler!"}[lang];
   const isNew=!found.includes(D.sp.k);
   if(isNew){found.push(D.sp.k);{const d=logDay();d.dino=(d.dino||0)+1;logSave();}try{localStorage.setItem('sl_dinos',JSON.stringify(found));}catch(e){}}
   const have=dinoHave(),left=DINOS.length-have;
-  const mus=!isNew?'':left===0?{es:`¡Los ${DINOS.length} dinosaurios están en el museo! ¡Museo completo!`,en:`All ${DINOS.length} dinosaurs are in the museum! The museum is full!`,de:`Alle ${DINOS.length} Dinos sind im Museum! Das Museum ist voll!`}[lang]
-    :left===1?{es:'¡Nuevo en el museo! Solo falta un dinosaurio.',en:'New in the museum! Only one dinosaur left to find.',de:'Neu im Museum! Nur noch ein Dino fehlt.'}[lang]
-    :{es:`¡Nuevo en el museo! Faltan ${left} dinosaurios.`,en:`New in the museum! ${left} dinosaurs still to find.`,de:`Neu im Museum! Noch ${left} Dinos fehlen.`}[lang];
-  $('dinoMus').textContent='🏛️ '+have+' / '+DINOS.length+(isNew?' · '+{es:'¡nuevo!',en:'new!',de:'neu!'}[lang]:'')+(left===0?' 🏆':'');
+  const mus=!isNew?'':left===0?{es:`¡Los ${DINOS.length} dinosaurios están en el museo! ¡Museo completo!`,en:`All ${DINOS.length} dinosaurs are in the museum! The museum is full!`,de:`Alle ${DINOS.length} Dinos sind im Museum! Das Museum ist voll!`,nb:`Alle ${DINOS.length} dinosaurene er på museet! Museet er fullt!`}[lang]
+    :left===1?{es:'¡Nuevo en el museo! Solo falta un dinosaurio.',en:'New in the museum! Only one dinosaur left to find.',de:'Neu im Museum! Nur noch ein Dino fehlt.',nb:'Ny på museet! Bare én dinosaur igjen.'}[lang]
+    :{es:`¡Nuevo en el museo! Faltan ${left} dinosaurios.`,en:`New in the museum! ${left} dinosaurs still to find.`,de:`Neu im Museum! Noch ${left} Dinos fehlen.`,nb:`Ny på museet! ${left} dinosaurer igjen.`}[lang];
+  $('dinoMus').textContent='🏛️ '+have+' / '+DINOS.length+(isNew?' · '+{es:'¡nuevo!',en:'new!',de:'neu!',nb:'ny!'}[lang]:'')+(left===0?' 🏆':'');
   setTimeout(()=>{const line=nm[0]+'. '+nm[1]+(mus?' '+mus:'');
     say(line);},1500);
   if(isNew&&left===0)setTimeout(()=>{fanfare();rainEmoji(['🏆','🦖','🦕','🦴','⭐'],34);},5200);
@@ -943,7 +959,7 @@ function startMem(){
     d.innerHTML='<div class="in"><div class="b">⭐</div><div class="f"></div></div>';
     d.querySelector('.f').textContent=it.e;d.onclick=()=>memFlip(d,it);g.appendChild(d);
   });
-  const p={es:'Busca las parejas',en:'Find the pairs',de:'Finde die Paare'}[lang];
+  const p={es:'Busca las parejas',en:'Find the pairs',de:'Finde die Paare',nb:'Finn parene'}[lang];
   $('memPrompt').textContent='🃏 '+p;showPane('memPlay');say(p);
 }
 function memFlip(d,it){
@@ -962,7 +978,7 @@ function memFlip(d,it){
 function memWin(){
   if(!MEM||pane!=='memPlay')return;
   MEM.done=true;pgClear();bigWin();rainEmoji(['⭐','🎉','🃏','✨'],26);
-  const w={es:'¡Lo has conseguido!',en:'You did it!',de:'Geschafft!'}[lang];
+  const w={es:'¡Lo has conseguido!',en:'You did it!',de:'Geschafft!',nb:'Du klarte det!'}[lang];
   $('memPrompt').textContent='🏆 '+w;say(w);
 }
 
@@ -982,10 +998,10 @@ function darker(hex){const n=parseInt(hex.slice(1),16),f=0.6;
 function startBal(){
   BAL={b:[],fx:[],pops:0,goal:30,next:0,done:false,last:0,clouds:[0,1,2].map(i=>({x:Math.random(),y:0.08+i*0.13,s:rnd(0.6,1.1),v:rnd(0.01,0.03)}))};
   showPane('balPlay');balText();
-  say({es:'¡Explota los globos!',en:'Pop the balloons!',de:'Lass die Ballons platzen!'}[lang]);
+  say({es:'¡Explota los globos!',en:'Pop the balloons!',de:'Lass die Ballons platzen!',nb:'Sprekk ballongene!'}[lang]);
   requestAnimationFrame(balLoop);
 }
-function balText(){$('balPrompt').textContent=BAL.done?'🏆 '+{es:'¡Genial!',en:'Great!',de:'Super!'}[lang]:'🎈 '+BAL.pops+' / '+BAL.goal;}
+function balText(){$('balPrompt').textContent=BAL.done?'🏆 '+{es:'¡Genial!',en:'Great!',de:'Super!',nb:'Supert!'}[lang]:'🎈 '+BAL.pops+' / '+BAL.goal;}
 function cloud(g,x,y,s){g.fillStyle='rgba(255,255,255,.92)';
   [[0,0,1],[0.9,-0.35,1.2],[1.9,0,1],[0.9,0.25,1.1]].forEach(([a,b,r])=>{g.beginPath();g.arc(x+a*s*22,y+b*s*22,r*s*22,0,7);g.fill();});}
 function balLoop(now){
@@ -1045,11 +1061,11 @@ function balPop(b,i){
   for(let k=0;k<(b.gold?40:18);k++){const a=rnd(0,6.28),s=rnd(80,260);
     BAL.fx.push({x:b.dx,y:b.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c:b.gold?pick(BCOL):b.c,t:now,r:rnd(3,7)});}
   BAL.fx.push({x:b.dx,y:b.y,txt:b.gold?'⭐':b.it.e,t:now,vy:-60});
-  if(b.gold){BAL.pops+=3;chime();say({es:'¡Estrella de oro!',en:'Gold star!',de:'Goldstern!'}[lang]);}
+  if(b.gold){BAL.pops+=3;chime();say({es:'¡Estrella de oro!',en:'Gold star!',de:'Goldstern!',nb:'Gullstjerne!'}[lang]);}
   else{BAL.pops++;balSay(b.it[lang][1]);BAL.fx.push({x:b.dx,y:b.y-b.r*1.1,word:b.it[lang][1],t:now,vy:-45});}   // the word also shows, in case the voice skips it
   if(!BAL.done&&BAL.pops>=BAL.goal){BAL.done=true;pgClear();BAL.pops=BAL.goal;
     const bl=BAL;setTimeout(()=>{if(BAL!==bl||pane!=='balPlay'||activeTab!=='dig')return;BAL.queue=[];bigWin();rainEmoji(['🎈','🎉','⭐'],28);
-      say({es:'¡Genial! ¡Todos los globos!',en:'Great! All the balloons!',de:'Super! Alle Ballons!'}[lang]);},1600);}
+      say({es:'¡Genial! ¡Todos los globos!',en:'Great! All the balloons!',de:'Super! Alle Ballons!',nb:'Supert! Alle ballongene!'}[lang]);},1600);}
   balText();
 }
 
@@ -1062,9 +1078,9 @@ function balPop(b,i){
 ============================================================= */
 const fwc=$('fw'),fwx=fwc.getContext('2d');let FW=null;
 const FWC=['#FF3B30','#FFD400','#00D4FF','#2ED17A','#FF5BA8','#B65CFF','#FF8A00','#FFFFFF'];
-const FWP=[{c:'#FF3B30',n:{de:'Rot',en:'red',es:'rojo'},a:'rotes'},{c:'#FFD400',n:{de:'Gelb',en:'yellow',es:'amarillo'},a:'gelbes'},
-  {c:'#2ED17A',n:{de:'Grün',en:'green',es:'verde'},a:'grünes'},{c:'#1E9BFF',n:{de:'Blau',en:'blue',es:'azul'},a:'blaues'},
-  {c:'#FF5BA8',n:{de:'Rosa',en:'pink',es:'rosa'},a:'rosa'},{c:'#B65CFF',n:{de:'Lila',en:'purple',es:'morado'},a:'lila'}];
+const FWP=[{c:'#FF3B30',n:{de:'Rot',en:'red',es:'rojo',nb:'rød'},a:'rotes',anb:'rødt'},{c:'#FFD400',n:{de:'Gelb',en:'yellow',es:'amarillo',nb:'gul'},a:'gelbes',anb:'gult'},
+  {c:'#2ED17A',n:{de:'Grün',en:'green',es:'verde',nb:'grønn'},a:'grünes',anb:'grønt'},{c:'#1E9BFF',n:{de:'Blau',en:'blue',es:'azul',nb:'blå'},a:'blaues',anb:'blått'},
+  {c:'#FF5BA8',n:{de:'Rosa',en:'pink',es:'rosa',nb:'rosa'},a:'rosa',anb:'rosa'},{c:'#B65CFF',n:{de:'Lila',en:'purple',es:'morado',nb:'lilla'},a:'lila',anb:'lilla'}];
 const FW_AMMO=5,FW_RELOAD=0.45;
 const fwCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function fwPalette(){
@@ -1079,14 +1095,14 @@ function fwMarks(){document.querySelectorAll('#fwCols .fwCol').forEach(b=>{const
   b.classList.toggle('on',FW&&FW.col===i);b.classList.toggle('want',!!FW&&FW.wish!=null&&FW.wish===i);});}
 function fwWish(){
   let i;do{i=Math.floor(Math.random()*FWP.length);}while(i===FW.lastWish);FW.wish=i;FW.lastWish=i;FW.wishSaid=performance.now();fwMarks();
-  const p=FWP[i];say({de:`Mach ein ${p.a} Feuerwerk!`,en:`Now make a ${p.n.en} one!`,es:`¡Ahora haz uno ${p.n.es}!`}[lang]);
+  const p=FWP[i];say({de:`Mach ein ${p.a} Feuerwerk!`,en:`Now make a ${p.n.en} one!`,es:`¡Ahora haz uno ${p.n.es}!`,nb:`Lag et ${p.anb} fyrverkeri!`}[lang]);
 }
 function fwGranted(){
   const p=FWP[FW.wish];FW.wish=null;FW.wishes++;fwMarks();fwText();chime();
-  say({de:`Ja! ${p.n.de}! Super!`,en:`Yes! ${fwCap(p.n.en)}! Great!`,es:`¡Sí! ¡${fwCap(p.n.es)}! ¡Genial!`}[lang]);
+  say({de:`Ja! ${p.n.de}! Super!`,en:`Yes! ${fwCap(p.n.en)}! Great!`,es:`¡Sí! ¡${fwCap(p.n.es)}! ¡Genial!`,nb:`Ja! ${fwCap(p.n.nb)}! Supert!`}[lang]);
   if(FW.wishes>=FW.goal){FW.done=true;pgClear();FW.nextFin=performance.now()+1400;FW.col=null;fwMarks();
     setTimeout(()=>{if(!FW||pane!=='fwPlay')return;rainEmoji(['🎆','✨','⭐','🎇'],26);bigWin();
-      say({es:'¡Qué bonito!',en:'So pretty!',de:'Wie schön!'}[lang]);},4600);}
+      say({es:'¡Qué bonito!',en:'So pretty!',de:'Wie schön!',nb:'Så fint!'}[lang]);},4600);}
   else FW.wishAt=performance.now()+3500;
 }
 function startFw(){
@@ -1094,10 +1110,10 @@ function startFw(){
   FW={rk:[],sp:[],shots:0,goal:8,wishes:0,wish:null,lastWish:-1,wishAt:performance.now()+5000,wishSaid:0,col:null,ammo:FW_AMMO,rel:0,
       done:false,fin:0,nextFin:0,last:0,clear:true,city,stars:Array.from({length:70},()=>({x:Math.random(),y:Math.random()*0.7,p:rnd(0,6)}))};
   showPane('fwPlay');fwPalette();fwMarks();fwText();
-  say({es:'¡Toca el cielo!',en:'Tap the sky!',de:'Tippe in den Himmel!'}[lang]);
+  say({es:'¡Toca el cielo!',en:'Tap the sky!',de:'Tippe in den Himmel!',nb:'Trykk på himmelen!'}[lang]);
   requestAnimationFrame(fwLoop);
 }
-function fwText(){$('fwPrompt').textContent=FW.done?'🏆 '+{es:'¡Qué bonito!',en:'So pretty!',de:'Wie schön!'}[lang]:'🎆 '+'⭐'.repeat(FW.wishes)+'☆'.repeat(Math.max(0,FW.goal-FW.wishes));}
+function fwText(){$('fwPrompt').textContent=FW.done?'🏆 '+{es:'¡Qué bonito!',en:'So pretty!',de:'Wie schön!',nb:'Så fint!'}[lang]:'🎆 '+'⭐'.repeat(FW.wishes)+'☆'.repeat(Math.max(0,FW.goal-FW.wishes));}
 function launch(x,y,W,H){
   const col=FW.done?null:FW.col,c=col!=null?[FWP[col].c,col%2?'#FFFFFF':FWP[col].c]:[pick(FWC),pick(FWC)];
   FW.rk.push({x0:x+rnd(-0.08,0.08)*W,y0:H,x,y:Math.min(y,H*0.68),t:0,dur:rnd(0.55,0.8),col,
@@ -1128,7 +1144,7 @@ function fwLoop(now){
   if(!FW.done){
     if(FW.ammo<FW_AMMO){FW.rel+=dt;if(FW.rel>=FW_RELOAD){FW.rel=0;FW.ammo++;}}
     if(FW.wish==null&&now>FW.wishAt)fwWish();
-    else if(FW.wish!=null&&now-FW.wishSaid>14000){FW.wishSaid=now;const p=FWP[FW.wish];say({de:`${p.n.de}! Mach ein ${p.a} Feuerwerk!`,en:`${fwCap(p.n.en)}! Make a ${p.n.en} one!`,es:`¡${fwCap(p.n.es)}! ¡Haz uno ${p.n.es}!`}[lang]);}}
+    else if(FW.wish!=null&&now-FW.wishSaid>14000){FW.wishSaid=now;const p=FWP[FW.wish];say({de:`${p.n.de}! Mach ein ${p.a} Feuerwerk!`,en:`${fwCap(p.n.en)}! Make a ${p.n.en} one!`,es:`¡${fwCap(p.n.es)}! ¡Haz uno ${p.n.es}!`,nb:`${fwCap(p.n.nb)}! Lag et ${p.anb} fyrverkeri!`}[lang]);}}
   fwx.globalCompositeOperation='lighter';
   FW.rk=FW.rk.filter(r=>{r.t+=dt;const p=clamp01(r.t/r.dur),e=1-Math.pow(1-p,2),x=r.x0+(r.x-r.x0)*e,y=r.y0+(r.y-r.y0)*e;
     fwx.fillStyle='#FFE9A8';fwx.beginPath();fwx.arc(x,y,2.6,0,7);fwx.fill();
@@ -1161,12 +1177,12 @@ fwc.addEventListener('pointerdown',e=>{
 ============================================================= */
 const bgc=$('bag'),bgx=bgc.getContext('2d');let BAG=null;
 const BURIED=[
- {ic:'🦴',de:'Ein Knochen!',en:'A bone!',es:'¡Un hueso!'},{ic:'🪙',de:'Eine Goldmünze!',en:'A gold coin!',es:'¡Una moneda de oro!'},
- {ic:'💎',de:'Ein Edelstein!',en:'A gem!',es:'¡Una piedra preciosa!'},{ic:'🥚',de:'Ein Dino-Ei!',en:'A dinosaur egg!',es:'¡Un huevo de dinosaurio!'},
- {ic:'🔑',de:'Ein alter Schlüssel!',en:'An old key!',es:'¡Una llave antigua!'},{ic:'🧸',de:'Ein Teddy!',en:'A teddy bear!',es:'¡Un osito!'},
- {ic:'🚗',de:'Ein Spielzeugauto!',en:'A toy car!',es:'¡Un coche de juguete!'},{ic:'🏺',de:'Eine alte Vase!',en:'An old vase!',es:'¡Un jarrón antiguo!'},
- {ic:'👑',de:'Eine Krone!',en:'A crown!',es:'¡Una corona!'},{ic:'🐚',de:'Eine Muschel!',en:'A shell!',es:'¡Una concha!'},
- {ic:'💍',de:'Ein Ring!',en:'A ring!',es:'¡Un anillo!'},{ic:'⚓',de:'Ein Anker!',en:'An anchor!',es:'¡Un ancla!'}];
+ {ic:'🦴',de:'Ein Knochen!',en:'A bone!',es:'¡Un hueso!',nb:'Et bein!'},{ic:'🪙',de:'Eine Goldmünze!',en:'A gold coin!',es:'¡Una moneda de oro!',nb:'En gullmynt!'},
+ {ic:'💎',de:'Ein Edelstein!',en:'A gem!',es:'¡Una piedra preciosa!',nb:'En edelstein!'},{ic:'🥚',de:'Ein Dino-Ei!',en:'A dinosaur egg!',es:'¡Un huevo de dinosaurio!',nb:'Et dinosauregg!'},
+ {ic:'🔑',de:'Ein alter Schlüssel!',en:'An old key!',es:'¡Una llave antigua!',nb:'En gammel nøkkel!'},{ic:'🧸',de:'Ein Teddy!',en:'A teddy bear!',es:'¡Un osito!',nb:'En bamse!'},
+ {ic:'🚗',de:'Ein Spielzeugauto!',en:'A toy car!',es:'¡Un coche de juguete!',nb:'En lekebil!'},{ic:'🏺',de:'Eine alte Vase!',en:'An old vase!',es:'¡Un jarrón antiguo!',nb:'En gammel vase!'},
+ {ic:'👑',de:'Eine Krone!',en:'A crown!',es:'¡Una corona!',nb:'En krone!'},{ic:'🐚',de:'Eine Muschel!',en:'A shell!',es:'¡Una concha!',nb:'Et skjell!'},
+ {ic:'💍',de:'Ein Ring!',en:'A ring!',es:'¡Un anillo!',nb:'En ring!'},{ic:'⚓',de:'Ein Anker!',en:'An anchor!',es:'¡Un ancla!',nb:'Et anker!'}];
 const BG_G=0.3;                                     // ground level, as a share of the height
 function bagSoil(W,H){const dpr=DPRX(2.5),c=document.createElement('canvas');c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
   const g=c.getContext('2d');g.scale(dpr,dpr);const G=H*BG_G;
@@ -1181,9 +1197,9 @@ function startBag(){
   items.forEach(()=>{let p;for(let i=0;i<60;i++){p=[rnd(0.1,0.9),rnd(0.44,0.9)];if(pos.every(q=>Math.hypot(q[0]-p[0],(q[1]-p[1])*1.3)>0.2))break;}pos.push(p);});
   BAG={W,H,soil:bagSoil(W,H),items:items.map((it,i)=>({it,x:pos[i][0],y:pos[i][1],found:false,t:0})),ex:0.2,tx:0.2,bk:null,touch:null,dug:0,
     dumpT:-1,load:0,truck:0.84,truckGo:0,done:false,last:0,fx:[],nextCheck:0,crunchT:0,lastFind:performance.now()};
-  bagText();say({es:'¡Cava con la excavadora! Hay cinco cosas escondidas.',en:'Dig with the digger! Five things are hidden.',de:'Grab mit dem Bagger! Fünf Sachen sind versteckt.'}[lang]);
+  bagText();say({es:'¡Cava con la excavadora! Hay cinco cosas escondidas.',en:'Dig with the digger! Five things are hidden.',de:'Grab mit dem Bagger! Fünf Sachen sind versteckt.',nb:'Grav med gravemaskinen! Fem ting er gjemt.'}[lang]);
   requestAnimationFrame(bagLoop);}
-function bagText(){const n=BAG.items.filter(i=>i.found).length;$('bagPrompt').textContent=BAG.done?'🏆 '+{es:'¡Todo encontrado!',en:'All found!',de:'Alles gefunden!'}[lang]:'🚜 '+n+' / '+BAG.items.length;}
+function bagText(){const n=BAG.items.filter(i=>i.found).length;$('bagPrompt').textContent=BAG.done?'🏆 '+{es:'¡Todo encontrado!',en:'All found!',de:'Alles gefunden!',nb:'Alt funnet!'}[lang]:'🚜 '+n+' / '+BAG.items.length;}
 function bagErase(x,y,r){const S=BAG.soil.g;S.save();S.globalCompositeOperation='destination-out';const gr=S.createRadialGradient(x,y,r*0.4,x,y,r);
   gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');S.fillStyle=gr;S.beginPath();S.arc(x,y,r,0,7);S.fill();S.restore();}
 function bagCheck(now){const {W,H,soil}=BAG,d=soil.dpr;
@@ -1192,7 +1208,7 @@ function bagCheck(now){const {W,H,soil}=BAG,d=soil.dpr;
     if(open>=3){it.found=true;it.t=now;BAG.lastFind=now;chime();say(it.it[lang]);for(let k=0;k<14;k++)BAG.fx.push({x:cx,y:cy,vx:rnd(-120,120),vy:rnd(-200,-60),t:now,c:pick(['#FFD400','#FFFFFF','#FF8A00'])});
       bagText();if(BAG.items.every(i=>i.found)){const bg=BAG;setTimeout(()=>{if(BAG===bg)bagWin();},1400);}}}}
 function bagWin(){if(!BAG||pane!=='bagPlay'||BAG.done)return;BAG.done=true;pgClear();bigWin();rainEmoji(BAG.items.map(i=>i.it.ic).concat(['⭐','🎉']),28);bagText();
-  say({es:'¡Lo encontraste todo! ¡Eres un gran excavador!',en:'You found everything! You are a great digger!',de:'Du hast alles gefunden! Du bist ein toller Baggerfahrer!'}[lang]);}
+  say({es:'¡Lo encontraste todo! ¡Eres un gran excavador!',en:'You found everything! You are a great digger!',de:'Du hast alles gefunden! Du bist ein toller Baggerfahrer!',nb:'Du fant alt! Du er en kjempeflink graver!'}[lang]);}
 function bagArm(W,H){const G=H*BG_G,bx=BAG.ex*W;return {P0:[bx+W*0.05,G-H*0.1],L1:H*0.36,L2:H*0.34};}
 function bagLoop(now){
   if(!BAG||pane!=='bagPlay'||activeTab!=='dig')return;
@@ -1257,7 +1273,7 @@ bgc.addEventListener('pointermove',e=>{if(!BAG||!BAG.touch||e.pointerId!==BAG.pi
   else if(BAG.dug<0.05&&pt[1]>BAG.H*BG_G)BAG.pend=pt;BAG.dug=0;}));
 
 /* a picture from the word list, so the spoken word follows the language */
-function prizeWord(e){const v=VOCAB.find(x=>x.e===e);return v||{e,es:['el',e],en:['the',e],de:['das',e]};}
+function prizeWord(e){const v=VOCAB.find(x=>x.e===e);return v||{e,es:['el',e],en:['the',e],de:['das',e],nb:['en',e]};}
 function prizePool(es){const p=es.filter(e=>typeof emojiOK!=='function'||emojiOK(e)).map(prizeWord);return p.length?p:[prizeWord('⭐')];}
 
 /* =============================================================
@@ -1268,13 +1284,13 @@ const aqC=$('aq'),aqX=aqC.getContext('2d');let AQ=null;
 function startAq(){
   AQ={fish:[],bub:[],pops:0,goal:18,done:false,last:0,next:0,pool:prizePool(['🐟','🦈','🐬','🐳','🐙','🐢','🦀','🦭','🐡','🐚'])};
   showPane('aqPlay');aqText();
-  say({es:'¡Toca los animalitos del agua!',en:'Tap the animals in the water!',de:'Tipp die Tiere im Wasser an!'}[lang]);
+  say({es:'¡Toca los animalitos del agua!',en:'Tap the animals in the water!',de:'Tipp die Tiere im Wasser an!',nb:'Trykk på dyrene i vannet!'}[lang]);
   requestAnimationFrame(aqLoop);
 }
-function aqText(){$('aqPrompt').textContent=AQ.done?'🏆 '+{es:'¡Todos!',en:'All of them!',de:'Alle!'}[lang]:'🐠 '+AQ.pops+' / '+AQ.goal;}
+function aqText(){$('aqPrompt').textContent=AQ.done?'🏆 '+{es:'¡Todos!',en:'All of them!',de:'Alle!',nb:'Alle sammen!'}[lang]:'🐠 '+AQ.pops+' / '+AQ.goal;}
 function aqWin(){if(!AQ||AQ.done||pane!=='aqPlay')return;AQ.done=true;pgClear();aqText();
   setTimeout(()=>{if(!AQ||pane!=='aqPlay')return;bigWin();rainEmoji(['🐟','🫧','⭐','🐬','🐙'],32);
-    say({es:'¡Todos los animalitos!',en:'All the animals!',de:'Alle Tiere!'}[lang]);},500);}
+    say({es:'¡Todos los animalitos!',en:'All the animals!',de:'Alle Tiere!',nb:'Alle dyrene!'}[lang]);},500);}
 function aqLoop(now){
   if(!AQ||pane!=='aqPlay'||activeTab!=='dig')return;
   const s=fitCv(aqC,aqX);if(!s){requestAnimationFrame(aqLoop);return;}
@@ -1321,47 +1337,47 @@ aqC.addEventListener('pointerdown',e=>{
    Eight animals fed: a picnic where everybody is full.
 ============================================================= */
 const FED_FOOD={
-  carrot:{e:'🥕',de:['eine Karotte','eine Karotte'],en:['a carrot','a carrot'],es:['una zanahoria','una zanahoria']},
-  bone:{e:'🦴',de:['ein Knochen','einen Knochen'],en:['a bone','a bone'],es:['un hueso','un hueso']},
-  fish:{e:'🐟',de:['ein Fisch','einen Fisch'],en:['a fish','a fish'],es:['un pescado','un pescado']},
-  grass:{e:'🌿',de:['Gras','Gras'],en:['grass','grass'],es:['hierba','hierba']},
-  banana:{e:'🍌',de:['eine Banane','eine Banane'],en:['a banana','a banana'],es:['un plátano','un plátano']},
-  honey:{e:'🍯',de:['Honig','Honig'],en:['honey','honey'],es:['miel','miel']},
-  cheese:{e:'🧀',de:['Käse','Käse'],en:['cheese','cheese'],es:['queso','queso']},
-  nut:{e:'🌰',de:['eine Nuss','eine Nuss'],en:['a nut','a nut'],es:['una nuez','una nuez']},
-  corn:{e:'🌽',de:['Mais','Mais'],en:['corn','corn'],es:['maíz','maíz']},
-  bamboo:{e:'🎋',de:['Bambus','Bambus'],en:['bamboo','bamboo'],es:['bambú','bambú']},
-  mosquito:{e:'🦟',de:['eine Mücke','eine Mücke'],en:['a mosquito','a mosquito'],es:['un mosquito','un mosquito']},
-  shrimp:{e:'🦐',de:['eine Garnele','eine Garnele'],en:['a shrimp','a shrimp'],es:['una gamba','una gamba']},
-  apple:{e:'🍎',de:['ein Apfel','einen Apfel'],en:['an apple','an apple'],es:['una manzana','una manzana']},
-  caterpillar:{e:'🐛',de:['eine Raupe','eine Raupe'],en:['a caterpillar','a caterpillar'],es:['una oruga','una oruga']},
-  leaves:{e:'🍃',de:['Blätter','Blätter'],en:['leaves','leaves'],es:['hojas','hojas']}
+  carrot:{e:'🥕',de:['eine Karotte','eine Karotte'],en:['a carrot','a carrot'],es:['una zanahoria','una zanahoria'],nb:['ei gulrot','ei gulrot']},
+  bone:{e:'🦴',de:['ein Knochen','einen Knochen'],en:['a bone','a bone'],es:['un hueso','un hueso'],nb:['et bein','et bein']},
+  fish:{e:'🐟',de:['ein Fisch','einen Fisch'],en:['a fish','a fish'],es:['un pescado','un pescado'],nb:['en fisk','en fisk']},
+  grass:{e:'🌿',de:['Gras','Gras'],en:['grass','grass'],es:['hierba','hierba'],nb:['gress','gress']},
+  banana:{e:'🍌',de:['eine Banane','eine Banane'],en:['a banana','a banana'],es:['un plátano','un plátano'],nb:['en banan','en banan']},
+  honey:{e:'🍯',de:['Honig','Honig'],en:['honey','honey'],es:['miel','miel'],nb:['honning','honning']},
+  cheese:{e:'🧀',de:['Käse','Käse'],en:['cheese','cheese'],es:['queso','queso'],nb:['ost','ost']},
+  nut:{e:'🌰',de:['eine Nuss','eine Nuss'],en:['a nut','a nut'],es:['una nuez','una nuez'],nb:['en nøtt','en nøtt']},
+  corn:{e:'🌽',de:['Mais','Mais'],en:['corn','corn'],es:['maíz','maíz'],nb:['mais','mais']},
+  bamboo:{e:'🎋',de:['Bambus','Bambus'],en:['bamboo','bamboo'],es:['bambú','bambú'],nb:['bambus','bambus']},
+  mosquito:{e:'🦟',de:['eine Mücke','eine Mücke'],en:['a mosquito','a mosquito'],es:['un mosquito','un mosquito'],nb:['en mygg','en mygg']},
+  shrimp:{e:'🦐',de:['eine Garnele','eine Garnele'],en:['a shrimp','a shrimp'],es:['una gamba','una gamba'],nb:['en reke','en reke']},
+  apple:{e:'🍎',de:['ein Apfel','einen Apfel'],en:['an apple','an apple'],es:['una manzana','una manzana'],nb:['et eple','et eple']},
+  caterpillar:{e:'🐛',de:['eine Raupe','eine Raupe'],en:['a caterpillar','a caterpillar'],es:['una oruga','una oruga'],nb:['en larve','en larve']},
+  leaves:{e:'🍃',de:['Blätter','Blätter'],en:['leaves','leaves'],es:['hojas','hojas'],nb:['blader','blader']}
 };
 /* fav is what it asks for; eats is everything it would really eat, so a food it likes is never offered as the wrong one */
 const FED_ANI=[
-  {e:'🐰',de:'der Hase',en:'the rabbit',es:'el conejo',fav:'carrot',eats:['carrot','apple','grass','leaves']},
-  {e:'🐶',de:'der Hund',en:'the dog',es:'el perro',fav:'bone',eats:['bone','fish','cheese']},
-  {e:'🐱',de:'die Katze',en:'the cat',es:'el gato',fav:'fish',eats:['fish','shrimp']},
-  {e:'🐮',de:'die Kuh',en:'the cow',es:'la vaca',fav:'grass',eats:['grass','corn','leaves','carrot','apple']},
-  {e:'🐵',de:'der Affe',en:'the monkey',es:'el mono',fav:'banana',eats:['banana','apple','nut','carrot','corn','leaves']},
-  {e:'🐻',de:'der Bär',en:'the bear',es:'el oso',fav:'honey',eats:['honey','fish','apple','nut','corn','caterpillar']},
-  {e:'🐭',de:'die Maus',en:'the mouse',es:'el ratón',fav:'cheese',eats:['cheese','corn','nut','apple','carrot']},
-  {e:'🐿️',de:'das Eichhörnchen',en:'the squirrel',es:'la ardilla',fav:'nut',eats:['nut','corn','apple']},
-  {e:'🐔',de:'das Huhn',en:'the chicken',es:'la gallina',fav:'corn',eats:['corn','caterpillar','mosquito','nut']},
-  {e:'🐼',de:'der Panda',en:'the panda',es:'el panda',fav:'bamboo',eats:['bamboo','leaves']},
-  {e:'🐸',de:'der Frosch',en:'the frog',es:'la rana',fav:'mosquito',eats:['mosquito','caterpillar']},
-  {e:'🐧',de:'der Pinguin',en:'the penguin',es:'el pingüino',fav:'shrimp',eats:['shrimp','fish']},
-  {e:'🐴',de:'das Pferd',en:'the horse',es:'el caballo',fav:'apple',eats:['apple','carrot','grass','corn','leaves']},
-  {e:'🐦',de:'der Vogel',en:'the bird',es:'el pájaro',fav:'caterpillar',eats:['caterpillar','mosquito','corn','nut']},
-  {e:'🐨',de:'der Koala',en:'the koala',es:'el koala',fav:'leaves',eats:['leaves']}
+  {e:'🐰',de:'der Hase',en:'the rabbit',es:'el conejo',nb:'kaninen',fav:'carrot',eats:['carrot','apple','grass','leaves']},
+  {e:'🐶',de:'der Hund',en:'the dog',es:'el perro',nb:'hunden',fav:'bone',eats:['bone','fish','cheese']},
+  {e:'🐱',de:'die Katze',en:'the cat',es:'el gato',nb:'katten',fav:'fish',eats:['fish','shrimp']},
+  {e:'🐮',de:'die Kuh',en:'the cow',es:'la vaca',nb:'kua',fav:'grass',eats:['grass','corn','leaves','carrot','apple']},
+  {e:'🐵',de:'der Affe',en:'the monkey',es:'el mono',nb:'apen',fav:'banana',eats:['banana','apple','nut','carrot','corn','leaves']},
+  {e:'🐻',de:'der Bär',en:'the bear',es:'el oso',nb:'bjørnen',fav:'honey',eats:['honey','fish','apple','nut','corn','caterpillar']},
+  {e:'🐭',de:'die Maus',en:'the mouse',es:'el ratón',nb:'musa',fav:'cheese',eats:['cheese','corn','nut','apple','carrot']},
+  {e:'🐿️',de:'das Eichhörnchen',en:'the squirrel',es:'la ardilla',nb:'ekornet',fav:'nut',eats:['nut','corn','apple']},
+  {e:'🐔',de:'das Huhn',en:'the chicken',es:'la gallina',nb:'høna',fav:'corn',eats:['corn','caterpillar','mosquito','nut']},
+  {e:'🐼',de:'der Panda',en:'the panda',es:'el panda',nb:'pandaen',fav:'bamboo',eats:['bamboo','leaves']},
+  {e:'🐸',de:'der Frosch',en:'the frog',es:'la rana',nb:'frosken',fav:'mosquito',eats:['mosquito','caterpillar']},
+  {e:'🐧',de:'der Pinguin',en:'the penguin',es:'el pingüino',nb:'pingvinen',fav:'shrimp',eats:['shrimp','fish']},
+  {e:'🐴',de:'das Pferd',en:'the horse',es:'el caballo',nb:'hesten',fav:'apple',eats:['apple','carrot','grass','corn','leaves']},
+  {e:'🐦',de:'der Vogel',en:'the bird',es:'el pájaro',nb:'fuglen',fav:'caterpillar',eats:['caterpillar','mosquito','corn','nut']},
+  {e:'🐨',de:'der Koala',en:'the koala',es:'el koala',nb:'koalaen',fav:'leaves',eats:['leaves']}
 ];
 const fedCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const FED_SAY={
-  hungry:a=>({de:`${fedCap(a.de)} hat Hunger! Was frisst ${a.de}?`,en:`${fedCap(a.en)} is hungry! What does ${a.en} eat?`,es:`¡${fedCap(a.es)} tiene hambre! ¿Qué come ${a.es}?`}[lang]),
-  two:(a,b)=>({de:`${fedCap(a.de)} und ${b.de} haben Hunger!`,en:`${fedCap(a.en)} and ${b.en} are hungry!`,es:`¡${fedCap(a.es)} y ${b.es} tienen hambre!`}[lang]),
-  yum:(a,f)=>({de:`Mmm! ${fedCap(a.de)} frisst ${f.de[1]}.`,en:`Yum! ${fedCap(a.en)} eats ${f.en[1]}.`,es:`¡Ñam! ${fedCap(a.es)} come ${f.es[1]}.`}[lang]),
-  no:f=>({de:`${fedCap(f.de[0])}? Nein, danke!`,en:`${fedCap(f.en[0])}? No, thank you!`,es:`¿${fedCap(f.es[0])}? ¡No, gracias!`}[lang]),
-  full:{de:'Alle sind satt! Picknick!',en:'Everybody is full! Picnic time!',es:'¡Todos están llenos! ¡Hora del pícnic!'}
+  hungry:a=>({de:`${fedCap(a.de)} hat Hunger! Was frisst ${a.de}?`,en:`${fedCap(a.en)} is hungry! What does ${a.en} eat?`,es:`¡${fedCap(a.es)} tiene hambre! ¿Qué come ${a.es}?`,nb:`${fedCap(a.nb)} er sulten! Hva spiser ${a.nb}?`}[lang]),
+  two:(a,b)=>({de:`${fedCap(a.de)} und ${b.de} haben Hunger!`,en:`${fedCap(a.en)} and ${b.en} are hungry!`,es:`¡${fedCap(a.es)} y ${b.es} tienen hambre!`,nb:`${fedCap(a.nb)} og ${b.nb} er sultne!`}[lang]),
+  yum:(a,f)=>({de:`Mmm! ${fedCap(a.de)} frisst ${f.de[1]}.`,en:`Yum! ${fedCap(a.en)} eats ${f.en[1]}.`,es:`¡Ñam! ${fedCap(a.es)} come ${f.es[1]}.`,nb:`Nam! ${fedCap(a.nb)} spiser ${f.nb[1]}.`}[lang]),
+  no:f=>({de:`${fedCap(f.de[0])}? Nein, danke!`,en:`${fedCap(f.en[0])}? No, thank you!`,es:`¿${fedCap(f.es[0])}? ¡No, gracias!`,nb:`${fedCap(f.nb[0])}? Nei takk!`}[lang]),
+  full:{de:'Alle sind satt! Picknick!',en:'Everybody is full! Picnic time!',es:'¡Todos están llenos! ¡Hora del pícnic!',nb:'Alle er mette! Tid for piknik!'}
 };
 const fedOK=e=>typeof emojiOK!=='function'||emojiOK(e);
 let FED=null;
@@ -1465,27 +1481,27 @@ function startRp(){
       done:false,fin:0,last:0,chew:0,pool:prizePool(RP_FRUIT),flowers:Array.from({length:18},()=>({x:Math.random(),y:Math.random(),c:pick(['#FFFFFF','#FFD23F','#FF8FC8','#B78CFF']),r:rnd(0.008,0.014)})),h:1.25};
   for(let i=0;i<3;i++)rpSpawn();
   showPane('rpPlay');rpText();
-  say({es:'¡La oruga tiene hambre! Toca donde quieras que vaya.',en:'The caterpillar is hungry! Touch where you want it to go.',de:'Die Raupe hat Hunger! Tipp dahin, wo sie hinkrabbeln soll.'}[lang]);
+  say({es:'¡La oruga tiene hambre! Toca donde quieras que vaya.',en:'The caterpillar is hungry! Touch where you want it to go.',de:'Die Raupe hat Hunger! Tipp dahin, wo sie hinkrabbeln soll.',nb:'Larven er sulten! Trykk der du vil at den skal krype.'}[lang]);
   requestAnimationFrame(rpLoop);
 }
-function rpText(){$('rpPrompt').textContent=RP.done?'🦋 '+{es:'¡Una mariposa!',en:'A butterfly!',de:'Ein Schmetterling!'}[lang]:'🐛 '+RP.eaten+' / '+RP.goal;}
+function rpText(){$('rpPrompt').textContent=RP.done?'🦋 '+{es:'¡Una mariposa!',en:'A butterfly!',de:'Ein Schmetterling!',nb:'En sommerfugl!'}[lang]:'🐛 '+RP.eaten+' / '+RP.goal;}
 function rpSpawn(){
   const used=RP.fruits.map(f=>f.it.e);let it,guard=0;do{it=pick(RP.pool);}while(used.includes(it.e)&&guard++<20);
   let x,y,tries=0;do{x=rnd(0.1,0.9);y=rnd(0.1,RP.h-0.1);tries++;}while(tries<40&&(Math.hypot(x-RP.x,y-RP.y)<0.3||RP.fruits.some(f=>Math.hypot(f.x-x,f.y-y)<0.18)));
   RP.fruits.push({it,x,y,ph:rnd(0,6),t:performance.now()});
 }
 function rpAsk(f){const n=f.it[lang].join(' '),pl=rpPl(f.it);RP.wish=f;RP.wishSaid=performance.now();
-  say({de:`Hunger! Wo ${pl?'sind':'ist'} ${n}?`,en:`Yum! Where ${pl?'are':'is'} ${n}?`,es:`¡Qué hambre! ¿Dónde ${pl?'están':'está'} ${n}?`}[lang]);}
+  say({de:`Hunger! Wo ${pl?'sind':'ist'} ${n}?`,en:`Yum! Where ${pl?'are':'is'} ${n}?`,es:`¡Qué hambre! ¿Dónde ${pl?'están':'está'} ${n}?`,nb:`Nam! Hvor er ${n}?`}[lang]);}
 function rpEat(f){
   RP.fruits.splice(RP.fruits.indexOf(f),1);RP.eaten++;RP.len++;RP.chew=performance.now();
   [520,660,780].forEach((q,i)=>beep(q,i*0.06,0.06,'square',0.05));
   const n=f.it[lang].join(' ');
   if(RP.wish===f){RP.wish=null;RP.wishAt=performance.now()+3000;chime();
-    say({de:`Ja! ${fwCap(n)}! Mmm!`,en:`Yes! ${fwCap(n)}! Yum!`,es:`¡Sí! ¡${fwCap(n)}! ¡Mmm!`}[lang]);}
+    say({de:`Ja! ${fwCap(n)}! Mmm!`,en:`Yes! ${fwCap(n)}! Yum!`,es:`¡Sí! ¡${fwCap(n)}! ¡Mmm!`,nb:`Ja! ${fwCap(n)}! Nam!`}[lang]);}
   else say(fwCap(n)+'!');
   rpText();
   if(RP.eaten>=RP.goal){RP.done=true;RP.fin=performance.now();RP.tgt=null;pgClear();
-    say({de:'Die Raupe ist satt! Sie spinnt sich ein … und jetzt wird sie ein Schmetterling!',en:'The caterpillar is full! It spins a cocoon … and now it turns into a butterfly!',es:'¡La oruga está llena! Hace un capullo… ¡y ahora se convierte en mariposa!'}[lang]);
+    say({de:'Die Raupe ist satt! Sie spinnt sich ein … und jetzt wird sie ein Schmetterling!',en:'The caterpillar is full! It spins a cocoon … and now it turns into a butterfly!',es:'¡La oruga está llena! Hace un capullo… ¡y ahora se convierte en mariposa!',nb:'Larven er mett! Den spinner en kokong … og nå blir den til en sommerfugl!'}[lang]);
     setTimeout(()=>{if(!RP||pane!=='rpPlay')return;bigWin();rainEmoji(['🦋','🌸','⭐','🍃'],28);rpText();},5200);return;}
   rpSpawn();
 }
@@ -1558,22 +1574,22 @@ rpc.addEventListener('pointermove',e=>{if(!RP||RP.done||!rpDown)return;e.prevent
    as the other prize games. Missing just puts him back in the sling.
 ============================================================= */
 const SLING_POOL=[
-  {e:'🐱',en:'cat',de:'Katze',es:'gato',art:'die'},
-  {e:'🐶',en:'dog',de:'Hund',es:'perro',art:'der'},
-  {e:'☀️',en:'sun',de:'Sonne',es:'sol',art:'die'},
-  {e:'🏠',en:'house',de:'Haus',es:'casa',art:'das'},
-  {e:'⚽',en:'ball',de:'Ball',es:'bola',art:'der'},
-  {e:'🌕',en:'moon',de:'Mond',es:'luna',art:'der'},
-  {e:'🐟',en:'fish',de:'Fisch',es:'pez',art:'der'},
-  {e:'🦆',en:'duck',de:'Ente',es:'pato',art:'die'},
-  {e:'🚗',en:'car',de:'Auto',es:'coche',art:'das'},
-  {e:'🚂',en:'train',de:'Zug',es:'tren',art:'der'},
-  {e:'⛵',en:'boat',de:'Boot',es:'barco',art:'das'},
-  {e:'🧢',en:'hat',de:'Hut',es:'gorro',art:'der'},
-  {e:'🥚',en:'egg',de:'Ei',es:'huevo',art:'das'},
-  {e:'🌹',en:'rose',de:'Rose',es:'rosa',art:'die'},
-  {e:'📖',en:'book',de:'Buch',es:'libro',art:'das'},
-  {e:'🐝',en:'bee',de:'Biene',es:'abeja',art:'die'}
+  {e:'🐱',en:'cat',de:'Katze',es:'gato',nb:'katt',art:'die'},
+  {e:'🐶',en:'dog',de:'Hund',es:'perro',nb:'hund',art:'der'},
+  {e:'☀️',en:'sun',de:'Sonne',es:'sol',nb:'sol',art:'die'},
+  {e:'🏠',en:'house',de:'Haus',es:'casa',nb:'hus',art:'das'},
+  {e:'⚽',en:'ball',de:'Ball',es:'bola',nb:'ball',art:'der'},
+  {e:'🌕',en:'moon',de:'Mond',es:'luna',nb:'måne',art:'der'},
+  {e:'🐟',en:'fish',de:'Fisch',es:'pez',nb:'fisk',art:'der'},
+  {e:'🦆',en:'duck',de:'Ente',es:'pato',nb:'and',art:'die'},
+  {e:'🚗',en:'car',de:'Auto',es:'coche',nb:'bil',art:'das'},
+  {e:'🚂',en:'train',de:'Zug',es:'tren',nb:'tog',art:'der'},
+  {e:'⛵',en:'boat',de:'Boot',es:'barco',nb:'båt',art:'das'},
+  {e:'🧢',en:'hat',de:'Hut',es:'gorro',nb:'hatt',art:'der'},
+  {e:'🥚',en:'egg',de:'Ei',es:'huevo',nb:'egg',art:'das'},
+  {e:'🌹',en:'rose',de:'Rose',es:'rosa',nb:'rose',art:'die'},
+  {e:'📖',en:'book',de:'Buch',es:'libro',nb:'bok',art:'das'},
+  {e:'🐝',en:'bee',de:'Biene',es:'abeja',nb:'bie',art:'die'}
 ];
 const SLING_SPOTS=[
   {x:0.16,y:0.18,cloud:1},{x:0.40,y:0.13,cloud:0},{x:0.66,y:0.17,cloud:1},
@@ -1665,8 +1681,8 @@ function slingShowWord(w){
 function slingText(){
   if(!SLING)return;
   const done=SLING.done;
-  const mid=SLING.between?({es:'¡Otra vez!',en:'Again!',de:'Nochmal!'}[lang]+' · '):'';
-  $('supPrompt').textContent=done?'🏆 '+{es:'¡Lo lograste!',en:'You did it!',de:'Geschafft!'}[lang]:mid+'🦸 '+SLING.got+' / '+SLING.goal;
+  const mid=SLING.between?({es:'¡Otra vez!',en:'Again!',de:'Nochmal!',nb:'Igjen!'}[lang]+' · '):'';
+  $('supPrompt').textContent=done?'🏆 '+{es:'¡Lo lograste!',en:'You did it!',de:'Geschafft!',nb:'Du klarte det!'}[lang]:mid+'🦸 '+SLING.got+' / '+SLING.goal;
   if(SLING.banner){$('supWord').textContent=slingPhrase(SLING.banner);}
 }
 function slingLay(words){
@@ -1683,7 +1699,7 @@ function slingRoundCheer(){
   if(!SLING||SLING.done||SLING.between)return;
   SLING.between=true;SLING.flying=false;SLING.holding=false;
   chime();rainEmoji(['⭐','✨'],12);
-  say({es:'¡Otra vez!',en:'Again!',de:'Nochmal!'}[lang]);
+  say({es:'¡Otra vez!',en:'Again!',de:'Nochmal!',nb:'Igjen!'}[lang]);
   slingText();
   setTimeout(()=>{if(SLING&&!SLING.done)slingBeginRound(2);},900);
 }
@@ -1699,7 +1715,7 @@ function slingWin(){
   if(!SLING||SLING.done)return;
   SLING.done=true;SLING.cheered=true;slingText();
   setTimeout(()=>{if(!SLING||pane!=='supPlay')return;bigWin();rainEmoji(['🦸','⭐','✨','💥'],22);},450);
-  setTimeout(()=>{if(!SLING||pane!=='supPlay')return;say({es:'¡Lo lograste!',en:'You did it!',de:'Geschafft!'}[lang]);},1200);
+  setTimeout(()=>{if(!SLING||pane!=='supPlay')return;say({es:'¡Lo lograste!',en:'You did it!',de:'Geschafft!',nb:'Du klarte det!'}[lang]);},1200);
 }
 function slingTick(dt){
   if(!SLING)return;
@@ -1804,7 +1820,7 @@ function startSup(){
   SLING={targets:[],deck,round:1,got:0,goal:12,done:false,between:false,holding:false,flying:false,pull:null,vx:0,vy:0,x:0,y:0,sparks:[],phrase:'',banner:null,cheered:false,clock:0,preview:[],W:360,H:480,last:0,ptr:null,wordT:0};
   showPane('supPlay');
   slingBeginRound(1);
-  say({es:'¡Lánzalo!',en:'Launch him!',de:'Schleuder ihn!'}[lang]);
+  say({es:'¡Lánzalo!',en:'Launch him!',de:'Schleuder ihn!',nb:'Skyt ham av gårde!'}[lang]);
   requestAnimationFrame(supLoop);
 }
 function slingPos(e){const r=supC.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}

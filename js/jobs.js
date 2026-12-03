@@ -169,7 +169,7 @@ $('jobNext').onclick=()=>{ac();jobRound();};
 function showJobs(){jobRound();}
 /* a mini-game still being played (the end card is not up yet) */
 function jobBusy(){return !!(JR&&JR.kind==='task'&&!document.querySelector('#jobStage .jEnd'));}
-const mailAsk=w=>({de:`Bring den Brief zu Haus Nummer ${jNum(w)}!`,en:`Take the letter to house number ${jNum(w)}!`,es:`¡Lleva la carta a la casa número ${jNum(w)}!`}[lang]);
+const mailAsk=w=>({de:`Bring den Brief zu Haus Nummer ${jNum(w)}!`,en:`Take the letter to house number ${jNum(w)}!`,es:`¡Lleva la carta a la casa número ${jNum(w)}!`,nb:`Lever brevet til hus nummer ${jNum(w)}!`}[lang]);
 /* language switch: keep the round he is in the middle of, just say it in the new language */
 function jobOnLang(){
   buildJobModes();const r=JR;
@@ -189,7 +189,7 @@ function jobOnLang(){
 /* ---------- 🎮 a day as …: pick a job, then do its work ---------- */
 function jobPicker(){
   JR={kind:'pick'};const st=$('jobStage'),grid=document.createElement('div');grid.className='jGrid pick';st.appendChild(grid);
-  JOBS.forEach((j,i)=>{const fem=i%2===0,c=workerCard(j,fem,i,()=>jobTask(j,fem,i));c.querySelector('.jLab').textContent=jcap(jName(j,fem).replace(/^(der|die|the|el|la) /,''));grid.appendChild(c);});
+  JOBS.forEach((j,i)=>{const fem=i%2===0,c=workerCard(j,fem,i,()=>jobTask(j,fem,i));c.querySelector('.jLab').textContent=jcap(jName(j,fem).replace(/^(der|die|the|el|la|en|ei|et) /,''));grid.appendChild(c);});
   $('jobPrompt').textContent=JT.pick[lang];say(JT.pick[lang]);
 }
 const jNum=n=>NUMWORD[lang][n]||String(n);

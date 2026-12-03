@@ -361,7 +361,7 @@ function geoTap(sx,sy){
 }
 function geoInfo(o){
   const N=$('geoName'),T=$('geoText');
-  if(!o&&GEO.mode==='oceans'){N.textContent='🌊';T.textContent={es:'Cada océano tiene su color. Toca el agua.',en:'Each ocean has its own colour. Tap the water.',de:'Jedes Meer hat seine eigene Farbe. Tippe aufs Wasser.'}[lang];return;}
+  if(!o&&GEO.mode==='oceans'){N.textContent='🌊';T.textContent={es:'Cada océano tiene su color. Toca el agua.',en:'Each ocean has its own colour. Tap the water.',de:'Jedes Meer hat seine eigene Farbe. Tippe aufs Wasser.',nb:'Hvert hav har sin egen farge. Trykk på vannet.'}[lang];return;}
   if(!o){N.textContent='🌍';T.textContent={es:'Toca un continente. Pellizca con dos dedos para el zoom.',en:'Tap a continent. Pinch with two fingers to zoom.',de:'Tippe auf einen Kontinent. Mit zwei Fingern zoomen.',nb:"Trykk på et kontinent. Klyp med to fingre for å zoome."}[lang];return;}
   if(o.cont){N.textContent=o.cont[lang][0];T.textContent=o.cont[lang][1];return;}
   if(o.ocean){N.textContent='🌊 '+o.ocean[lang][1];T.textContent=capFirst(o.ocean[lang][0]);return;}

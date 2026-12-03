@@ -86,13 +86,13 @@ const SPACE_PICS=[
   es:['el campo profundo del Hubble','Hubble miró mucho tiempo un trocito oscuro del cielo y encontró miles de galaxias.']}
 ];
 const SPACE_BOOKS={
-  planets:{icon:'🪐',en:'Planets',de:'Planeten',es:'Planetas',items:SPACE_PLANETS},
-  pics:{icon:'🌌',en:'Famous pictures',de:'Berühmte Bilder',es:'Fotos famosas',items:SPACE_PICS}
+  planets:{icon:'🪐',en:'Planets',de:'Planeten',es:'Planetas',nb:'Planeter',items:SPACE_PLANETS},
+  pics:{icon:'🌌',en:'Famous pictures',de:'Berühmte Bilder',es:'Fotos famosas',nb:'Kjente bilder',items:SPACE_PICS}
 };
 let SPACEBOOK=null, SPACEPICK=null, spaceHist=false, spaceSkipPop=false;
 function spaceEsc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function spaceTabLabel(id){
-  if(id==='sky')return {en:'Sky',de:'Himmel',es:'Cielo'}[lang];
+  if(id==='sky')return {en:'Sky',de:'Himmel',es:'Cielo',nb:'Himmel'}[lang];
   return SPACE_BOOKS[id][lang];
 }
 function spaceTabs(){
@@ -117,6 +117,7 @@ function spaceHome(){
   const stage=$('spaceStage');if(stage)stage.hidden=true;
   spaceTabs();
   if(typeof fitSky==='function')fitSky();
+  if(typeof skyKick==='function')skyKick();
 }
 function spaceOpen(kind){
   const book=SPACE_BOOKS[kind];if(!book)return;

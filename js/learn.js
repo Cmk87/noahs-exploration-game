@@ -219,7 +219,8 @@ function newRound(){
   if(lang==='de'&&L>=3&&Math.random()<0.2&&artRound(SET,L))return;
   let pool=SET.filter(v=>!recent.includes(v.e));
   if(pool.length<Math.min(8,SET.length)){const last=recent[recent.length-1];recent=[];pool=SET.filter(v=>v.e!==last);if(!pool.length)pool=SET.slice();}   // never the same picture twice in a row
-  {const cb=comeBack('words',k=>SET.some(v=>v.e===k));target=cb?SET.find(v=>v.e===cb):srsPick(pool);}   // a missed word may come back although it was shown just nowrecent.push(target.e);if(recent.length>12)recent.shift();
+  {const cb=comeBack('words',k=>SET.some(v=>v.e===k));target=cb?SET.find(v=>v.e===cb):srsPick(pool);}   // a missed word may come back although it was shown just now
+  recent.push(target.e);if(recent.length>12)recent.shift();
   targets=[target];
   if(cfg.two)targets.push(srsPick(pool.filter(v=>v.e!==target.e)));
   const rest=SET.filter(v=>!targets.includes(v)),need=Math.min(cfg.n,SET.length)-targets.length;
@@ -247,33 +248,34 @@ function newRound(){
 /* ---- plurals: "Wo sind drei Hunde?" — German plurals are irregular, so
    every form here is written out (and checked) by hand ---- */
 const PLURALS=[
- ['🐶','der','Hund','Hunde','dog','dogs','el','perro','perros'],['🐱','die','Katze','Katzen','cat','cats','el','gato','gatos'],
- ['🐟','der','Fisch','Fische','fish','fish','el','pez','peces'],['🐦','der','Vogel','Vögel','bird','birds','el','pájaro','pájaros'],
- ['🐴','das','Pferd','Pferde','horse','horses','el','caballo','caballos'],['🐮','die','Kuh','Kühe','cow','cows','la','vaca','vacas'],
- ['🐷','das','Schwein','Schweine','pig','pigs','el','cerdo','cerdos'],['🐔','das','Huhn','Hühner','hen','hens','la','gallina','gallinas'],
- ['🐝','die','Biene','Bienen','bee','bees','la','abeja','abejas'],['🦋','der','Schmetterling','Schmetterlinge','butterfly','butterflies','la','mariposa','mariposas'],
- ['🐢','die','Schildkröte','Schildkröten','turtle','turtles','la','tortuga','tortugas'],['🦆','die','Ente','Enten','duck','ducks','el','pato','patos'],
- ['🐭','die','Maus','Mäuse','mouse','mice','el','ratón','ratones'],['🐑','das','Schaf','Schafe','sheep','sheep','la','oveja','ovejas'],
- ['🦁','der','Löwe','Löwen','lion','lions','el','león','leones'],['🐘','der','Elefant','Elefanten','elephant','elephants','el','elefante','elefantes'],
- ['🐸','der','Frosch','Frösche','frog','frogs','la','rana','ranas'],['🐌','die','Schnecke','Schnecken','snail','snails','el','caracol','caracoles'],
- ['🦕','der','Dinosaurier','Dinosaurier','dinosaur','dinosaurs','el','dinosaurio','dinosaurios'],
- ['🍎','der','Apfel','Äpfel','apple','apples','la','manzana','manzanas'],['🍌','die','Banane','Bananen','banana','bananas','el','plátano','plátanos'],
- ['🍓','die','Erdbeere','Erdbeeren','strawberry','strawberries','la','fresa','fresas'],['🥕','die','Karotte','Karotten','carrot','carrots','la','zanahoria','zanahorias'],
- ['🥚','das','Ei','Eier','egg','eggs','el','huevo','huevos'],['🍪','der','Keks','Kekse','cookie','cookies','la','galleta','galletas'],
- ['⭐','der','Stern','Sterne','star','stars','la','estrella','estrellas'],['🎈','der','Luftballon','Luftballons','balloon','balloons','el','globo','globos'],
- ['🚗','das','Auto','Autos','car','cars','el','coche','coches'],['🚂','der','Zug','Züge','train','trains','el','tren','trenes'],
- ['✈️','das','Flugzeug','Flugzeuge','plane','planes','el','avión','aviones'],['⚽','der','Ball','Bälle','ball','balls','la','pelota','pelotas'],
- ['🔑','der','Schlüssel','Schlüssel','key','keys','la','llave','llaves'],['📕','das','Buch','Bücher','book','books','el','libro','libros'],
- ['🌸','die','Blume','Blumen','flower','flowers','la','flor','flores'],['🌳','der','Baum','Bäume','tree','trees','el','árbol','árboles'],
- ['🍂','das','Blatt','Blätter','leaf','leaves','la','hoja','hojas'],['🎁','das','Geschenk','Geschenke','present','presents','el','regalo','regalos'],
- ['👟','der','Schuh','Schuhe','shoe','shoes','el','zapato','zapatos'],['🏠','das','Haus','Häuser','house','houses','la','casa','casas']
-].map(([e,da,ds,dp,es1,ep1,ea,ss,sp])=>({e,de:[da,ds,dp],en:[es1,ep1],es:[ea,ss,sp]}));
-const NUMW={de:['','ein','zwei','drei','vier'],en:['','a','two','three','four'],es:['','un','dos','tres','cuatro']};
+ ['🐶','der','Hund','Hunde','dog','dogs','el','perro','perros','en','hund','hunder'],['🐱','die','Katze','Katzen','cat','cats','el','gato','gatos','en','katt','katter'],
+ ['🐟','der','Fisch','Fische','fish','fish','el','pez','peces','en','fisk','fisker'],['🐦','der','Vogel','Vögel','bird','birds','el','pájaro','pájaros','en','fugl','fugler'],
+ ['🐴','das','Pferd','Pferde','horse','horses','el','caballo','caballos','en','hest','hester'],['🐮','die','Kuh','Kühe','cow','cows','la','vaca','vacas','ei','ku','kyr'],
+ ['🐷','das','Schwein','Schweine','pig','pigs','el','cerdo','cerdos','en','gris','griser'],['🐔','das','Huhn','Hühner','hen','hens','la','gallina','gallinas','ei','høne','høner'],
+ ['🐝','die','Biene','Bienen','bee','bees','la','abeja','abejas','ei','bie','bier'],['🦋','der','Schmetterling','Schmetterlinge','butterfly','butterflies','la','mariposa','mariposas','en','sommerfugl','sommerfugler'],
+ ['🐢','die','Schildkröte','Schildkröten','turtle','turtles','la','tortuga','tortugas','ei','skilpadde','skilpadder'],['🦆','die','Ente','Enten','duck','ducks','el','pato','patos','ei','and','ender'],
+ ['🐭','die','Maus','Mäuse','mouse','mice','el','ratón','ratones','ei','mus','mus'],['🐑','das','Schaf','Schafe','sheep','sheep','la','oveja','ovejas','en','sau','sauer'],
+ ['🦁','der','Löwe','Löwen','lion','lions','el','león','leones','en','løve','løver'],['🐘','der','Elefant','Elefanten','elephant','elephants','el','elefante','elefantes','en','elefant','elefanter'],
+ ['🐸','der','Frosch','Frösche','frog','frogs','la','rana','ranas','en','frosk','frosker'],['🐌','die','Schnecke','Schnecken','snail','snails','el','caracol','caracoles','en','snegle','snegler'],
+ ['🦕','der','Dinosaurier','Dinosaurier','dinosaur','dinosaurs','el','dinosaurio','dinosaurios','en','dinosaur','dinosaurer'],
+ ['🍎','der','Apfel','Äpfel','apple','apples','la','manzana','manzanas','et','eple','epler'],['🍌','die','Banane','Bananen','banana','bananas','el','plátano','plátanos','en','banan','bananer'],
+ ['🍓','die','Erdbeere','Erdbeeren','strawberry','strawberries','la','fresa','fresas','et','jordbær','jordbær'],['🥕','die','Karotte','Karotten','carrot','carrots','la','zanahoria','zanahorias','ei','gulrot','gulrøtter'],
+ ['🥚','das','Ei','Eier','egg','eggs','el','huevo','huevos','et','egg','egg'],['🍪','der','Keks','Kekse','cookie','cookies','la','galleta','galletas','en','kjeks','kjeks'],
+ ['⭐','der','Stern','Sterne','star','stars','la','estrella','estrellas','ei','stjerne','stjerner'],['🎈','der','Luftballon','Luftballons','balloon','balloons','el','globo','globos','en','ballong','ballonger'],
+ ['🚗','das','Auto','Autos','car','cars','el','coche','coches','en','bil','biler'],['🚂','der','Zug','Züge','train','trains','el','tren','trenes','et','tog','tog'],
+ ['✈️','das','Flugzeug','Flugzeuge','plane','planes','el','avión','aviones','et','fly','fly'],['⚽','der','Ball','Bälle','ball','balls','la','pelota','pelotas','en','ball','baller'],
+ ['🔑','der','Schlüssel','Schlüssel','key','keys','la','llave','llaves','en','nøkkel','nøkler'],['📕','das','Buch','Bücher','book','books','el','libro','libros','ei','bok','bøker'],
+ ['🌸','die','Blume','Blumen','flower','flowers','la','flor','flores','en','blomst','blomster'],['🌳','der','Baum','Bäume','tree','trees','el','árbol','árboles','et','tre','trær'],
+ ['🍂','das','Blatt','Blätter','leaf','leaves','la','hoja','hojas','et','blad','blader'],['🎁','das','Geschenk','Geschenke','present','presents','el','regalo','regalos','en','gave','gaver'],
+ ['👟','der','Schuh','Schuhe','shoe','shoes','el','zapato','zapatos','en','sko','sko'],['🏠','das','Haus','Häuser','house','houses','la','casa','casas','et','hus','hus']
+].map(([e,da,ds,dp,es1,ep1,ea,ss,sp,na,ns,np])=>({e,de:[da,ds,dp],en:[es1,ep1],es:[ea,ss,sp],nb:[na,ns,np]}));
+const NUMW={de:['','ein','zwei','drei','vier'],en:['','a','two','three','four'],es:['','un','dos','tres','cuatro'],nb:['','en','to','tre','fire']};
 let plMode=null;
 function plPhrase(it,n,hl){
   hl=hl||(x=>x);
   if(lang==='de'){const one=it.de[0]==='die'?'eine':'ein';return n===1?`${hl(one)} ${it.de[1]}`:`${hl(NUMW.de[n])} ${hl(it.de[2])}`;}
   if(lang==='en'){const one=/^[aeiou]/.test(it.en[0])?'an':'a';return n===1?`${hl(one)} ${it.en[0]}`:`${hl(NUMW.en[n])} ${hl(it.en[1])}`;}
+  if(lang==='nb'){return n===1?`${hl(it.nb[0])} ${it.nb[1]}`:`${hl(NUMW.nb[n])} ${hl(it.nb[2])}`;}
   /* la → una; anything else (el) → un. Feminine nouns with a stressed a/ha
      are stored as el (el hada, el agua, el águila) and take un, not una. */
   const one=it.es[0]==='la'?'una':'un';return n===1?`${hl(one)} ${it.es[1]}`:`${hl(NUMW.es[n])} ${hl(it.es[2])}`;

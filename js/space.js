@@ -59,6 +59,8 @@ let zoom=1, camX=0, camY=0, paused=false;
 let clock=0, lastT=performance.now();
 const MINZ=0.55, MAXZ=7;
 
+let skyRaf=0;
+function skyKick(){if(activeTab==='space'&&!(typeof SPACEBOOK!=='undefined'&&SPACEBOOK)&&!skyRaf){lastT=performance.now();skyRaf=requestAnimationFrame(drawSky);}}
 function fitSky(){
   const r=sky.getBoundingClientRect(); if(!r.width) return;
   const dpr=DPRX(3);
@@ -66,6 +68,7 @@ function fitSky(){
   sx.setTransform(dpr,0,0,dpr,0,0);
   if(!stars.length) for(let i=0;i<110;i++)
     stars.push({x:Math.random()*2-1,y:Math.random()*2-1,s:Math.random()*1.5+0.4,t:Math.random()*7});
+  skyKick();
 }
 new ResizeObserver(fitSky).observe(sky);
 
@@ -86,9 +89,11 @@ function bodyPos(i){
 }
 
 function drawSky(){
-  const now=performance.now(); const dt=(now-lastT)/1000; lastT=now;
+  skyRaf=0;
+  if(activeTab!=='space'||(typeof SPACEBOOK!=='undefined'&&SPACEBOOK))return;
+  const now=performance.now(); const dt=Math.min(0.1,(now-lastT)/1000); lastT=now;
   if(!paused) clock+=dt;
-  if(!SS){requestAnimationFrame(drawSky);return;}
+  if(!SS){skyRaf=requestAnimationFrame(drawSky);return;}
   sx.clearRect(0,0,SS,SS);
   sx.fillStyle='#040718'; sx.fillRect(0,0,SS,SS);
 
@@ -115,7 +120,7 @@ function drawSky(){
   sx.globalAlpha=1;
 
   PLANETS.forEach((p,i)=>drawBody(i,now));
-  requestAnimationFrame(drawSky);
+  skyRaf=requestAnimationFrame(drawSky);
 }
 function drawBody(i,now){
   const p=PLANETS[i], wp=bodyPos(i), q=w2s(wp.x,wp.y);

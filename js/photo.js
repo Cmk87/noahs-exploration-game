@@ -362,7 +362,7 @@ function listMeta(){
   if(PH.kind==='a')return PHOTO_PACK.habitats.find(h=>h.id===PH.hab);
   if(PH.kind==='v')return vehicleGroups().find(g=>g.id===PH.grp);
   if(PH.kind==='t')return thingGroups().find(g=>g.id===PH.grp);
-  if(PH.kind==='d')return {emoji:'🦕',en:'Dinosaurs',es:'Dinosaurios',de:'Dinosaurier'};
+  if(PH.kind==='d')return {emoji:'🦕',en:'Dinosaurs',es:'Dinosaurios',de:'Dinosaurier',nb:'Dinosaurer'};
   if(PH.kind==='y')return bodyGroups().find(g=>g.id===PH.grp);
   return PHOTO_PACK.groups.find(g=>g.id===PH.grp);
 }

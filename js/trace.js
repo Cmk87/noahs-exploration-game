@@ -11,11 +11,14 @@ let nameIdx=0,kidName='',spokenPhrase='';
 const t0=performance.now();
 const HERO=['💥','⚡','🚀','🔥','🛡️','🏆','💪','🦖'];
 
+let traceRaf=0;
+function traceKick(){if(activeTab==='trace'&&traceScreen==='play'&&!traceRaf)traceRaf=requestAnimationFrame(draw);}
 function fit(){
   const r=cv.getBoundingClientRect(); if(!r.width) return;
   DPR=DPRX(3);
   cv.width=r.width*DPR;cv.height=r.height*DPR;S=r.width;
   ctx.setTransform(DPR,0,0,DPR,0,0);
+  traceKick();
 }
 new ResizeObserver(fit).observe(cv);
 const PAD=0.075;
@@ -24,8 +27,10 @@ const Y=y=>S*(PAD+y/100*(1-2*PAD));
 const tol=()=>S*0.115, startTol=()=>S*0.16;
 
 function draw(){
+  traceRaf=0;
+  if(activeTab!=='trace'||traceScreen!=='play')return;
   const now=performance.now(),beat=(now-t0)/1000;
-  if(!S||!SHAPES[cur]){requestAnimationFrame(draw);return;}
+  if(!S||!SHAPES[cur]){traceRaf=requestAnimationFrame(draw);return;}
   ctx.clearRect(0,0,S,S);
   ctx.save();ctx.translate(S/2,S/2);
   for(let i=0;i<28;i++){ctx.rotate(Math.PI*2/28);
@@ -62,7 +67,7 @@ function draw(){
     for(let i=1;i<trail.length;i++)ctx.lineTo(trail[i].x,trail[i].y);ctx.stroke();
   }
   drawConfetti(now);
-  requestAnimationFrame(draw);
+  traceRaf=requestAnimationFrame(draw);
 }
 function poly(p,upto){ctx.beginPath();ctx.moveTo(X(p[0][0]),Y(p[0][1]));
   for(let i=1;i<=upto;i++)ctx.lineTo(X(p[i][0]),Y(p[i][1]));}
@@ -231,7 +236,7 @@ function sayCurrent(){
 
 function resetTrace(){strokeIdx=0;cpIdx=0;trail=[];tracing=false;}
 let holdT=null;              // the praise pause; a letter picked during it wins over the automatic next one
-function loadItem(k,speak){clearTimeout(holdT);document.getElementById('praise').style.display='none';if(typeof wordLaunchHide==='function')wordLaunchHide();cur=k;resetTrace();buildBar();if(speak)sayCurrent();}
+function loadItem(k,speak){clearTimeout(holdT);document.getElementById('praise').style.display='none';if(typeof wordLaunchHide==='function')wordLaunchHide();cur=k;resetTrace();buildBar();traceKick();if(speak)sayCurrent();}
 const sayHere=()=>{if(activeTab==='trace'&&traceScreen==='play')sayCurrent();};
 function advance(){
   if(mode==='words'){
@@ -342,6 +347,7 @@ function enterTrace(m){
   document.getElementById('traceMenu').classList.remove('on');
   document.getElementById('tracePlay').classList.add('on');
   setMode(m);
+  traceKick();
   requestAnimationFrame(fit);
 }
 function renderWordFlags(){

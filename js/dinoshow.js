@@ -110,6 +110,8 @@ function drawAdj(cx2,W,H,key,yes,t){
       g.globalAlpha=1;break;}
   }
 }
+let actAnimRaf=0;
+function actAnimKick(){if(!actAnimRaf&&activeTab==='act'&&actAnim.length)actAnimRaf=requestAnimationFrame(animLoop);}
 function makeCard(drawFn){
   const wrap=document.createElement('div'); wrap.className='acard';
   const cn=document.createElement('canvas');
@@ -122,15 +124,16 @@ function makeCard(drawFn){
     const rec={g,w:r.width,h:r.height,draw:drawFn};
     actAnim.push(rec);
     drawFn(g,r.width,r.height,0);
+    actAnimKick();
   });
   return wrap;
 }
 function animLoop(){
+  if(activeTab!=='act'||!actAnim.length){actAnimRaf=0;return;}
   const t=performance.now()/1000;
-  if(activeTab==='act')actAnim.forEach(a=>{try{a.draw(a.g,a.w,a.h,t);}catch(e){}});
-  requestAnimationFrame(animLoop);
+  actAnim.forEach(a=>{try{a.draw(a.g,a.w,a.h,t);}catch(e){}});
+  actAnimRaf=requestAnimationFrame(animLoop);
 }
-requestAnimationFrame(animLoop);
 
 /* =============================================================
    DINO SHOW — verbs and adjectives, acted out.
@@ -245,8 +248,8 @@ const FACE_VERBS=['lift','sleep','laugh','cry','sing','sneeze','yawn','eat','dri
 const INK='#05060F';
 const DCOL={green:['#5BD06B','#3A9E4C','#E9F8B9','#FF8A3D'],red:['#FF6B5E','#C9443A','#FFE0C2','#FFD43B'],
             blue:['#5B9BFF','#3768C8','#DDEBFF','#FFD43B'],yellow:['#FFD43B','#D6A915','#FFF6C9','#FF8A3D']};
-const SAYS={sneeze:{es:'¡Achís!',en:'Achoo!',de:'Hatschi!'},laugh:{es:'¡JA JA!',en:'HA HA!',de:'HA HA!'},
-            roar:{es:'¡GRRR!',en:'ROAR!',de:'RAAAH!'},shh:{es:'Chsss…',en:'Shh…',de:'Pssst…'}};
+const SAYS={sneeze:{es:'¡Achís!',en:'Achoo!',de:'Hatschi!',nb:'Atsjo!'},laugh:{es:'¡JA JA!',en:'HA HA!',de:'HA HA!',nb:'HA HA!'},
+            roar:{es:'¡GRRR!',en:'ROAR!',de:'RAAAH!',nb:'BRØL!'},shh:{es:'Chsss…',en:'Shh…',de:'Pssst…',nb:'Hysj…'}};
 function txt(g,s,x,y,size,col,rot){g.save();g.translate(x,y);g.rotate(rot||0);g.font=`bold ${size}px Impact,"Arial Black",sans-serif`;
   g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=size*0.28;g.strokeStyle=INK;g.strokeText(s,0,0);
   g.fillStyle=col||'#fff';g.fillText(s,0,0);g.restore();}
@@ -995,9 +998,9 @@ function parrotNext(){
   setTimeout(()=>say(PARROT.text),250);parrotCall(250+sayTime(PARROT.text));
 }
 function parrotMsg(k){$('parrotMsg').textContent={
-  you:{es:'🎤 ¡Ahora tú!',en:'🎤 Now you!',de:'🎤 Jetzt du!'},
-  nomic:{es:'🎤 El micrófono no está disponible aquí.',en:'🎤 The microphone is not available here.',de:'🎤 Das Mikrofon ist hier nicht verfügbar.'},
-  short:{es:'¡Mantén pulsado un poco más!',en:'A little longer!',de:'Ein bisschen länger!'}}[k][lang];}
+  you:{es:'🎤 ¡Ahora tú!',en:'🎤 Now you!',de:'🎤 Jetzt du!',nb:'🎤 Nå er det din tur!'},
+  nomic:{es:'🎤 El micrófono no está disponible aquí.',en:'🎤 The microphone is not available here.',de:'🎤 Das Mikrofon ist hier nicht verfügbar.',nb:'🎤 Mikrofonen er ikke tilgjengelig her.'},
+  short:{es:'¡Mantén pulsado un poco más!',en:'A little longer!',de:'Ein bisschen länger!',nb:'Litt lenger!'}}[k][lang];}
 let recStarting=false;
 async function startRec(){
   if(recorder||recStarting)return;recStarting=true;
@@ -1015,7 +1018,7 @@ async function startRec(){
       if(recorder===null&&recT0<0)return;                    // cancelled
       if(dur<500||!chunks.length){parrotMsg('short');return;}
       let done=false;const cheer=()=>{if(done||!PARROT)return;done=true;PARROT.cheer=performance.now();bigWin();
-        say({es:'¡Muy bien!',en:'Well done!',de:'Super gemacht!'}[lang]);
+        say({es:'¡Muy bien!',en:'Well done!',de:'Super gemacht!',nb:'Kjempebra!'}[lang]);
         if(!PARROT.paid){PARROT.paid=1;addPower(1);}};
       playLoud(new Blob(chunks,{type}),dur,cheer);
     };
@@ -1080,14 +1083,14 @@ function setActMode(m){
   if(m==='parrot'){actAnim=[];parrotNext();if(!playAnim)playAnim=requestAnimationFrame(playLoop);return;}
   if(m==='story'){actAnim=[];storyNew();if(!playAnim)playAnim=requestAnimationFrame(playLoop);return;}
   if(m==='play'){actAnim=[];buildPlay();$('playSentence').innerHTML='';if(!playAnim)playAnim=requestAnimationFrame(playLoop);
-    say({es:'¡Elige qué hace el dino!',en:'Choose what the dino does!',de:'Such aus, was der Dino macht!'}[lang]);}
+    say({es:'¡Elige qué hace el dino!',en:'Choose what the dino does!',de:'Such aus, was der Dino macht!',nb:'Velg hva dinoen gjør!'}[lang]);}
   else newActRound();
 }
 function buildActModes(){
   const box=$('actModes');box.innerHTML='';
   [['quiz','🎯'],['play','🎮'],['parrot','🦜'],['story','📖']].forEach(([m,l])=>{
     const b=document.createElement('button');b.className='seg modeBtn'+(actMode===m?' on':'');b.textContent=l;
-    b.title={quiz:{es:'Juego',en:'Quiz',de:'Quiz'},play:{es:'Libre',en:'Play',de:'Spielen'},parrot:{es:'Repetir',en:'Repeat',de:'Nachsprechen'},story:{es:'Historia',en:'Story',de:'Geschichte'}}[m][lang];
+    b.title={quiz:{es:'Juego',en:'Quiz',de:'Quiz',nb:'Quiz'},play:{es:'Libre',en:'Play',de:'Spielen',nb:'Lek'},parrot:{es:'Repetir',en:'Repeat',de:'Nachsprechen',nb:'Gjenta'},story:{es:'Historia',en:'Story',de:'Geschichte',nb:'Historie'}}[m][lang];
     b.onclick=()=>{ac();if(actMode!==m)setActMode(m);};box.appendChild(b);});
 }
-function showAct(){buildActModes();if(actMode==='story'){if(!STORY)storyNew();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else if(actMode==='parrot'){if(!PARROT)parrotNext();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else if(actMode==='play'){buildPlay();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else newActRound();}
+function showAct(){buildActModes();if(actMode==='story'){if(!STORY)storyNew();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else if(actMode==='parrot'){if(!PARROT)parrotNext();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else if(actMode==='play'){buildPlay();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else{newActRound();actAnimKick();}}

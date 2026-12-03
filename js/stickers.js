@@ -139,7 +139,7 @@ function stkMuseum(book){
     if(got){const im=document.createElement('img');im.src=dinoSrc(d.k);im.alt='';im.draggable=false;b.appendChild(im);}
     else{cn=document.createElement('canvas');b.appendChild(cn);}
     const lb=document.createElement('span');lb.className='stkName';
-    lb.textContent=got?(d[lang]||d.en)[0].replace(/^(el|la|los|las|the|der|die|das)\s+/i,''):'?';
+    lb.textContent=got?(d[lang]||d.en)[0].replace(/^(el|la|los|las|the|der|die|das|en|ei|et)\s+/i,''):'?';
     b.appendChild(lb);
     b.onclick=()=>{ac();
       if(got){const im=document.createElement('img');im.src=dinoSrc(d.k);im.alt='';im.className='stkLive';
