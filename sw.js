@@ -2,7 +2,7 @@
    up the newest version from the server; the cached copy is only used
    when there is no network (car, plane, flaky Wi-Fi). */
 importScripts('./flags/catalog.js');
-const CACHE='explorer-v87';
+const CACHE='explorer-v88';
 const TOWN_AUDIO='explorer-town-audio-1';
 const VOICE_PACK='explorer-voice-pack-1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-180.png','./icons/maskable-icon-512.png','./css/app.css','./fonts/baloo-2-latin-700-normal.woff2','./fonts/baloo-2-latin-800-normal.woff2','./fonts/nunito-latin-600-normal.woff2','./fonts/nunito-latin-800-normal.woff2',
@@ -17,6 +17,10 @@ const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png'
   ...["./space/sun.webp","./space/mercury.webp","./space/venus.webp","./space/earth.webp","./space/moon.webp","./space/mars.webp","./space/jupiter.webp","./space/saturn.webp","./space/uranus.webp","./space/neptune.webp","./space/andromeda.webp","./space/m87.webp","./space/pillars.webp","./space/milky.webp","./space/orion.webp","./space/rings.webp","./space/earthrise.webp","./space/crab.webp","./space/carina.webp","./space/deep.webp"],
   ...["./js/core.js","./js/shapes.js","./js/vocab.js","./js/audio.js","./js/write-words.js","./js/trace.js","./js/learn.js","./js/read.js","./js/jobs.js","./js/space.js","./js/space-books.js","./js/dinoshow.js","./js/prizes.js","./js/world-data.js","./js/world.js","./js/city-wild.js","./js/city-far.js","./js/city-west.js","./js/city-industry.js","./js/city-edge.js","./js/city.js","./js/stickers.js","./js/photo-pack.js","./js/body-diagrams.js","./js/photo.js","./js/play.js","./js/app.js","./js/sync-config.js","./sync/merge.js","./js/sync.js"]];
 FILES.push('./css/polish.css','./town-audio/index.js','./voice-pack/index.js','./art/town.webp','./art/book.webp',
+  ...['adv','dig','trace','read','words','ear','act','jobs','geo','space','king','dinos','ride','things','folk','body']
+    .map(id=>'./art/home/'+id+'.webp'),
+  ...['dig','mem','bal','fw','bag','aq','fed','rp','sup','road']
+    .map(id=>'./art/prizes/'+id+'.webp'),
   ...['babydino','ibex','marmot','woodpecker','stag','dragon','gull','alien',
     'bison','coyote','roadrunner','vulture','lizard','raven','blackcat','rat','spermwhale','squid','anglerfish','chamois']
     .map(id=>'./art/stickers/'+id+'.webp'));

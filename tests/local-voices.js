@@ -62,7 +62,7 @@ const { chromium, webkit } = require('playwright');
 
     await home();
     assert.equal(await page.locator('#homeGrid .home-icon').count(),18);
-    assert.equal(await page.locator('#homeGrid .home-icon img').count(),2);
+    assert.equal(await page.locator('#homeGrid .home-icon img').count(),18);
     await page.locator('#homeGrid [data-id="ride"]').tap();
     await page.locator('#v-ride [data-act="gallery"]').tap();
     await page.locator('#v-ride [data-id="road"]').tap();

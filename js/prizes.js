@@ -18,7 +18,7 @@ let lastTap={x:innerWidth/2,y:innerHeight/2};
 document.addEventListener('pointerdown',e=>{lastTap={x:e.clientX,y:e.clientY};},true);
 function renderPower(bump){
   const el=$('power'), ready=power>=DIG_COST;
-  el.textContent=(ready?'🎁 ':'⚡ ')+power;
+  el.innerHTML=`<span class="pwr-num">${power}</span>${uiIcon('bolt')}`;
   el.style.setProperty('--pct',(ready?100:power/DIG_COST*100).toFixed(1)+'%');
   el.classList.toggle('ready',ready);
   if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}
@@ -146,16 +146,16 @@ $('rwLater').onclick=()=>{ac();closeReward(false);};
    PRIZE HUB
 ============================================================= */
 const GAMES=[
- {k:'dig',icon:'🦖',bg:'linear-gradient(160deg,#FFD25E,#FF9A1F)',es:'Excavar',en:'Dig',     de:'Graben',nb:"Grav"},
- {k:'mem',icon:'🃏',bg:'linear-gradient(160deg,#7DF0FF,#1FA8FF)',es:'Parejas',en:'Pairs',   de:'Paare',nb:"Par"},
- {k:'bal',icon:'🎈',bg:'linear-gradient(160deg,#FFA3D1,#FF4F9A)',es:'Globos', en:'Balloons',de:'Ballons',nb:"Ballonger"},
- {k:'fw', icon:'🎆',bg:'linear-gradient(160deg,#A68BFF,#5B3DF5)',es:'Fuegos', en:'Fireworks',de:'Feuerwerk',nb:"Fyrverkeri"},
- {k:'bag',icon:'🚜',bg:'linear-gradient(160deg,#FFE066,#E0A21A)',es:'Excavadora',en:'Digger',de:'Bagger',nb:"Gravemaskin"},
- {k:'aq', icon:'🐠',bg:'linear-gradient(160deg,#5AD7FF,#1F7FE0)',es:'Acuario',en:'Aquarium',de:'Aquarium',nb:"Akvarium"},
- {k:'fed',icon:'🥕',bg:'linear-gradient(160deg,#9BE56A,#2EA84F)',es:'Comer',  en:'Feed',    de:'Füttern',nb:"Mate"},
- {k:'rp',  icon:'🐛',bg:'linear-gradient(160deg,#C6F57A,#3FAE3A)',es:'Oruga',en:'Caterpillar',de:'Raupe',nb:"Larve"},
- {k:'sup', icon:'🦸',bg:'linear-gradient(160deg,#5EB0FF,#2040C8)',es:'Lanzar a Superman',en:'Superman Launch',de:'Superman-Schleuder',nb:"Skyte Superman"},
- {k:'road',icon:'🛣️',bg:'linear-gradient(160deg,#5EB0FF,#2A6FD0)',es:'Camino',en:'Road',de:'Straße',nb:"Vei"}
+ {k:'dig',icon:'🦖',bg:'linear-gradient(155deg,#ECC6A2,#D9A679)',es:'Excavar',en:'Dig',     de:'Graben',nb:"Grav"},
+ {k:'mem',icon:'🃏',bg:'linear-gradient(155deg,#F6D0EE,#B7DAFF)',es:'Parejas',en:'Pairs',   de:'Paare',nb:"Par"},
+ {k:'bal',icon:'🎈',bg:'linear-gradient(155deg,#D8C2FA,#F9B7D4)',es:'Globos', en:'Balloons',de:'Ballons',nb:"Ballonger"},
+ {k:'fw', icon:'🎆',bg:'linear-gradient(155deg,#FFD194,#FFA86B)',es:'Fuegos', en:'Fireworks',de:'Feuerwerk',nb:"Fyrverkeri"},
+ {k:'bag',icon:'🚜',bg:'linear-gradient(155deg,#FFE98A,#F7CE5B)',es:'Excavadora',en:'Digger',de:'Bagger',nb:"Gravemaskin"},
+ {k:'aq', icon:'🐠',bg:'linear-gradient(155deg,#A8E4F7,#7AC8EE)',es:'Acuario',en:'Aquarium',de:'Aquarium',nb:"Akvarium"},
+ {k:'fed',icon:'🥕',bg:'linear-gradient(155deg,#B7E8BE,#89D396)',es:'Comer',  en:'Feed',    de:'Füttern',nb:"Mate"},
+ {k:'rp',  icon:'🐛',bg:'linear-gradient(155deg,#D8F2A2,#AEDD72)',es:'Oruga',en:'Caterpillar',de:'Raupe',nb:"Larve"},
+ {k:'sup', icon:'🦸',bg:'linear-gradient(155deg,#C8F0A8,#98DB80)',es:'Lanzar a Superman',en:'Superman Launch',de:'Superman-Schleuder',nb:"Skyte Superman"},
+ {k:'road',icon:'🛣️',bg:'linear-gradient(155deg,#C2DAF7,#96BBE8)',es:'Camino',en:'Road',de:'Straße',nb:"Vei"}
 ];
 const PANES=['digLock','digPlay','memPlay','balPlay','fwPlay','bagPlay','aqPlay','fedPlay','rpPlay','supPlay','roadPlay'];
 let pane='digLock';
@@ -180,10 +180,7 @@ function showDigLock(){
   const gg=$('gameGrid');gg.innerHTML='';
   GAMES.forEach(gm=>{
     const c=document.createElement('div');c.className='gcard'+(ready?'':' locked');c.style.background=gm.bg;
-    c.innerHTML=`<div class="gc">${DIG_COST}⚡</div><div class="gi"></div><div class="gl"></div>`;
-    const gi=c.querySelector('.gi');
-    if(gm.k==='road')gi.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 50c12-18 12-18 22-6s12 10 30-12" fill="none" stroke="#243" stroke-width="14" stroke-linecap="round"/><path d="M6 50c12-18 12-18 22-6s12 10 30-12" fill="none" stroke="#FFE56A" stroke-width="4" stroke-dasharray="5 6" stroke-linecap="round"/><g transform="translate(30 18)"><rect x="2" y="8" width="26" height="10" rx="3" fill="#E23B3B"/><path d="M8 8l4-6h10l4 6" fill="#7EC8FF"/><circle cx="8" cy="19" r="3.2" fill="#1A1A2E"/><circle cx="22" cy="19" r="3.2" fill="#1A1A2E"/></g></svg>';
-    else gi.textContent=gm.icon;
+    c.innerHTML=`<div class="gc">${ready?'':uiIcon('lock')}<span>${DIG_COST}</span>${uiIcon('bolt')}</div><div class="gi"><img src="art/prizes/${gm.k}.webp" alt="" decoding="async"></div><div class="gl"></div>`;
     c.querySelector('.gl').textContent=gm[lang];
     c.onclick=()=>{ac();startGame(gm.k,c);};
     gg.appendChild(c);

@@ -1,97 +1,701 @@
-#homeHello {
-  margin:2px 0 8px;
-  font-size:clamp(1.05rem,5vw,1.9rem);
+/* =====================================================================
+   DIRECTION B: COZY STARLIGHT EXPLORER
+   Velvety twilight sky, frosted glass header, custom rounded SVG chrome,
+   3-zone Home screen with cohesive matte polymer-clay miniatures,
+   warm notebook Writing canvas, and unobstructed pastel Prizes hub.
+===================================================================== */
+:root{
+  --star-bg-top:#161E4F;
+  --star-bg-mid:#243583;
+  --star-bg-bot:#111842;
+  --star-glass:rgba(255,255,255,.11);
+  --star-glass-b:rgba(255,255,255,.20);
+  --star-tile-top:#F5F7FF;
+  --star-tile-bot:#E3E8FC;
+  --star-tile-lip:#B4BEE6;
+  --star-ink:#161E3A;
+  --star-gold:#FFD24C;
+  --star-gold-deep:#D48C14;
 }
-html,body,.view { touch-action:pan-y pinch-zoom; }
-button.card { min-width:0; padding:0; font-family:inherit; }
-button.card:focus-visible { outline:3px solid #ffe29a; outline-offset:2px; }
-button#gate { width:100%;border:0;padding:0;font:inherit; }
-button#gate span { display:block; }
-button#gate:focus-visible { outline:3px solid #ffe29a;outline-offset:-6px; }
-.flag-image {
+
+html,body,.view{touch-action:pan-y pinch-zoom}
+
+/* Velvety Starlight sky replacing legacy comic sunburst rays */
+body{
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,232,160,.65) 50%, transparent 100%),
+    radial-gradient(2px 2px at 26% 11%, rgba(255,255,255,.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 14%, rgba(255,226,140,.7) 50%, transparent 100%),
+    radial-gradient(2px 2px at 89% 26%, rgba(255,255,255,.5) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 18% 72%, rgba(255,230,150,.55) 50%, transparent 100%),
+    radial-gradient(2px 2px at 84% 78%, rgba(255,255,255,.45) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 52% 8%, rgba(255,240,185,.6) 50%, transparent 100%),
+    radial-gradient(ellipse 90% 65% at 50% 18%, var(--star-bg-mid) 0%, var(--star-bg-top) 56%, var(--star-bg-bot) 100%) !important;
+}
+body::before{
+  opacity:.42;
+  background-image:radial-gradient(rgba(255,244,208,.22) 1px, transparent 1.2px);
+  background-size:44px 44px;
+}
+
+/* Crisp rounded inline SVG icons */
+.ui-ico{
   display:inline-block;
-  width:1.32em;
-  height:1em;
-  object-fit:contain;
-  vertical-align:-.1em;
-  border-radius:2px;
-  box-shadow:0 0 0 1px #18275a2d;
+  width:1.15em;
+  height:1.15em;
+  vertical-align:middle;
+  flex:none;
 }
-header .lang button { filter:none; opacity:.75; }
-header .lang button.on { opacity:1; }
-header .lang .flag-image { width:1.25em; vertical-align:middle; }
-.flagBtn .flag-image { width:1.36em; vertical-align:middle; }
-#homeGrid { --tile-height:clamp(49px,calc((100dvh - 160px) / 8),79px); gap:7px; }
-#homeGrid .hcard {
+.ui-ico.ui-bolt{color:#FFD03B;width:1.05em;height:1.05em}
+.ui-ico.ui-lock{width:.92em;height:.92em;color:#526082}
+
+button.card{min-width:0;padding:0;font-family:inherit}
+button.card:focus-visible{outline:3px solid #ffe29a;outline-offset:2px}
+button#gate{width:100%;border:0;padding:0;font:inherit}
+button#gate span{display:block}
+button#gate:focus-visible{outline:3px solid #ffe29a;outline-offset:-6px}
+
+/* Flags */
+.flag-image{
+  display:inline-block;
+  width:1.36em;
+  height:1.02em;
+  object-fit:cover;
+  vertical-align:-.1em;
+  border-radius:4px;
+  box-shadow:0 0 0 1px rgba(15,24,60,.25);
+}
+
+/* =====================================================================
+   STARLIGHT HEADER
+===================================================================== */
+header{
+  gap:8px;
+  padding:max(10px,env(safe-area-inset-top)) 14px 6px;
+}
+#homeBtn{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#FFE27A,#F4B02B);
+  color:#4A2E00;
+  font-size:22px;
+  border:1px solid rgba(255,245,205,.55);
+  box-shadow:0 4px 0 #B6740D,0 8px 18px rgba(6,10,36,.35);
+}
+#homeBtn:not(.on){
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  border-color:rgba(255,255,255,.22);
+  box-shadow:0 4px 0 rgba(8,12,42,.38),0 8px 16px rgba(6,10,36,.28);
+}
+#homeBtn.on{
+  background:linear-gradient(180deg,#FFE27A,#F4B02B);
+  color:#4A2E00;
+  box-shadow:0 4px 0 #B6740D,0 8px 18px rgba(6,10,36,.35);
+}
+#homeBtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(8,12,42,.4)}
+
+.power{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-height:44px;
+  padding:6px 15px;
+  border-radius:999px;
+  font-family:'Baloo 2',system-ui,sans-serif;
+  font-weight:800;
+  font-size:20px;
+  letter-spacing:.3px;
+  color:#FFE89A;
+  background:linear-gradient(90deg,rgba(255,208,59,.30) var(--pct,0%),rgba(255,255,255,.12) var(--pct,0%));
+  border:1.5px solid rgba(255,214,92,.45);
+  box-shadow:0 4px 12px rgba(6,10,36,.32),inset 0 1px 0 rgba(255,255,255,.2);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.power .pwr-num{line-height:1}
+.power.ready{
+  background:linear-gradient(135deg,#FFE27A,#FFA928);
+  color:#3B2200;
+  border-color:#FFF2B2;
+}
+.power.ready .ui-bolt{color:#7A3B00}
+
+#gearBtn{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  font-size:20px;
+  color:#E4EAFF;
+  background:conic-gradient(var(--star-gold) var(--hold,0%),rgba(255,255,255,.14) var(--hold,0%));
+  border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:0 4px 12px rgba(6,10,36,.28);
+}
+
+header .lang{
+  display:flex;
+  align-items:center;
+  gap:3px;
+  padding:4px 5px;
+  border-radius:999px;
+  background:rgba(255,255,255,.13);
+  border:1.5px solid rgba(255,255,255,.20);
+  box-shadow:0 4px 14px rgba(6,10,36,.30);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+header .lang button{
+  display:grid;
+  place-items:center;
+  padding:5px 7px;
+  border-radius:999px;
+  filter:none;
+  opacity:.78;
+  transition:transform .15s ease,opacity .15s ease,background .15s ease;
+}
+header .lang button.on{
+  opacity:1;
+  background:rgba(255,210,76,.26);
+  box-shadow:0 0 0 2.5px var(--star-gold);
+}
+header .lang .flag-image{width:1.28em;height:.96em;vertical-align:middle}
+.flagBtn .flag-image{width:1.36em;vertical-align:middle}
+
+/* =====================================================================
+   3-ZONE DIRECTION B HOME SCREEN
+===================================================================== */
+#v-home{
+  padding:2px 14px 12px;
+  justify-content:flex-start;
+}
+#homeHello{
+  margin:0 0 8px;
+  font-family:'Baloo 2',system-ui,sans-serif;
+  font-weight:800;
+  letter-spacing:0;
+  text-transform:none;
+  font-size:clamp(1.25rem,4.4vw,2rem);
+  color:#fff;
+  text-shadow:0 3px 10px rgba(7,12,44,.45);
+}
+
+#homeGrid{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+}
+.home-zone{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  width:100%;
+}
+.home-learn{
+  padding:9px 11px 11px;
+  border-radius:24px;
+  background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.15);
+  box-shadow:0 10px 26px rgba(7,11,40,.22);
+}
+.home-sec-title{
+  text-align:center;
+  font-family:'Baloo 2',system-ui,sans-serif;
+  font-weight:700;
+  font-size:clamp(.82rem,2.4vw,1.05rem);
+  letter-spacing:.25px;
+  color:rgba(224,232,255,.88);
+  line-height:1.1;
+}
+
+.home-row{
+  display:grid;
+  gap:9px;
+  width:100%;
+}
+.home-row-hero{grid-template-columns:1.15fr 1fr;gap:10px}
+.home-row-learn{grid-template-columns:repeat(3,1fr)}
+.home-row-explore{grid-template-columns:repeat(2,1fr)}
+
+/* Base tactile Starlight pastel clay card */
+#homeGrid .hcard{
   position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
   justify-content:center;
-  gap:2px;
+  gap:3px;
   isolation:isolate;
   margin:0;
-  border:1px solid #ffffff3b;
-  border-radius:15px;
-  height:var(--tile-height);
-  min-height:0;
-  background:#e9dfc9;
-  background:linear-gradient(158deg,color-mix(in srgb,var(--card-color) 34%,#fffbef),color-mix(in srgb,var(--card-color) 65%,#f0e9d8));
-  box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--card-color) 64%,#392d48),0 2px 4px #0f173a66;
+  padding:8px 6px 8px;
+  min-height:92px;
+  height:auto;
+  border-radius:20px;
+  border:1.5px solid rgba(255,255,255,.72);
+  background:linear-gradient(175deg,var(--star-tile-top) 0%,var(--star-tile-bot) 100%);
+  box-shadow:inset 0 -4px 0 var(--star-tile-lip),0 6px 16px rgba(7,11,42,.32);
+  color:var(--star-ink);
+  transition:transform .12s ease,box-shadow .12s ease;
 }
-#homeGrid .hcard::before { display:none; }
-#homeGrid .home-icon {
-  --icon-size:clamp(24px,calc(var(--tile-height) * .54),46px);
+#homeGrid .hcard::before{display:none}
+#homeGrid .hcard:active{
+  transform:translateY(3px);
+  box-shadow:inset 0 -1px 0 var(--star-tile-lip),0 2px 6px rgba(7,11,42,.28);
+}
+#homeGrid .hcard:focus-visible{outline:3px solid #ffe29a;outline-offset:2px}
+
+/* Dino-Show soft mint spotlight tile (Direction B signature) */
+#homeGrid .hcard.featured{
+  background:linear-gradient(175deg,#EEFFF3 0%,#CFF7DC 100%);
+  border-color:rgba(218,255,230,.92);
+  box-shadow:inset 0 -4px 0 #8CD9A8,0 6px 18px rgba(40,180,105,.24);
+}
+
+/* Hero cards: Abenteuer (warm honey amber) & Preise (warm coral) */
+#homeGrid .hcard.wide,
+#homeGrid .hcard.last{
+  grid-column:auto;
+  flex-direction:row;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  min-height:86px;
+  border-radius:22px;
+  text-align:left;
+}
+#homeGrid .hcard.wide{
+  flex-direction:row-reverse;
+  background:linear-gradient(140deg,#F9C459 0%,#E19328 100%);
+  border-color:rgba(255,241,196,.62);
+  box-shadow:inset 0 -5px 0 #B56E12,0 10px 24px rgba(8,12,42,.36);
+}
+#homeGrid .hcard.last{
+  background:linear-gradient(140deg,#FF9184 0%,#F05C5C 100%);
+  border-color:rgba(255,222,216,.58);
+  box-shadow:inset 0 -5px 0 #BC3638,0 10px 24px rgba(8,12,42,.36);
+}
+#homeGrid .hcard.wide .hcard-copy,
+#homeGrid .hcard.last .hcard-copy{
+  align-items:flex-start;
+  justify-items:start;
+  text-align:left;
+  flex:1 1 auto;
+  padding:0;
+  gap:4px;
+}
+#homeGrid .hcard.wide .hl,
+#homeGrid .hcard.last .hl{
+  color:#fff;
+  font-size:clamp(1.02rem,3.8vw,1.62rem);
+  text-shadow:0 2px 6px rgba(80,28,0,.28);
+}
+#homeGrid .hcard.wide .hx{
+  background:rgba(95,48,0,.28);
+  color:#FFF7E0;
+  font-size:clamp(.72rem,2.4vw,.88rem);
+  padding:2px 11px;
+}
+#homeGrid .hcard.last .hx{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  white-space:nowrap;
+  background:linear-gradient(180deg,#FFE27A,#F8B932);
+  color:#3F2400;
+  font-size:clamp(.7rem,2.4vw,.88rem);
+  padding:2px 9px;
+  box-shadow:0 2px 6px rgba(95,20,20,.22);
+}
+#homeGrid .hcard.last .hx .ui-bolt{color:#8E4A00;width:.95em;height:.95em}
+#homeGrid .dig-bar{
+  display:block;
+  width:100%;
+  max-width:165px;
+  height:8px;
+  border-radius:999px;
+  background:rgba(105,22,22,.32);
+  overflow:hidden;
+  margin-top:1px;
+}
+#homeGrid .dig-fill{
+  display:block;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#FFE47A,#FFD03B);
+  transition:width .5s ease;
+}
+
+/* Home clay icon sizing */
+#homeGrid .home-icon{
   display:grid;
   place-items:center;
   flex:none;
-  width:calc(var(--icon-size) * 1.18);
-  height:var(--icon-size);
-  font-size:var(--icon-size);
+  width:58px;
+  height:54px;
   line-height:1;
-  filter:drop-shadow(0 2px 2px #30233e45);
 }
-#homeGrid .has-count:not(.wide):not(.last) .home-icon {
-  --icon-size:clamp(20px,calc(var(--tile-height) * .43),39px);
-}
-.home-icon img {
+#homeGrid .home-icon.clay-cut img{
   display:block;
   width:100%;
   height:100%;
-  min-height:0;
-  object-fit:cover;
-  border-radius:8px;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 5px rgba(20,28,70,.24));
 }
-.hcard-copy {
+#homeGrid .home-icon.framed{
+  width:68px;
+  height:50px;
+}
+#homeGrid .home-icon.framed img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:11px;
+  box-shadow:0 3px 8px rgba(20,28,70,.24);
+}
+#homeGrid .hcard.wide .home-icon,
+#homeGrid .hcard.last .home-icon{
+  width:clamp(54px,13vw,82px);
+  height:clamp(54px,13vw,82px);
+}
+#homeGrid .hcard.wide .home-icon img,
+#homeGrid .hcard.last .home-icon img{
+  filter:drop-shadow(0 5px 8px rgba(45,18,0,.28));
+}
+
+.hcard-copy{
   position:relative;
   display:grid;
   align-content:center;
   justify-items:center;
-  gap:1px;
+  gap:2px;
   width:100%;
   min-width:0;
-  padding:2px 3px 3px;
+  padding:0 2px;
 }
-#homeGrid .hcard .hl {
+#homeGrid .hcard .hl{
   max-width:100%;
-  color:#151c32;
-  font-size:clamp(.65rem,3.3vw,1.1rem);
-  white-space:normal;
-  text-wrap:balance;
+  color:var(--star-ink);
+  font-size:clamp(.76rem,3vw,1.08rem);
+  font-weight:800;
+  line-height:1.1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
   text-shadow:none;
 }
-#homeGrid .hcard .hx {
+#homeGrid .hcard .hx{
   margin:0;
-  padding:0 6px;
-  background:#fff7e976;
-  color:#302536;
-  font-size:clamp(.55rem,2.4vw,.77rem);
+  padding:1px 7px;
+  border-radius:999px;
+  background:rgba(24,36,92,.10);
+  color:#273466;
+  font-size:clamp(.62rem,2.1vw,.78rem);
+  font-weight:800;
+  line-height:1.25;
 }
-#homeGrid .hcard.wide {
-  background:linear-gradient(140deg,#ffd789,#f8ac52);
+
+/* Tablet upright (520px+ portrait): 5x2 Explore so entire Home fits without scrolling */
+@media (min-width:520px){
+  .home-row-explore{grid-template-columns:repeat(5,1fr)}
+  #homeGrid .hcard{min-height:94px;padding:7px 5px}
+  #homeGrid .hcard.wide,#homeGrid .hcard.last{min-height:94px;padding:10px 18px}
+  #homeGrid .home-icon{width:54px;height:50px}
+  #homeGrid .home-icon.framed{width:62px;height:46px}
+  #homeGrid .hcard .hl{font-size:clamp(.72rem,1.9vw,.98rem)}
 }
-#homeGrid .hcard.wide .hcard-copy,#homeGrid .hcard.last .hcard-copy { width:auto; }
-#homeGrid .hcard.wide .hl { font-size:clamp(1rem,4vw,1.55rem); }
-#homeGrid .hcard.last .hl { font-size:clamp(.85rem,3.6vw,1.25rem); }
-#homeGrid .hcard:focus-visible { outline:3px solid #ffe29a; outline-offset:2px; }
-.animal-family-link {
+
+/* Tablet landscape & desktop (700px+ landscape): Hero 2-col, Learn 6-col shelf, Explore 5x2 — zero scroll! */
+@media (orientation:landscape) and (min-width:700px){
+  #v-home{padding:2px 20px 10px}
+  #homeHello{margin:0 0 6px;font-size:clamp(1.35rem,2.6vw,2rem)}
+  #homeGrid{gap:clamp(7px,1.2dvh,12px)}
+  .home-learn{padding:clamp(7px,1.1dvh,11px) 12px clamp(9px,1.3dvh,13px)}
+  .home-row-hero{grid-template-columns:1.15fr 1fr;gap:14px}
+  .home-row-learn{grid-template-columns:repeat(6,1fr);gap:11px}
+  .home-row-explore{grid-template-columns:repeat(5,1fr);gap:11px}
+  #homeGrid .hcard{
+    min-height:clamp(86px,calc((100dvh - 255px) / 3.25),128px);
+    padding:8px 8px 8px;
+    border-radius:20px;
+  }
+  #homeGrid .hcard.wide,#homeGrid .hcard.last{
+    min-height:clamp(82px,calc((100dvh - 255px) / 3.7),118px);
+    padding:10px 22px;
+    border-radius:22px;
+  }
+  #homeGrid .home-icon{
+    width:clamp(48px,calc((100dvh - 255px) / 5.2),72px);
+    height:clamp(44px,calc((100dvh - 255px) / 5.5),66px);
+  }
+  #homeGrid .home-icon.framed{
+    width:clamp(58px,calc((100dvh - 255px) / 4.2),86px);
+    height:clamp(42px,calc((100dvh - 255px) / 5.6),62px);
+  }
+  #homeGrid .hcard.wide .home-icon,#homeGrid .hcard.last .home-icon{
+    width:clamp(62px,calc((100dvh - 255px) / 4.2),92px);
+    height:clamp(62px,calc((100dvh - 255px) / 4.2),92px);
+  }
+  #homeGrid .hcard .hl{font-size:clamp(.84rem,1.45vw,1.12rem)}
+  #homeGrid .hcard.wide .hl,#homeGrid .hcard.last .hl{font-size:clamp(1.25rem,2.3vw,1.8rem)}
+  #homeGrid .dig-bar{max-width:210px;height:10px}
+}
+
+/* =====================================================================
+   UPGRADED WRITING SCREEN (SINGLE FLAG BAR, NOTEBOOK PAD, SVG DOCK)
+===================================================================== */
+#v-trace #wordFlags{display:none !important}
+#v-trace #traceBar{
+  align-items:center;
+  gap:8px;
+  padding:2px 12px 8px;
+}
+#v-trace #traceBack{
+  display:grid;
+  place-items:center;
+  width:56px;
+  height:56px;
+  border-radius:18px;
+  color:#1D2A5E;
+  font-size:24px;
+  flex:none;
+}
+#v-trace.words #traceModeIcon{display:none}
+#v-trace #wordHead{
+  display:none;
+  flex:1 1 auto;
+  min-width:0;
+  padding:0;
+  gap:6px;
+}
+#v-trace.words #wordHead{display:flex;align-items:center}
+#v-trace #wordEmoji{
+  width:56px;
+  height:56px;
+  border-radius:18px;
+  font-size:34px;
+  background:#FFF9ED;
+  box-shadow:0 4px 0 rgba(10,16,52,.22),0 8px 16px rgba(6,10,36,.22);
+}
+#v-trace #wordSpell button{
+  height:56px;
+  border-radius:16px;
+  background:#FFF9ED;
+  color:#342614;
+  font-size:min(7.5vw,32px);
+  box-shadow:0 4px 0 #D8CCB4,0 6px 12px rgba(6,10,36,.22);
+}
+#v-trace #wordSpell button.on{
+  background:linear-gradient(180deg,#FFE27A,#F4B633);
+  color:#4A2E00;
+  box-shadow:0 4px 0 #B6740D,0 8px 16px rgba(6,10,36,.26);
+}
+#v-trace #wordSpell button.done{
+  background:linear-gradient(180deg,#D6F9E2,#A9EDC1);
+  color:#144D28;
+  box-shadow:0 4px 0 #6EC48C;
+}
+#v-trace.words #wrap{
+  width:min(94vw,460px,calc(100dvh - 285px));
+}
+#c{
+  background:#FFFDF6 !important;
+  border:5px solid #FFF7E8 !important;
+  border-radius:26px !important;
+  box-shadow:0 10px 0 rgba(12,18,56,.26),0 18px 34px rgba(5,8,34,.38) !important;
+}
+
+/* Tactile rounded SVG tool dock across Writing & Quizzes */
+.tools{gap:12px;align-items:center}
+.tools button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:54px;
+  border-radius:22px;
+  color:#1E2A5C;
+  font-size:24px;
+}
+#sayBtn,#repeatBtn,#readHear,#jobHear,#actAgain,#geoSay,#spaceSayBtn{
+  background:linear-gradient(180deg,#8EDBFF,#54BCEF) !important;
+  color:#12385C !important;
+  box-shadow:0 5px 0 #2B8EC2,0 10px 18px rgba(6,10,36,.28);
+  padding:10px 26px;
+}
+#againBtn{
+  width:58px;
+  height:58px;
+  padding:0;
+  border-radius:50% !important;
+  background:#fff !important;
+  color:#25336B !important;
+  box-shadow:0 5px 0 #C4CCE5,0 10px 18px rgba(6,10,36,.25);
+}
+#nextBtn,#skipBtn,#readNext,#jobNext,#actSkip{
+  background:linear-gradient(180deg,#FF8A6E,#F25B4A) !important;
+  color:#fff !important;
+  box-shadow:0 5px 0 #BE3426,0 10px 18px rgba(6,10,36,.28);
+  padding:10px 26px;
+}
+#earAgain{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg,#8EDBFF,#54BCEF) !important;
+  color:#12385C !important;
+}
+#earSkip,#parrotHear,#parrotNext,#storyHear{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* =====================================================================
+   UPGRADED PRIZES HUB (UNOBSTRUCTED CLAY ART + CORNER LOCK PILL)
+===================================================================== */
+#lockIcon{
+  padding-top:6px;
+  display:flex;
+  justify-content:center;
+}
+#lockIcon .lock-art{
+  width:clamp(74px,18vw,108px);
+  height:clamp(74px,18vw,108px);
+  object-fit:contain;
+  filter:drop-shadow(0 8px 16px rgba(255,196,60,.35));
+}
+#rwChest .rw-art{
+  width:clamp(108px,26vw,150px);
+  height:clamp(108px,26vw,150px);
+  object-fit:contain;
+  filter:drop-shadow(0 10px 22px rgba(255,204,60,.45));
+}
+#lockText{
+  font-family:'Baloo 2',system-ui,sans-serif;
+  font-weight:800;
+  letter-spacing:0;
+  text-transform:none;
+  color:#fff;
+  text-shadow:0 3px 10px rgba(6,10,36,.42);
+}
+#meterOuter{
+  height:24px;
+  padding:3px;
+  background:rgba(12,18,54,.55);
+  border:2px solid rgba(255,210,76,.65);
+  border-radius:999px;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 4px 12px rgba(6,10,36,.3);
+}
+#meterFill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#FFB72B 0%,#FFE678 55%,#FFD03B 100%);
+  box-shadow:0 0 12px rgba(255,212,68,.55);
+}
+#meterLabel{
+  font-family:'Baloo 2',system-ui,sans-serif;
+  font-weight:800;
+  color:#FFE8A3;
+  margin-top:4px;
+}
+
+#gameGrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  width:100%;
+  max-width:520px;
+  padding:0 12px 12px;
+  margin-top:10px;
+}
+#gameGrid .gcard,
+#gameGrid .gcard:nth-child(7):nth-last-child(2),
+#gameGrid .gcard:nth-child(10):nth-last-child(1){
+  grid-column:auto;
+}
+#gameGrid .gcard{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:24px 8px 10px;
+  border-radius:22px;
+  border:1.5px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 -4px 0 rgba(20,30,70,.20),0 8px 18px rgba(7,11,42,.32);
+  overflow:hidden;
+}
+#gameGrid .gcard.locked{
+  filter:saturate(.82) brightness(.95);
+}
+/* Remove old giant padlock covering the artwork */
+#gameGrid .gcard.locked::after{display:none !important;content:none !important}
+#gameGrid .gc{
+  position:absolute;
+  top:7px;
+  right:7px;
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.92);
+  color:#1D2956;
+  font-family:'Baloo 2',system-ui,sans-serif;
+  font-weight:800;
+  font-size:12px;
+  line-height:1.2;
+  box-shadow:0 2px 6px rgba(10,16,52,.20);
+}
+#gameGrid .gc .ui-bolt{color:#F29D00;width:12px;height:12px}
+#gameGrid .gc .ui-lock{color:#5A688A;width:11px;height:11px}
+#gameGrid .gi{
+  display:grid;
+  place-items:center;
+  width:clamp(66px,17vw,86px);
+  height:clamp(60px,15vw,78px);
+}
+#gameGrid .gi img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 5px 6px rgba(18,24,60,.24));
+}
+#gameGrid .gl{
+  color:#161E3A;
+  font-size:clamp(.88rem,3.4vw,1.08rem);
+  font-weight:800;
+  line-height:1.1;
+  text-shadow:none;
+  margin-top:2px;
+}
+@media (orientation:landscape) and (min-width:700px){
+  #gameGrid{grid-template-columns:repeat(5,1fr);max-width:960px;gap:12px}
+  #gameGrid .gcard{padding:26px 8px 10px}
+  #gameGrid .gi{width:76px;height:68px}
+  #gameGrid .gl{font-size:clamp(.85rem,1.35vw,1.04rem)}
+}
+
+/* =====================================================================
+   EXISTING POLISH + NIGHT MODE PAW CONTRAST FIX
+===================================================================== */
+#cPaws{
+  background:rgba(12,20,62,.62);
+  border:1.5px solid rgba(255,255,255,.32);
+  color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.animal-family-link{
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -105,17 +709,12 @@ header .lang .flag-image { width:1.25em; vertical-align:middle; }
   font:800 .85rem/1.1 Nunito,system-ui,sans-serif;
   cursor:pointer;
 }
-.stkPic img,.stkBig img { display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit; }
-.stkPic.has-art { display:block;width:clamp(40px,11vw,74px);aspect-ratio:1;border-radius:11px;overflow:hidden; }
-.stkBig.has-art { display:block;width:min(48vw,220px);aspect-ratio:1;border-radius:18px;overflow:hidden;margin:auto; }
-#cityBub .city-sticker-art { display:inline-block;width:36px;height:36px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:5px; }
-#cityBub { max-width:calc(100% - 16px); white-space:normal; }
-.phQuickCopy { flex:1 1 132px; min-width:0; }
-.phQuick { margin:2px 0 0; color:#354565; font-size:clamp(.75rem,2.5vw,.95rem); line-height:1.2; }
-.phNow .phVehicleSound { flex:none; }
-#v-ride .phNow,#v-things .phNow { flex-wrap:wrap; }
-@media(min-width:700px) {
-  #homeGrid { --tile-height:clamp(54px,calc((100dvh - 173px) / 5),111px); }
-  #homeGrid .hcard { border-radius:17px; }
-  #homeGrid .hcard .hl { font-size:clamp(.85rem,2vw,1.35rem); }
-}
+.stkPic img,.stkBig img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.stkPic.has-art{display:block;width:clamp(40px,11vw,74px);aspect-ratio:1;border-radius:11px;overflow:hidden}
+.stkBig.has-art{display:block;width:min(48vw,220px);aspect-ratio:1;border-radius:18px;overflow:hidden;margin:auto}
+#cityBub .city-sticker-art{display:inline-block;width:36px;height:36px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:5px}
+#cityBub{max-width:calc(100% - 16px);white-space:normal}
+.phQuickCopy{flex:1 1 132px;min-width:0}
+.phQuick{margin:2px 0 0;color:#354565;font-size:clamp(.75rem,2.5vw,.95rem);line-height:1.2}
+.phNow .phVehicleSound{flex:none}
+#v-ride .phNow,#v-things .phNow{flex-wrap:wrap}

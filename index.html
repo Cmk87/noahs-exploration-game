@@ -36,9 +36,9 @@
 <div id="rotate" aria-hidden="true"><div class="ph">📱</div><div class="ar">🔄</div></div>
 
 <header>
-  <button id="homeBtn" aria-label="Home">🏠</button>
-  <div class="power display" id="power">⚡ 0</div>
-  <button id="gearBtn" aria-label="settings">⚙</button>
+  <button id="homeBtn" aria-label="Home"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="power display" id="power"><span class="pwr-num">0</span><svg class="ui-ico ui-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5.8 13h5.4l-1 8.5L18.2 11h-5.4l.7-8.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+  <button id="gearBtn" aria-label="settings"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="lang">
     <button type="button" id="es" aria-label="Español" aria-pressed="false"><img class="flag-image" src="flags/es.png" alt="" width="96" height="72"></button>
     <button type="button" id="en" aria-label="English" aria-pressed="false"><img class="flag-image" src="flags/gb.png" alt="" width="96" height="72"></button>
@@ -71,13 +71,13 @@
   </div>
   <div id="tracePlay" class="pane">
     <div class="phBar" id="traceBar">
-      <button type="button" class="phBack" id="traceBack" aria-label="back">⬅️</button>
+      <button type="button" class="phBack" id="traceBack" aria-label="back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="phTitle" id="traceModeIcon"></span>
+      <div id="wordHead">
+        <div id="wordEmoji"></div>
+        <div id="wordSpell"></div>
+      </div>
       <div id="wordFlags"></div>
-    </div>
-    <div id="wordHead">
-      <div id="wordEmoji"></div>
-      <div id="wordSpell"></div>
     </div>
     <div id="stage"><div id="wrap">
       <canvas id="c"></canvas>
@@ -93,7 +93,9 @@
     <div id="voiceWarn"></div>
     <div class="letterbar" id="letterbar"></div>
     <div class="tools">
-      <button id="sayBtn">🔊</button><button id="againBtn">↺</button><button id="nextBtn">➜</button>
+      <button id="sayBtn" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.5 6.5 9.2H3.8a1.3 1.3 0 0 0-1.3 1.3v3a1.3 1.3 0 0 0 1.3 1.3h2.7L11 18.5a.8.8 0 0 0 1.3-.62V6.12a.8.8 0 0 0-1.3-.62Z" fill="currentColor"/><path d="M15.8 8.8a4.8 4.8 0 0 1 0 6.4M18.6 6.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      <button id="againBtn" aria-label="Again"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11.5a7.5 7.5 0 1 1 2.1 5.2M4.5 5.5v6h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="nextBtn" aria-label="Next"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </div>
@@ -105,7 +107,7 @@
   <div id="readTrack"></div>
   <div id="readWord"></div>
   <div id="readGrid"></div>
-  <div class="tools"><button id="readHear">🔊</button><button id="readNext">➜</button></div>
+  <div class="tools"><button id="readHear" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.5 6.5 9.2H3.8a1.3 1.3 0 0 0-1.3 1.3v3a1.3 1.3 0 0 0 1.3 1.3h2.7L11 18.5a.8.8 0 0 0 1.3-.62V6.12a.8.8 0 0 0-1.3-.62Z" fill="currentColor"/><path d="M15.8 8.8a4.8 4.8 0 0 1 0 6.4M18.6 6.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="readNext" aria-label="Next"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div>
 
 <!-- ============ JOBS ============ -->
@@ -113,7 +115,7 @@
   <div class="segs" id="jobModes"></div>
   <div id="jobPrompt" class="prompt"></div>
   <div id="jobStage"></div>
-  <div class="tools"><button id="jobHear">🔊</button><button id="jobPlay" style="display:none"></button><button id="jobNext">➜</button></div>
+  <div class="tools"><button id="jobHear" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.5 6.5 9.2H3.8a1.3 1.3 0 0 0-1.3 1.3v3a1.3 1.3 0 0 0 1.3 1.3h2.7L11 18.5a.8.8 0 0 0 1.3-.62V6.12a.8.8 0 0 0-1.3-.62Z" fill="currentColor"/><path d="M15.8 8.8a4.8 4.8 0 0 1 0 6.4M18.6 6.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="jobPlay" style="display:none"></button><button id="jobNext" aria-label="Next"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div>
 
 <!-- ============ WORDS QUIZ ============ -->
@@ -122,13 +124,13 @@
   <div class="chips" id="catChips"></div>
   <div class="prompt display" id="quizPrompt">…</div>
   <div id="grid"></div>
-  <div class="tools"><button id="repeatBtn">🔊</button><button id="skipBtn">➜</button></div>
+  <div class="tools"><button id="repeatBtn" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.5 6.5 9.2H3.8a1.3 1.3 0 0 0-1.3 1.3v3a1.3 1.3 0 0 0 1.3 1.3h2.7L11 18.5a.8.8 0 0 0 1.3-.62V6.12a.8.8 0 0 0-1.3-.62Z" fill="currentColor"/><path d="M15.8 8.8a4.8 4.8 0 0 1 0 6.4M18.6 6.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="skipBtn" aria-label="Next"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div>
 
 <!-- ============ LISTENING ============ -->
 <div class="view" id="v-ear">
   <div id="earHead"><div id="earLevelPill" class="display">🎧 1</div>
-    <button id="earAgain">🔊</button><button id="earSkip">➜</button></div>
+    <button id="earAgain" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.5 6.5 9.2H3.8a1.3 1.3 0 0 0-1.3 1.3v3a1.3 1.3 0 0 0 1.3 1.3h2.7L11 18.5a.8.8 0 0 0 1.3-.62V6.12a.8.8 0 0 0-1.3-.62Z" fill="currentColor"/><path d="M15.8 8.8a4.8 4.8 0 0 1 0 6.4M18.6 6.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="earSkip" aria-label="Next"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div id="earLetter" class="display"></div>
   <div id="earGrid"></div>
 </div>
@@ -152,7 +154,7 @@
     <canvas id="parrotCv"></canvas>
     <div id="parrotText"></div>
     <div id="parrotMsg"></div>
-    <div class="parrotBtns"><button id="parrotHear">🔊</button><button id="parrotRec">🎤</button><button id="parrotNext">➜</button><span id="recHand">👆</span></div>
+    <div class="parrotBtns"><button id="parrotHear" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.5 6.5 9.2H3.8a1.3 1.3 0 0 0-1.3 1.3v3a1.3 1.3 0 0 0 1.3 1.3h2.7L11 18.5a.8.8 0 0 0 1.3-.62V6.12a.8.8 0 0 0-1.3-.62Z" fill="currentColor"/><path d="M15.8 8.8a4.8 4.8 0 0 1 0 6.4M18.6 6.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="parrotRec">🎤</button><button id="parrotNext" aria-label="Next"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="recHand">👆</span></div>
   </div>
   <div id="actStory" class="apane">
     <div id="storyDots"></div>
@@ -160,9 +162,9 @@
     <div id="storyText"></div>
     <div id="storyQ" class="prompt display"></div>
     <div id="storyGrid"></div>
-    <div class="parrotBtns"><button id="storyHear">🔊</button><button id="storyNext">▶</button></div>
+    <div class="parrotBtns"><button id="storyHear" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.5 6.5 9.2H3.8a1.3 1.3 0 0 0-1.3 1.3v3a1.3 1.3 0 0 0 1.3 1.3h2.7L11 18.5a.8.8 0 0 0 1.3-.62V6.12a.8.8 0 0 0-1.3-.62Z" fill="currentColor"/><path d="M15.8 8.8a4.8 4.8 0 0 1 0 6.4M18.6 6.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="storyNext">▶</button></div>
   </div>
-  <div class="tools" id="actTools"><button id="actAgain">🔊</button><button id="actSkip">➜</button></div>
+  <div class="tools" id="actTools"><button id="actAgain" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.5 6.5 9.2H3.8a1.3 1.3 0 0 0-1.3 1.3v3a1.3 1.3 0 0 0 1.3 1.3h2.7L11 18.5a.8.8 0 0 0 1.3-.62V6.12a.8.8 0 0 0-1.3-.62Z" fill="currentColor"/><path d="M15.8 8.8a4.8 4.8 0 0 1 0 6.4M18.6 6.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="actSkip" aria-label="Next"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div>
 
 <!-- ============ WORLD MAP ============ -->
@@ -173,13 +175,13 @@
     <div id="mapBtns"><button id="geoZin">➕</button><button id="geoZout">➖</button><button id="geoHome">🌍</button></div></div>
   <div id="geoFlags"></div>
   <div id="geoBox"><div id="geoName" class="display">🌍</div><div id="geoText">…</div></div>
-  <div class="tools"><button id="geoSay">🔊</button></div>
+  <div class="tools"><button id="geoSay" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.5 6.5 9.2H3.8a1.3 1.3 0 0 0-1.3 1.3v3a1.3 1.3 0 0 0 1.3 1.3h2.7L11 18.5a.8.8 0 0 0 1.3-.62V6.12a.8.8 0 0 0-1.3-.62Z" fill="currentColor"/><path d="M15.8 8.8a4.8 4.8 0 0 1 0 6.4M18.6 6.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
 </div>
 
 <!-- ============ PRIZES ============ -->
 <div class="view" id="v-dig">
   <div id="digLock" class="pane on">
-    <div id="lockIcon">🎁</div>
+    <div id="lockIcon"><img class="lock-art" src="art/home/dig.webp" alt=""></div>
     <div id="lockText" class="display">…</div>
     <div id="meterOuter"><div id="meterFill"></div></div>
     <div id="meterLabel"></div>
@@ -189,22 +191,22 @@
     <div id="digTop"><div class="prompt display" id="digPrompt">…</div><div id="boneCount"></div></div>
     <canvas id="dig"></canvas>
     <div id="dinoCard"><img id="dinoLive" alt="" hidden><div id="dinoName" class="display"></div><div id="dinoFact"></div><div id="dinoMus"></div></div>
-    <div class="tools"><button id="digQuit">🏠</button></div>
+    <div class="tools"><button id="digQuit" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div id="memPlay" class="pane">
     <div class="prompt display" id="memPrompt">…</div>
     <div id="memGrid"></div>
-    <div class="tools"><button class="quitBtn">🏠</button></div>
+    <div class="tools"><button class="quitBtn" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div id="balPlay" class="pane">
     <div class="prompt display" id="balPrompt">…</div>
     <canvas id="bal" class="gameCv"></canvas>
-    <div class="tools"><button class="quitBtn">🏠</button></div>
+    <div class="tools"><button class="quitBtn" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div id="bagPlay" class="pane">
     <div class="prompt display" id="bagPrompt">…</div>
     <canvas id="bag" class="gameCv"></canvas>
-    <div class="tools"><button class="quitBtn">🏠</button></div>
+    <div class="tools"><button class="quitBtn" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div id="quitSheet"><div class="qsBox">
     <div class="qsTitle display" id="qsTitle"></div>
@@ -214,23 +216,23 @@
   <div id="fwPlay" class="pane">
     <div class="prompt display" id="fwPrompt">…</div>
     <canvas id="fw" class="gameCv"></canvas>
-    <div class="tools"><button class="quitBtn">🏠</button></div>
+    <div class="tools"><button class="quitBtn" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div id="aqPlay" class="pane">
     <div class="prompt display" id="aqPrompt">…</div>
     <canvas id="aq" class="gameCv"></canvas>
-    <div class="tools"><button class="quitBtn">🏠</button></div>
+    <div class="tools"><button class="quitBtn" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div id="fedPlay" class="pane">
     <div class="prompt display" id="fedPrompt">…</div>
     <div id="fedStage"></div>
     <div id="fedTray"></div>
-    <div class="tools"><button class="quitBtn">🏠</button></div>
+    <div class="tools"><button class="quitBtn" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div id="rpPlay" class="pane">
     <div class="prompt display" id="rpPrompt">…</div>
     <canvas id="rp" class="gameCv"></canvas>
-    <div class="tools"><button class="quitBtn">🏠</button></div>
+    <div class="tools"><button class="quitBtn" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div id="supPlay" class="pane">
     <div class="prompt display" id="supPrompt">…</div>
@@ -238,13 +240,13 @@
       <canvas id="sup" class="gameCv"></canvas>
       <div id="supWord" class="display"></div>
     </div>
-    <div class="tools"><button class="quitBtn">🏠</button></div>
+    <div class="tools"><button class="quitBtn" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div id="roadPlay" class="pane">
     <div class="prompt display" id="roadPrompt">…</div>
     <canvas id="trackCv"></canvas>
     <div id="trackVehs"></div>
-    <div class="tools"><button class="quitBtn">🏠</button></div>
+    <div class="tools"><button class="quitBtn" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 10.5v8.5a1.5 1.5 0 0 0 1.5 1.5h3.2v-4.8a1.3 1.3 0 0 1 2.6 0v4.8h3.2A1.5 1.5 0 0 0 18 19v-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
 </div>
 
@@ -260,7 +262,7 @@
     <div id="factBox"><div id="factName" class="display">🪐</div><div id="factText">…</div></div>
     <div class="tools">
       <button id="zoomOut">➖</button><button id="zoomIn">➕</button><button id="zoomReset">⤢</button>
-      <button id="pauseBtn">⏸</button><button id="spaceQuizBtn">🎯</button><button id="spaceSayBtn">🔊</button>
+      <button id="pauseBtn">⏸</button><button id="spaceQuizBtn">🎯</button><button id="spaceSayBtn" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.5 6.5 9.2H3.8a1.3 1.3 0 0 0-1.3 1.3v3a1.3 1.3 0 0 0 1.3 1.3h2.7L11 18.5a.8.8 0 0 0 1.3-.62V6.12a.8.8 0 0 0-1.3-.62Z" fill="currentColor"/><path d="M15.8 8.8a4.8 4.8 0 0 1 0 6.4M18.6 6.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </div>
   </div>
   <div id="spaceBook" hidden>
@@ -392,7 +394,7 @@
 
 <div id="reward">
   <div id="rwRays"></div><div id="rwConf"></div>
-  <div id="rwChest">🎁</div>
+  <div id="rwChest"><img class="rw-art" src="art/home/dig.webp" alt=""></div>
   <div id="rwTitle" class="display"></div>
   <div id="rwSub"></div>
   <button class="btn" id="rwGo"></button>

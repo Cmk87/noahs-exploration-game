@@ -1277,7 +1277,7 @@ function update(dt){
 function render(now){
   if(TRAIN.ride&&!camAnim){const k=Math.max(kFit()*1.3,Math.min(CAM.k,kFit()*2.2)),tx=TRAIN.c-VW/2/k,ty=1190-VH/2/k;
     CAM.x+=(tx-CAM.x)*0.08;CAM.y+=(ty-CAM.y)*0.08;CAM.k+=(k-CAM.k)*0.08;clampCam(CAM);}
-  if(camAnim){const t=Math.min(1,(now-camAnim.t0)/camAnim.d),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,A=camAnim.from,B=camAnim.to;
+  if(camAnim){const t=Math.max(0,Math.min(1,(now-camAnim.t0)/camAnim.d)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,A=camAnim.from,B=camAnim.to;
     CAM.k=Math.exp(Math.log(A.k)+(Math.log(B.k)-Math.log(A.k))*e);
     const cxA=A.x+VW/2/A.k,cyA=A.y+VH/2/A.k,cxB=B.x+VW/2/B.k,cyB=B.y+VH/2/B.k;
     CAM.x=cxA+(cxB-cxA)*e-VW/2/CAM.k;CAM.y=cyA+(cyB-cyA)*e-VH/2/CAM.k;if(t>=1)camAnim=null;}
@@ -1327,6 +1327,6 @@ if(typeof cityIndustry==='function')cityIndustry(K);
 if(typeof cityEdge==='function')cityEdge(K);
 paws();
 if(document.fonts)document.fonts.load(FONT(20)).catch(()=>{});
-window.CITY={STATIC:()=>STATIC,newRound,round:()=>SAVE.round||1,done:()=>SAVE.done||0,total:()=>ANIMALS.length,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,viewOf,CAM,TRAIN,VEH,
+window.CITY={STATIC:()=>STATIC,newRound,round:()=>SAVE.round||1,done:()=>SAVE.done||0,total:()=>ANIMALS.length,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,
   setNight:v=>{nightOn=v;NIGHT=v?1:0;},act,FIND:()=>FIND,findNext,callTrain};
 })();
