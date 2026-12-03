@@ -11,11 +11,9 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
 
 const FAKE = () => {
   if (!window.speechSynthesis) window.speechSynthesis = {};
-  if (!window.SpeechSynthesisUtterance) {
-    window.SpeechSynthesisUtterance = class {
-      constructor(text) { this.text = text; }
-    };
-  }
+  window.SpeechSynthesisUtterance = class {
+    constructor(text) { this.text = text; }
+  };
   const DUR = 1600;
   window.__SPEECH = [];
   let current = null;
