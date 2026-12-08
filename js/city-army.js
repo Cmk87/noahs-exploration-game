@@ -26,7 +26,7 @@ ent('tank','💥',['der Panzer','the tank','el tanque','stridsvognen'],['Der Pan
 ent('shootingrange','🎯',['der Schießstand','the shooting range','el campo de tiro','skytebanen'],['Der Schießstand! Die Soldaten zielen auf die Zielscheiben. Peng, peng!','The shooting range! The soldiers aim at the targets. Bang, bang!','¡El campo de tiro! Los soldados apuntan a las dianas. ¡Pum, pum!','Skytebanen! Soldatene sikter på skyteskivene. Pang, pang!'],{find:1});
 ent('target','🎯',['die Zielscheibe','the target','la diana','skyteskiva'],['Die Zielscheibe! Treffer in die Mitte!','The target! Right in the middle!','¡La diana! ¡Justo en el centro!','Skyteskiva! Midt i blinken!'],{find:1});
 ent('armyheli','🚁',['der Militärhubschrauber','the army helicopter','el helicóptero militar','militærhelikopteret'],['Der Militärhubschrauber! Er hebt ab. Wapp, wapp, wapp!','The army helicopter! It is taking off. Chop, chop, chop!','¡El helicóptero militar! Despega. ¡Tac, tac, tac!','Militærhelikopteret! Det letter. Dunk, dunk, dunk!'],{find:1});
-ent('tent','⛺',['das Zelt','the tent','la tienda de campaña','teltet'],['Das Zelt! Hier hat ein Soldat geschlafen. Guten Morgen!','The tent! A soldier was sleeping in here. Good morning!','¡La tienda de campaña! Aquí dormía un soldado. ¡Buenos días!','Teltet! Her har en soldat sovet. God morgen!'],{find:1});
+ent('armytent','⛺',['das Zelt','the tent','la tienda de campaña','teltet'],['Das Zelt! Hier hat ein Soldat geschlafen. Guten Morgen!','The tent! A soldier was sleeping in here. Good morning!','¡La tienda de campaña! Aquí dormía un soldado. ¡Buenos días!','Teltet! Her har en soldat sovet. God morgen!'],{find:1});
 ent('jeep','🚙',['der Jeep','the jeep','el jeep','jeepen'],['Der Jeep! Er fährt über Stock und Stein.','The jeep! It drives over rocks and bumps.','¡El jeep! Va por cualquier camino.','Jeepen! Den kjører over stokk og stein.'],{find:1});
 ent('armyflag','🚩',['die Fahne','the flag','la bandera','flagget'],['Die Fahne geht hoch! Alle Soldaten grüßen.','The flag goes up! All the soldiers salute.','¡Se iza la bandera! Todos los soldados saludan.','Flagget heises! Alle soldatene hilser.'],{find:1});
 ent('general','🎖️',['der General','the general','el general','generalen'],['Der General! Er ist der Chef von allen Soldaten. Achtung, stillgestanden!','The general! He is the boss of all the soldiers. Attention!','¡El general! Es el jefe de todos los soldados. ¡Firmes!','Generalen! Han er sjefen for alle soldatene. Givakt!']);
@@ -153,11 +153,11 @@ K.TOP.push(()=>{if(HELI.t<0)return;const T=TT(),p=heliPos();if(!inV(p.x-80,p.y-p
 
 /* army tents: tap one and a sleepy soldier crawls out */
 const TENTS=[[5160,1180],[5270,1180],[5215,1250]];
-TENTS.forEach(([x,y],k)=>S(y,[x-48,y-60,x+48,y+4],()=>{const T=TT(),t=fx('tent'+k);ell(x,y,48,6,'rgba(0,0,0,.15)');
+TENTS.forEach(([x,y],k)=>S(y,[x-48,y-60,x+48,y+4],()=>{const T=TT(),t=fx('atent'+k);ell(x,y,48,6,'rgba(0,0,0,.15)');
   poly(OLIVE2,x-44,y,x,y-52,x+44,y);poly(OLIVE,x,y-52,x+44,y,x+30,y);poly('#3E4A28',x-12,y,x,y-30,x+12,y);ell(x-20,y-18,8,4,'#4A5A30');ell(x+16,y-30,6,3,'#7A8A52');
   ln('#5A6074',1.4,x-44,y,x-56,y+2);ln('#5A6074',1.4,x+44,y,x+56,y+2);
   if(t<5){const u=Math.min(1,t/1.2);soldier(x,y+u*14,1.4,t>1.6&&t<4?'salute':'stand',T,k+2);if(t<1.5&&Math.random()<0.05)textP(x+10,y-40,L3(['Gääähn!','Yaaawn!','¡Aaay, qué sueño!','Gjeeesp!']),'#FFFFFF',11);}
-  hit('tent',x-44,y-52,x+44,y,{small:1,ref:k});}));
+  hit('armytent',x-44,y-52,x+44,y,{small:1,ref:k});}));
 /* =============================================================
    MARCHING SQUAD ON THE PARADE GROUND
 ============================================================= */
@@ -324,7 +324,7 @@ Object.assign(TAP,{
   shootingrange:()=>{act('shootingrange');volley(1);},
   armyheli:()=>{if(HELI.t<0)HELI.t=0;S6.heli();},
   jeep:()=>{act('jeep');S6.honk();},
-  tent:k=>{if(typeof k==='number')act('tent'+k);SND.yawn();later(1.6,S6.bugle);},
+  armytent:k=>{if(typeof k==='number')act('atent'+k);SND.yawn();later(1.6,S6.bugle);},
   carrier:()=>{SND.ship();if(!launch())land();},
   jet:()=>{if(!launch())land();S6.jet();},
   kraken:()=>{swp(120,60,0.8,'sawtooth',0.1);}});

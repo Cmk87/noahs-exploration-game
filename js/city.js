@@ -1327,6 +1327,7 @@ const K={rr,circ,ell,poly,ln,star,shade,FONT,sign,win,gableB,flatB,kid,SKIN,HAIR
   SND,swp,tree,TCOL,sr,sm,li,ST,TAP,VIEW,TAU,wheel,shakeTree,g,rideTrain,TRAIN,STOP_WEST,flyTo,viewOf,
   GROUND0:[],GROUND1:[],UPDATE:[],DYN:[],TOP:[],ZONES:[],shake:0,FIND:()=>FIND,FOUND:()=>FOUND,setDY:v=>{HDY=v;},LIT};
 if(typeof cityWild==='function')cityWild(K);
+if(typeof cityValley==='function')cityValley(K);
 if(typeof cityFar==='function')cityFar(K);
 if(typeof cityWest==='function')cityWest(K);
 if(typeof cityIndustry==='function')cityIndustry(K);

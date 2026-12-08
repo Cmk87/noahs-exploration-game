@@ -62,7 +62,8 @@ to night.
 
 Around the town lies a whole world to scroll into (`js/city-wild.js`, 🧭 toggles town ↔ whole world):
 mountains with a waterfall, cable car, hut, snowman, ibex, marmot and eagle; a volcano that erupts above
-a dinosaur valley (Brachiosaurus, T. rex, Triceratops, Stegosaurus, a pterosaur and an egg that hatches);
+a dinosaur valley (Brachiosaurus, T. rex, Triceratops, Stegosaurus, Ankylosaurus, Spinosaurus,
+Parasaurolophus, a pterosaur and an egg that hatches);
 a deep forest with a beaver pond, tree house, wolf, boar, badger, woodpecker, stag, snail and butterflies;
 a campsite with a campfire; an airport whose plane takes off and flies around the world; a castle with a
 fire-breathing dragon, horses and sunflowers; and the beach and sea (crab, gull, starfish, seal, octopus,
@@ -100,6 +101,22 @@ A little church stands on the meadow above the town (tap it: the bells ring and 
 out under confetti), and a red-and-white lighthouse stands on the rocks at the beach below the Wild West,
 with a keeper's cottage. Its lamp turns all the way round, and at night the beam sweeps over the sea and
 the shore.
+
+Adventures in the dino valley and at the campsite (`js/city-valley.js`). Tap the T. rex: it roars and
+chases the Triceratops, which lowers its horns, and the T. rex runs off. When the volcano erupts, lava
+bombs land in the valley and leave smoking craters. The dinosaurs run for cover, the Brachiosaurus ducks,
+the Spinosaurus sinks into the swamp, the pterosaur flies away, and they all come back afterwards. Tap the
+explorer jeep and the T. rex chases it while an explorer takes flash photos; another explorer photographs
+the dinosaurs with a "Klick!". There are three new dinosaur stickers: an Ankylosaurus that swings its
+club tail, a Spinosaurus that fishes in the swamp, and a Parasaurolophus that honks through its crest. Tap
+a footprint and a fossil comes out of the ground: a bone, a skull, an ammonite, a tooth or a claw.
+
+At the campsite, a bear peeks out of a bush; tap it (or the picnic table) and it steals the picnic basket
+until the campers bang pots and throw a honey jar into the forest. Each tent hides a surprise: a sleepy
+camper, a dog, a raccoon with a cookie, loud snoring or a ghost. A kid plays guitar by the campfire, and
+at night the campfire tells a ghost story with a ghost rising out of a tent. There is also a lake with a
+canoe that tips over, a kid who catches a boot, a big fish or a little one, and a hammock that throws its
+sleeper out. Tap the caravan and a family pitches a tent step by step, until the wind blows it away.
 
 ## Draw a road
 

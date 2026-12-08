@@ -267,6 +267,7 @@ K.UPDATE.push(dt=>{const t=fx('volcano');
   if(Math.random()<dt*(t<7?10:1.6))puff(VX+rnd(-30,30),VTOP-6,{c:t<7?'#6E6670':'#9A949E',r:t<7?12:8,vy:-24-(t<7?30:0),max:3.4,vx:rnd(-6,6)});
   for(let i=BOMBS.length-1;i>=0;i--){const b=BOMBS[i];b.vy+=170*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.life+=dt;if(b.y>b.floor||b.life>4){BOMBS.splice(i,1);puff(b.x,b.y,{c:'#6E6670',r:5,max:1});}}
   if(K.autoErupt===undefined)K.autoErupt=40;K.autoErupt-=dt;if(K.autoErupt<0){K.autoErupt=45+Math.random()*30;for(let i=0;i<10;i++)puff(VX+rnd(-30,30),VTOP,{c:'#7E7680',r:10,vy:-50,max:3});}});
+K.SCARE=()=>{const t=fx('volcano');return t<2.2?Math.max(0,(t-0.4)/1.8):t<8?1:t<11?(11-t)/3:0;};
 function erupt(){act('volcano');K.shake=7;S2.rumble();
   for(let i=0;i<46;i++)BOMBS.push({x:VX+rnd(-40,40),y:VTOP,vx:rnd(-160,160),vy:rnd(-260,-120),life:0,floor:VTOP+rnd(120,560),r:rnd(4,9)});
   for(let i=0;i<24;i++)puff(VX+rnd(-40,40),VTOP,{c:'#5E5660',r:rnd(10,18),vy:rnd(-80,-40),vx:rnd(-20,20),max:4});
@@ -281,7 +282,8 @@ function cycad(x,y,s){if(ST.zoom<0.75){rr(x-3*s,y-26*s,6*s,26*s,2,'#8A6A3A');ell
   rr(x-3*s,y-26*s,6*s,26*s,3,'#8A6A3A');for(let k=0;k<4;k++)ln('#6E522E',1,x-3*s,y-6*s-k*6*s,x+3*s,y-8*s-k*6*s);
   for(let k=0;k<7;k++){const a=-Math.PI+k/6*Math.PI;g.save();g.translate(x,y-26*s);g.rotate(a+sw*0.02);ell(14*s,0,15*s,4*s,k%2?'#3E9A45':'#4CAF50');g.restore();}}
 function fern(x,y,s){if(ST.zoom<0.75){ell(x,y-6*s,13*s,7*s,'#4C9E3E');return;}ell(x,y+1,14*s,4*s,'rgba(20,60,20,.2)');for(let k=0;k<5;k++){const a=-Math.PI*0.85+k/4*Math.PI*0.7;g.save();g.translate(x,y);g.rotate(a);ell(12*s,0,13*s,3.5*s,k%2?'#5DB04A':'#4C9E3E');g.restore();}}
-JUNGLE.forEach(([x,y,s,k])=>S(y,[x-30,y-60,x+30,y+5],()=>k?cycad(x,y,s):fern(x,y,s)));
+const CLEAR=[[1885,262,60],[2590,236,110],[2440,500,62],[2300,260,40],[1890,100,135]];
+JUNGLE.filter(([x,y])=>!near(x,y,CLEAR,0)&&!(y>515&&x>1775)).forEach(([x,y,s,k])=>S(y,[x-30,y-60,x+30,y+5],()=>k?cycad(x,y,s):fern(x,y,s)));
 S(560,[1700,520,1770,565],()=>{rr(1733,532,4,30,1,'#7A4E33');sign(1735,532,62,16,SIGN2.dino[li()],'#8A5A3B','#FFE9C2');hit('dinovalley',1700,520,1770,565);});
 /* Brachiosaurus eating from a tall tree */
 S(332,[1900,110,2150,340],()=>{const T=TT(),t=fx('brachio'),x=2010,y=330,c='#86A9D6',cd=shade(c,-0.15);
@@ -292,40 +294,15 @@ S(332,[1900,110,2150,340],()=>{const T=TT(),t=fx('brachio'),x=2010,y=330,c='#86A
   [[-28,cd],[18,cd]].forEach(([lx,cc])=>rr(x+lx+6,y-46,13,46,5,cc));
   ell(x,y-60,50,27,c);ell(x+4,y-48,36,12,shade(c,0.25));[[-18,-70],[0,-76],[16,-66],[-30,-60]].forEach(([sx,sy])=>circ(x+sx,y+sy,4,cd));
   [[-28,c],[18,c]].forEach(([lx,cc])=>{rr(x+lx,y-44,14,44,5,cc);rr(x+lx-1,y-4,16,5,2,shade(c,-0.3));});
-  const reach=t<3?Math.sin(t/3*Math.PI)*12:0,sw=Math.sin(T*0.8)*5;
-  const P0=[x+32,y-68],P1=[x+72,y-118],P2=[x+70+sw+reach,y-176-reach*0.5];
+  const reach=t<3?Math.sin(t/3*Math.PI)*12:0,sw=Math.sin(T*0.8)*5,duck=K.SCARE()*70;
+  const P0=[x+32,y-68],P1=[x+72,y-118],P2=[x+70+sw+reach+duck*0.3,y-176-reach*0.5+duck];
   for(let k=0;k<=24;k++){const u=k/24,a=(1-u)*(1-u),b=2*(1-u)*u,d=u*u,px=a*P0[0]+b*P1[0]+d*P2[0],py=a*P0[1]+b*P1[1]+d*P2[1];circ(px,py,15-u*7,c);}
   const hx=P2[0],hy=P2[1],chew=Math.sin(T*8)*1.5;ell(hx+8,hy,15,9,c);ell(hx+18,hy+3+chew*0.3,8,4,shade(c,0.12));circ(hx+6,hy-4,2,'#222');circ(hx+6.6,hy-4.6,0.7,'#FFF');
   g.strokeStyle='#2B2233';g.lineWidth=1.2;g.beginPath();g.arc(hx+16,hy+3,5,0.2,1.2);g.stroke();
   if(Math.random()<0.02)PARTS.push({x:hx+22,y:hy,vx:rnd(-8,8),vy:rnd(-5,5),life:0,max:1.6,k:'leaf',r:3,c:'#4CAF50',gr:40});
   hit('brachio',x-90,hy-14,hx+28,y,{small:1});});
-/* T. rex pacing */
-S(382,[2330,280,2520,390],()=>{const T=TT(),t=fx('trex'),wx=2420+Math.sin(T*0.25)*60,f=Math.cos(T*0.25)>0?1:-1,x=wx,y=382,c='#5DAE5A',cd=shade(c,-0.2);
-  const roarO=t<2.5?Math.min(1,t*4)*(t>2?(2.5-t)*2:1):0,step=Math.sin(T*3)*(roarO?0:1);
-  ell(x,y+1,34,6,'rgba(20,60,20,.2)');
-  flip(x,y,f,()=>{
-    poly(c,-14,-54,-74,-36+Math.sin(T*2)*3,-12,-36);
-    g.save();g.translate(4,-36);g.rotate(-step*0.25);ell(0,8,9,14,cd);rr(-4,16,8,18,3,cd);rr(-6,32,18,5,2,cd);g.restore();
-    ell(0,-48,30,21,c);ell(6,-40,20,11,shade(c,0.25));
-    g.save();g.translate(-6,-36);g.rotate(step*0.25);ell(0,8,10,15,c);rr(-4,18,9,18,3,c);rr(-6,32,20,5,2,cd);g.restore();
-    ln(cd,3,22,-48,30,-40);ln(cd,3,18,-46,24,-38);
-    g.save();g.translate(22,-70);rr(0,-14,40,22,9,c);rr(28,-12,10,6,3,shade(c,0.1));circ(14,-6,3.2,'#FFF');circ(15,-6,1.8,'#222');ln(cd,2,10,-12,18,-11);
-    g.save();g.translate(4,6);g.rotate(roarO*0.6);rr(0,-2,34,9,5,c);for(let k=0;k<4;k++)poly('#FFFFFF',8+k*6,-2,11+k*6,-2,9.5+k*6,2);g.restore();
-    for(let k=0;k<4;k++)poly('#FFFFFF',12+k*6,8,15+k*6,8,13.5+k*6,4);if(roarO>0.3)ell(30,10,8,6*roarO,'#8A2A2A');g.restore();});
-  if(t<1.6&&Math.random()<0.15)textP(x+f*50,y-110,'ROAR!','#FFFFFF',16);
-  hit('trex',x-40,y-96,x+44,y,{small:1});});
-/* Triceratops */
-S(422,[1760,370,1890,430],()=>{const T=TT(),t=fx('trike'),dx=t<2?Math.sin(t/2*Math.PI)*36:0,x=1820+dx,y=422,c='#E8964A',cd=shade(c,-0.18);
-  ell(x,y+1,34,5,'rgba(20,60,20,.2)');
-  flip(x,y,1,()=>{poly(c,-26,-28,-50,-16,-24,-18);[-20,-10,12,22].forEach((lx,i)=>rr(lx-4,-14,9,14,3,i%2?c:cd));
-    ell(0,-24,30,17,c);ell(2,-17,22,7,shade(c,0.25));
-    circ(28,-32,19,'#D9783A');for(let k=0;k<7;k++){const a=-Math.PI*0.95+k/6*Math.PI*0.9;circ(28+Math.cos(a)*17,-32+Math.sin(a)*17,2.6,'#F2C24A');}
-    ell(40,-22,14,10,c);poly('#FFF6E0',36,-30,58,-46,40,-26);poly('#FFF6E0',44,-28,62,-38,46,-23);poly('#FFF6E0',50,-20,56,-27,52,-18);
-    poly(cd,52,-18,58,-15,51,-13);circ(41,-25,2,'#222');circ(41.6,-25.6,0.7,'#FFF');});
-  if(t<0.3&&Math.random()<0.5)puff(x+60,y-12,{c:'#FFFFFF',r:3,max:0.8});
-  hit('trike',x-48,y-52,x+62,y,{small:1});});
 /* Stegosaurus */
-S(472,[2140,420,2270,480],()=>{const T=TT(),t=fx('stego'),x=2200,y=472,c='#9A86D6',cd=shade(c,-0.18),sw=t<2?Math.sin(t*10)*0.5:Math.sin(T)*0.1;
+S(472,[2000,420,2470,480],()=>{const T=TT(),t=fx('stego'),x=2200+K.SCARE()*170,y=472,c='#9A86D6',cd=shade(c,-0.18),sw=t<2?Math.sin(t*10)*0.5:Math.sin(T)*0.1;
   ell(x,y+1,40,5,'rgba(20,60,20,.2)');
   flip(x,y,-1,()=>{g.save();g.translate(-28,-22);g.rotate(sw);poly(c,0,-6,-40,2,0,6);poly('#F2E6C9',-30,-1,-38,-12,-33,0);poly('#F2E6C9',-34,1,-44,-6,-37,2);poly('#F2E6C9',-30,3,-36,12,-33,3);g.restore();
     [-18,-8,12,22].forEach((lx,i)=>rr(lx-4,-16,9,16,3,i%2?c:cd));
@@ -333,7 +310,7 @@ S(472,[2140,420,2270,480],()=>{const T=TT(),t=fx('stego'),x=2200,y=472,c='#9A86D
     ell(0,-26,30,17,c);ell(2,-18,22,6,shade(c,0.25));ell(34,-16,10,7,c);circ(38,-18,1.6,'#222');});
   hit('stego',x-50,y-50,x+50,y,{small:1});});
 /* pterosaur circling the volcano */
-K.TOP.push(()=>{const T=TT(),t=fx('ptera'),a=T*(t<4?0.8:0.4),x=VX+Math.cos(a)*300,y=-430+Math.sin(a)*110,fl=Math.sin(T*(t<4?14:5));
+K.TOP.push(()=>{const T=TT(),t=fx('ptera'),sc=K.SCARE(),a=T*(t<4||sc?0.8:0.4),x=VX+Math.cos(a)*(300+sc*900),y=-430+Math.sin(a)*110-sc*500,fl=Math.sin(T*(t<4?14:5));
   if(!inV(x-50,y-30,x+50,y+30))return;
   g.save();g.translate(x,y);g.scale(-Math.sin(a)>0?1:-1,1);
   poly('#C9653E',-2,-2,-42,-10-fl*16,-30,4);poly('#C9653E',2,-2,42,-10-fl*16,30,4);poly('#E8956A',-2,-2,-42,-10-fl*16,-24,-4-fl*8);
@@ -431,16 +408,14 @@ S(500,[1530,470,1590,500],()=>{[[1540,488,'#FFFFFF'],[1556,494,'#FFE14D'],[1572,
 /* =============================================================
    EAST: campsite and airport
 ============================================================= */
-const TENTS=[[1330,930,'#FF8A3D'],[1470,898,'#3CC8F5'],[1700,940,'#7ED957']];
-TENTS.forEach(([x,y,c])=>S(y,[x-34,y-40,x+34,y+4],()=>{ell(x+4,y+1,34,6,'rgba(20,60,20,.2)');poly(shade(c,-0.18),x-32,y,x,y-38,x+4,y-38,x+36,y-4);poly(c,x-32,y,x,y-38,x+28,y);
-  poly('#3A2A30',x-8,y,x,y-20,x+8,y);ln('#7E889C',1,x,y-38,x,y-44);poly('#FFC928',x,y-44,x+8,y-41,x,y-38);hit('tent',x-34,y-44,x+36,y);}));
 S(1062,[1480,1010,1570,1070],()=>{const T=TT(),t=fx('campfire'),x=1525,y=1060,big=t<3?1.5:1;
   for(let k=0;k<8;k++){const a=k/8*TAU;ell(x+Math.cos(a)*18,y-4+Math.sin(a)*7,5,3.6,'#9AA4B8');}
   ln('#7A4E33',5,x-12,y-2,x+12,y-8);ln('#6E4228',5,x-12,y-8,x+12,y-2);
   for(let k=0;k<3;k++){const fl=Math.sin(T*12+k*2)*3,h=(16+k*4)*big;poly(['#FF5A2A','#FF9A2A','#FFE14D'][k],x-9+k*3,y-6,x+fl,y-6-h+k*4,x+9-k*3,y-6);}
   LIGHTS.push(x,y-14,ST.NIGHT>0.3?110:40,'#FF9A3A');
   if(Math.random()<(t<3?0.5:0.06))PARTS.push({x:x+rnd(-5,5),y:y-20,vx:rnd(-12,12),vy:rnd(-60,-30),life:0,max:1,k:'drop',r:2.6,c:'#FFD05A',gr:-10});
-  [[x-34,y+2,0],[x+34,y,2],[x,y+20,1]].forEach(([kx,ky,i])=>{kid(kx,ky,['#B78CFF','#FF5A5F','#3CC8F5'][i],SKIN[i],HAIR[i],1.1);
+  const bu=fx('boo'),jmp=bu<0.8?Math.sin(bu/0.8*Math.PI)*10:0;
+  [[x-34,y+2,0],[x+34,y,2],[x,y+20,1]].forEach(([kx,ky0,i])=>{const ky=ky0-jmp;kid(kx,ky,['#B78CFF','#FF5A5F','#3CC8F5'][i],SKIN[i],HAIR[i],1.1);
     ln('#8A5A3B',1,kx+(kx<x?4:-4),ky-8,kx+(kx<x?16:-16),ky-14);circ(kx+(kx<x?17:-17),ky-15,2.2,'#FFF6E0');});
   hit('campfire',x-24,y-30,x+24,y+4);});
 S(1135,[1730,1080,1840,1140],()=>{const x=1740,y=1135;ell(x+48,y+1,50,5,'rgba(0,0,0,.18)');rr(x,y-44,90,38,[14,14,4,4],'#FFFFFF');rr(x,y-22,90,6,0,'#3CC8F5');
