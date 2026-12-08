@@ -209,7 +209,9 @@
         return;
       }
       keys[k] = { t: m.t || now || 0, v: m.v };
-      if (lv !== m.v) adopt[k] = m.v;
+      /* Only adopt when the other side really adds something: merging a value with itself can still
+         change how it is written (field order, default fields), and that is not news. */
+      if (lv !== m.v && (lv == null || mergeValue(k, lv, lt, lv, lt).v !== m.v)) adopt[k] = m.v;
     });
     return { keys: keys, adopt: adopt };
   }

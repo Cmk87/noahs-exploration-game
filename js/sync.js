@@ -166,8 +166,22 @@ async function syncPull() {
     catch (e) { syncMsg = syncT().offline; }
   } else syncMsg = syncT().ok;
   syncRender();
-  if (changed) location.reload();
+  if (changed) syncReload();
 }
+/* New progress from the other device needs a fresh start of the page. Before the start screen is
+   tapped that is invisible. Once he is playing, the page is never pulled away from under him: it
+   reloads quietly the next time the app goes into the background, and then skips the start screen. */
+let syncReloadDue = false;
+function syncReload() {
+  if (typeof appStarted === 'undefined' || !appStarted) { location.reload(); return; }
+  syncReloadDue = true;
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && syncReloadDue) {
+    try { sessionStorage.setItem('sl_resume', String(Date.now())); } catch (e) {}
+    location.reload();
+  }
+});
 async function syncPushKeys(keys, rev) {
   const st = syncState();
   if (!st || !st.code || !syncConfigured()) return;

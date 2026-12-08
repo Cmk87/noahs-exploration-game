@@ -765,3 +765,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))
 /* ---- boot ---- */
 applyLangs();          // at the end, once every section's code is loaded
 gateText();renderPower(false);setMode('abc');fit();fitSky();traceKick();skyKick();
+/* After a quiet reload for new synced progress (js/sync.js), the start screen is not shown again:
+   he goes straight back home, and sound and voice wake up with his first touch. */
+(()=>{let due=false;try{due=!!sessionStorage.getItem('sl_resume');sessionStorage.removeItem('sl_resume');}catch(e){}
+  if(!due)return;
+  gate.removeEventListener('click',unlock);gate.style.display='none';advEnsure();showTab('home');fit();fitSky();
+  document.addEventListener('pointerdown',()=>{ac();loadVoices();appStarted=true;},{once:true,capture:true});})();
