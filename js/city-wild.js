@@ -683,5 +683,62 @@ K.ZONES.push((x,y)=>{
   if(((x-2160)/270)**2+((y-1520)/120)**2<1)return 'castle';
   return null;});
 at('sea',[1200,1950,1700,2300]);at('beach',[100,1730,800,1880]);at('volcano',[2150,-600,2560,-60]);at('dinovalley',[1800,100,2700,550]);
+/* =============================================================
+   A LITTLE CHURCH on the meadow above the town: tap it and the bells
+   ring, the doors open and a bride and groom come out under confetti
+============================================================= */
+ent('church','⛪',['die Kirche','the church','la iglesia','kirken'],['Die Kirche! Die Glocken läuten: Bimm, bamm! Da kommt ein Brautpaar heraus.','The church! The bells are ringing: ding, dong! A bride and groom are coming out.','¡La iglesia! Las campanas suenan: ¡din, don! Salen unos novios.','Kirken! Klokkene ringer: ding, dang! Et brudepar kommer ut.'],{find:1});
+const CHX=600,CHY=10;
+S(CHY+40,[CHX-20,CHY-150,CHX+130,CHY+44],()=>{const T=ST.T,t=fx('church'),x=CHX,y=CHY,w=112,d=40,h=50,{Ye}=gableB(x+8,y,w,d,h,'#F2EDE4','#B0503A'),base=y+d;
+  [[x+30],[x+96]].forEach(([wx])=>{rr(wx-7,Ye+12,14,22,[7,7,1,1],'#6FA8DC');ln('#F2EDE4',1,wx,Ye+12,wx,Ye+34);rr(wx-7,Ye+20,14,1.4,0,'#F2EDE4');K.LIT.push(wx-7,Ye+12,14,22);});
+  const open=t<7?Math.min(1,t*2)*(t>6?7-t:1):0;rr(x+52,base-28,24,28,[12,12,0,0],'#3A2A20');
+  rr(x+52,base-28,12*(1-open*0.8),28,[12,0,0,0],'#8A5A3B');rr(x+76-12*(1-open*0.8),base-28,12*(1-open*0.8),28,[0,12,0,0],'#8A5A3B');
+  // the bell tower with a clock, a swinging bell and a cross on the spire
+  const tx=x-12,tw=30,ttop=y-56;rr(tx,ttop,tw,base-ttop,[0,0,2,2],'#E8E2D6');rr(tx,ttop,tw,4,0,'#C9C1B0');
+  rr(tx+7,ttop+8,16,18,[8,8,0,0],'#3A3F52');const sw=t<4?Math.sin(t*7)*0.5:0;g.save();g.translate(tx+15,ttop+10);g.rotate(sw);poly('#E0A21A',-6,12,6,12,4,2,-4,2);circ(0,1.5,3.2,'#E0A21A');circ(0,13,1.6,'#9A6E1A');g.restore();
+  circ(tx+15,ttop+38,8,'#FFFFFF');circ(tx+15,ttop+38,8.5,'rgba(0,0,0,0)');ln('#2B2233',1.4,tx+15,ttop+38,tx+15,ttop+33);ln('#2B2233',1.4,tx+15,ttop+38,tx+19,ttop+38);
+  rr(tx+9,base-22,12,22,[6,6,0,0],'#6FA8DC');poly('#8A3A2A',tx-3,ttop,tx+tw+3,ttop,tx+15,ttop-46);
+  ln('#E0A21A',2.4,tx+15,ttop-46,tx+15,ttop-62);ln('#E0A21A',2.4,tx+9,ttop-56,tx+21,ttop-56);
+  if(t<4&&Math.sin(t*7)>0.95&&Math.random()<0.5)textP(tx+15+rnd(-14,14),ttop-10,'♪','#FFFFFF',13);
+  // the bride and groom
+  if(t>1&&t<9){const u=Math.min(1,(t-1)/1.6),cx=x+64,cy=base+u*22,hop=Math.abs(Math.sin(t*6))*2;
+    g.save();g.translate(cx-9,cy-hop);poly('#FFFFFF',-8,0,8,0,4,-12,-4,-12);rr(-3.6,-14,7.2,4,2,'#FFFFFF');circ(0,-17,4.4,SKIN[0]);g.fillStyle=HAIR[2];g.beginPath();g.arc(0,-18,4.6,Math.PI,TAU);g.fill();
+    g.globalAlpha=0.7;poly('#FFFFFF',-5,-20,5,-20,9,-6,-9,-6);g.globalAlpha=1;circ(5,-9,2.6,'#FF8FB1');g.restore();
+    g.save();g.translate(cx+9,cy-Math.abs(Math.sin(t*6+1))*2);rr(-4,-12,8,11,3,'#2B2D3A');rr(-1,-11,2,7,0,'#FFFFFF');poly('#E8443A',-1.6,-11,1.6,-11,0,-9);rr(-3.6,-2,3,3,1,'#2B2D3A');rr(0.6,-2,3,3,1,'#2B2D3A');
+    circ(0,-16,4.4,SKIN[2]);g.fillStyle=HAIR[1];g.beginPath();g.arc(0,-17,4.6,Math.PI,TAU);g.fill();g.restore();
+    if(Math.random()<0.4)PARTS.push({x:cx+rnd(-20,20),y:cy-30,vx:rnd(-30,30),vy:rnd(-50,-10),life:0,max:1.6,k:'leaf',r:3,c:['#FF8FB1','#FFE14D','#B78CFF','#FFFFFF'][Math.random()*4|0],gr:40});}
+  hit('church',tx-4,ttop-64,x+w+12,base);});
+const bells=()=>{for(let i=0;i<6;i++){beep(i%2?392:523,i*0.55,1.1,'sine',0.13);beep(i%2?784:1047,i*0.55,0.6,'sine',0.04);}};
+
+/* =============================================================
+   THE LIGHTHOUSE ON THE SHORE: its lamp turns all the way round and
+   at night the beam sweeps over the sea and the beach
+============================================================= */
+const LX=3330,LY=Math.round(seaY(LX))+8,LH=178,LAMP=[LX,LY-LH+8];
+S(LY+12,[LX-140,LY-LH-40,LX+90,LY+20],()=>{const T=ST.T,t=fx('lighthouse'),N=ST.NIGHT;
+  // keeper's cottage on the sand
+  const {Ye}=gableB(LX-130,LY-56,62,34,34,'#FFFFFF','#2F5FD0');win(LX-122,Ye+8,14,12,'#2F5FD0');rr(LX-96,LY-56+34-20,12,20,[2,2,0,0],'#8A5A3B');
+  // rocks at the water's edge
+  ell(LX+4,LY+8,62,14,'rgba(255,255,255,.5)');ell(LX-30,LY+2,26,12,'#7E7468');ell(LX+28,LY+4,30,12,'#8E8478');ell(LX,LY-2,36,14,'#9A9084');ell(LX-8,LY-6,16,6,'#B0A698');
+  // the tower: red and white stripes, getting narrower
+  const b0=24,b1=15;for(let k=0;k<6;k++){const y0=LY-6-k*(LH-40)/6,y1=y0-(LH-40)/6,w0=b0-(b0-b1)*k/6,w1=b0-(b0-b1)*(k+1)/6;poly(k%2?'#FFFFFF':'#E8443A',LX-w0,y0,LX+w0,y0,LX+w1,y1,LX-w1,y1);}
+  rr(LX-4,LY-30,8,18,[4,4,0,0],'#3A3F52');rr(LX-3,LY-80,6,9,3,'#BFE6FA');K.LIT.push(LX-3,LY-80,6,9);
+  const gy=LY-LH+34;rr(LX-22,gy,44,6,2,'#3A3F52');for(let k=0;k<7;k++)ln('#3A3F52',1.4,LX-20+k*6.6,gy,LX-20+k*6.6,gy-9);ln('#3A3F52',1.4,LX-22,gy-9,LX+22,gy-9);
+  // the keeper waves from the gallery when tapped
+  if(t<5){kid(LX+14,gy,'#2F5FD0',SKIN[3],'#E8E2D6',1.2);ln(SKIN[3],1.8,LX+18,gy-10,LX+22+Math.sin(T*12)*3,gy-20);}
+  // lantern room and dome
+  const on=0.35+0.65*N;rr(LX-12,gy-34,24,25,3,'#3A3F52');rr(LX-9,gy-31,18,19,2,`rgba(255,240,170,${0.5+0.5*on})`);
+  const a=T*(t<6?3.2:1.1),fx0=Math.cos(a);rr(LX-3+fx0*5,gy-27,6,11,2,'#FFF7C2');
+  g.fillStyle='#E8443A';g.beginPath();g.arc(LX,gy-34,13,Math.PI,TAU);g.fill();circ(LX,gy-48,3,'#3A3F52');
+  LIGHTS.push(LAMP[0],gy-22,50+60*N,'#FFF3B0');
+  hit('lighthouse',LX-28,gy-50,LX+28,LY+6,{ref:'sea'});});
+K.TOP.push(()=>{const N=ST.NIGHT,T=ST.T,t=fx('lighthouse'),L=900,gy=LY-LH+34,lx=LX,ly=gy-22;if(!inV(lx-L,ly-L*0.5,lx+L,ly+L*0.5))return;
+  const a=T*(t<6?3.2:1.1),al=0.05+0.5*N+(t<6?0.12:0);if(al<0.02)return;
+  [0,Math.PI].forEach((o,k)=>{if(k&&N<0.3)return;const b=a+o,sp=0.16,ex=Math.cos(b),ey=Math.sin(b)*0.5;
+    const gr=g.createRadialGradient(lx,ly,4,lx,ly,L);gr.addColorStop(0,`rgba(255,246,190,${al})`);gr.addColorStop(1,'rgba(255,246,190,0)');
+    g.fillStyle=gr;g.beginPath();g.moveTo(lx,ly);g.lineTo(lx+Math.cos(b-sp)*L,ly+Math.sin(b-sp)*L*0.5);g.lineTo(lx+Math.cos(b+sp)*L,ly+Math.sin(b+sp)*L*0.5);g.closePath();g.fill();
+    if(Math.abs(ey)>0.42&&ey>0){g.save();g.globalAlpha=al*0.8;circ(lx,ly,16,'#FFFBE0');g.restore();}});});
+const lightTap=TAP.lighthouse;
 at('airport',[2000,820,2700,1160]);at('castle',[2000,1280,2310,1500]);at('pond',[1366,256,1534,326]);
+Object.assign(TAP,{church:()=>{if(fx('church')<9)return true;act('church');bells();},lighthouse:(r,x,y)=>{if(r==='sea'){act('lighthouse');beep(110,0,1.4,'sawtooth',0.08);beep(82,0,1.4,'sine',0.12);return;}return lightTap&&lightTap(r,x,y);}});
 }

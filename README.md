@@ -96,6 +96,11 @@ In the sea below it, an aircraft carrier launches fighter jets that later come b
 treasure island and the carrier a pirate ship sails up and down; tap it and a giant octopus pulls it under
 the water, and a new ship sails in a little later.
 
+A little church stands on the meadow above the town (tap it: the bells ring and a bride and groom come
+out under confetti), and a red-and-white lighthouse stands on the rocks at the beach below the Wild West,
+with a keeper's cottage. Its lamp turns all the way round, and at night the beam sweeps over the sea and
+the shore.
+
 ## Draw a road
 
 ✏️ Straße / Road / Camino is a prize game (`js/play.js`), unlocked the same way as the others. A finger paints a track. Letting go sends the vehicle he picked — the same pictures as 🚗 Vehicles — along that line, with its noise and a cheer at the end. The background follows the vehicle: a town for cars, countryside and rails for the train, sky for the plane and helicopter, water for the boat, and fields for the tractor. A very long scribble stops growing once the road is full, and the start of the line stays. Drawing the line is the fine-motor practice.
