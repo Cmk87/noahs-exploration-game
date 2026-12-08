@@ -128,5 +128,14 @@ check(syncIsProgress('sl_power') && syncIsProgress('sl_write') && syncIsProgress
   check(JSON.parse(r.keys.sl_adv.v).date === '2026-11-22', 'a later adventure day replaces an earlier one');
 }
 
+{
+  // the same progress on both sides is not news, even when merging writes it a little differently
+  const city = JSON.stringify({ found: ['frog'], stars: 0 });
+  const r = syncMergeDoc({ sl_city: city }, { sl_city: 5 }, { sl_city: { t: 5, v: city } }, 9);
+  check(!('sl_city' in r.adopt), 'unchanged stickers do not count as new progress (no reload after the start screen)');
+  const r2 = syncMergeDoc({ sl_city: city }, { sl_city: 5 }, { sl_city: { t: 6, v: JSON.stringify({ found: ['frog', 'owl'], stars: 0 }) } }, 9);
+  check(JSON.parse(r2.adopt.sl_city || '{}').found.length === 2, 'a sticker found on the other device is still taken over');
+}
+
 console.log(failures ? `\n${failures} check(s) failed` : '\nSync merge passed');
 process.exit(failures ? 1 : 0);

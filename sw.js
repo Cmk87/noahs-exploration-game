@@ -1,8 +1,9 @@
-/* Offline support. Network first, so every launch with a connection picks
-   up the newest version from the server; the cached copy is only used
-   when there is no network (car, plane, flaky Wi-Fi). */
+/* Offline support. The app opens from the copy stored on the device, so a launch is
+   quick even on a slow connection or none at all (car, plane, flaky Wi-Fi). Each launch
+   also fetches the newest files in the background, so an update shows up at the next
+   launch. A new CACHE version downloads the whole new set at once. */
 importScripts('./flags/catalog.js');
-const CACHE='explorer-v94';
+const CACHE='explorer-v95';
 const TOWN_AUDIO='explorer-town-audio-1';
 const VOICE_PACK='explorer-voice-pack-1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-180.png','./icons/maskable-icon-512.png','./css/app.css','./fonts/baloo-2-latin-700-normal.woff2','./fonts/baloo-2-latin-800-normal.woff2','./fonts/nunito-latin-600-normal.woff2','./fonts/nunito-latin-800-normal.woff2',
@@ -82,14 +83,11 @@ self.addEventListener('fetch',e=>{
   if(isImg(req.url)){   // pictures: from the device if stored, otherwise download once and keep
     e.respondWith(caches.open(IMG).then(c=>c.match(req,{ignoreSearch:true}).then(r=>r||fetch(req).then(res=>{if(res.ok)c.put(req,res.clone());return res;}))));
     return;}
-  // a connection without real internet (car hotspot) can hang for ages: after 3 s use the cached copy
-  const fromCache=()=>caches.match(req,{ignoreSearch:true}).then(r=>r||(req.mode==='navigate'?caches.match('./index.html'):r));
-  e.respondWith(new Promise(resolve=>{
-    let done=false;const finish=r=>{if(!done&&r){done=true;resolve(r);}};
-    const t=setTimeout(()=>fromCache().then(finish),3000);
-    fetch(req).then(res=>{
-      if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy));}
-      clearTimeout(t);finish(res);
-    }).catch(()=>{clearTimeout(t);fromCache().then(r=>finish(r||Response.error()));});
-  }));
+  // The app's own files open straight from the device, so a launch never waits for the internet.
+  // A fresh copy is fetched in the background at the same time and used at the next launch.
+  const refresh=fetch(req,{cache:'no-cache'});
+  e.waitUntil(refresh.then(res=>res.ok?caches.open(CACHE).then(c=>c.put(req,res.clone())):0).catch(()=>{}));
+  e.respondWith(caches.open(CACHE).then(c=>c.match(req,{ignoreSearch:true})
+    .then(r=>r||(req.mode==='navigate'?c.match('./index.html'):r)))
+    .then(r=>r||refresh.then(res=>res.clone())).catch(()=>refresh.then(res=>res.clone())));
 });
