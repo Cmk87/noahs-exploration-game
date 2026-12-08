@@ -38,7 +38,9 @@ ent('jail','🚔',['das Gefängnis','the jail','la cárcel','fengselet'],['Das G
 ent('robber','🦹',['der Räuber','the robber','el ladrón','tyven'],['Der Räuber! Er hat Bonbons geklaut. Jetzt muss er hierbleiben.','The robber! He stole some sweets. Now he has to stay here.','¡El ladrón! Robó caramelos. Ahora tiene que quedarse aquí.','Tyven! Han har stjålet godteri. Nå må han bli her.'],{find:1});
 ent('cell','🔒',['die Zelle','the cell','la celda','cella'],null,{find:1});
 ent('guard','👮',['der Wärter','the guard','el guardia','vakta'],['Der Wärter! Er hat alle Schlüssel.','The guard! He has all the keys.','¡El guardia! Tiene todas las llaves.','Vakta! Han har alle nøklene.'],{find:1});
-ent('watchtower','🗼',['der Wachturm','the watchtower','la torre de vigilancia','vakttårnet'],['Der Wachturm! Von hier sieht man alles.','The watchtower! You can see everything from here.','¡La torre de vigilancia! Desde aquí se ve todo.','Vakttårnet! Herfra kan du se alt.'],{find:1});
+ent('watchtower','🗼',['der Wachturm','the watchtower','la torre de vigilancia','vakttårnet'],['Der Wachturm! Der Wächter mit dem Gewehr passt auf, dass kein Räuber abhaut.','The watchtower! The guard with the rifle makes sure no robber runs away.','¡La torre de vigilancia! El guardia del fusil vigila que ningún ladrón se escape.','Vakttårnet! Vakta med geværet passer på at ingen tyver rømmer.'],{find:1});
+ent('weights','🏋️',['die Hantel','the barbell','las pesas','vektstanga'],['Die Räuber machen Sport. Hau ruck, ganz schön schwer!','The robbers are working out. Heave-ho, that is heavy!','Los ladrones hacen ejercicio. ¡Aúpa, cuánto pesa!','Tyvene trener. Hiv og hoi, så tungt!'],{find:1});
+ent('kennel','🏠',['die Hundehütte','the kennel','la caseta del perro','hundehuset'],['Die Hundehütte! Hier wohnt der Wachhund. Er fängt jeden Räuber.','The kennel! The guard dog lives here. He catches every robber.','¡La caseta del perro! Aquí vive el perro guardián. Atrapa a todos los ladrones.','Hundehuset! Her bor vakthunden. Han fanger alle tyvene.'],{find:1});
 ent('policevan','🚐',['der Polizeibus','the police van','el furgón policial','politibussen'],['Der Polizeibus! Er bringt einen neuen Räuber.','The police van! It brings a new robber.','¡El furgón policial! Trae a un nuevo ladrón.','Politibussen! Den kommer med en ny tyv.'],{find:1});
 ent('jailyard','🏀',['der Gefängnishof','the jail yard','el patio de la cárcel','fengselsgården'],['Der Gefängnishof! Hier spielen die Räuber Basketball.','The jail yard! The robbers play basketball here.','¡El patio de la cárcel! Aquí los ladrones juegan al baloncesto.','Fengselsgården! Her spiller tyvene basketball.'],{find:1});
 ANI('elephant','🐘',['der Elefant','the elephant','el elefante','elefanten'],['Der Elefant! Törööö! Eigentlich wohnt er im Zirkus.','The elephant! Toot toot! He really lives at the circus.','¡El elefante! ¡Tuuut! En realidad vive en el circo.','Elefanten! Tuuut! Egentlig bor han i sirkuset.']);
@@ -77,11 +79,14 @@ K.GROUND0.push(()=>{
     g.fillStyle='rgba(255,255,255,.8)';for(let y=-110;y<770;y+=28)g.fillRect(4700,y,3,14);for(let x=4070;x<5350;x+=28)g.fillRect(x,431,14,3);
     rr(4560,290,104,110,6,'#B9BEC8');g.fillStyle='#FFFFFF';for(let k=0;k<4;k++)g.fillRect(4562,300+k*26,100,2);}
   if(inV(IX0,820,IX1,1710)){
-    rr(IX0,830,IX1-IX0,880,26,'#A8D88A');rr(4130,890,1180,770,10,'#C9C3B8');
-    rr(4330,1250,520,270,8,'#D98A5A');g.strokeStyle='#FFFFFF';g.lineWidth=3;g.strokeRect(4340,1260,500,250);g.beginPath();g.moveTo(4590,1260);g.lineTo(4590,1510);g.stroke();
-    g.beginPath();g.arc(4590,1385,40,0,TAU);g.stroke();
-    rr(4900,1300,180,140,8,'#7A5A3A');for(let r=0;r<4;r++)for(let c=0;c<6;c++){ell(4920+c*28,1320+r*32,8,4,'#5DB04A');}
-    rr(4720,840,44,60,0,'#646B7F');}
+    rr(IX0,830,IX1-IX0,880,26,'#A8D88A');rr(JX0-4,JY0-WH,JX1-JX0+8,JY1-JY0+WH,6,'#C9C3B8');rr(GATE0,JY0-WH,GATE1-GATE0,200,0,'#B5AEA2');
+    const [cx,cy,cw,ch]=CT;rr(cx,cy,cw,ch,8,'#D98A5A');g.strokeStyle='#FFFFFF';g.lineWidth=3;g.strokeRect(cx+10,cy+10,cw-20,ch-20);g.beginPath();g.moveTo(cx+cw/2,cy+10);g.lineTo(cx+cw/2,cy+ch-10);g.stroke();
+    g.beginPath();g.arc(cx+cw/2,cy+ch/2,30,0,TAU);g.stroke();
+    rr(4510,1190,180,120,8,'#7A5A3A');for(let r=0;r<4;r++)for(let c=0;c<6;c++){ell(4528+c*28,1206+r*28,8,4,'#5DB04A');}
+    rr(4508,1378,184,96,8,'#4F5568');rr(4570,1530,120,90,8,'#B9D89A');
+    rr(GATE0,814,GATE1-GATE0,JY0-WH-814,0,'#646B7F');
+    for(const wx of [JX0,JX1]){rr(wx-8,JY0-WH-4,16,JY1-JY0,3,'#9A958C');rr(wx-5,JY0-WH-4,10,JY1-JY0,2,'#BDB7AC');g.strokeStyle='#9AA4B8';g.lineWidth=1.3;
+      for(let y=JY0-WH;y<JY1-WH;y+=10){g.beginPath();g.arc(wx,y,5.5,0,TAU);g.stroke();}}}
 });
 
 /* =============================================================
@@ -220,37 +225,112 @@ K.DYN.push(L=>{const x=GT.x,y=446;if(!inV(x-60,y-60,x+60,y+10))return;L.push({y,
 S(780,[4060,760,5370,790],()=>{rr(4060,770,1310,6,2,'#9AA4B8');for(let x=4060;x<5370;x+=40)rr(x,756,3,22,1,'#9AA4B8');hit('industry',4060,-280,5370,770);});
 
 /* =============================================================
-   JAIL
+   JAIL (the west half of the block south of the road; the army base
+   next to it is in js/city-army.js). A high wall with razor wire,
+   six watchtowers with armed guards and searchlights, a cell block you
+   can look into, and a yard. Tap a robber and he tries to escape: the
+   alarm goes off, the searchlights find him, the guards shoot, and the
+   guard and the dog bring him back. The wall is much too high anyway.
 ============================================================= */
-const JX0=4140,JX1=5300,JY0=890,JY1=1660;
-function barbed(x0,y0,x1){g.strokeStyle='#7E889C';g.lineWidth=1;for(let x=x0;x<x1;x+=9){g.beginPath();g.arc(x,y0,4.5,0,TAU);g.stroke();}}
-S(JY0,[JX0-20,JY0-60,JX1+20,JY0+4],()=>{rr(JX0,JY0-34,560,34,0,'#B9B4AA');rr(4800,JY0-34,JX1-4800,34,0,'#B9B4AA');rr(JX0,JY0-38,JX1-JX0,5,2,'#9A958C');barbed(JX0,JY0-42,4710);barbed(4790,JY0-42,JX1);
-  const t=fx('policevan'),open=t<8?Math.min(1,t*2)*(t>7?(8-t):1):0;rr(4710+open*70,JY0-30,80,28,2,'#7E889C');g.strokeStyle='#5A6074';g.lineWidth=2;g.beginPath();for(let k=0;k<8;k++){g.moveTo(4714+open*70+k*10,JY0-30);g.lineTo(4714+open*70+k*10,JY0-2);}g.stroke();
-  rr(4800,JY0-64,40,30,3,'#E9ECF2');rr(4806,JY0-58,28,12,2,'#8ED2F4');circ(4820,JY0-52,4,SKIN[1]);rr(4800,JY0-68,40,6,2,'#2F5FD0');
-  sign(4640,JY0-58,130,18,L3(['GEFÄNGNIS','JAIL','CÁRCEL','FENGSEL']),'#2F5FD0','#FFFFFF');rr(4636,JY0-48,6,16,1,'#5A6074');
-  hit('jail',JX0,JY0-70,JX1,JY0);});
-S(JY1,[JX0-20,JY1-60,JX1+20,JY1+6],()=>{rr(JX0,JY1-34,JX1-JX0,34,[0,0,3,3],'#C9C4BA');rr(JX0,JY1-38,JX1-JX0,5,2,'#9A958C');barbed(JX0,JY1-42,JX1);
-  g.fillStyle='rgba(0,0,0,.06)';for(let x=JX0+60;x<JX1;x+=60)g.fillRect(x,JY1-34,2,34);});
-[[JX0,JY0],[JX1,JY0],[JX0,JY1],[JX1,JY1]].forEach(([wx,wy],i)=>S(wy+2,[wx-30,wy-150,wx+30,wy+4],()=>{const T=TT(),t=fx('watchtower');
-  ln('#7E889C',4,wx-14,wy,wx-10,wy-90);ln('#7E889C',4,wx+14,wy,wx+10,wy-90);ln('#7E889C',2,wx-12,wy-30,wx+12,wy-60);ln('#7E889C',2,wx+12,wy-30,wx-12,wy-60);
-  rr(wx-20,wy-118,40,28,3,'#E9ECF2');rr(wx-16,wy-112,32,12,2,'#8ED2F4');poly('#5A6074',wx-24,wy-118,wx,wy-136,wx+24,wy-118);
-  const a=T*(t<4?2:0.6)+i*1.6,lx=wx+Math.cos(a)*14,ly=wy-106;circ(lx,ly,4,'#FFF6C8');
-  g.save();g.globalAlpha=0.06+0.4*ST.NIGHT+(t<4?0.15:0);g.fillStyle='#FFF6C8';g.beginPath();g.moveTo(lx,ly);
-  const tx=(JX0+JX1)/2+Math.cos(a)*300,ty=1300+Math.sin(a*0.8)*160;g.lineTo(tx-40,ty);g.lineTo(tx+40,ty+20);g.closePath();g.fill();g.restore();
-  LIGHTS.push(lx,ly,40,'#FFF6C8');hit('watchtower',wx-24,wy-140,wx+24,wy);}));
-/* cell block, open front: two floors of cells */
-function robber(x,y,pose,s,T,i){s=s||1;const by=pose==='sleep'?0:0;
+const JX0=4140,JX1=4710,JY0=890,JY1=1660,WH=46;   // the wall all round, and how high it is
+const GATE0=4160,GATE1=4240,VX=4200;            // the gate in the north wall, where the police van drives in
+function razor(x0,y0,x1){g.strokeStyle='#9AA4B8';g.lineWidth=1.3;for(let x=x0;x<x1;x+=10){g.beginPath();g.arc(x,y0,5.5,0,TAU);g.stroke();}ln('#5A6074',1,x0,y0,x1,y0);}
+function wallFace(x0,x1,y){rr(x0,y-WH,x1-x0,WH,0,'#BDB7AC');g.fillStyle='rgba(0,0,0,.07)';for(let x=x0+40;x<x1;x+=40)g.fillRect(x,y-WH,2,WH);for(let yy=y-WH+12;yy<y;yy+=12)g.fillRect(x0,yy,x1-x0,1);
+  rr(x0,y-WH-4,x1-x0,7,2,'#9A958C');razor(x0,y-WH-10,x1);}
+/* the north wall with the gate, the guard booth and the sign */
+S(JY0,[JX0-20,JY0-WH-50,JX1+20,JY0+4],()=>{wallFace(JX0,GATE0,JY0);wallFace(GATE1,JX1,JY0);
+  const t=fx('policevan'),open=t<8?Math.min(1,t*2)*(t>7?(8-t):1):0;g.save();g.beginPath();g.rect(GATE0,JY0-WH-6,GATE1-GATE0,WH+6);g.clip();
+  rr(GATE0+open*72,JY0-WH,80,WH,2,'#7E889C');g.strokeStyle='#5A6074';g.lineWidth=2.4;g.beginPath();for(let k=0;k<9;k++){g.moveTo(GATE0+4+open*72+k*9,JY0-WH);g.lineTo(GATE0+4+open*72+k*9,JY0);}g.stroke();g.restore();
+  rr(GATE1+6,JY0-WH-30,42,30,3,'#E9ECF2');rr(GATE1+12,JY0-WH-24,30,12,2,'#8ED2F4');circ(GATE1+27,JY0-WH-18,4,SKIN[1]);rr(GATE1+6,JY0-WH-34,42,6,2,'#2F5FD0');
+  sign(4470,JY0-WH-22,130,18,L3(['GEFÄNGNIS','JAIL','CÁRCEL','FENGSEL']),'#2F5FD0','#FFFFFF');rr(4466,JY0-WH-12,6,12,1,'#5A6074');
+  hit('jail',JX0,JY0-WH-36,JX1,JY0);});
+S(JY1,[JX0-20,JY1-WH-20,JX1+20,JY1+6],()=>{wallFace(JX0,JX1,JY1);});
+/* ---------- the people: robbers, guards and the guard dog ---------- */
+function robber(x,y,pose,s,T,i){s=s||1;
   if(pose==='sleep'){g.save();g.translate(x,y);rr(-14*s,-6*s,28*s,6*s,2,'#F2EDE4');for(let k=0;k<4;k++)rr(-12*s+k*7*s,-6*s,3.5*s,6*s,0,'#2B2233');circ(16*s,-5*s,5*s,SKIN[(i+1)%4]);
     rr(12*s,-7*s,9*s,3*s,1,'#2B2233');g.restore();if(Math.random()<0.01)textP(x+20,y-14,'z','#FFFFFF',10);return;}
-  const push=pose==='push'?Math.abs(Math.sin(T*4))*5:0,wave=pose==='wave';
-  g.save();g.translate(x,y+push);rr(-6*s,-16*s,12*s,15*s,3*s,'#F2EDE4');for(let k=0;k<4;k++)rr(-6*s,-15*s+k*4*s,12*s,2*s,0,'#2B2233');
-  rr(-5*s,-2*s,4*s,4*s,1,'#2B2233');rr(1*s,-2*s,4*s,4*s,1,'#2B2233');circ(0,-22*s,6*s,SKIN[(i+1)%4]);
+  const push=pose==='push'?Math.abs(Math.sin(T*4))*5:0,wave=pose==='wave',run=pose==='run',k=run?Math.sin(T*18):0,sk=SKIN[(i+1)%4];
+  g.save();g.translate(x,y+push);
+  if(run){ln(sk,2.4*s,-5*s,-13*s,-9*s-k*4*s,-6*s);ln(sk,2.4*s,5*s,-13*s,9*s+k*4*s,-6*s);}
+  if(pose==='climb'){const a=Math.sin(T*9)*2*s;rr(-8*s,-36*s+a,3*s,14*s,1.5*s,sk);rr(5*s,-36*s-a,3*s,14*s,1.5*s,sk);}
+  rr(-6*s,-16*s,12*s,15*s,3*s,'#F2EDE4');for(let j=0;j<4;j++)rr(-6*s,-15*s+j*4*s,12*s,2*s,0,'#2B2233');
+  rr(-5*s+k*2*s,-2*s,4*s,4*s,1,'#2B2233');rr(1*s-k*2*s,-2*s,4*s,4*s,1,'#2B2233');circ(0,-22*s,6*s,sk);
   rr(-6.4*s,-25*s,12.8*s,4*s,2*s,'#2B2233');circ(-2.4*s,-23*s,1.1*s,'#FFFFFF');circ(2.4*s,-23*s,1.1*s,'#FFFFFF');circ(-2.4*s,-23*s,0.6*s,'#222');circ(2.4*s,-23*s,0.6*s,'#222');
   g.fillStyle=HAIR[i%4];g.beginPath();g.arc(0,-24*s,6*s,Math.PI,TAU);g.fill();
   if(pose==='harmonica'){rr(-4*s,-19*s,8*s,3*s,1,'#9AA4B8');if(Math.random()<0.03)textP(x+10,y-30,'♪','#FFFFFF',12);}
-  if(wave){g.save();g.translate(5*s,-14*s);g.rotate(-2.2+Math.sin(T*10)*0.4);rr(-1.5*s,0,3*s,10*s,1.5*s,SKIN[(i+1)%4]);g.restore();}
+  if(wave){g.save();g.translate(5*s,-14*s);g.rotate(-2.2+Math.sin(T*10)*0.4);rr(-1.5*s,0,3*s,10*s,1.5*s,sk);g.restore();}
   if(pose==='read'){rr(-7*s,-14*s,14*s,9*s,1,'#FF8A3D');ln('#FFFFFF',1,0,-14*s,0,-5*s);}
+  if(pose==='lift'){const up=fx('weights')<3?Math.abs(Math.sin(T*5)):(Math.sin(T*1.6)+1)/2,by=-30*s-up*10*s;   // a barbell over his head
+    ln(sk,2.4*s,-5*s,-14*s,-11*s,by);ln(sk,2.4*s,5*s,-14*s,11*s,by);ln('#5A6074',2*s,-20*s,by,20*s,by);rr(-24*s,by-6*s,5*s,12*s,1,'#2B2D3A');rr(19*s,by-6*s,5*s,12*s,1,'#2B2D3A');}
   g.restore();}
+function guardFig(x,y,s,run,T){const b=run?Math.abs(Math.sin(T*16))*3:0;g.save();g.translate(x,y-b);kid(0,0,'#2F5FD0',SKIN[2],'#2B2233',s);
+  rr(-4.7*s,-17.3*s,9.4*s,2.7*s,1.3*s,'#1E3F8A');rr(-3.3*s,-20*s,6.6*s,3.3*s,1.3*s,'#1E3F8A');circ(4*s,-5.3*s,1.6*s,'#FFC928');
+  if(run){const k=Math.sin(T*16)*2*s;rr(-3*s+k,-1*s,2.4*s,3*s,1,'#1E3F8A');rr(0.6*s-k,-1*s,2.4*s,3*s,1,'#1E3F8A');}g.restore();}
+function dogFig(x,y,f,s,bark,T,run){g.save();g.translate(x,y-(run?Math.abs(Math.sin(T*16))*3:0));g.scale(f*s,s);ell(0,1,14,3,'rgba(0,0,0,.15)');
+  [-8,-4,5,9].forEach((lx,j)=>rr(lx-1.4+(run?Math.sin(T*16+j*1.6)*2:0),-10,2.8,10,1,'#5A3A2A'));ell(0,-13,12,6,'#8A5A3B');ell(-4,-15,6,4,'#3A2A20');
+  ln('#8A5A3B',2.4,-11,-14,-16,-20+Math.sin(T*8)*3);g.save();g.translate(11,-19);circ(0,0,6,'#8A5A3B');ell(6,2,5,3.4,'#8A5A3B');circ(10,1,1.4,'#222');circ(1,-1.6,1,'#222');
+  poly('#3A2A20',-4,-3,-2,-11,2,-4);if(bark)ell(8,5,3,2,'#5A2A2A');g.restore();rr(-2,-18,10,3,1,'#2F5FD0');g.restore();}
+const gun=()=>{noise(0.07,0.32);swp(900,120,0.12,'square',0.05);};
+/* ---------- the escape ---------- */
+const BX=4260,BW=440,BY=1040,BD=92,BH=176,BYe=BY+BD-BH,BIX=BX+14,BIY=BYe+36,BIW=BW-28,BIH=BH-44,CW=BIW/4,FH=BIH/2;   // the cell block
+const cellXY=i=>[BIX+(i%4)*CW+CW/2,BIY+(i>>2)*FH+FH-4];
+const YARD=BY+BD+18,KEN=[4620,1600];             // where he lands when he jumps out of the block; the dog kennel
+const ESC={t:-1,i:-1,sx:0,tx:0,said:0,shot:0};
+const ESC_SAY=['Alarm! Der Räuber haut ab! Schnell, haltet ihn!','Alarm! The robber is escaping! Quick, stop him!','¡Alarma! ¡El ladrón se escapa! ¡Rápido, que no se vaya!','Alarm! Tyven rømmer! Fort, stopp ham!'];
+const CAUGHT=['Erwischt! Die Mauer ist viel zu hoch. Zurück in die Zelle!','Caught! The wall is much too high. Back to your cell!','¡Atrapado! El muro es demasiado alto. ¡De vuelta a la celda!','Tatt! Muren er altfor høy. Tilbake i cella!'];
+const STOP=['Halt! Stehen bleiben!','Stop! Stay right there!','¡Alto! ¡Quieto ahí!','Stopp! Stå stille!'];
+const ESC_END=14.6;
+function escPos(){const t=ESC.t,[cx,cy]=cellXY(ESC.i),wy=JY1-WH-6;
+  if(t<0.6)return {x:cx,y:cy,p:'stand',hide:1};
+  if(t<1.2){const u=(t-0.6)/0.6;return {x:cx,y:cy+(YARD-cy)*u-Math.sin(u*Math.PI)*26,p:'run'};}
+  if(t<6.2){const u=(t-1.2)/5;return {x:ESC.sx+(ESC.tx-ESC.sx)*sm(u)+Math.sin(u*Math.PI*4)*46*(1-u),y:YARD+(wy-YARD)*u,p:'run'};}
+  if(t<8.6)return {x:ESC.tx,y:wy-Math.abs(Math.sin((t-6.2)*2.6))*24,p:'climb'};
+  if(t<9.2)return {x:ESC.tx,y:wy,p:'wave'};
+  if(t<13.2){const u=sm((t-9.2)/4);return {x:ESC.tx+(ESC.sx-ESC.tx)*u,y:wy+(YARD-wy)*u,p:'run'};}
+  if(t<13.8){const u=(t-13.2)/0.6;return {x:cx,y:YARD+(cy-YARD)*u-Math.sin(u*Math.PI)*26,p:'run'};}
+  return {x:cx,y:cy,p:'stand',hide:1};}
+function guardPos(){const t=ESC.t,wy=JY1-WH-6,gx0=VX+60,gy0=YARD-4;
+  if(t<5.2||t>13.2)return null;
+  if(t<8.4){const u=sm((t-5.2)/3.2);return {x:gx0+(ESC.tx-24-gx0)*u,y:gy0+(wy-gy0)*u,run:1};}
+  if(t<9.2)return {x:ESC.tx-24,y:wy,run:0};
+  const u=sm((t-9.2)/4);return {x:ESC.tx-24+(gx0-ESC.tx+24)*u,y:wy+(gy0-wy)*u,run:1};}
+function dogPos(){const t=ESC.t,wy=JY1-WH-2;
+  if(t<5.6||t>12.6)return null;
+  if(t<8)  {const u=sm((t-5.6)/2.4);return {x:KEN[0]+(ESC.tx+26-KEN[0])*u,y:KEN[1]+(wy-KEN[1])*u,f:ESC.tx+26<KEN[0]?-1:1,run:1};}
+  if(t<9.6)return {x:ESC.tx+26+Math.sin(t*6)*6,y:wy,f:-1,run:0,bark:1};
+  const u=sm((t-9.6)/3);return {x:ESC.tx+26+(KEN[0]-ESC.tx-26)*u,y:wy+(KEN[1]-wy)*u,f:KEN[0]>ESC.tx?1:-1,run:1};}
+function startEscape(i){if(ESC.t>=0||typeof i!=='number')return false;const [cx]=cellXY(i);
+  Object.assign(ESC,{t:0,i,sx:cx,tx:JX0+60+Math.random()*(JX1-JX0-120),said:0,shot:0});S5.alarm();later(2.2,S5.alarm);return true;}
+K.UPDATE.push(dt=>{if(ESC.t<0)return;ESC.t+=dt;const t=ESC.t;
+  if(t>1.4&&t<8.6&&t>ESC.shot){ESC.shot=t+0.3+Math.random()*0.35;const p=escPos();let best=0,bd=1e9;
+    TW.forEach((w,k)=>{const d=Math.hypot(w[0]-p.x,w[1]-p.y)+Math.random()*200;if(d<bd){bd=d;best=k;}});
+    TWS[best]=TT();gun();const mx=p.x+(Math.random()<0.5?-1:1)*(16+Math.random()*24),my=p.y+rnd(-6,8);
+    burst(mx,my,'drop',6,'#A89F90',0.45);if(Math.random()<0.45)textP(TW[best][0],TW[best][1]-190,'PENG!','#FFE14D',15);}
+  if(t>8.6&&!ESC.said){ESC.said=1;textP(ESC.tx,JY1-120,L3(['Erwischt!','Caught!','¡Atrapado!','Tatt!']),'#FFFFFF',16);if(typeof say==='function')say(L3(CAUGHT));act('policedog');S5.woof();}
+  if(t>ESC_END)ESC.t=-1;});
+K.DYN.push(L=>{if(ESC.t<0||!inV(JX0,BYe-60,JX1,JY1+10))return;const T=TT(),p=escPos(),gp=guardPos(),dp=dogPos();
+  if(!p.hide)L.push({y:p.y,f:()=>{robber(p.x,p.y,p.p,1.4,T,ESC.i);hit('robber',p.x-14,p.y-44,p.x+14,p.y+2,{moving:1,small:1,ref:'run'});}});
+  if(gp)L.push({y:gp.y,f:()=>{guardFig(gp.x,gp.y,1.5,gp.run,T);hit('guard',gp.x-12,gp.y-34,gp.x+12,gp.y+2,{moving:1,small:1});}});
+  if(dp)L.push({y:dp.y,f:()=>{dogFig(dp.x,dp.y,dp.f,1.2,dp.bark&&Math.sin(T*12)>0,T,dp.run);if(dp.bark&&Math.random()<0.012)textP(dp.x,dp.y-34,'Wuff!','#FFFFFF',12);
+    hit('policedog',dp.x-20,dp.y-30,dp.x+20,dp.y+2,{moving:1,small:1});}});});
+/* ---------- six watchtowers: a guard with a rifle and a searchlight in each ---------- */
+const TW=[[JX0,JY0],[JX1,JY0],[JX0,(JY0+JY1)/2],[JX1,(JY0+JY1)/2],[JX0,JY1],[JX1,JY1]],TWS=TW.map(()=>-99);
+TW.forEach(([wx,wy],i)=>S(wy+3,[wx-34,wy-190,wx+34,wy+4],()=>{const T=TT(),t=fx('watchtower'),esc=ESC.t>1&&ESC.t<9.2,p=esc?escPos():null,cy=wy-150;
+  ln('#6E7890',5,wx-17,wy,wx-12,wy-118);ln('#6E7890',5,wx+17,wy,wx+12,wy-118);for(let k=0;k<3;k++){const y0=wy-k*38;ln('#6E7890',2,wx-16,y0-4,wx+14,y0-36);ln('#6E7890',2,wx+16,y0-4,wx-14,y0-36);}
+  rr(wx-26,wy-122,52,6,2,'#5A6074');rr(wx-24,cy,48,30,3,'#E9ECF2');rr(wx-20,cy+5,40,13,2,'#8ED2F4');
+  // the guard, and his rifle pointing at the runaway (or up in the air)
+  const gx=wx+(p?(p.x>wx?5:-5):Math.sin(T*0.7+i)*6);circ(gx,cy+11,5,SKIN[(i+2)%4]);rr(gx-6,cy+4,12,5,2.5,'#2F4A2A');rr(gx-5,cy+16,10,6,2,'#2F5FD0');
+  const shot=T-TWS[i]<0.12||(t<0.8&&Math.sin(t*20+i)>0.85),a=p?Math.atan2(p.y-20-(cy+14),p.x-gx):(t<3?-Math.PI/2+0.3*(i%2?1:-1):(i%2?-0.6:-2.55));
+  const bx=gx+Math.cos(a)*26,by=cy+14+Math.sin(a)*26;ln('#2B2D3A',3,gx,cy+14,bx,by);
+  if(shot){star(bx,by,7,'#FFE14D');circ(bx,by,3,'#FFFFFF');LIGHTS.push(bx,by,40,'#FFE680');if(p&&T-TWS[i]<0.06)ln('rgba(255,236,140,.8)',1.4,bx,by,bx+Math.cos(a)*120,by+Math.sin(a)*120);}
+  rr(wx-24,cy+22,48,8,2,'#C9CED8');poly('#4F5568',wx-30,cy,wx,cy-20,wx+30,cy);
+  // searchlight on the roof
+  const sa=T*(t<4?2:0.6)+i*1.6,lx=wx+12,ly=cy-12;circ(lx,ly,5,'#FFF6C8');rr(lx-6,ly+2,12,4,1,'#5A6074');
+  const tx=p?p.x:(JX0+JX1)/2+Math.cos(sa)*230,ty=p?p.y-10:1280+Math.sin(sa*0.8)*260;
+  g.save();g.globalAlpha=0.06+0.4*ST.NIGHT+(t<4||p?0.16:0);g.fillStyle='#FFF6C8';g.beginPath();g.moveTo(lx,ly);g.lineTo(tx-34,ty);g.lineTo(tx+34,ty+14);g.closePath();g.fill();
+  ell(tx,ty+7,38,14,'#FFF6C8');g.restore();
+  LIGHTS.push(lx,ly,40,'#FFF6C8');if(p)LIGHTS.push(tx,ty,60,'#FFF6C8');hit('watchtower',wx-28,wy-172,wx+28,wy);}));
+/* cell block, open front: two floors of cells */
 const POSES=['sleep','read','harmonica','push','wave','read','sleep','wave'];
 const CELL={open:-1};
 /* every prisoner has his own story (cell number → what he did), matching what he does in his cell */
@@ -263,55 +343,70 @@ const CRIMES=[
   ['Er hat ein Geschenk vom Schlitten des Weihnachtsmanns geklaut. Er sagt: Es tut mir leid!','He took a present from Santa’s sleigh. He says: I am sorry!','Robó un regalo del trineo de Papá Noel. Dice: ¡Lo siento!','Han tok en gave fra sleden til julenissen. Han sier: Unnskyld!'],
   ['Er schnarcht! Er hat nachts die Luft aus allen Fahrradreifen gelassen.','He is snoring! At night he let the air out of all the bike tyres.','¡Está roncando! Por la noche desinfló las ruedas de todas las bicis.','Han snorker! Om natta slapp han luften ut av alle sykkeldekkene.'],
   ['Er hat dem Bäcker alle Brezeln weggegessen. Jetzt winkt er dir zu!','He ate all the baker’s pretzels. Now he is waving at you!','Se comió todo el pan del panadero. ¡Ahora te saluda!','Han spiste opp alle kringlene til bakeren. Nå vinker han til deg!']];
-S(1132,[4320,890,4900,1134],()=>{const T=TT(),x=4320,y=1040,w=580,d=92,h=176,Ye=y+d-h,base=y+d,ct=fx('cell');
+const doorOpen=(i,ct)=>{if(ESC.i===i&&ESC.t>=0){const t=ESC.t;return t<0.6?sm(t/0.6):t<13.8?1:t<14.4?1-sm((t-13.8)/0.6):0;}
+  return CELL.open===i&&ct<3?Math.sin(Math.min(1,ct)*Math.PI/2)*(ct>2.5?(3-ct)*2:1):0;};
+S(BY+BD,[BX-4,BY-BH-30,BX+BW+4,BY+BD+2],()=>{const T=TT(),x=BX,y=BY,w=BW,d=BD,h=BH,Ye=BYe,base=y+d,ct=fx('cell'),esc=ESC.t>=0&&ESC.t<13;
   rr(x+6,base-5,w+8,10,5,'rgba(0,0,0,.15)');rr(x,y-h,w,d,4,'#B9B4AA');rr(x,Ye,w,h,[0,0,3,3],'#D3CDC2');rr(x,Ye,w,8,0,'#2F5FD0');
   sign(x+w/2,Ye+20,150,18,L3(['GEFÄNGNIS','JAIL','CÁRCEL','FENGSEL']),'#2F5FD0','#FFFFFF');
-  const ix=x+14,iy=Ye+36,iw=w-28,ih=h-44,cw=iw/4,fh=ih/2;rr(ix-4,iy-4,iw+8,ih+8,6,'#8E8A80');rr(ix,iy,iw,ih,4,'#EDE7DA');
+  // the alarm light on the roof
+  const on=esc&&Math.sin(T*14)>0;rr(x+w/2-8,y-h+d/2-10,16,12,4,on?'#FF3B30':'#9A3A3A');if(esc){LIGHTS.push(x+w/2,y-h+d/2-4,on?120:60,'#FF3B30');if(on){g.save();g.globalAlpha=0.25;circ(x+w/2,y-h+d/2-4,40,'#FF3B30');g.restore();}}
+  const ix=BIX,iy=BIY,iw=BIW,ih=BIH,cw=CW,fh=FH;rr(ix-4,iy-4,iw+8,ih+8,6,'#8E8A80');rr(ix,iy,iw,ih,4,'#EDE7DA');
   g.save();g.beginPath();g.rect(ix,iy,iw,ih);g.clip();
   for(let f=0;f<2;f++)for(let c=0;c<4;c++){const cx=ix+c*cw,cy=iy+f*fh,i=f*4+c;rr(cx+2,cy+2,cw-4,fh-4,2,i%2?'#E3DACB':'#DCD2C2');
     rr(cx+cw/2-8,cy+8,16,12,2,'#8ED2F4');for(let k=0;k<3;k++)ln('#5A6074',1.4,cx+cw/2-5+k*5,cy+8,cx+cw/2-5+k*5,cy+20);
     rr(cx+6,cy+fh-22,cw*0.45,6,2,'#9A6440');rr(cx+6,cy+fh-28,cw*0.45,6,2,'#3CC8F5');rr(cx+6,cy+fh-16,3,14,1,'#7A4E33');
     ell(cx+cw-16,cy+fh-10,7,4,'#FFFFFF');rr(cx+cw-20,cy+fh-12,8,10,2,'#FFFFFF');
-    const pose=POSES[i];if(pose==='sleep')robber(cx+6+cw*0.22,cy+fh-28,'sleep',1.2,T,i);else robber(cx+cw*0.5,cy+fh-4,CELL.open===i&&ct<3?'wave':pose,1.2,T,i);
-    const open=CELL.open===i&&ct<3?Math.sin(Math.min(1,ct)*Math.PI/2)*(ct>2.5?(3-ct)*2:1):0;
+    const gone=ESC.i===i&&ESC.t>=0.6&&ESC.t<13.8,pose=POSES[i];
+    if(!gone){if(pose==='sleep'&&!(ESC.i===i&&ESC.t>=0))robber(cx+6+cw*0.22,cy+fh-28,'sleep',1.2,T,i);else robber(cx+cw*0.5,cy+fh-4,CELL.open===i&&ct<3?'wave':pose==='sleep'?'stand':pose,1.2,T,i);}
+    const open=doorOpen(i,ct);
     g.strokeStyle='#4F5568';g.lineWidth=2.6;g.beginPath();for(let k=0;k<=12;k++){const bx=cx+3+k*(cw-6)/12;const slide=k>=7&&k<=11?open*(cw*0.35):0;g.moveTo(bx-slide,cy+2);g.lineTo(bx-slide,cy+fh-2);}g.stroke();
     rr(cx+2,cy+2,cw-4,4,1,'#4F5568');rr(cx+2,cy+fh/2,cw-4,3,1,'#4F5568');
     hit('robber',cx+cw*0.2,cy+10,cx+cw*0.8,cy+fh,{small:1,ref:i});}
   rr(ix,iy+fh-2,iw,5,1,'#8E8A80');
   const gx=ix+40+((T*24)%(iw-80)),gd=Math.floor(T*24/(iw-80))%2;const gxx=gd?ix+iw-40-((T*24)%(iw-80)):gx;
   g.restore();
-  g.save();g.translate(gxx,iy+ih+2);kid(0,0,'#2F5FD0',SKIN[2],'#2B2233',1.5);rr(-7,-26,14,4,2,'#1E3F8A');rr(-5,-30,10,5,2,'#1E3F8A');circ(6,-8,2.4,'#FFC928');
-  if(fx('guard')<2)for(let k=0;k<3;k++)ln('#FFC928',1,6,-8,9+k,-3);g.restore();
-  hit('guard',gxx-12,iy+ih-34,gxx+12,iy+ih+4,{moving:1,small:1});
+  if(!(ESC.t>=5.2&&ESC.t<=13.2)){guardFig(gxx,iy+ih+2,1.5,0,T);if(fx('guard')<2)for(let k=0;k<3;k++)ln('#FFC928',1,gxx+6,iy+ih-6,gxx+9+k,iy+ih-1);
+    hit('guard',gxx-12,iy+ih-34,gxx+12,iy+ih+4,{moving:1,small:1});}
   hit('jail',x-4,y-h,x+w+4,base);});
-/* exercise yard: basketball, laundry line, vegetable patch */
-S(1390,[4400,1270,4790,1394],()=>{const T=TT(),t=fx('jailyard'),hx=4800,hy=1330;
-  rr(hx,hy-90,6,90,1,'#7E889C');rr(hx-30,hy-110,40,26,2,'#FFFFFF');rr(hx-30,hy-110,40,26,2,'rgba(0,0,0,0)');ln('#E8443A',2,hx-20,hy-96,hx-2,hy-96);ell(hx-11,hy-84,10,3,'rgba(0,0,0,0)');
+/* exercise yard: basketball, laundry line, vegetable patch, weights corner, the dog kennel */
+const CT=[4170,1190,280,170];   // the basketball court
+S(1372,[4160,1180,4490,1374],()=>{const T=TT(),t=fx('jailyard'),hx=CT[0]+CT[2]+16,hy=1300;
+  rr(hx,hy-90,6,90,1,'#7E889C');rr(hx-30,hy-110,40,26,2,'#FFFFFF');ln('#E8443A',2,hx-20,hy-96,hx-2,hy-96);
   g.strokeStyle='#E8443A';g.lineWidth=2;g.beginPath();g.ellipse(hx-11,hy-84,10,3,0,0,TAU);g.stroke();for(let k=0;k<4;k++)ln('rgba(255,255,255,.8)',1,hx-19+k*5,hy-84,hx-17+k*4,hy-72);
-  const ph=t<2?t/2:((T*0.5)%1),shot=t<2;
-  const P=[[4620,1380,0],[4700,1360,1],[4540,1370,2]];P.forEach(([px,py,i])=>{const j=Math.abs(Math.sin(T*3+i))*(shot?8:3);robber(px,py-j,i===0&&shot?'wave':'stand',1.4,T,i+3);});
-  let bx,by;if(shot){bx=4620+(hx-11-4620)*ph;by=1350-Math.sin(ph*Math.PI)*110+(hy-84-1350)*ph;}else{bx=4620+Math.sin(T*2)*60;by=1380-Math.abs(Math.sin(T*6))*30;}
+  const ph=t<2?t/2:((T*0.5)%1),shot=t<2,sx=4380;
+  [[sx,1336,0],[4300,1320,1],[4230,1340,2]].forEach(([px,py,i])=>{const j=Math.abs(Math.sin(T*3+i))*(shot?8:3);robber(px,py-j,i===0&&shot?'wave':'stand',1.4,T,i+3);});
+  let bx,by;if(shot){bx=sx+(hx-11-sx)*ph;by=1306-Math.sin(ph*Math.PI)*110+(hy-84-1306)*ph;}else{bx=sx-40+Math.sin(T*2)*50;by=1336-Math.abs(Math.sin(T*6))*30;}
   circ(bx,by-10,6,'#F2862A');ln('#2B2233',0.8,bx-6,by-10,bx+6,by-10);
-  hit('jailyard',4330,1250,4850,1520);});
-S(1600,[4300,1540,4560,1604],()=>{const T=TT();ln('#7E889C',2,4310,1600,4310,1560);ln('#7E889C',2,4550,1600,4550,1560);
-  g.strokeStyle='#5A6074';g.lineWidth=1;g.beginPath();g.moveTo(4310,1562);g.quadraticCurveTo(4430,1574,4550,1562);g.stroke();
-  for(let k=0;k<6;k++){const x=4330+k*36,sw=Math.sin(T*2+k)*2;rr(x+sw,1566,24,22,2,'#F2EDE4');for(let j=0;j<4;j++)rr(x+sw,1568+j*5,24,2.4,0,'#2B2233');}});
+  hit('jailyard',CT[0],CT[1],CT[0]+CT[2]+30,CT[1]+CT[3]);});
+S(1600,[4160,1540,4440,1604],()=>{const T=TT();ln('#7E889C',2,4170,1600,4170,1560);ln('#7E889C',2,4410,1600,4410,1560);
+  g.strokeStyle='#5A6074';g.lineWidth=1;g.beginPath();g.moveTo(4170,1562);g.quadraticCurveTo(4290,1574,4410,1562);g.stroke();
+  for(let k=0;k<6;k++){const x=4190+k*36,sw=Math.sin(T*2+k)*2;rr(x+sw,1566,24,22,2,'#F2EDE4');for(let j=0;j<4;j++)rr(x+sw,1568+j*5,24,2.4,0,'#2B2233');}});
+/* weights corner: one robber lifts a barbell, another does pull-ups */
+S(1470,[4500,1360,4700,1474],()=>{const T=TT(),t=fx('weights');
+  rr(4520,1442,50,8,2,'#5A6074');rr(4524,1450,4,14,1,'#3A3F52');rr(4562,1450,4,14,1,'#3A3F52');
+  robber(4545,1452,'lift',1.4,T,2);if(t<3&&Math.random()<0.15)PARTS.push({x:4545+rnd(-8,8),y:1410,vx:rnd(-30,30),vy:rnd(-40,-10),life:0,max:0.7,k:'drop',r:3,c:'#8ED2F4',gr:200});
+  ln('#7E889C',3,4610,1466,4610,1384);ln('#7E889C',3,4672,1466,4672,1384);ln('#5A6074',3,4606,1386,4676,1386);
+  const pu=t<3?Math.abs(Math.sin(T*4)):(Math.sin(T*1.3)+1)/2,py=1430-pu*22;robber(4641,py,'climb',1.4,T,6);
+  rr(4590,1440,10,6,2,'#2B2D3A');rr(4588,1438,4,10,1,'#3A3F52');rr(4598,1438,4,10,1,'#3A3F52');
+  hit('weights',4505,1370,4695,1472);});
+/* the dog kennel in the corner: the guard dog lies in front of it (and chases runaways) */
+S(KEN[1]+4,[4570,1520,4680,1606],()=>{const T=TT(),[kx,ky]=KEN;
+  rr(kx-30,ky-38,46,38,[0,0,2,2],'#B0603A');poly('#8A3A2A',kx-36,ky-36,kx-7,ky-58,kx+22,ky-36);g.fillStyle='#3A2A20';g.beginPath();g.arc(kx-7,ky-12,10,Math.PI,TAU);g.fill();rr(kx-17,ky-12,20,12,0,'#3A2A20');
+  if(!(ESC.t>=5.6&&ESC.t<=12.6)){dogFig(kx+28,ky+2,-1,1.1,fx('policedog')<2&&Math.sin(T*12)>0,T,0);hit('policedog',kx+8,ky-30,kx+48,ky+4,{small:1});}
+  hit('kennel',kx-36,ky-58,kx+22,ky);});
 /* police van brings in a new robber now and then; the police dog waits by the gate */
 const VAN={t:-1};
 K.UPDATE.push(dt=>{if(VAN.t>=0){VAN.t+=dt;if(VAN.t>14)VAN.t=-1;}else if(Math.random()<dt/40){VAN.t=0;act('policevan');}});
-K.DYN.push(L=>{if(VAN.t<0||!inV(4600,760,4900,1100))return;const t=VAN.t;let x=4742,y;
-  if(t<3)y=760+sm(t/3)*260;else if(t<9)y=1020;else y=1020-sm((t-9)/3)*260;const dir=t<6?'S':'N';
+K.DYN.push(L=>{if(VAN.t<0||!inV(VX-60,760,VX+60,1100))return;const t=VAN.t;let x=VX,y;
+  if(t<3)y=760+sm(t/3)*250;else if(t<9)y=1010;else y=1010-sm((t-9)/3)*250;const dir=t<6?'S':'N';
   L.push({y,f:()=>{const T=TT();g.save();g.translate(x,y);ell(0,1,18,4,'rgba(0,0,0,.2)');rr(-13,-26,26,24,5,'#FFFFFF');rr(-13,-14,26,4,0,'#2F5FD0');
     rr(-10,dir==='S'?-23:-22,20,8,2,dir==='S'?'#BFE6FA':'#A9D8F2');const on=Math.sin(T*16)>0;rr(-7,-30,7,4,1,on?'#3B7BFF':'#1E3F8A');rr(0,-30,7,4,1,on?'#1E3F8A':'#3B7BFF');
     rr(-14,-4,4,6,1,'#2B2D3A');rr(10,-4,4,6,1,'#2B2D3A');g.restore();if(on)LIGHTS.push(x,y-28,30,'#3B7BFF');
     if(t>3.5&&t<6){const u=(t-3.5)/2.5;robber(x+20,y-u*40,'stand',1.3,T,5);}
     hit('policevan',x-16,y-34,x+16,y+2,{moving:1,small:1});}});});
-/* the police dog sits on the grass in front of the jail, next to the guard booth (behind the wall it could not be seen) */
-S(822,[4838,770,4908,826],()=>{const T=TT(),t=fx('policedog'),x=4866,y=822,bark=t<2&&Math.sin(t*12)>0;
-  g.save();g.translate(x,y);g.scale(1.35,1.35);ell(0,1,14,3,'rgba(0,0,0,.15)');[-8,-4,5,9].forEach(lx=>rr(lx-1.4,-10,2.8,10,1,'#5A3A2A'));ell(0,-13,12,6,'#8A5A3B');ell(-4,-15,6,4,'#3A2A20');
-  ln('#8A5A3B',2.4,-11,-14,-16,-20+Math.sin(T*8)*3);g.save();g.translate(11,-19);circ(0,0,6,'#8A5A3B');ell(6,2,5,3.4,'#8A5A3B');circ(10,1,1.4,'#222');circ(1,-1.6,1,'#222');
-  poly('#3A2A20',-4,-3,-2,-11,2,-4);if(bark)ell(8,5,3,2,'#5A2A2A');g.restore();rr(-2,-18,10,3,1,'#2F5FD0');g.restore();
-  if(bark&&Math.random()<0.2)textP(x+30,y-40,'Wuff!','#FFFFFF',12);hit('policedog',x-22,y-40,x+30,y+4,{small:1});});
+/* the police dog sits on the grass in front of the jail, next to the guard booth */
+S(822,[4300,770,4370,826],()=>{const T=TT(),t=fx('policedog'),x=4330,y=822,bark=t<2&&Math.sin(t*12)>0;
+  dogFig(x,y,1,1.35,bark,T,0);if(bark&&Math.random()<0.2)textP(x+30,y-40,'Wuff!','#FFFFFF',12);hit('policedog',x-22,y-40,x+30,y+4,{small:1});});
 
 /* =============================================================
    TAPS, ZONES
@@ -332,10 +427,15 @@ Object.assign(TAP,{
     if(G.kind==='elephant')later(3,()=>{swp(420,900,0.45,'sawtooth',0.07);swp(380,820,0.5,'square',0.04);});
     return L3(GATE_SAY[G.kind]);},
   elephant:()=>{swp(420,900,0.45,'sawtooth',0.07);},forklift:()=>{act('forklift');S5.beep();},portcrane:()=>{act('portcrane');S5.beep();},
-  jail:()=>{act('guard');S5.keys();},guard:()=>{act('guard');S5.keys();},watchtower:()=>{act('watchtower');S5.alarm();},
-  robber:(i)=>{CELL.open=typeof i==='number'?i:-1;act('cell');POSES[i]==='harmonica'?S5.harmonica():S5.keys();return CRIMES[i]?L3(CRIMES[i]):undefined;},
-  cell:()=>S5.keys(),jailyard:()=>{act('jailyard');S5.bounce();},policevan:()=>{if(VAN.t<0){VAN.t=0;act('policevan');}SND.wail();},
+  jail:()=>{act('guard');S5.keys();},guard:()=>{act('guard');S5.keys();},
+  watchtower:()=>{act('watchtower');S5.alarm();TW.forEach((w,k)=>later(0.3+k*0.25,()=>{TWS[k]=TT();gun();if(k%2)textP(w[0],w[1]-190,'PENG!','#FFE14D',14);}));},
+  robber:(i)=>{if(i==='run'){SND.wail();return L3(STOP);}
+    if(startEscape(i)){act('cell');S5.keys();return L3(ESC_SAY);}   // the cell door opens and he makes a run for it
+    CELL.open=typeof i==='number'?i:-1;act('cell');POSES[i]==='harmonica'?S5.harmonica():S5.keys();return CRIMES[i]?L3(CRIMES[i]):undefined;},
+  cell:()=>S5.keys(),jailyard:()=>{act('jailyard');S5.bounce();},
+  weights:()=>{act('weights');swp(220,160,0.35,'sawtooth',0.07);later(0.5,()=>textP(4560,1380,L3(['Hau ruck!','Heave-ho!','¡Aúpa!','Hiv og hoi!']),'#FFFFFF',14));},
+  kennel:()=>{act('policedog');S5.woof();},policevan:()=>{if(VAN.t<0){VAN.t=0;act('policevan');}SND.wail();},
   rat:()=>{act('rat');S5.squeak();},policedog:()=>{act('policedog');S5.woof();}});
-K.ZONES.unshift((x,y)=>{if(x<IX0||y>1715)return null;if(y>-300&&y<790)return 'industry';if(y>=830)return x>JX0&&x<JX1&&y>JY0-40&&y<JY1?'jail':'meadow';return null;});
-at('industry',[4100,-250,5300,760]);at('jail',[4300,900,4900,1140]);
+K.ZONES.unshift((x,y)=>{if(x<IX0||y>1715)return null;if(y>-300&&y<790)return 'industry';if(y>=830)return x>JX0&&x<JX1&&y>JY0-60&&y<JY1?'jail':'meadow';return null;});
+at('industry',[4100,-250,5300,760]);at('jail',[4150,860,4700,1140]);
 }

@@ -62,7 +62,8 @@ to night.
 
 Around the town lies a whole world to scroll into (`js/city-wild.js`, 🧭 toggles town ↔ whole world):
 mountains with a waterfall, cable car, hut, snowman, ibex, marmot and eagle; a volcano that erupts above
-a dinosaur valley (Brachiosaurus, T. rex, Triceratops, Stegosaurus, a pterosaur and an egg that hatches);
+a dinosaur valley (Brachiosaurus, T. rex, Triceratops, Stegosaurus, Ankylosaurus, Spinosaurus,
+Parasaurolophus, a pterosaur and an egg that hatches);
 a deep forest with a beaver pond, tree house, wolf, boar, badger, woodpecker, stag, snail and butterflies;
 a campsite with a campfire; an airport whose plane takes off and flies around the world; a castle with a
 fire-breathing dragon, horses and sunflowers; and the beach and sea (crab, gull, starfish, seal, octopus,
@@ -85,8 +86,37 @@ speedboat and a red submarine.
 Far east (`js/city-industry.js`): an industrial area (a see-through car factory with welding robots, an
 old brick factory, a waste incinerator with a grab crane over the fire, recycling containers for glass,
 paper, plastic, metal and food waste, a warehouse with a forklift, a container crane, a garbage truck)
-and a jail you can look into (robbers in eight cells, a guard with keys, watchtowers with searchlights, a
-basketball yard, a vegetable patch, a police van that brings a new robber, a police dog). 59 animals.
+and a jail you can look into (robbers in eight cells, a guard with keys, a high wall with razor wire, six
+watchtowers with armed guards and searchlights, a basketball yard, a vegetable patch, a weights corner, a dog
+kennel, a police van that brings a new robber). Tap a robber and he tries to escape: the alarm goes off, the
+searchlights find him, the guards shoot, and the guard and the dog bring him back.
+
+Next to the jail (`js/city-army.js`): a military base with barracks, a flag that is raised, a general, a
+marching squad, a tank that fires at a target, a shooting range, army tents, a jeep and an army helicopter.
+In the sea below it, an aircraft carrier launches fighter jets that later come back to land. Between the
+treasure island and the carrier a pirate ship sails up and down; tap it and a giant octopus pulls it under
+the water, and a new ship sails in a little later.
+
+A little church stands on the meadow above the town (tap it: the bells ring and a bride and groom come
+out under confetti), and a red-and-white lighthouse stands on the rocks at the beach below the Wild West,
+with a keeper's cottage. Its lamp turns all the way round, and at night the beam sweeps over the sea and
+the shore.
+
+Adventures in the dino valley and at the campsite (`js/city-valley.js`). Tap the T. rex: it roars and
+chases the Triceratops, which lowers its horns, and the T. rex runs off. When the volcano erupts, lava
+bombs land in the valley and leave smoking craters. The dinosaurs run for cover, the Brachiosaurus ducks,
+the Spinosaurus sinks into the swamp, the pterosaur flies away, and they all come back afterwards. Tap the
+explorer jeep and the T. rex chases it while an explorer takes flash photos; another explorer photographs
+the dinosaurs with a "Klick!". There are three new dinosaur stickers: an Ankylosaurus that swings its
+club tail, a Spinosaurus that fishes in the swamp, and a Parasaurolophus that honks through its crest. Tap
+a footprint and a fossil comes out of the ground: a bone, a skull, an ammonite, a tooth or a claw.
+
+At the campsite, a bear peeks out of a bush; tap it (or the picnic table) and it steals the picnic basket
+until the campers bang pots and throw a honey jar into the forest. Each tent hides a surprise: a sleepy
+camper, a dog, a raccoon with a cookie, loud snoring or a ghost. A kid plays guitar by the campfire, and
+at night the campfire tells a ghost story with a ghost rising out of a tent. There is also a lake with a
+canoe that tips over, a kid who catches a boot, a big fish or a little one, and a hammock that throws its
+sleeper out. Tap the caravan and a family pitches a tent step by step, until the wind blows it away.
 
 ## Draw a road
 
@@ -96,11 +126,13 @@ A small rocket still appears under the picture when a word is finished in Writin
 
 ## Sticker book
 
-📒 on the home screen (`js/stickers.js`): all town animals grouped by area (town, forest, farm,
+📒 on the home screen (`js/stickers.js`): all town animals and characters (robber, guard, general,
+soldier, pilot, Santa, witch, knight, astronaut, …) grouped by area (town, forest, farm,
 mountains, dino valley, castle, beach and sea, North Pole, spooky corner, Wild West, space centre,
 industrial area). Finding an animal reveals its picture in Town and in the book (tap: hear the name and sentence, or fly to it
 in the town); missing ones are grey silhouettes that say which area to search and can fly there. New
-stickers carry a "neu" badge until the book is opened; complete areas get a 🏆.
+stickers carry a "neu" badge until the book is opened; complete areas get a 🏆. When the last sticker is found, the book
+celebrates and a few seconds later empties itself for the next round (gold stickers this time).
 
 ## Sync devices
 

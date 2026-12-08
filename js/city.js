@@ -144,7 +144,7 @@ const SIGN={police:['POLIZEI','POLICE','POLICÍA','POLITI'],fire:['FEUERWEHR','F
   school:['SCHULE','SCHOOL','ESCUELA','SKOLE'],bakery:['BÄCKEREI','BAKERY','PANADERÍA','BAKERI'],station:['BAHNHOF','STATION','ESTACIÓN','STASJON'],post:['POST','POST OFFICE','CORREOS','POST']};
 const W={found:['Gefunden!','Found it!','¡Lo encontraste!','Funnet!'],yes:['Ja, richtig!','Yes, well done!','¡Sí, muy bien!','Ja, riktig!'],
   where:n=>[`Wo ist ${n}?`,`Where is ${n}?`,`¿Dónde está ${n}?`,`Hvor er ${n}?`][li()],that:n=>[`Das ist ${n}.`,`That is ${n}.`,`Eso es ${n}.`,`Det er ${n}.`][li()],
-  hidden:['Finde das versteckte Tier! Es ist hier irgendwo.','Find the hidden animal! It is somewhere around here.','¡Encuentra el animal escondido! Está por aquí.','Finn det gjemte dyret! Det er her et sted.'],
+  hidden:['Finde den versteckten Sticker! Er ist hier irgendwo.','Find the hidden sticker! It is somewhere around here.','¡Encuentra la pegatina escondida! Está por aquí.','Finn det gjemte klistremerket! Det er her et sted.'],
   hot:['Ganz warm! Es ist ganz nah!','Very warm! It is really close!','¡Caliente, caliente! ¡Está muy cerca!','Kjempevarmt! Det er helt nær!'],
   warm:['Warm! Du bist nah dran.','Warm! You are getting close.','¡Templado! Te estás acercando.','Varmt! Du nærmer deg.'],
   cold:['Kalt! Schau woanders.','Cold! Look somewhere else.','¡Frío! Busca en otro sitio.','Kaldt! Se et annet sted.'],
@@ -161,15 +161,21 @@ const paws=()=>{const left=ANIMALS.length-FOUND.size;$('cPaws').textContent=`�
 function leftLine(){
   const left=ANIMALS.length-FOUND.size,L=li();if(!left)return '';
   if(left<=5||[10,15,20,30,40,50].includes(left)){
-    let t=left===1?['Nur noch ein Tier fehlt!','Only one animal left!','¡Solo falta un animal!','Bare ett dyr igjen!'][L]
-      :left<=5?[`Nur noch ${left} Tiere fehlen!`,`Only ${left} animals left!`,`¡Solo faltan ${left} animales!`,`Bare ${left} dyr igjen!`][L]
-      :[`Noch ${left} Tiere fehlen im Stickerbuch.`,`${left} animals still missing from the sticker book.`,`Aún faltan ${left} animales en el álbum.`,`Det mangler fortsatt ${left} dyr i klistremerkealbumet.`][L];
+    let t=left===1?['Nur noch ein Sticker fehlt!','Only one sticker left!','¡Solo falta una pegatina!','Bare ett klistremerke igjen!'][L]
+      :left<=5?[`Nur noch ${left} Sticker fehlen!`,`Only ${left} stickers left!`,`¡Solo faltan ${left} pegatinas!`,`Bare ${left} klistremerker igjen!`][L]
+      :[`Noch ${left} Sticker fehlen im Stickerbuch.`,`${left} stickers still missing from the sticker book.`,`Aún faltan ${left} pegatinas en el álbum.`,`Det mangler fortsatt ${left} klistremerker i albumet.`][L];
     if(left<=3&&typeof STK_AREAS!=='undefined'){const miss=ANIMALS.map(a=>a[0]).filter(id=>!FOUND.has(id)),A=STK_AREAS.find(A=>A[4].includes(miss[0]));
       if(A)t+=' '+['Tipp:','Hint:','Pista:','Tips:'][L]+' '+A[2][lang]+'!';}
     return ' '+t;}
   return '';}
 /* the whole book found: start again from zero; the rounds already done are kept as trophies */
 function newRound(){SAVE.round=(SAVE.round||1)+1;SAVE.done=(SAVE.done||0)+1;FOUND.clear();store();paws();}
+/* …and that happens by itself: a big party, then a few seconds later the book is empty again (gold stickers this time) */
+const FULL_SAY=['Du hast alle Sticker gefunden! Dein Stickerbuch ist voll! Gleich geht es von vorne los.','You found all the stickers! Your sticker book is full! Soon it starts all over again.','¡Encontraste todas las pegatinas! ¡Tu álbum está completo! Enseguida empieza otra vez.','Du har funnet alle klistremerkene! Albumet ditt er fullt! Snart begynner det på nytt.'];
+let resetting=false;
+function bookFull(x,y){if(resetting)return;resetting=true;burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();
+  later(8,()=>{resetting=false;if(FOUND.size<ANIMALS.length)return;newRound();if(typeof stkReset==='function')stkReset();
+    const r=SAVE.round;say([`Runde ${r}! Das Stickerbuch ist wieder leer. Diesmal gibt es goldene Sticker. Los, such sie alle!`,`Round ${r}! The sticker book is empty again. This time the stickers are gold. Go and find them all!`,`¡Ronda ${r}! El álbum está vacío otra vez. Esta vez las pegatinas son de oro. ¡A buscarlas todas!`,`Runde ${r}! Albumet er tomt igjen. Nå er klistremerkene av gull. Finn dem alle!`][li()]);});}
 
 /* ---------- sounds ---------- */
 function swp(f0,f1,dur,type,vol,when){const a=ac();if(!a)return;const t=a.currentTime+(when||0);
@@ -269,7 +275,7 @@ for(let i=0;i<500&&TREES.length<52;i++){const x=885+sr()*310,y=250+sr()*515;
   TREES.push([x,y,0.9+sr()*0.35,y<420||sr()<0.3?1:0,TCOL[sr()*4|0]]);}
 [[40,160,0.8],[180,170,0.75],[205,320,0.8],[62,330,0.7],[300,70,1],[470,80,0.95],[385,40,0.85],[296,578,0.8],[476,578,0.8],
  [550,560,0.9],[740,540,0.85],[640,530,0.8],[205,580,0.8],[30,600,0.75],[290,1108,0.75],[740,1112,0.8],[230,1265,0],[500,1330,0.95],
- [470,1600,1],[520,1560,0.85],[30,1600,0.9],[255,1600,0.8],[745,190,0.8],[748,100,0.75],[560,40,0.85],[650,30,0.8],
+ [470,1600,1],[520,1560,0.85],[30,1600,0.9],[255,1600,0.8],[745,190,0.8],[748,100,0.75],
  [205,1035,0.7],[1190,1030,0],[880,1220,0.8],[60,1590,0.9],[150,1600,0.8],[240,1440,0.75],[350,1600,0.9],[520,1440,0.8],[300,1380,0.75],[380,1440,0.7]].forEach(t=>{if(t[2])TREES.push([t[0],t[1],t[2],0,TCOL[sr()*4|0]]);});
 
 /* =============================================================
@@ -1125,7 +1131,7 @@ function trigger(id,b,x,y,ref){
   let line=quiet?'':typeof r==='string'?r:lineFor(e),fresh=false;
   if(e.animal&&!FOUND.has(id)){FOUND.add(id);store();paws();fresh=true;logFind('stk');line+=' '+W.found[li()];burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();
     if(typeof addPower==='function')addPower(2);
-    if(FOUND.size===ANIMALS.length)later(2.5,()=>{burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();say(['Du hast alle Tiere gefunden! Dein Stickerbuch ist voll! Schau es dir an!','You found all the animals! Your sticker book is full! Go and have a look!','¡Encontraste todos los animales! ¡Tu álbum está completo! ¡Míralo!','Du har funnet alle dyrene! Klistremerkealbumet ditt er fullt! Gå og se på det!'][li()]);});
+    if(FOUND.size===ANIMALS.length)later(2.5,()=>{bookFull(x,y);say(FULL_SAY[li()]);});
     else line+=leftLine();}
   if(line)say(line);
   bubble(e,b,ref&&ref.label);
@@ -1189,13 +1195,13 @@ function findTap(e,b,x,y,ref){
     if(FIND.stk){   // the sticker he was looking for: it goes into the book, and the search ends
       let line=W.yes[li()]+' '+cap(e.n[li()])+'! '+W.found[li()];
       if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();logFind('stk');if(typeof addPower==='function')addPower(2);
-        if(FOUND.size===ANIMALS.length){later(2,()=>{burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();});line+=' '+['Dein Stickerbuch ist voll!','Your sticker book is full!','¡Tu álbum está completo!','Klistremerkealbumet ditt er fullt!'][li()];}
+        if(FOUND.size===ANIMALS.length){later(2,()=>bookFull(x,y));line+=' '+FULL_SAY[li()];}
         else line+=leftLine();}
       say(line);later(3,()=>{if(FIND&&FIND.stk){FIND=null;$('cFind').classList.remove('on');showQ();}});return;}
     say(W.yes[li()]+' '+cap(e.n[li()])+'!');later(3,()=>{if(FIND)findNext();});}
   else{bubble(e,b,ref&&ref.label);let got='';
     let fresh=false;
-    if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();fresh=true;logFind('stk');got=' '+W.found[li()]+(FOUND.size===ANIMALS.length?' '+['Dein Stickerbuch ist voll!','Your sticker book is full!','¡Tu álbum está completo!','Klistremerkealbumet ditt er fullt!'][li()]:leftLine());if(FOUND.size===ANIMALS.length){burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();}burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();if(typeof addPower==='function')addPower(2);}
+    if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();fresh=true;logFind('stk');got=' '+W.found[li()]+(FOUND.size===ANIMALS.length?' '+FULL_SAY[li()]:leftLine());if(FOUND.size===ANIMALS.length)bookFull(x,y);burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();if(typeof addPower==='function')addPower(2);}
     else{FIND.miss++;nope();}
     if(FIND.stk){
       const tb=tgtBox(want.id),d=tb?Math.hypot(x-(tb[0]+tb[2])/2,y-(tb[1]+tb[3])/2):1e9;
@@ -1321,10 +1327,15 @@ const K={rr,circ,ell,poly,ln,star,shade,FONT,sign,win,gableB,flatB,kid,SKIN,HAIR
   SND,swp,tree,TCOL,sr,sm,li,ST,TAP,VIEW,TAU,wheel,shakeTree,g,rideTrain,TRAIN,STOP_WEST,flyTo,viewOf,
   GROUND0:[],GROUND1:[],UPDATE:[],DYN:[],TOP:[],ZONES:[],shake:0,FIND:()=>FIND,FOUND:()=>FOUND,setDY:v=>{HDY=v;},LIT};
 if(typeof cityWild==='function')cityWild(K);
+if(typeof cityValley==='function')cityValley(K);
 if(typeof cityFar==='function')cityFar(K);
 if(typeof cityWest==='function')cityWest(K);
 if(typeof cityIndustry==='function')cityIndustry(K);
+if(typeof cityArmy==='function')cityArmy(K);
 if(typeof cityEdge==='function')cityEdge(K);
+/* people and characters are stickers too, not only animals */
+['robber','guard','general','soldier','pilot','santa','elf','vampire','witch','ghost','skeleton','sheriff','cowboy','pharaoh','mummy','astronaut','knight','yeti','castaway']
+  .forEach(id=>{const e=ENT[id];if(e&&!e.animal){e.animal=1;ANIMALS.push([id,e.ic,e.n,e.l]);}});
 paws();
 if(document.fonts)document.fonts.load(FONT(20)).catch(()=>{});
 window.CITY={STATIC:()=>STATIC,newRound,round:()=>SAVE.round||1,done:()=>SAVE.done||0,total:()=>ANIMALS.length,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,

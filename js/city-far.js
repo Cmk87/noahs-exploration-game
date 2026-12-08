@@ -46,13 +46,13 @@ ent('sphinx','🦁',['die Sphinx','the Sphinx','la esfinge','sfinksen'],['Die Sp
 ent('pharaoh','👑',['der Pharao','the pharaoh','el faraón','faraoen'],['Der Pharao! Er war der König von Ägypten.','The pharaoh! He was the king of Egypt.','¡El faraón! Era el rey de Egipto.','Faraoen! Han var kongen i Egypt.'],{find:1});
 ent('mummy','🧟',['die Mumie','the mummy','la momia','mumien'],['Die Mumie! Sie ist ganz in Stoffstreifen gewickelt. Huuuh!','The mummy! It is all wrapped up in strips of cloth. Whooo!','¡La momia! Está toda envuelta en vendas. ¡Uuuh!','Mumien! Den er surret inn i tøystrimler. Huuuh!'],{find:1});
 ent('obelisk','🗿',['der Obelisk','the obelisk','el obelisco','obelisken'],['Der Obelisk! Die Bildchen darauf sind ägyptische Schrift: Hieroglyphen.','The obelisk! The little pictures on it are Egyptian writing: hieroglyphs.','¡El obelisco! Los dibujitos son escritura egipcia: jeroglíficos.','Obelisken! De små bildene på den er egyptisk skrift: hieroglyfer.'],{find:1});
-ent('treasure','💰',['der Schatz','the treasure','el tesoro','skatten'],['Ein geheimer Schatz! Die goldene Maske des Pharaos.','A secret treasure! The golden mask of the pharaoh.','¡Un tesoro secreto! La máscara de oro del faraón.','En hemmelig skatt! Faraoens gullmaske.']);
+ent('goldmask','💰',['der Schatz','the treasure','el tesoro','skatten'],['Ein geheimer Schatz! Die goldene Maske des Pharaos.','A secret treasure! The golden mask of the pharaoh.','¡Un tesoro secreto! La máscara de oro del faraón.','En hemmelig skatt! Faraoens gullmaske.']);
 ANI('camel','🐪',['das Kamel','the camel','el camello','kamelen'],['Das Kamel! Es kann viele Tage ohne Wasser durch die Wüste laufen.','The camel! It can walk through the desert for days without water.','¡El camello! Puede cruzar el desierto muchos días sin agua.','Kamelen! Den kan gå gjennom ørkenen i mange dager uten vann.']);
 ent('duel','🤠',['das Duell','the duel','el duelo','duellen'],null,{find:1});
 ent('rider','🐎',['der Reiter','the rider','el jinete','rytteren'],['Der Cowboy reitet durch die Prärie! Hü!','The cowboy rides across the prairie! Giddy-up!','¡El vaquero cabalga por la pradera! ¡Arre!','Cowboyen rir over prærien! Hypp!'],{find:1});
 ent('tipi','⛺',['das Tipi','the tipi','el tipi','tipien'],['Das Tipi! Ein Zelt aus Tierhaut und langen Stangen. Darin wohnen die Indianer.','The tipi! A tent made of hides and long poles. Native Americans live in it.','¡El tipi! Una tienda de pieles y palos largos. Ahí viven los nativos americanos.','Tipien! Et telt av dyreskinn og lange stenger. Her bor indianerne.'],{find:1});
 ent('lakota','🪶',['der Trommler','the drummer','el tamborilero','trommeslageren'],['Der Trommler der Indianer! Die Indianer leben in der Prärie, reiten wunderbar und trommeln am Feuer.','The Native American drummer! They live on the prairie, ride wonderfully and drum by the fire.','¡El tamborilero de los nativos americanos! Viven en la pradera, montan de maravilla y tocan el tambor junto al fuego.','Trommeslageren til indianerne! De bor på prærien, rir kjempefint og spiller tromme ved bålet.'],{find:1});
-ent('campfire','🔥',['das Lagerfeuer','the campfire','la hoguera','leirbålet'],['Rauchzeichen! Mit dem Rauch vom Lagerfeuer kann man Nachrichten schicken.','Smoke signals! You can send messages with the smoke from the campfire.','¡Señales de humo! Con el humo de la hoguera se pueden mandar mensajes.','Røyksignaler! Med røyken fra leirbålet kan man sende beskjeder.'],{find:1});
+ent('smokefire','🔥',['das Lagerfeuer','the campfire','la hoguera','leirbålet'],['Rauchzeichen! Mit dem Rauch vom Lagerfeuer kann man Nachrichten schicken.','Smoke signals! You can send messages with the smoke from the campfire.','¡Señales de humo! Con el humo de la hoguera se pueden mandar mensajes.','Røyksignaler! Med røyken fra leirbålet kan man sende beskjeder.'],{find:1});
 ANI('bison','🦬',['der Bison','the bison','el bisonte','bisonen'],['Der Bison! Er ist groß und stark.','The bison! It is big and strong.','¡El bisonte! Es grande y fuerte.','Bisonen! Den er stor og sterk.']);
 ANI('coyote','🐺',['der Kojote','the coyote','el coyote','prærieulven'],['Der Kojote! Ahuuu!','The coyote! Ahooo!','¡El coyote! ¡Auuu!','Prærieulven! Auuu!']);
 ANI('snake','🐍',['die Klapperschlange','the rattlesnake','la serpiente de cascabel','klapperslangen'],['Die Klapperschlange! Rassel, rassel!','The rattlesnake! Rattle, rattle!','¡La serpiente de cascabel! ¡Chis, chis!','Klapperslangen! Rasle, rasle!']);
@@ -413,7 +413,7 @@ S(745,[3075,610,3260,750],()=>{const t=fx('treasure'),x0=3085,x1=3250,b=745,h=12
     poly('#FFC928',xm-11,my-14,xm+11,my-14,xm+9,my+10,xm,my+16,xm-9,my+10);for(let k=0;k<3;k++)rr(xm-11,my-10+k*6,22,2,0,'#2F5FD0');
     circ(xm-4,my-2,1.6,'#2B2233');circ(xm+4,my-2,1.6,'#2B2233');rr(xm-2,my+8,4,8,1,'#2F5FD0');
     if(Math.random()<0.3)PARTS.push({x:xm+(Math.random()-0.5)*40,y:my,vx:0,vy:-20,life:0,max:1,k:'star',r:2.5,c:'#FFF2A0'});
-    hit('treasure',xm-16,my-18,xm+16,my+18,{small:1});}});
+    hit('goldmask',xm-16,my-18,xm+16,my+18,{small:1});}});
 // the big pyramid; the mummy comes out of its door now and then
 S(705,[3320,470,3670,710],()=>{const T=TT(),t=fx('mummy'),x0=3330,x1=3660,b=705,xm=(x0+x1)/2,open=t<8;pyramid(x0,x1,b,230,'big');
   rr(xm-16,b-34,32,34,[14,14,0,0],open?'#1E140C':'#5A3A22');if(!open){ln('#3A2A1A',1.5,xm,b-32,xm,b);}});
@@ -497,7 +497,7 @@ function person(x,y,s,tunic,arm,T){kid(x,y,tunic,SKIN[2],'#2B2233',s);rr(x-4*s,y
   for(let i=0;i<4;i++)ln('#7A4E33',0.8,x-3*s+i*2*s,y-1*s,x-3*s+i*2*s,y+1*s);rr(x-4.8*s,y-18*s,9.6*s,1.6*s,0,'#C0473A');
   poly('#F2EDE4',x+2*s,y-18*s,x+4*s,y-30*s,x+5*s,y-18*s);poly('#2B2233',x+3.4*s,y-30*s,x+4.6*s,y-27*s,x+3*s,y-26*s);
   if(arm)ln(SKIN[2],2*s,x+3*s,y-8*s,x+3*s+Math.cos(arm)*7*s,y-8*s+Math.sin(arm)*7*s);}
-S(1712,[2960,1640,3200,1716],()=>{const T=TT(),t=fx('campfire'),d=fx('lakota'),fast=d<4,fx0=3075,fy=1700;
+S(1712,[2960,1640,3200,1716],()=>{const T=TT(),t=fx('smokefire'),d=fx('lakota'),fast=d<4,fx0=3075,fy=1700;
   for(let i=0;i<8;i++){const a=i/8*TAU;circ(fx0+Math.cos(a)*16,fy+Math.sin(a)*6,3.4,'#8E8A80');}
   ln('#7A4E33',4,fx0-12,fy+2,fx0+12,fy-4);ln('#6A3E23',4,fx0-12,fy-4,fx0+12,fy+2);
   for(let k=0;k<3;k++){const fl=Math.sin(T*12+k*2)*3;poly(['#FF5A1F','#FF9A2A','#FFD23F'][k],fx0-9+k*3,fy,fx0-2+k*2+fl*0.4,fy-24+k*6+fl,fx0+9-k*3,fy);}
@@ -506,8 +506,8 @@ S(1712,[2960,1640,3200,1716],()=>{const T=TT(),t=fx('campfire'),d=fx('lakota'),f
   rr(3000,1692,16,12,3,'#B7835A');ell(3008,1692,8,3,'#F2E6C9');person(3022,1706,1.3,'#8E5B3A',-0.4-beat*1.2,T);       // the drummer
   person(3140,1706-(fast?Math.abs(Math.sin(T*9))*8:Math.abs(Math.sin(T*3))*3),1.1,'#B7835A',-2.4+Math.sin(T*(fast?12:4))*0.6,T);   // a dancing child
   person(3175,1700,1.3,'#9A6A40',fast?-2.5+Math.sin(T*9)*0.4:0.6,T);
-  hit('campfire',fx0-18,fy-28,fx0+18,fy+6,{small:1});hit('lakota',2992,1650,3030,1708,{small:1});hit('lakota',3125,1660,3195,1708,{small:1});});
-K.UPDATE.push(dt=>{const t=fx('campfire'),T=TT();
+  hit('smokefire',fx0-18,fy-28,fx0+18,fy+6,{small:1});hit('lakota',2992,1650,3030,1708,{small:1});hit('lakota',3125,1660,3195,1708,{small:1});});
+K.UPDATE.push(dt=>{const t=fx('smokefire'),T=TT();
   if(Math.random()<dt*(t<4?0:1.2))puff(3075+rnd(-3,3),1676,{c:'#C9C4BC',r:rnd(4,7),vx:rnd(-4,4),vy:-18,max:3});
   if(t<4&&Math.floor(t*1.2)!==Math.floor((t-dt)*1.2))puff(3075,1670,{c:'#E8E4DE',r:16,vx:0,vy:-34,max:4.5});});   // smoke signals: big puffs, one after another
 S(1702,[3215,1640,3270,1704],()=>{const T=TT();horse(3240,1700,-1,T,0,'#FFFFFF',0);ell(3236,1676,7,5,'#8E5B3A');ell(3248,1680,6,4,'#8E5B3A');ell(3226,1683,5,3,'#8E5B3A');
@@ -529,8 +529,8 @@ Object.assign(TAP,{
   watertower:()=>{act('watertower');S3.splash();},windpump:()=>{SND.whoosh();},mine:()=>{act('mine');S3.coins();},
   cactus:()=>{SND.squeak();},tumbleweed:()=>{act('tumbleweed');SND.whoosh();},
   bison:()=>{act('bison');S3.snort();},
-  pyramid:r=>{if(r==='big'){act('mummy');later(1,()=>swp(300,180,1.2,'sine',0.07));}else if(r==='small'){act('treasure');S3.coins();return L3(K.ENT.treasure.l);}else SND.whoosh();},
-  treasure:()=>{S3.coins();},mummy:()=>{swp(320,160,1.4,'sine',0.08);},sphinx:()=>{act('sphinx');swp(140,90,0.8,'sawtooth',0.06);},
+  pyramid:r=>{if(r==='big'){act('mummy');later(1,()=>swp(300,180,1.2,'sine',0.07));}else if(r==='small'){act('treasure');S3.coins();return L3(K.ENT.goldmask.l);}else SND.whoosh();},
+  goldmask:()=>{S3.coins();},mummy:()=>{swp(320,160,1.4,'sine',0.08);},sphinx:()=>{act('sphinx');swp(140,90,0.8,'sawtooth',0.06);},
   obelisk:()=>{act('obelisk');SND.ding();},pharaoh:()=>{act('pharaoh');S3.coins();},egypt:()=>SND.whoosh(),
   camel:()=>{act('camel');CAM2.stop=2.5;swp(220,120,0.6,'sawtooth',0.06);},
   duel:()=>{if(fx('duel')<DEND)return true;DUEL.v=(DUEL.v+1)%3;const v=DUEL.v;act('duel');
@@ -543,7 +543,7 @@ Object.assign(TAP,{
     later(DSH+(v===2?3.6:0.6),()=>textP(3250,1030,v===1?'Hoppla!':'Haha!','#FFFFFF',14));
     return L3(['Ein Duell!','A duel!','¡Un duelo!','En duell!']);},
   rider:()=>{act('rider');S3.yeehaw();S3.trot();},
-  tipi:()=>{SND.whoosh();},campfire:()=>{act('campfire');noise(0.6,0.08);},
+  tipi:()=>{SND.whoosh();},smokefire:()=>{act('smokefire');noise(0.6,0.08);},
   lakota:()=>{act('lakota');for(let i=0;i<8;i++)beep(i%4===0?90:70,i*0.28,0.18,'sine',0.25);},coyote:()=>{act('coyote');S3.howl();},snake:()=>{act('snake');S3.rattle();},
   roadrunner:()=>{act('roadrunner');S3.meep();},vulture:()=>{act('vulture');swp(1200,700,0.4,'sawtooth',0.05);},lizard:()=>{act('lizard');SND.squeak();}});
 const prev=K.onArrive;
