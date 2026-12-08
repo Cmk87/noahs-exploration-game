@@ -85,8 +85,16 @@ speedboat and a red submarine.
 Far east (`js/city-industry.js`): an industrial area (a see-through car factory with welding robots, an
 old brick factory, a waste incinerator with a grab crane over the fire, recycling containers for glass,
 paper, plastic, metal and food waste, a warehouse with a forklift, a container crane, a garbage truck)
-and a jail you can look into (robbers in eight cells, a guard with keys, watchtowers with searchlights, a
-basketball yard, a vegetable patch, a police van that brings a new robber, a police dog). 59 animals.
+and a jail you can look into (robbers in eight cells, a guard with keys, a high wall with razor wire, six
+watchtowers with armed guards and searchlights, a basketball yard, a vegetable patch, a weights corner, a dog
+kennel, a police van that brings a new robber). Tap a robber and he tries to escape: the alarm goes off, the
+searchlights find him, the guards shoot, and the guard and the dog bring him back.
+
+Next to the jail (`js/city-army.js`): a military base with barracks, a flag that is raised, a general, a
+marching squad, a tank that fires at a target, a shooting range, army tents, a jeep and an army helicopter.
+In the sea below it, an aircraft carrier launches fighter jets that later come back to land. Between the
+treasure island and the carrier a pirate ship sails up and down; tap it and a giant octopus pulls it under
+the water, and a new ship sails in a little later.
 
 ## Draw a road
 
@@ -96,11 +104,13 @@ A small rocket still appears under the picture when a word is finished in Writin
 
 ## Sticker book
 
-📒 on the home screen (`js/stickers.js`): all town animals grouped by area (town, forest, farm,
+📒 on the home screen (`js/stickers.js`): all town animals and characters (robber, guard, general,
+soldier, pilot, Santa, witch, knight, astronaut, …) grouped by area (town, forest, farm,
 mountains, dino valley, castle, beach and sea, North Pole, spooky corner, Wild West, space centre,
 industrial area). Finding an animal reveals its picture in Town and in the book (tap: hear the name and sentence, or fly to it
 in the town); missing ones are grey silhouettes that say which area to search and can fly there. New
-stickers carry a "neu" badge until the book is opened; complete areas get a 🏆.
+stickers carry a "neu" badge until the book is opened; complete areas get a 🏆. When the last sticker is found, the book
+celebrates and a few seconds later empties itself for the next round (gold stickers this time).
 
 ## Sync devices
 

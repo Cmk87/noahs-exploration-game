@@ -1,5 +1,5 @@
 /* =============================================================
-   STICKER BOOK: every animal hidden in the town, grouped by area.
+   STICKER BOOK: every animal and character hidden in the town, grouped by area.
    Found ones are bright stickers (tap: hear the name, fly there);
    missing ones are dark silhouettes with a hint where to look.
    New stickers carry a "neu" badge until the book has been opened.
@@ -8,19 +8,23 @@ const STK_AREAS=[
   ['town','🏙️',{es:'La ciudad',en:'The town',de:'Die Stadt',nb:"Byen"},[600,800],['cat','duck','frog']],
   ['forest','🌲',{es:'El bosque',en:'The forest',de:'Der Wald',nb:"Skogen"},[1250,400],['bear','fox','owl','deer','squirrel','hedgehog','wolf','boar','badger','woodpecker','stag','beaver','snail','butterfly']],
   ['farm','🚜',{es:'La granja',en:'The farm',de:'Der Bauernhof',nb:"Gården"},[1040,1050],['rabbit','cow','pig','sheep','chicken']],
-  ['mountains','🏔️',{es:'Las montañas',en:'The mountains',de:'Die Berge',nb:"Fjellene"},[800,-400],['ibex','marmot','eagle','chamois']],
+  ['mountains','🏔️',{es:'Las montañas',en:'The mountains',de:'Die Berge',nb:"Fjellene"},[800,-400],['ibex','marmot','eagle','chamois','yeti']],
   ['dino','🦕',{es:'El valle de los dinosaurios',en:'Dinosaur valley',de:'Das Dino-Tal',nb:"Dinosaurdalen"},[2200,200],['brachio','trex','trike','stego','ptera','babydino']],
-  ['castle','🏰',{es:'El castillo',en:'The castle',de:'Die Burg',nb:"Slottet"},[2000,1480],['dragon','horse']],
-  ['sea','🏖️',{es:'La playa y el mar',en:'Beach and sea',de:'Strand und Meer',nb:"Strand og hav"},[1200,2000],['crab','gull','starfish','seal','octopus','turtle','dolphin','whale','shark','parrot']],
-  ['north','🎅',{es:'El Polo Norte',en:'The North Pole',de:'Der Nordpol',nb:"Nordpolen"},[-700,250],['reindeer','polarbear','arcticfox','snowyowl','penguin']],
-  ['spooky','🎃',{es:'El rincón del miedo',en:'The spooky corner',de:'Die Gruselecke',nb:"Det skumle hjørnet"},[-700,1250],['bat','raven','spider','blackcat']],
-  ['west','🤠',{es:'El Lejano Oeste',en:'The Wild West',de:'Der Wilde Westen',nb:"Det ville vesten"},[3400,1200],['bison','coyote','snake','roadrunner','vulture','lizard']],
+  ['castle','🏰',{es:'El castillo',en:'The castle',de:'Die Burg',nb:"Slottet"},[2000,1480],['dragon','horse','knight']],
+  ['sea','🏖️',{es:'La playa y el mar',en:'Beach and sea',de:'Strand und Meer',nb:"Strand og hav"},[1200,2000],['crab','gull','starfish','seal','octopus','turtle','dolphin','whale','shark','parrot','kraken','castaway']],
+  ['north','🎅',{es:'El Polo Norte',en:'The North Pole',de:'Der Nordpol',nb:"Nordpolen"},[-700,250],['reindeer','polarbear','arcticfox','snowyowl','penguin','santa','elf']],
+  ['spooky','🎃',{es:'El rincón del miedo',en:'The spooky corner',de:'Die Gruselecke',nb:"Det skumle hjørnet"},[-700,1250],['bat','raven','spider','blackcat','vampire','witch','ghost','skeleton']],
+  ['west','🤠',{es:'El Lejano Oeste',en:'The Wild West',de:'Der Wilde Westen',nb:"Det ville vesten"},[3400,1200],['bison','coyote','snake','roadrunner','vulture','lizard','sheriff','cowboy']],
   ['deep','🤿',{es:'Las profundidades del mar',en:'The deep sea',de:'Die Tiefsee',nb:"Dyphavet"},[2000,3400],['manta','spermwhale','jellyfish','squid','anglerfish']],
-  ['egypt','🏺',{es:'Egipto',en:'Egypt',de:'Ägypten',nb:"Egypt"},[3450,630],['camel']],
-  ['space','🚀',{es:'El centro espacial',en:'The space centre',de:'Das Raumfahrtzentrum',nb:"Romfartssenteret"},[3500,100],['alien']],
-  ['industry','🏭',{es:'La zona industrial',en:'The industrial area',de:'Das Industriegebiet',nb:"Industriområdet"},[4700,800],['rat','policedog','elephant']]];
+  ['egypt','🏺',{es:'Egipto',en:'Egypt',de:'Ägypten',nb:"Egypt"},[3450,630],['camel','pharaoh','mummy']],
+  ['space','🚀',{es:'El centro espacial',en:'The space centre',de:'Das Raumfahrtzentrum',nb:"Romfartssenteret"},[3500,100],['alien','astronaut']],
+  ['industry','🏭',{es:'La zona industrial',en:'The industrial area',de:'Das Industriegebiet',nb:"Industriområdet"},[4700,400],['rat','elephant']],
+  ['jail','🚔',{es:'La cárcel',en:'The jail',de:'Das Gefängnis',nb:"Fengselet"},[4420,1250],['robber','guard','policedog']],
+  ['army','🪖',{es:'La base militar y el portaaviones',en:'The army base and the aircraft carrier',de:'Militärstützpunkt und Flugzeugträger',nb:"Militærbasen og hangarskipet"},[5000,1600],['general','soldier','pilot']]];
 const STK_FALLBACK={jellyfish:'🎐',policedog:'🐩',beaver:'🦫',ptera:'🦅',raven:'🐦',blackcat:'🐈',polarbear:'🐻'};
 let STK_SEEN=new Set();try{STK_SEEN=new Set(JSON.parse(localStorage.getItem('sl_stkseen')||'[]'));}catch(e){}
+/* the town empties the book by itself once it is full (js/city.js bookFull) */
+function stkReset(){STK_SEEN=new Set();try{localStorage.setItem('sl_stkseen','[]');}catch(e){}if(activeTab==='stickers')showStickers();}
 const stickersNew=()=>window.CITY?[...CITY.FOUND].filter(id=>!STK_SEEN.has(id)).length:0;
 let stkOK={};
 function stkIcon(id){const e=CITY.ENT[id];if(stkOK[e.ic]===undefined)stkOK[e.ic]=typeof emojiOK!=='function'||emojiOK(e.ic);
@@ -85,7 +89,7 @@ function showStickers(){
   say(left===0?{es:'¡Tu álbum está completo! ¿Quieres buscarlos todos otra vez?',en:'Your sticker book is complete! Do you want to find them all again?',de:'Dein Stickerbuch ist voll! Willst du alle nochmal suchen?',nb:"Klistremerkealbumet ditt er fullt! Vil du finne alle igjen?"}[lang]
     :F.size&&left<=10?{es:`¡Tienes ${F.size} pegatinas! Solo faltan ${left}.`,en:`You have ${F.size} stickers! Only ${left} left.`,de:`Du hast schon ${F.size} Sticker! Nur noch ${left} fehlen.`,nb:`Du har ${F.size} klistremerker! Bare ${left} igjen.`}[lang]
     :F.size?{es:`¡Tienes ${F.size} pegatinas!`,en:`You have ${F.size} stickers!`,de:`Du hast schon ${F.size} Sticker!`,nb:`Du har ${F.size} klistremerker!`}[lang]
-    :{es:'Tu álbum está vacío. ¡Busca animales en la ciudad!',en:'Your book is empty. Look for animals in the town!',de:'Dein Stickerbuch ist noch leer. Suche Tiere in der Stadt!',nb:"Boka di er tom. Let etter dyr i byen!"}[lang]);
+    :{es:'Tu álbum está vacío. ¡Busca animales y personajes en la ciudad!',en:'Your book is empty. Look for animals and people in the town!',de:'Dein Stickerbuch ist noch leer. Suche Tiere und Leute in der Stadt!',nb:"Boka di er tom. Let etter dyr og folk i byen!"}[lang]);
 }
 /* one language at a time: the card speaks the app language; small flags say the same in another */
 const stkLangs=()=>flagLangs();

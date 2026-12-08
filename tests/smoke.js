@@ -395,8 +395,14 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await page.evaluate(() => { [1, 2].forEach(k => { const h = CITY.HITS().find(h => h.id === 'gate' && h.ref === k); CITY.trigger('gate', h.b, h.b[0], h.b[1], k); }); });
   await page.waitForTimeout(2500);
   check(await page.evaluate(() => { const h = CITY.HITS().find(h => h.id === 'elephant'); if (h) CITY.trigger('elephant', h.b, h.b[0], h.b[1]); return !!h; }), 'city: a warehouse gate opens and the elephant walks out');
+  // the yeti only comes out of the ice cave when the cave is tapped
+  await page.evaluate(() => { const b = CITY.ENT.icecave.at; CITY.stopCam(); Object.assign(CITY.CAM, CITY.viewOf(b[0] - 100, b[1] - 100, b[2] + 100, b[3] + 100, 1)); });
+  await page.waitForTimeout(400);
+  await page.evaluate(() => { const h = CITY.HITS().find(h => h.id === 'icecave'); CITY.trigger('icecave', h.b, h.b[0], h.b[1]); });
+  await page.waitForTimeout(1500);
+  check(await page.evaluate(() => { const h = CITY.HITS().find(h => h.id === 'yeti'); if (h) CITY.trigger('yeti', h.b, h.b[0], h.b[1]); return !!h; }), 'city: the ice cave opens and the yeti comes out');
   await page.evaluate(() => { if (rewardOpen) closeReward(false); });
-  check(await page.evaluate(() => CITY.FOUND.size === CITY.total() && CITY.total() >= 40), 'city: every animal in the whole world can be found');
+  check(await page.evaluate(() => CITY.FOUND.size === CITY.total() && CITY.total() >= 40), 'city: every animal and character in the whole world can be found');
   await page.evaluate(() => { Object.assign(CITY.CAM, CITY.viewOf(250, 1000, 700, 1350, 1)); });
   await page.waitForTimeout(300);
   const boarded = await page.evaluate(() => { const t = CITY.TRAIN; t.c = 450; t.leg = 1; t.dwell = true; t.t = 0;
