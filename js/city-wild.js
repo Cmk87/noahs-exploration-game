@@ -501,6 +501,8 @@ S(1532,[1960,1300,2360,1560],()=>{const T=TT(),t=fx('castle'),open=t<1?sm(t):t<8
   for(let k=0;k<4;k++)poly('#2E7A34',-6+k*4,-14+k*2,-4+k*4,-20+k*2,-2+k*4,-14+k*2);g.restore();
   if(fire&&dt>0.3){for(let k=0;k<3;k++)PARTS.push({x:dx+24,y:dy-14,vx:rnd(80,160),vy:rnd(-20,30),life:0,max:0.6,k:'drop',r:rnd(6,10),c:['#FF5A2A','#FF9A2A','#FFE14D'][k],gr:0});LIGHTS.push(dx+60,dy-10,90,'#FF8A2A');}
   hit('dragon',dx-30,dy-40,dx+30,dy+8,{small:1});});
+/* now and then the drawbridge comes down by itself and the knight waves at the gate */
+let knightNext=40;K.UPDATE.push(()=>{const T=TT();if(T>knightNext){knightNext=T+50+Math.random()*30;if(fx('castle')>12)act('castle');}});
 S(1608,[1440,1360,1770,1612],()=>{const T=TT();
   for(let x=1440;x<=1770;x+=22){rr(x,1356,4,16,1,'#B07A4E');rr(x,1596,4,16,1,'#B07A4E');}rr(1440,1360,334,3,1,'#C48A5A');rr(1440,1600,334,3,1,'#C48A5A');
   for(let y=1360;y<=1600;y+=24){rr(1438,y,4,14,1,'#B07A4E');rr(1772,y,4,14,1,'#B07A4E');}
