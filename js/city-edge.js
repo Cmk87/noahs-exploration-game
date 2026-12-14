@@ -262,6 +262,8 @@ S(-405,[3880,-520,4060,-398],()=>{const T=TT(),t=fx('icecave'),x=3965,y=-405;
     g.save();g.translate(x+20,yy-18);g.rotate(-2.2+wv);rr(-5,0,10,22,5,'#F4F7FB');g.restore();
     hit('yeti',x-30,yy-46,x+34,yy+4,{moving:1,small:1});}
   hit('icecave',x-80,y-60,x+80,y+40);});
+/* now and then the yeti peeks out of its cave on its own, so it can also be found without knowing the trick */
+let yetiNext=30;K.UPDATE.push(()=>{const T=TT();if(T>yetiNext){yetiNext=T+45+Math.random()*30;if(fx('icecave')>10)act('icecave');}});
 // the avalanche (tap the next peak)
 K.DYN.push(L=>{const t=fx('avalanche');if(t>5||!inV(4100,-900,4750,-250))return;const T=TT();
   L.push({y:-250,f:()=>{for(let k=0;k<14;k++){const u=Math.min(1,Math.max(0,(t-k*0.08)/2.6)),x=4400+(k%2?-1:1)*(40+k*12)*u,y=-840+u*(400+((k*37)%40));

@@ -10,6 +10,7 @@ const STK_AREAS=[
   ['farm','🚜',{es:'La granja',en:'The farm',de:'Der Bauernhof',nb:"Gården"},[1040,1050],['rabbit','cow','pig','sheep','chicken']],
   ['mountains','🏔️',{es:'Las montañas',en:'The mountains',de:'Die Berge',nb:"Fjellene"},[800,-400],['ibex','marmot','eagle','chamois','yeti']],
   ['dino','🦕',{es:'El valle de los dinosaurios',en:'Dinosaur valley',de:'Das Dino-Tal',nb:"Dinosaurdalen"},[2200,200],['brachio','trex','trike','stego','ptera','babydino','anky','spino','para','explorer']],
+  ['jungle','🌴',{es:'La selva',en:'The jungle',de:'Der Dschungel',nb:"Jungelen"},[2240,680],['gorilla','monkey','panther','bigsnake','toucan','chameleon','adventurer']],
   ['castle','🏰',{es:'El castillo',en:'The castle',de:'Die Burg',nb:"Slottet"},[2000,1480],['dragon','horse','knight']],
   ['sea','🏖️',{es:'La playa y el mar',en:'Beach and sea',de:'Strand und Meer',nb:"Strand og hav"},[1200,2000],['crab','gull','starfish','seal','octopus','turtle','dolphin','whale','shark','parrot','kraken','castaway']],
   ['north','🎅',{es:'El Polo Norte',en:'The North Pole',de:'Der Nordpol',nb:"Nordpolen"},[-700,250],['reindeer','polarbear','arcticfox','snowyowl','penguin','santa','elf']],
@@ -32,7 +33,7 @@ function stkIcon(id){const e=CITY.ENT[id];if(stkOK[e.ic]===undefined)stkOK[e.ic]
 const STK_ILLUSTRATED=new Set(['babydino','ibex','marmot','woodpecker','stag','dragon','gull','alien',
   'bison','coyote','roadrunner','vulture','lizard','raven','blackcat','rat','spermwhale','squid','anglerfish','chamois']);
 const STK_PHOTO_IDS={boar:'wild-boar',polarbear:'polar-bear',arcticfox:'arctic-fox',
-  snowyowl:'snowy-owl',spider:'garden-spider',policedog:'dog',manta:'manta-ray'};
+  snowyowl:'snowy-owl',panther:'black-panther',bigsnake:'snake',spider:'garden-spider',policedog:'dog',manta:'manta-ray'};
 const STK_DINOS=new Set(['brachio','trex','trike','stego','ptera','anky','spino','para']);
 function stkPictureSrc(id){
   if(STK_ILLUSTRATED.has(id))return 'art/stickers/'+id+'.webp';
