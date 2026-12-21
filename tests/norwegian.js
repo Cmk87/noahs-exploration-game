@@ -14,7 +14,7 @@ function walk(o, where, miss) {
     if (typeof o.nb !== 'string' || !o.nb.trim()) miss.push(where + ' ' + o.en.slice(0, 40));
   } else if (o.en && o.de && o.es && typeof o.en === 'object' && o.en.full) {
     added++;
-    if (!o.nb || typeof o.nb.full !== 'string' || !o.nb.full.trim() || !/^(en|ei|et) /.test(o.nb.full))
+    if (!o.nb || typeof o.nb.full !== 'string' || !o.nb.full.trim() || !(/\bbody\b/.test(where) || /^(en|ei|et) /.test(o.nb.full)))
       miss.push(where + ' name ' + o.en.full);
   }
   if (Array.isArray(o)) o.forEach((v, i) => walk(v, where + '[' + i + ']', miss));
@@ -33,7 +33,7 @@ walk(pack, 'photo-pack', packMiss);
 check(packMiss.length === 0, 'the packed photo book has the same Norwegian strings');
 
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-check(sw.includes("const CACHE='explorer-v95';"), 'offline cache is explorer-v93');
+check(sw.includes("const CACHE='explorer-v96';"), 'offline cache is explorer-v96');
 
 const audio = fs.readFileSync(path.join(root, 'js/audio.js'), 'utf8');
 check(audio.includes("nb:'nb-NO'") && /pref=L==='nb'\?\['nb','no','nn'\]/.test(audio), 'speech asks for nb-NO, then no, then nn');

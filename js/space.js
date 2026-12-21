@@ -266,7 +266,7 @@ function spaceAsk(){
     const cb=comeBack('space',k=>pool.includes(+k)&&+k!==spaceTargetIdx);   // a planet he missed comes back soon
     spaceTargetIdx=cb!=null?+cb:pick(pool.filter(i=>i!==spaceTargetIdx));spacePlanetQ=true;
     const name=PLANETS[spaceTargetIdx][lang][0];
-    spaceQText=lang==='es'?`¿Dónde está ${name}?`:lang==='de'?`Wo ist ${name}?`:lang==='nb'?`Hvor er ${name}?`:`Where is ${name}?`;
+    spaceQText=lang==='es'?`¿Dónde está ${name}?`:lang==='de'?`Wo ist ${name}?`:lang==='nb'?nbWhere(name):`Where is ${name}?`;
   }
   document.getElementById('factName').textContent='🎯 '+L;
   document.getElementById('factText').textContent=spaceQText;

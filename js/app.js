@@ -193,7 +193,7 @@ function applyLangs(){
 }
 
 /* the weekly note: plain words for a parent, from the practice journal (learn.js) and the day log */
-const PJ_ICON={words:'🖼️',ear:'👂',art:'der/die/das',read:'📚',geoK:'🌍',geoF:'🏳️',geoC:'🗺️',geoO:'🌊',space:'🪐','jobs:need':'👷','jobs:thing':'👷','find:a':'🦁','find:p':'👥','find:v':'🚗','find:t':'🧰','find:y':'🧒'};
+const PJ_ICON={words:'🖼️',ear:'👂',art:'der/die/das',read:'📚',geoK:'🌍',geoF:'🏳️',geoC:'🗺️',geoO:'🌊',space:'🪐','jobs:need':'👷','jobs:thing':'👷','find:a':'🦁','find:p':'👥','find:v':'🚗','find:t':'🧰','find:d':'🦕','find:y':'🧒'};
 function renderNote(recs){
   let box=$('repNote');if(!box){box=document.createElement('div');box.id='repNote';$('repWords').after(box);}
   const T={es:{title:'📝 Nota de la semana',none:'Todavía nada: la nota se llena mientras juega.',tricky:'🔁 Todavía le cuesta',trickyI:'falladas estos 7 días y aún no acertadas dos veces seguidas; vuelven a salir enseguida',
@@ -287,19 +287,25 @@ function renderParent(){
     b.textContent=m?m+' min':{es:'Sin límite',en:'No limit',de:'Kein Limit',nb:'Ingen grense'}[ui];
     b.onclick=()=>{timeLimit=m;warned5=false;try{localStorage.setItem('sl_limit',String(m));}catch(e){}renderParent();};lb.appendChild(b);});
   $('limitInfo').textContent={es:'Hoy: ',en:'Today: ',de:'Heute: ',nb:'I dag: '}[ui]+Math.round(logDay().sec/60)+' min';
+  renderLock();renderResets();renderOffline();
   $('pAdvTitle').textContent={es:'🗺️ Largo de la aventura diaria',en:'🗺️ Daily adventure length',de:'🗺️ Länge des täglichen Abenteuers',nb:'🗺️ Lengde på dagens eventyr'}[ui];
   const sz=$('advSizes');sz.innerHTML='';
   [['short',{es:'Corta (4)',en:'Short (4)',de:'Kurz (4)',nb:'Kort (4)'}],['normal',{es:'Normal (6)',en:'Normal (6)',de:'Normal (6)',nb:'Normal (6)'}],['long',{es:'Larga (8)',en:'Long (8)',de:'Lang (8)',nb:'Lang (8)'}]].forEach(([k,l])=>{
     const b=document.createElement('button');b.className='seg'+(advSize===k?' on':'');b.textContent=l[ui];
     b.onclick=()=>{advSize=k;try{localStorage.setItem('sl_advsize',k);}catch(e){}if(ADV&&!ADV.started)advEnsure(true);renderParent();};sz.appendChild(b);});
   $('pBackupTitle').textContent={es:'💾 Copia de seguridad',en:'💾 Backup',de:'💾 Sicherung',nb:'💾 Sikkerhetskopi'}[ui];
-  $('pBackupText').textContent={es:'Todo el progreso vive solo en este móvil. Guarda una copia de vez en cuando (Archivos, Drive, WhatsApp…) y cárgala en un móvil nuevo.',
+  $('pBackupText').textContent=typeof syncState==='function'&&(syncState()||{}).code?
+   {es:'El progreso se comparte con el código familiar. Una copia aparte protege si se pierde el código o algo se borra por error.',
+    en:'The progress is shared through the family code. A separate copy helps if the code is lost or something is deleted by mistake.',
+    de:'Der Fortschritt wird über den Familien-Code geteilt. Eine eigene Kopie hilft, falls der Code verloren geht oder etwas aus Versehen gelöscht wird.',
+    nb:'Fremgangen deles med familiekoden. En egen kopi hjelper hvis koden blir borte eller noe slettes ved en feil.'}[ui]:
+   {es:'Todo el progreso vive solo en este móvil. Guarda una copia de vez en cuando (Archivos, Drive, WhatsApp…) y cárgala en un móvil nuevo.',
     en:'All progress lives only on this phone. Save a copy now and then (Files, Drive, WhatsApp…) and load it on a new phone.',
     de:'Der ganze Fortschritt liegt nur auf diesem Handy. Ab und zu eine Kopie speichern (Dateien, Drive, WhatsApp…) und auf einem neuen Handy laden.',
     nb:'All fremgang lagres på denne enheten. Lagre en kopi av og til (Filer, Drive, WhatsApp…) og last den inn på en ny enhet.'}[ui];
   $('pBackupText').textContent+=' '+(storageSafe?{es:'✅ Este móvil guarda el progreso de forma protegida.',en:'✅ This phone keeps the progress in protected storage.',de:'✅ Dieses Handy speichert den Fortschritt geschützt.',nb:'✅ Denne enheten lagrer fremgangen trygt.'}[ui]:'');
   $('backupSave').textContent={es:'💾 Guardar',en:'💾 Save',de:'💾 Speichern',nb:'💾 Lagre'}[ui];
-  $('backupLoad').textContent={es:'📂 Cargar',en:'📂 Load',de:'📂 Last inn',nb:'📂 Last inn'}[ui];
+  $('backupLoad').textContent={es:'📂 Cargar',en:'📂 Load',de:'📂 Laden',nb:'📂 Last inn'}[ui];
   $('pLevelTitle').textContent={es:'Niveles automáticos (aciertos a la primera, últimas 20)',en:'Automatic levels (first-try right, last 20)',de:'Automatische Level (beim ersten Versuch richtig, letzte 20)',nb:'Automatiske nivåer (riktig på første forsøk, siste 20)'}[ui];
   document.getElementById('pMissTitle').textContent=L[2];
   document.getElementById('resetStats').textContent=L[3];
@@ -344,9 +350,9 @@ function renderVoiceCheck(){
     ok:{de:'✓ bereit',en:'✓ ready',es:'✓ lista',nb:'✓ klar'},no:{de:'✗ fehlt',en:'✗ missing',es:'✗ falta',nb:'✗ mangler'},
     wait:{de:'Stimmen werden geladen …',en:'Loading voices …',es:'Cargando voces …',nb:'Laster stemmer …'},
     all:{de:'Alle Sprachen haben eine Stimme.',en:'Every language has a voice.',es:'Todos los idiomas tienen voz.',nb:'Alle språk har en stemme.'},
-    andr:{de:'So geht’s: Einstellungen → nach „Text-in-Sprache“ suchen → Bevorzugtes Modul: „Sprachdienste von Google“ → Zahnrad daneben → „Sprachdaten installieren“ → Deutsch, Englisch und Spanisch laden. Danach die App neu öffnen.',
-      en:'How to: Settings → search “Text-to-speech” → Preferred engine: “Speech Services by Google” → the gear next to it → “Install voice data” → download German, English and Spanish. Then reopen the app.',
-      es:'Así se hace: Ajustes → busca «Síntesis de voz» → Motor preferido: «Servicios de voz de Google» → la rueda de al lado → «Instalar datos de voz» → descarga alemán, inglés y español. Después vuelve a abrir la app.',
+    andr:{de:'So geht’s: Einstellungen → nach „Text-in-Sprache“ suchen → Bevorzugtes Modul: „Sprachdienste von Google“ → Zahnrad daneben → „Sprachdaten installieren“ → die fehlende Sprache laden. Danach die App neu öffnen.',
+      en:'How to: Settings → search “Text-to-speech” → Preferred engine: “Speech Services by Google” → the gear next to it → “Install voice data” → download the missing language. Then reopen the app.',
+      es:'Así se hace: Ajustes → busca «Síntesis de voz» → Motor preferido: «Servicios de voz de Google» → la rueda de al lado → «Instalar datos de voz» → descarga el idioma que falta. Después vuelve a abrir la app.',
       nb:'Slik gjør du det: Innstillinger → søk etter «Tekst-til-tale» → Foretrukket motor: «Taletjenester fra Google» → tannhjulet ved siden av → «Installer taledata» → last ned språket som mangler. Åpne deretter appen på nytt.'},
     ios:{de:'So geht’s: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → die fehlende Sprache wählen und eine Stimme laden (am besten „Erweitert“ oder „Premium“).',
       en:'How to: Settings → Accessibility → Spoken Content → Voices → pick the missing language and download a voice (“Enhanced” or “Premium” sound best).',
@@ -394,7 +400,7 @@ if('speechSynthesis' in window)speechSynthesis.addEventListener&&speechSynthesis
 setTimeout(markGear,1500);   // some browsers fill the voice list without an event
 /* ---- backup: every sl_* key in one JSON file ---- */
 function backupData(){const d={app:'the-little-explorer',v:1,saved:new Date().toISOString(),data:{}};
-  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('sl_')&&k!=='sl_pgame')d.data[k]=localStorage.getItem(k);}}catch(e){}
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('sl_')&&k!=='sl_pgame'&&k!=='sl_sync_dev'&&k!=='sl_lock')d.data[k]=localStorage.getItem(k);}}catch(e){}
   return d;}
 $('backupSave').onclick=async()=>{
   const d=backupData(),name='explorer-backup-'+d.saved.slice(0,10)+'.json';
@@ -411,15 +417,18 @@ $('backupFile').onchange=e=>{
   const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!['the-little-explorer','noahs-exploration-game'].includes(d.app)||!d.data)throw 0;
       if(!confirm({es:'¿Reemplazar el progreso actual con esta copia?',en:'Replace the current progress with this backup?',de:'Aktuellen Fortschritt durch diese Sicherung ersetzen?',nb:'Erstatte nåværende fremgang med denne sikkerhetskopien?'}[lang]))return;
-      Object.keys(localStorage).filter(k=>k.startsWith('sl_')).forEach(k=>localStorage.removeItem(k));
-      Object.entries(d.data).forEach(([k,v])=>{if(k.startsWith('sl_'))localStorage.setItem(k,v);});
+      Object.keys(localStorage).filter(k=>k.startsWith('sl_')&&k!=='sl_lock').forEach(k=>localStorage.removeItem(k));
+      Object.entries(d.data).forEach(([k,v])=>{if(k.startsWith('sl_')&&k!=='sl_lock')localStorage.setItem(k,v);});
       location.reload();
     }catch(err){$('backupMsg').textContent={es:'❌ Ese archivo no es una copia válida',en:'❌ That file is not a valid backup',de:'❌ Das ist keine gültige Sicherung',nb:'❌ Den filen er ikke en gyldig sikkerhetskopi'}[lang];}};
   r.readAsText(f);e.target.value='';
 };
 $('resetLevels').onclick=()=>{SKILL={};try{localStorage.removeItem('sl_skill');}catch(e){}renderParent();};
 document.getElementById('resetStats').onclick=()=>{
-  stats={};saveStats();PJ={};pjSave();if(typeof writeTrackClear==='function')writeTrackClear();renderParent();
+  stats={};PJ={};if(typeof writeTrackClear==='function')writeTrackClear();
+  // removed, not emptied: family sync would fill an empty list again from the other device
+  try{['sl_stats','sl_journal','sl_write'].forEach(k=>localStorage.removeItem(k));}catch(e){}
+  renderParent();
 };
 try{kidName=localStorage.getItem('sl_name')||'';}catch(e){}
 
@@ -434,9 +443,9 @@ let earAgainT=0;
 document.getElementById('earAgain').onclick=()=>{ac();const now=performance.now(),slow=now-earAgainT<4000;earAgainT=slow?0:now;earSay(slow?0.45:undefined);};
 document.getElementById('earSkip').onclick=()=>{ac();newEarRound();};
 /* after the hold: a two-digit sum, easy for an adult on a tablet, not for a four-year-old */
-function grownAsk(){
+function grownAsk(then=()=>showTab('parent'),hard){
   const box=$('grown');if(box.classList.contains('on'))return;
-  const a=12+Math.floor(Math.random()*6),b=3+Math.floor(Math.random()*5),ans=a*b;
+  const a=12+Math.floor(Math.random()*6),b=(hard?13:3)+Math.floor(Math.random()*5),ans=a*b;
   let typed='';
   const L={es:['Solo para adultos',`¿Cuánto es ${a} × ${b}?`,'Cancelar'],
            en:['Grown-ups only',`What is ${a} × ${b}?`,'Cancel'],
@@ -449,7 +458,7 @@ function grownAsk(){
     b.onclick=()=>{ac();
       if(k==='⌫')typed=typed.slice(0,-1);
       else if(k==='✓'){
-        if(typed!==''&&+typed===ans){box.classList.remove('on');box.innerHTML='';showTab('parent');}
+        if(typed!==''&&+typed===ans){box.classList.remove('on');box.innerHTML='';then();}
         else{typed='';const el=box.querySelector('.grownAns');el.textContent='?';el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');nope();}
         return;}
       else if(typed.length<3)typed+=k;
@@ -463,10 +472,10 @@ function grownAsk(){
 (function(){
   const g=document.getElementById('gearBtn');
   // a parent HOLDS it for four seconds (the ring fills) to open the parent section; a shorter press just shows "hold".
-  // (No sum to solve any more: four seconds of holding still is enough to keep a four-year-old out.)
+  // With an unlock pattern set, the pattern comes after the hold (js/lock.js).
   let timer=null,raf=null,t0=0;
   const fill=()=>{const p=Math.min(100,(performance.now()-t0)/40);g.style.setProperty('--hold',p+'%');if(p<100)raf=requestAnimationFrame(fill);};
-  const start=()=>{t0=performance.now();fill();timer=setTimeout(()=>{stop();ac();showTab('parent');},4000);};
+  const start=()=>{t0=performance.now();fill();timer=setTimeout(()=>{stop();ac();lockParent();},4000);};
   const stop=()=>{clearTimeout(timer);cancelAnimationFrame(raf);
     if(performance.now()-t0<3900&&activeTab!=='parent'){const tip=$('gearTip');
       tip.textContent={es:'⚙ Mantén pulsado 4 segundos (padres)',en:'⚙ Press and hold for 4 seconds (parents)',de:'⚙ 4 Sekunden gedrückt halten (Eltern)',nb:'⚙ Hold inne i 4 sekunder (foreldre)'}[lang];
@@ -474,7 +483,7 @@ function grownAsk(){
     g.style.setProperty('--hold','0%');};
   g.addEventListener('pointerdown',e=>{e.preventDefault();start();});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>g.addEventListener(ev,()=>{if(timer)stop();timer=null;}));
-  g.addEventListener('click',e=>{if(e.detail===0&&activeTab!=='parent')grownAsk();});
+  g.addEventListener('click',e=>{if(e.detail===0&&activeTab!=='parent')lockAsk(()=>showTab('parent'));});
 })();
 document.getElementById('backBtn').onclick=()=>{ac();showTab('home');};
 document.getElementById('zoomIn').onclick=()=>{ac();setZoom(zoom*1.45);};
@@ -590,7 +599,7 @@ function renderAdv(){
   /* the path shrinks to the screen height (a tablet on its side), so the ▶ button stays in view */
   const vh=$('v-adv').clientHeight||0,room=vh?vh-170:0;
   const m=$('advMap'),n=ADV.plan.length,X=[28,72,34,70,30,68,36,70,50];
-  const stepY=room?Math.round(Math.max(70,Math.min(96,(room-80)/(n+1.5)))):96,top=40+Math.round(stepY*1.55),H=top+40+n*stepY;
+  const stepY=room?Math.round(Math.max(56,Math.min(96,(room-80)/(n+1.5)))):96,top=40+Math.round(stepY*1.55),H=top+40+n*stepY;
   m.style.height=H+'px';m.innerHTML='';
   ADVP=[[50,40]].concat(ADV.plan.map((p,i)=>[X[i],top+i*stepY])).concat([[50,top+n*stepY]]);
   const cur=ADV.done?ADVP.length-1:ADV.idx;                     // Rexi stands at ADVP[cur]; the next stretch is cur → cur+1
@@ -680,7 +689,7 @@ $('advBar').onclick=()=>{ac();showTab('adv');};
    DAILY LOG + TIME LIMIT. Minutes played and first-try right/wrong per
    day (for the parent report). With a limit set, Rexi warns at 5 minutes
    left, then falls asleep and the app rests until tomorrow; a parent can
-   hold a button for 2 s to add 15 minutes.
+   add time after the unlock pattern, or a sum if no pattern is set (js/lock.js).
 ============================================================= */
 let LOG={};try{LOG=JSON.parse(localStorage.getItem('sl_log')||'{}');}catch(e){}
 const logDay=()=>LOG[today()]||(LOG[today()]={sec:0,ok:0,miss:0,adv:0,extra:0});
@@ -696,7 +705,7 @@ function wakeIfNewDay(){
 setInterval(()=>{
   wakeIfNewDay();
   if(gameLive()&&gameProgress()>=0.5)pgClear();          // past half of a prize game: no refund if the app is closed now
-  if(document.hidden||gate.style.display!=='none'||$('sleep').classList.contains('on'))return;
+  if(document.hidden||gate.style.display!=='none'||$('sleep').classList.contains('on')||activeTab==='parent')return;   // a parent reading the settings is not play time
   const d=logDay();d.sec+=5;logSave();
   if(!timeLimit)return;
   const left=(timeLimit+(d.extra||0))*60-d.sec;
@@ -709,7 +718,7 @@ function goToSleep(){
   closeRewardIfOpen();$('sleep').classList.add('on');
   $('sleepTitle').textContent={es:'¡Buenas noches!',en:'Good night!',de:'Gute Nacht!',nb:'God natt!'}[lang];
   $('sleepSub').textContent={es:'Rexi está cansado. ¡Hasta mañana!',en:'Rexi is tired. See you tomorrow!',de:'Rexi ist müde. Bis morgen!',nb:'Rexi er trøtt. Vi ses i morgen!'}[lang];
-  $('sleepMore').textContent={es:'⚙ Padres: mantener 2 s para +15 min',en:'⚙ Parents: hold 2 s for +15 min',de:'⚙ Eltern: 2 s halten für +15 Min.',nb:'⚙ Foreldre: hold i 2 s for +15 min'}[lang];
+  $('sleepMore').textContent={es:'🔒 Padres: más tiempo',en:'🔒 Parents: more time',de:'🔒 Eltern: mehr Zeit',nb:'🔒 Foreldre: mer tid'}[lang];
   say({es:'¡Buenas noches! Rexi está cansado. ¡Hasta mañana!',en:'Good night! Rexi is tired. See you tomorrow!',de:'Gute Nacht! Rexi ist müde. Bis morgen!',nb:"God natt! Rexi er trøtt. Vi ses i morgen!"}[lang]);
   [523,440,392,330].forEach((f,i)=>beep(f,i*0.45,0.6,'sine',0.12));
   const cn=$('sleepCv');(function loop(){if(!$('sleep').classList.contains('on'))return;
@@ -718,13 +727,7 @@ function goToSleep(){
     drawDino(g,r.width,r.width,{verb:'sleep'},performance.now()/1000);requestAnimationFrame(loop);})();
 }
 function closeRewardIfOpen(){if(rewardOpen)closeReward(false);}
-(function(){const b=$('sleepMore');let t0=0,raf=0,timer=0;
-  const fill=()=>{b.style.setProperty('--hold',Math.min(100,(performance.now()-t0)/20)+'%');raf=requestAnimationFrame(fill);};
-  b.addEventListener('pointerdown',e=>{e.preventDefault();t0=performance.now();fill();
-    timer=setTimeout(()=>{const d=logDay();d.extra=(d.extra||0)+15;logSave();warned5=false;$('sleep').classList.remove('on');
-      cancelAnimationFrame(raf);b.style.setProperty('--hold','0%');},2000);});
-  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(timer);cancelAnimationFrame(raf);b.style.setProperty('--hold','0%');}));
-})();
+$('sleepMore').onclick=()=>{ac();lockMoreTime();};
 
 /* ---- Rexi, the mascot: cheers on right answers, puzzles on misses, waves when tapped ---- */
 const mascotCv=$('mascot'),mascotG=mascotCv.getContext('2d');

@@ -588,6 +588,29 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   check(await page.evaluate(() => activeTab === 'parent'), 'holding the gear for 4 seconds opens parent settings');
   await gear('pointerup');
 
+  // the unlock pattern: needed for more time and, once set, for the parent section; resets survive family sync
+  {const lock = await page.evaluate(() => {
+     const pad = pts => { const svg = document.querySelector('#lock .lkPad'), r = svg.getBoundingClientRect(), at = i => ({ clientX: r.left + r.width * (50 + i % 3 * 100) / 300, clientY: r.top + r.height * (50 + (i / 3 | 0) * 100) / 300, pointerId: 7, bubbles: true });
+       svg.dispatchEvent(new PointerEvent('pointerdown', at(+pts[0]))); [...pts.slice(1)].forEach(i => svg.dispatchEvent(new PointerEvent('pointermove', at(+i)))); svg.dispatchEvent(new PointerEvent('pointerup', at(+pts[pts.length - 1]))); };
+     const open = () => $('lock').classList.contains('on'), note = () => document.querySelector('#lock .lkSub').textContent, r = {}, keep = [timeLimit, LOG[today()]];
+     LOG[today()] = { sec: 900, ok: 0, miss: 0, adv: 0, extra: 0 }; timeLimit = 15; showTab('home'); goToSleep();
+     $('sleepMore').click(); r.sum = $('grown').classList.contains('on') && $('sleep').classList.contains('on'); $('grownNo').click();   // no pattern yet: a sum
+     lockSetup(); pad('012'); r.short = lockGet() === '' && open(); pad('0124'); pad('01258'); pad('01254'); r.differs = lockGet() === '' && open();
+     pad('01258'); pad('01258'); r.saved = lockGet() === '01258' && !open();
+     $('sleepMore').click(); pad('01478'); r.wrong = open() && $('sleep').classList.contains('on') && note() !== '';
+     pad('01258'); document.querySelector('#lock .lkMin').click(); r.more = logDay().extra === 15 && !$('sleep').classList.contains('on') && !open();
+     lockParent(); r.gear = open() && activeTab === 'home'; for (let i = 0; i < 4; i++) pad('345'); r.waits = performance.now() < lockUntil; pad('01258'); r.held = open() && activeTab === 'home';
+     lockUntil = 0; pad('01258'); r.parent = activeTab === 'parent' && !open();
+     r.local = !('sl_lock' in backupData().data) && !SyncMerge.syncIsProgress('sl_lock');
+     localStorage.removeItem('sl_lock'); [timeLimit, LOG[today()]] = keep; logSave();
+     const F = [...CITY.FOUND], city = localStorage.getItem('sl_city'), ok = window.confirm; window.confirm = () => true;
+     CITY.FOUND.add('fox'); renderParent(); $('stkResetBtn').click(); window.confirm = ok;
+     const m = SyncMerge.syncMergeDoc({ sl_city: localStorage.getItem('sl_city') }, { sl_city: 5 }, { sl_city: { t: 9, v: JSON.stringify({ found: ['fox', 'owl'], stars: 3, round: 4, done: 3 }) } }, 10);
+     r.reset = CITY.FOUND.size === 0 && CITY.round() === 1 && CITY.done() === 0 && JSON.parse(m.keys.sl_city.v).found.length === 0;
+     F.forEach(id => CITY.FOUND.add(id)); if (city) localStorage.setItem('sl_city', city); showTab('home');
+     return r; });
+   check(Object.values(lock).every(Boolean), 'the unlock pattern guards extra time and the parent section, and an emptied sticker book stays empty ' + JSON.stringify(lock));}
+
   // photo books: habitats, a full-screen animal, people, both mini-games, passport stamps
   {const photo = await page.evaluate(async () => {
      const sleep = ms => new Promise(res => setTimeout(res, ms));

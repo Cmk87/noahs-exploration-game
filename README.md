@@ -23,6 +23,17 @@ node tools/voice-lines.cjs > voice-lines.json
 python tools/build-voice-pack.py --models ./local-voice-models --lines voice-lines.json --cache ./local-voice-models/clips
 ```
 
+`voice-lines.cjs` collects every line of the game in the three narrated languages. Long Dino Show sentences
+are recorded in pieces that `js/audio.js` plays back to back. The build keeps the recordings of unchanged
+lines, so devices only download new ones; `--fresh` renders everything again. After changing any text,
+`node tools/voice-lines.cjs --missing` lists what still needs a recording.
+
+`node tests/voice-coverage.js [seconds per section] [languages]` plays every section, prize game and town
+picture and lists each spoken line that has no recording.
+
+`python tools/check-short-clips.py` plays every one-word clip to a speech recogniser and re-records the ones
+it cannot understand (Piper swallows very short English texts); run it before the build after adding words.
+
 `python tools/serve-voices.py --models ./local-voice-models` still offers live synthesis for
 testing at **http://127.0.0.1:4173/**.
 
@@ -133,10 +144,23 @@ industrial area). Finding an animal reveals its picture in Town and in the book 
 in the town); missing ones are grey silhouettes that say which area to search and can fly there. New
 stickers carry a "neu" badge until the book is opened; complete areas get a 🏆. When the last sticker is found, the book
 celebrates and a few seconds later empties itself for the next round (gold stickers this time).
+Parents can empty the book or the dinosaur museum in the parent section; it then starts again at round 1. The
+number of resets is stored in the thousands of the round (`2003` = round 3 after 2 resets), so family sync,
+which keeps the higher round, does not refill it.
+
+## Unlock pattern and full download
+
+`js/lock.js`. When the daily time is up, more time needs a pattern drawn across nine dots; without a pattern it
+needs a multiplication. Once set, the pattern is also asked after holding the gear. Four wrong tries pause it for
+30 seconds, and a forgotten pattern can be replaced after a longer sum. The pattern (`sl_lock`) stays on
+the device: it is neither synced nor part of the backup.
+
+"Download everything" in the parent section stores all recordings of the chosen languages at once
+(about 85 MB per language), so nothing is fetched while playing.
 
 ## Sync devices
 
-Behind the parent gear (hold 4 seconds). One device creates a family code such as `TIGER-4821-K7QM9P2X`. The other types that code once. Stars, points, stickers, weak words and settings then merge, and progress does not go backwards. The child's name is not sent. `js/sync-config.js` points at the Supabase project. The SQL is in `supabase/migrations/`.
+Behind the parent gear (hold 4 seconds). One device creates a family code such as `TIGER-4821-K7QM9P2X`. The other types that code once. Stars, points, stickers, weak words and settings then merge, and progress does not go backwards. Points are kept as earned and spent per device (`sl_points`), so spent points stay spent. A new round of the sticker book or dinosaur museum starts empty on every device. The child's name is not sent. `js/sync-config.js` points at the Supabase project. The SQL is in `supabase/migrations/`.
 
 ## Automatic difficulty
 

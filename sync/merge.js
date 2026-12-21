@@ -8,8 +8,8 @@
 })(function () {
   /* Not progress: the child's name, the in-progress prize marker, and this
      device's own sync bookkeeping. Nothing here identifies a person or a device. */
-  const SYNC_SKIP = { sl_name: 1, sl_pgame: 1, sl_sync: 1, sl_synctime: 1, sl_syncurl: 1 };
-  const MAX_NUM = { sl_power: 1, sl_dinoround: 1 };
+  const SYNC_SKIP = { sl_name: 1, sl_pgame: 1, sl_sync: 1, sl_synctime: 1, sl_syncurl: 1, sl_power: 1, sl_lock: 1 };   // sl_power is only the total of sl_points; the unlock pattern stays on its device
+  const MAX_NUM = { sl_dinoround: 1 };
   const UNION_ARR = { sl_dinos: 1, sl_stkseen: 1 };
   const MAX_MAP = { sl_treasure: 1, sl_stats: 1 };
   const LATEST = { sl_langs: 1, sl_bridge: 1, sl_limit: 1, sl_advsize: 1 };
@@ -63,10 +63,20 @@
     });
     return out;
   }
+  /* Points: [earned, spent] per device; each device's own two numbers only ever grow. */
+  function mergePoints(a, b) {
+    const A = a || {}, B = b || {}, out = {};
+    Object.keys(A).concat(Object.keys(B)).forEach(dev => {
+      const x = A[dev] || [], y = B[dev] || [];
+      out[dev] = [Math.max(+x[0] || 0, +y[0] || 0), Math.max(+x[1] || 0, +y[1] || 0)];
+    });
+    return out;
+  }
   function mergeCity(a, b) {
-    const A = a || {}, B = b || {};
+    const A = a || {}, B = b || {}, ra = A.round || 1, rb = B.round || 1;
     return {
-      found: unionArr(A.found, B.found),
+      /* A new round starts with an empty book: stickers of an older round do not count in it. */
+      found: ra === rb ? unionArr(A.found, B.found) : unionArr((ra > rb ? A : B).found, []),
       stars: Math.max(A.stars || 0, B.stars || 0),
       round: Math.max(A.round || 0, B.round || 0),
       done: Math.max(A.done || 0, B.done || 0)
@@ -176,6 +186,7 @@
     if (UNION_ARR[k]) merged = unionArr(a, b);
     else if (MAX_MAP[k]) merged = maxMap(a, b);
     else if (k === 'sl_write') merged = mergeWrite(a, b);
+    else if (k === 'sl_points') merged = mergePoints(a, b);
     else if (k === 'sl_city') merged = mergeCity(a, b);
     else if (k === 'sl_passport') merged = mergePassport(a, b);
     else if (k === 'sl_log') merged = mergeLog(a, b);
@@ -193,6 +204,19 @@
     const seen = {};
     Object.keys(local || {}).forEach(k => { if (syncIsProgress(k)) seen[k] = 1; });
     Object.keys(remoteKeys || {}).forEach(k => { if (syncIsProgress(k) && remoteKeys[k]) seen[k] = 1; });
+    /* The dinosaur museum has its round in a key of its own; the same rule as for the sticker book. */
+    const roundOf = v => v == null ? 1 : Math.max(1, num(v));
+    const myRound = roundOf(local && local.sl_dinoround);
+    const theirRound = roundOf(remoteKeys && remoteKeys.sl_dinoround && remoteKeys.sl_dinoround.v);
+    if (myRound !== theirRound) {
+      if (myRound > theirRound && remoteKeys && remoteKeys.sl_dinos) remoteKeys = Object.assign({}, remoteKeys, { sl_dinos: { t: remoteKeys.sl_dinos.t, v: '[]' } });
+      if (myRound < theirRound && local && local.sl_dinos != null) {
+        const theirs = remoteKeys.sl_dinos && remoteKeys.sl_dinos.v;
+        keys.sl_dinos = { t: (remoteKeys.sl_dinos && remoteKeys.sl_dinos.t) || now || 0, v: theirs || '[]' };
+        adopt.sl_dinos = keys.sl_dinos.v;
+        delete seen.sl_dinos;
+      }
+    }
     Object.keys(seen).forEach(k => {
       const hasL = !!(local && Object.prototype.hasOwnProperty.call(local, k) && local[k] != null);
       const hasR = !!(remoteKeys && Object.prototype.hasOwnProperty.call(remoteKeys, k) && remoteKeys[k]);

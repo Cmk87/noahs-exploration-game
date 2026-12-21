@@ -14,7 +14,7 @@ const JOBS=[
   need:{de:'Oh nein, das Haus brennt! Wer hilft?',en:'Oh no, the house is on fire! Who can help?',nb:'Å nei, huset brenner! Hvem kan hjelpe?',es:'¡Oh no, la casa se quema! ¿Quién ayuda?'},
   help:{de:'{P} löscht das Feuer!',en:'{P} puts out the fire!',nb:'{P} slukker brannen!',es:'¡{P} apaga el fuego!'},
   use:{de:'{P} löscht mit dem Feuerlöscher das Feuer.',en:'{P} puts out fires with the fire extinguisher.',nb:'{P} slukker branner med brannslokkeren.',es:'{P} apaga el fuego con el extintor.'}},
- {k:'police',c:'#2F4F9A',n:{de:['der Polizist','die Polizistin'],en:['the police officer','the police officer'],nb:['en politi','en politi'],es:['el policía','la policía']},
+ {k:'police',c:'#2F4F9A',n:{de:['der Polizist','die Polizistin'],en:['the police officer','the police officer'],nb:['en politibetjent','en politibetjent'],es:['el policía','la policía']},
   scene:'🚗🚦🚙',fixed:'🚦👍',thing:'🚨',
   need:{de:'Auf der Kreuzung gibt es ein Durcheinander! Wer hilft?',en:'There is a muddle at the crossroads! Who can help?',nb:'Det er rot i krysset! Hvem kan hjelpe?',es:'¡Hay un lío en el cruce! ¿Quién ayuda?'},
   help:{de:'{P} regelt den Verkehr!',en:'{P} directs the traffic!',nb:'{P} styrer trafikken!',es:'¡{P} dirige el tráfico!'},

@@ -7,16 +7,17 @@ let failures = 0;
 const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if (!ok) failures++; };
 
 check(!syncIsProgress('sl_name') && !syncIsProgress('sl_pgame') && !syncIsProgress('sl_sync') && !syncIsProgress('sl_synctime') && !syncIsProgress('sl_syncurl'), 'name, the prize marker and sync bookkeeping stay on the device');
-check(syncIsProgress('sl_power') && syncIsProgress('sl_write') && syncIsProgress('sl_voice_de'), 'points, weak words and voice choices are progress');
+check(syncIsProgress('sl_points') && !syncIsProgress('sl_power') && syncIsProgress('sl_write') && syncIsProgress('sl_voice_de'), 'points, weak words and voice choices are progress');
 
 {
   const r = syncMergeDoc(
-    { sl_power: '12', sl_dinos: '["trex"]', sl_name: 'Noah' },
-    { sl_power: 10, sl_dinos: 10 },
-    { sl_power: { t: 20, v: '40' }, sl_dinos: { t: 5, v: '["stego"]' }, sl_name: { t: 99, v: 'Nope' } },
+    { sl_points: '{"start":[100,0],"tab":[5,40]}', sl_dinos: '["trex"]', sl_name: 'Noah' },
+    { sl_points: 10, sl_dinos: 10 },
+    { sl_points: { t: 20, v: '{"start":[100,0],"pho":[7,0]}' }, sl_dinos: { t: 5, v: '["stego"]' }, sl_name: { t: 99, v: 'Nope' } },
     30
   );
-  check(r.keys.sl_power.v === '40' && r.adopt.sl_power === '40', 'points take the higher number');
+  const p = JSON.parse(r.adopt.sl_points), total = Object.values(p).reduce((n, [e, x]) => n + e - x, 0);
+  check(total === 72, 'points spent on one device stay spent, points earned on both add up (' + total + ')');
   const dinos = JSON.parse(r.keys.sl_dinos.v).sort();
   check(dinos.join() === 'stego,trex' && !r.keys.sl_name, 'dinosaur finds are joined, and a name is never stored ' + dinos.join());
 }
@@ -52,7 +53,15 @@ check(syncIsProgress('sl_power') && syncIsProgress('sl_write') && syncIsProgress
     60
   );
   const city = JSON.parse(r.keys.sl_city.v);
-  check(r.keys.sl_langs.v === 'de,en' && city.stars === 3 && city.round === 2 && city.done === 1 && city.found.sort().join() === 'fox,owl', 'newer language choice wins, city stars and finds combine');
+  check(r.keys.sl_langs.v === 'de,en' && city.stars === 3 && city.round === 2 && city.done === 1 && city.found.join() === 'owl', 'newer language choice wins, city stars combine, and a new sticker round starts without the old finds');
+}
+{
+  const book = (round, found) => JSON.stringify({ found, stars: 0, round, done: round - 1 });
+  const same = syncMergeDoc({ sl_city: book(2, ['fox']) }, { sl_city: 1 }, { sl_city: { t: 2, v: book(2, ['owl']) } }, 3);
+  check(JSON.parse(same.keys.sl_city.v).found.sort().join() === 'fox,owl', 'finds of the same sticker round are joined');
+  const ahead = syncMergeDoc({ sl_dinos: '["trex"]', sl_dinoround: '2' }, { sl_dinos: 5, sl_dinoround: 5 }, { sl_dinos: { t: 4, v: '["stego","para"]' }, sl_dinoround: { t: 4, v: '1' } }, 9);
+  const behind = syncMergeDoc({ sl_dinos: '["stego","para"]' }, { sl_dinos: 5 }, { sl_dinos: { t: 4, v: '["trex"]' }, sl_dinoround: { t: 4, v: '2' } }, 9);
+  check(ahead.keys.sl_dinos.v === '["trex"]' && behind.adopt.sl_dinos === '["trex"]', 'a new dinosaur round is not filled up again by the old one');
 }
 {
   const r = syncMergeDoc(
@@ -78,24 +87,24 @@ check(syncIsProgress('sl_power') && syncIsProgress('sl_write') && syncIsProgress
 
 {
   const phone = syncMergeDoc(
-    { sl_power: '15', sl_dinos: '["trex"]' },
-    { sl_power: 100, sl_dinos: 100 },
+    { sl_points: '{"pho":[15,0]}', sl_dinos: '["trex"]' },
+    { sl_points: 100, sl_dinos: 100 },
     {},
     100
   );
   const tablet = syncMergeDoc(
-    { sl_power: '9', sl_dinos: '["stego"]', sl_langs: 'en' },
-    { sl_power: 80, sl_dinos: 80, sl_langs: 80 },
+    { sl_points: '{"tab":[9,4]}', sl_dinos: '["stego"]', sl_langs: 'en' },
+    { sl_points: 80, sl_dinos: 80, sl_langs: 80 },
     phone.keys,
     90
   );
   const again = syncMergeDoc(
-    { sl_power: '15', sl_dinos: '["trex"]' },
-    { sl_power: 100, sl_dinos: 100 },
+    { sl_points: '{"pho":[15,0]}', sl_dinos: '["trex"]' },
+    { sl_points: 100, sl_dinos: 100 },
     tablet.keys,
     110
   );
-  check(again.keys.sl_power.v === '15' && JSON.parse(again.keys.sl_dinos.v).sort().join() === 'stego,trex' && again.keys.sl_langs.v === 'en', 'two devices used offline both keep their finds');
+  check(again.keys.sl_points.v === '{"pho":[15,0],"tab":[9,4]}' && JSON.parse(again.keys.sl_dinos.v).sort().join() === 'stego,trex' && again.keys.sl_langs.v === 'en', 'two devices used offline both keep their finds');
 }
 
 {

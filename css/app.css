@@ -879,7 +879,8 @@ header{gap:6px;padding-left:10px;padding-right:10px}
    ANIMAL KINGDOM + PEOPLE OF THE WORLD
 ===================================================================== */
 #v-king,#v-folk,#v-ride,#v-things,#v-dinos{padding:4px 0 16px;align-items:stretch}
-.phHead{position:sticky;top:0;z-index:5;width:100%;padding-bottom:4px;background:rgba(11,16,48,.94)}
+.phHead{position:sticky;top:-4px;z-index:5;width:100%;margin-top:-4px;padding:4px 0 10px;
+  background:linear-gradient(var(--star-bg-mid,#24308F) 90%,transparent)}
 .phNow{display:flex;align-items:center;gap:8px;min-height:68px;margin:0 12px 8px;padding:8px 8px 8px 14px;
   background:#fff;color:#132048;border-radius:20px;box-shadow:var(--lift),var(--soft)}
 .phNow .phName{flex:1;margin:0;text-align:left;color:#132048;text-shadow:none;font-size:min(5.4vw,26px)}

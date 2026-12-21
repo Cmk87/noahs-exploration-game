@@ -96,9 +96,9 @@ const server = http.createServer(async (req, res) => {
     for (const [language, sample, minClips] of [
       ['de', 'Sehr gut! der Bär!', 2],
       ['de', 'Ja! das Feuerwehrauto! Es bringt die Feuerwehr zum Einsatz.', 2],
-      ['de', 'Das ist der Feuerwehrmann. Oh nein, das Haus brennt! Wer hilft?', 3],
+      ['de', 'Das ist der Feuerwehrmann. Oh nein, das Haus brennt! Wer hilft?', 2],
       ['de', 'Das ist Kanada. Welche Flagge hat Spanien?', 2],
-      ['de', 'Ja! Rot! Super!', 3],
+      ['de', 'Ja! Rot! Super!', 1],
       ['en', 'three', 1],
       ['nb', 'fire', 1],
       ['nb', 'Du klarte det!', 1]

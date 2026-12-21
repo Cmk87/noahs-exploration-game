@@ -170,12 +170,17 @@ function leftLine(){
   return '';}
 /* the whole book found: start again from zero; the rounds already done are kept as trophies */
 function newRound(){SAVE.round=(SAVE.round||1)+1;SAVE.done=(SAVE.done||0)+1;FOUND.clear();store();paws();}
+/* A parent's reset (js/lock.js) starts again at round 1. Family sync always keeps the higher round, so the number
+   of resets is stored in the thousands: 2003 = third round after the second reset. Without that, the
+   other device would simply fill the emptied book again. */
+const bookRound=()=>(SAVE.round||1)%1000,bookDone=()=>(SAVE.done||0)%1000;
+function resetBook(){const n=Math.floor((SAVE.round||1)/1000)+1;SAVE.round=n*1000+1;SAVE.done=n*1000;FOUND.clear();store();paws();}
 /* …and that happens by itself: a big party, then a few seconds later the book is empty again (gold stickers this time) */
 const FULL_SAY=['Du hast alle Sticker gefunden! Dein Stickerbuch ist voll! Gleich geht es von vorne los.','You found all the stickers! Your sticker book is full! Soon it starts all over again.','¡Encontraste todas las pegatinas! ¡Tu álbum está completo! Enseguida empieza otra vez.','Du har funnet alle klistremerkene! Albumet ditt er fullt! Snart begynner det på nytt.'];
 let resetting=false;
 function bookFull(x,y){if(resetting)return;resetting=true;burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();
   later(8,()=>{resetting=false;if(FOUND.size<ANIMALS.length)return;newRound();if(typeof stkReset==='function')stkReset();
-    const r=SAVE.round;say([`Runde ${r}! Das Stickerbuch ist wieder leer. Diesmal gibt es goldene Sticker. Los, such sie alle!`,`Round ${r}! The sticker book is empty again. This time the stickers are gold. Go and find them all!`,`¡Ronda ${r}! El álbum está vacío otra vez. Esta vez las pegatinas son de oro. ¡A buscarlas todas!`,`Runde ${r}! Albumet er tomt igjen. Nå er klistremerkene av gull. Finn dem alle!`][li()]);});}
+    const r=bookRound();say([`Runde ${r}! Das Stickerbuch ist wieder leer. Diesmal gibt es goldene Sticker. Los, such sie alle!`,`Round ${r}! The sticker book is empty again. This time the stickers are gold. Go and find them all!`,`¡Ronda ${r}! El álbum está vacío otra vez. Esta vez las pegatinas son de oro. ¡A buscarlas todas!`,`Runde ${r}! Albumet er tomt igjen. Nå er klistremerkene av gull. Finn dem alle!`][li()]);});}
 
 /* ---------- sounds ---------- */
 function swp(f0,f1,dur,type,vol,when){const a=ac();if(!a)return;const t=a.currentTime+(when||0);
@@ -1338,6 +1343,6 @@ if(typeof cityEdge==='function')cityEdge(K);
   .forEach(id=>{const e=ENT[id];if(e&&!e.animal){e.animal=1;ANIMALS.push([id,e.ic,e.n,e.l]);}});
 paws();
 if(document.fonts)document.fonts.load(FONT(20)).catch(()=>{});
-window.CITY={STATIC:()=>STATIC,newRound,round:()=>SAVE.round||1,done:()=>SAVE.done||0,total:()=>ANIMALS.length,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,
+window.CITY={STATIC:()=>STATIC,newRound,resetBook,round:bookRound,done:bookDone,total:()=>ANIMALS.length,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,
   setNight:v=>{nightOn=v;NIGHT=v?1:0;},act,FIND:()=>FIND,findNext,callTrain};
 })();

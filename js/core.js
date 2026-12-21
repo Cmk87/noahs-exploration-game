@@ -1,6 +1,29 @@
 /* Tiny helpers shared by every file. All scripts are classic (non-module)
    scripts loaded in order, so top-level names are shared between them. */
 const $=id=>document.getElementById(id);
+/* The ⚡ points as a ledger: [earned, spent] per device. Family sync can then add up what each
+   device did. One plain number cannot say whether 60 is newer than 100 or 40 points were spent,
+   so points he had spent used to come back from the other device. */
+const Points={
+  read(){try{const l=JSON.parse(localStorage.getItem('sl_points')||'null');if(l&&typeof l==='object')return l;}catch(e){}return null;},
+  device(){let id=null;try{id=localStorage.getItem('sl_sync_dev');if(!id){id=Math.random().toString(36).slice(2,10);localStorage.setItem('sl_sync_dev',id);}}catch(e){}return id||'here';},
+  total(l){return Object.values(l||{}).reduce((sum,[earned,spent])=>sum+(+earned||0)-(+spent||0),0);},
+  load(){
+    let l=this.read();
+    if(!l){let had=0;try{had=Math.max(0,parseInt(localStorage.getItem('sl_power')||'0',10)||0);}catch(e){}
+      l={start:[had,0]};this.write(l);}
+    return this.known=Math.max(0,this.total(l));
+  },
+  /* the counter went from this.known to now: book the difference on this device */
+  save(now){
+    const l=this.read()||{start:[this.known||0,0]},id=this.device(),mine=l[id]||[0,0],change=now-(this.known||0);
+    if(change>0)mine[0]+=change;else mine[1]-=change;
+    l[id]=mine;
+    const total=this.total(l);if(total<0)mine[0]-=total;   // both devices spent the same points while offline: call it even
+    this.write(l);return this.known=Math.max(0,total);
+  },
+  write(l){try{localStorage.setItem('sl_points',JSON.stringify(l));localStorage.setItem('sl_power',String(Math.max(0,this.total(l))));}catch(e){}}
+};
 /* es is Noah's own language and stays off as a learning language until a parent turns it on.
    de, en and nb are the learning languages. */
 const ALL_LANGS=['es','en','de','nb'];
@@ -13,6 +36,9 @@ function flagHTML(code){
 }
 function languageFlag(code){return flagHTML(LANG_FLAG_COUNTRY[code]);}
 const rnd=(a,b)=>a+Math.random()*(b-a);
+/* Norwegian: the photo names carry their article ("en hest"), and "Hvor er en hest?" is not
+   how anyone asks. With an indefinite name the question becomes "Finn en hest!". */
+const nbWhere=n=>/^(en|ei|et|litt|to|tre|fire) /.test(n)?`Finn ${n}!`:`Hvor er ${n}?`;
 const clamp01=v=>v<0?0:v>1?1:v;
 let activeTab='home';               // the visible tab; read by animation loops in every file
 const UI_SVG={

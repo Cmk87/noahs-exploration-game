@@ -50,7 +50,7 @@ const SYNC_TEXT = {
   nb: {
     title: '🔁 Synk enheter',
     notSet: 'Ikke satt opp ennå. Skriv Supabase-adressen og anon-nøkkelen i js/sync-config.js, og publiser siden på nytt.',
-    help: 'Én enhet lager en kode. Den andre skriver den samme koden én gang. Stjerner, poeng og klistremerker blir da sammen. Ingen navn blir sendt.',
+    help: 'Én enhet lager en kode. Den andre skriver den samme koden én gang. Stjerner, poeng og klistremerker blir da sammen. Ikke noe navn blir sendt.',
     create: 'Lag familie-kode',
     join: 'Bli med',
     placeholder: 'TIGER-4821-XXXXXXXX',

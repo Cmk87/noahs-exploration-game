@@ -82,9 +82,44 @@ function speakLocal(text,rate,L,done,fallback){
     return response.arrayBuffer();
   }).then(play).catch(failed);
 }
+/* Lines that differ only in capitals, quotes or a closing "!" / "." share one clip.
+   A question mark stays, because a question is spoken differently. */
+const clipKey=text=>text.toLowerCase().replace(/[.!…,;:–—„“”«»"]/g,' ').replace(/\s+/g,' ').trim();
+const clipIndexes={};
+function clipIndex(L){
+  if(clipIndexes[L])return clipIndexes[L];
+  const index=new Map(),bank=voicePack[L]||{};
+  const put=(line,src)=>{const k=clipKey(line);if(k&&!index.has(k))index.set(k,src);};
+  for(const line in bank)put(line,'voice-pack/'+bank[line]);
+  if(L==='de'&&typeof CITY_DE_CLIPS!=='undefined')for(const line in CITY_DE_CLIPS)put(line,'town-audio/'+CITY_DE_CLIPS[line]+'.mp3');
+  return clipIndexes[L]=index;
+}
+/* "Der kleine rote Dino" + "springt": the fewest recorded pieces that make up the line,
+   at most five. Single words count only when they are real words, not stray letters. */
+function clipPieces(text,L){
+  const index=clipIndex(L),words=clipKey(text).split(' '),best=[[]];
+  for(let end=1;end<=words.length;end++){
+    for(let start=0;start<end;start++){
+      if(!best[start]||best[start].length>=5)continue;
+      const part=words.slice(start,end).join(' '),src=index.get(part)||(end===words.length&&start?index.get(part.replace(/[?¿]+$/,'')):undefined);   // "… and the scarf?"
+      if(!src||(end-start===1&&words.length>1&&part.length<2))continue;
+      if(!best[end]||best[start].length+1<best[end].length)best[end]=[...best[start],src];
+    }
+  }
+  return best[words.length]||[];
+}
+const clipMemo=new Map();
 function recordedClips(text,L){
+  if(typeof text!=='string'||!voicePack[L])return [];
+  const key=L+'\0'+text;
+  if(!clipMemo.has(key)){
+    if(clipMemo.size>400)clipMemo.clear();
+    clipMemo.set(key,findClips(text,L));
+  }
+  return [...clipMemo.get(key)];
+}
+function findClips(text,L){
   const bank=voicePack[L];
-  if(!bank)return [];
   const exact=line=>{
     const clip=Object.prototype.hasOwnProperty.call(bank,line)&&bank[line];
     if(clip)return 'voice-pack/'+clip;
@@ -103,6 +138,8 @@ function recordedClips(text,L){
       const hit=exact(cand);
       if(hit)return [hit];
     }
+    const loose=clipIndex(L).get(clipKey(clean));
+    if(loose)return [loose];
     if(typeof NUMWORD!=='undefined'&&NUMWORD[L]){
       const di=NUMWORD[L].indexOf(bare.toLowerCase());
       if(di>=0){const dh=exact(String(di));if(dh)return [dh];}
@@ -115,11 +152,11 @@ function recordedClips(text,L){
     }
     return null;
   };
-  const line=text.trim().replace(/\s+/g,' '),hit=lookup(line);
+  const line=text.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]+[.!]?/gu,'').trim().replace(/\s+/g,' '),hit=lookup(line);   // a picture has no sound
   if(hit)return hit;
   // Feedback sometimes joins independently recorded sentences (or a praise + multi-sentence clip).
   const sentences=(line.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[]).map(s=>s.trim()).filter(Boolean);
-  if(sentences.length<2)return [];
+  if(sentences.length<2)return clipPieces(line,L);
   const clips=[];
   for(let i=0;i<sentences.length;){
     let matched=null,next=i+1;
@@ -129,7 +166,8 @@ function recordedClips(text,L){
       if(direct){matched=[direct];next=j;break;}
     }
     if(!matched)matched=lookup(sentences[i]);
-    if(!matched)return [];
+    if(!matched)matched=clipPieces(sentences[i],L);
+    if(!matched.length)return clipPieces(line,L);
     clips.push(...matched);
     i=next;
   }

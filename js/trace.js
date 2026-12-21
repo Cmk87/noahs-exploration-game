@@ -3,7 +3,7 @@
 ============================================================= */
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let S=100,DPR=1,power=0;
-try{power=Math.max(0,parseInt(localStorage.getItem('sl_power')||'0',10)||0);}catch(e){}
+power=Points.load();
 let mode='abc';                    // abc | ABC | 123 | words
 let traceScreen='menu';            // menu first; play once he picks a card
 let playlist=[],cur='a',strokeIdx=0,cpIdx=0,tracing=false,trail=[];

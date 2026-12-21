@@ -9,7 +9,7 @@
 const DIG_COST=40;                       // price of any prize game
 
 /* ---------- the ⚡ counter ---------- */
-function savePower(){try{localStorage.setItem('sl_power',String(power));}catch(e){}}
+function savePower(){power=Points.save(power);}   // may also pick up points earned on the other device
 /* a prize game in progress is marked; if the app was closed by the system before it ended,
    the points come back on the next start */
 const pgMark=k=>{try{localStorage.setItem('sl_pgame',k);}catch(e){}},pgClear=()=>{try{localStorage.removeItem('sl_pgame');}catch(e){}};
@@ -164,7 +164,10 @@ let found=[];try{found=JSON.parse(localStorage.getItem('sl_dinos')||'[]');}catch
 let treasure={};try{treasure=JSON.parse(localStorage.getItem('sl_treasure')||'{}');}catch(e){}
 let lastDino='';
 /* the museum is filled round after round: once all dinosaurs are in, the next dig starts round 2 with an empty museum */
-let dinoRound=1;try{dinoRound=Math.max(1,+(localStorage.getItem('sl_dinoround')||1));}catch(e){}
+let dinoRound=1,dinoResets=0;   // stored as resets*1000+round, for the same reason as in the sticker book (resetBook in js/city.js)
+try{const n=Math.max(1,+(localStorage.getItem('sl_dinoround')||1));dinoRound=n%1000||1;dinoResets=Math.floor(n/1000);}catch(e){}
+const dinoSaveRound=()=>{try{localStorage.setItem('sl_dinoround',dinoResets*1000+dinoRound);localStorage.setItem('sl_dinos',JSON.stringify(found));}catch(e){}};
+function resetMuseum(){dinoResets++;dinoRound=1;found=[];dinoSaveRound();}
 const dinoHave=()=>DINOS.filter(d=>found.includes(d.k)).length;
 function showDigLock(){
   DIG=null;MEM=null;BAL=null;FW=null;BAG=null;AQ=null;FED=null;RP=null;SLING=null;if(typeof playHide==='function')playHide();$('quitSheet').classList.remove('on');
@@ -755,7 +758,7 @@ function chooseDino(){
   return pick(pool);
 }
 function startDig(){
-  let fresh=false;if(dinoHave()>=DINOS.length){dinoRound++;found=[];fresh=true;try{localStorage.setItem('sl_dinoround',dinoRound);localStorage.setItem('sl_dinos','[]');}catch(e){}}
+  let fresh=false;if(dinoHave()>=DINOS.length){dinoRound++;found=[];fresh=true;dinoSaveRound();}
   digPtr=false;digLast=null;const sp=chooseDino();lastDino=sp.k;dinoImg(sp.k);
   const {parts,box}=prepParts(sp);
   const K=Math.min(0.88/(box[2]-box[0]),0.7/(box[3]-box[1]));
@@ -1488,7 +1491,7 @@ function rpSpawn(){
   RP.fruits.push({it,x,y,ph:rnd(0,6),t:performance.now()});
 }
 function rpAsk(f){const n=f.it[lang].join(' '),pl=rpPl(f.it);RP.wish=f;RP.wishSaid=performance.now();
-  say({de:`Hunger! Wo ${pl?'sind':'ist'} ${n}?`,en:`Yum! Where ${pl?'are':'is'} ${n}?`,es:`¡Qué hambre! ¿Dónde ${pl?'están':'está'} ${n}?`,nb:`Nam! Hvor er ${n}?`}[lang]);}
+  say({de:`Hunger! Wo ${pl?'sind':'ist'} ${n}?`,en:`Yum! Where ${pl?'are':'is'} ${n}?`,es:`¡Qué hambre! ¿Dónde ${pl?'están':'está'} ${n}?`,nb:`Nam! ${nbWhere(n)}`}[lang]);}
 function rpEat(f){
   RP.fruits.splice(RP.fruits.indexOf(f),1);RP.eaten++;RP.len++;RP.chew=performance.now();
   [520,660,780].forEach((q,i)=>beep(q,i*0.06,0.06,'square',0.05));

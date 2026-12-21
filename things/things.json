@@ -1089,7 +1089,7 @@
         }
       ],
       "quick": {
-        "de": "Es lässt kleine Dinge größer aussehen.",
+        "de": "Sie lässt kleine Dinge größer aussehen.",
         "en": "It makes small things look bigger.",
         "es": "Hace que las cosas pequeñas se vean más grandes.",
         "nb": "Det får små ting til å se større ut."
@@ -1216,8 +1216,8 @@
         },
         "de": {
           "article": "der",
-          "noun": "Buntstift",
-          "full": "der Buntstift",
+          "noun": "Wachsmalstift",
+          "full": "der Wachsmalstift",
           "gender": "m"
         },
         "nb": {
@@ -1231,13 +1231,13 @@
         {
           "en": "A crayon draws and colours on paper.",
           "es": "El crayón dibuja y colorea en el papel.",
-          "de": "Ein Buntstift zeichnet und malt auf Papier.",
+          "de": "Ein Wachsmalstift zeichnet und malt auf Papier.",
           "nb": "En voksstift tegner og farger på papir."
         },
         {
           "en": "Each crayon is a different colour.",
           "es": "Cada crayón es de un color distinto.",
-          "de": "Jeder Buntstift hat eine andere Farbe.",
+          "de": "Jeder Wachsmalstift hat eine andere Farbe.",
           "nb": "Hver voksstift har sin egen farge."
         }
       ],

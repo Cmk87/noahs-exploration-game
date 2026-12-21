@@ -354,6 +354,17 @@
     <div id="limitBtns" class="segs" style="padding:0;flex-wrap:wrap"></div>
     <div id="limitInfo" style="font-size:13px;margin-top:6px"></div>
   </div>
+  <div class="panel" id="lockPanel">
+    <h3 id="pLockTitle">🔒</h3>
+    <div id="lockInfo" class="pNote"></div>
+    <button class="btn" id="lockSet"></button> <button class="btn" id="lockOff"></button>
+  </div>
+  <div class="panel" id="offPanel">
+    <h3 id="pOffTitle">📥</h3>
+    <div id="offInfo" class="pNote"></div>
+    <div id="offBar"><div></div></div>
+    <button class="btn" id="offGo"></button>
+  </div>
   <div class="panel">
     <h3 id="pAdvTitle">🗺️</h3>
     <div id="advSizes" class="segs" style="padding:0"></div>
@@ -374,6 +385,12 @@
     <h3 id="pMissTitle">Most-missed words</h3>
     <div id="missRows"><div class="row"><span>—</span><span>0</span></div></div>
     <button class="btn" id="resetStats">Reset</button>
+  </div>
+  <div class="panel" id="stkPanel">
+    <h3 id="pStkTitle">📒</h3>
+    <div class="row"><span id="stkRowA"></span><button class="btn" id="stkResetBtn"></button></div>
+    <div class="row"><span id="stkRowB"></span><button class="btn" id="dinoResetBtn"></button></div>
+    <div id="stkMsg" class="pNote"></div>
   </div>
   <div class="panel" id="syncPanel">
     <h3 id="syncTitle">🔁 Sync devices</h3>
@@ -405,12 +422,13 @@
 <div id="gearTip"></div>
 <div id="bridgeTag"></div>
 <div id="grown"></div>
+<div id="lock"></div>
 <div id="sleep"><canvas id="sleepCv"></canvas><div id="sleepTitle" class="display"></div><div id="sleepSub"></div>
   <button id="sleepMore"></button></div>
 <canvas id="mascot" aria-label="Rexi"></canvas>
 
 <button type="button" id="gate"><span>
-  <span class="gateBolt" aria-hidden="true">⚡</span>
+  <span class="gateArt" aria-hidden="true"><img src="art/home/act.webp" alt="" draggable="false"></span>
   <span class="gateText display" id="gateText">Tippe zum Starten!</span>
   <span class="gateSub" id="gateSub">Schaltet Ton und Stimme ein</span>
 </span></button>
@@ -445,6 +463,7 @@
 <script src="js/body-diagrams.js"></script>
 <script src="js/photo.js"></script>
 <script src="js/play.js"></script>
+<script src="js/lock.js"></script>
 <script src="js/app.js"></script>
 <script src="js/sync-config.js"></script>
 <script src="sync/merge.js"></script>

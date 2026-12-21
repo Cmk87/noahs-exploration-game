@@ -53,6 +53,20 @@ def render(job):
     return file
 
 
+def reuse_existing(corpus):
+    """Keep the clips already in the pack. A fresh render of the same line is never byte-identical,
+    so without this every device would have to download every recording again."""
+    source = PACK / "index.js"
+    if not source.is_file():
+        return
+    text = source.read_text(encoding="utf-8")
+    for language, bank in json.loads(text[text.index("{"):text.rindex("}") + 1]).items():
+        for line, name in bank.items():
+            file = CACHE / (sha256(f"v1\0{language}\0{line}".encode()).hexdigest() + ".mp3")
+            if line in corpus.get(language, ()) and not file.exists() and (PACK / name).is_file():
+                file.write_bytes((PACK / name).read_bytes())
+
+
 def write_language(language, entries):
     index = {}
     for text, file in entries:
@@ -71,10 +85,14 @@ if __name__ == "__main__":
     parser.add_argument("--lines", required=True, type=Path)
     parser.add_argument("--cache", required=True, type=Path)
     parser.add_argument("--jobs", default=4, type=int)
+    parser.add_argument("--fresh", action="store_true", help="render every line again, for example after changing a voice")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     PACK.mkdir(exist_ok=True)
     corpus = json.loads(args.lines.read_text(encoding="utf-8-sig"))
+    CACHE = args.cache
+    if not args.fresh:
+        reuse_existing(corpus)
     town = (ROOT / "town-audio/index.js").read_text(encoding="utf-8")
     town_lines = json.loads(town[town.index("{"):town.rindex("}")+1])
     index = {}

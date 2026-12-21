@@ -773,3 +773,59 @@ header .lang .flag-image{width:1.28em;height:.96em;vertical-align:middle}
 }
 #jobModes .job-mode-btn:active{transform:translateY(2px)}
 
+
+/* =====================================================================
+   FIT AND FINISH
+===================================================================== */
+/* start screen: the friendly dino on the same night sky as the rest of the app */
+.gateArt{width:min(46vw,230px);margin:0 auto 10px;animation:hover 1.1s ease-in-out infinite alternate;filter:drop-shadow(0 14px 26px rgba(0,0,0,.45))}
+.gateArt img{width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:reduce){.gateArt{animation:none}}
+/* planet, country and dinosaur names in the same rounded letters as everything else */
+#factName,#geoName,#dinoName{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;letter-spacing:0;line-height:1.1}
+#factBox{border-radius:22px;padding-block:10px}
+/* quizzes sit in the middle of the screen, within reach of a small hand, instead of all at the top
+   ("safe": as soon as the content is taller than the screen it starts at the top again) */
+#v-words.on,#v-ear.on,#v-act.on,#v-jobs.on,#v-trace.on{justify-content:safe center}
+/* the Superman game: never taller than the screen, so the house button stays in view */
+#supStage{width:min(calc(100% - 16px),520px,calc((100vh - 215px)*.75));width:min(calc(100% - 16px),520px,calc((100dvh - 215px)*.75))}
+/* where-is quiz: five things in one row also on a narrow phone */
+@media (max-width:480px){
+  .phFindTop{gap:8px;padding:0 10px}
+  .phFindSay{width:66px;height:62px;font-size:31px;flex:0 0 auto}
+  .phFindTop .animal-family-link{padding-inline:9px}
+  .phFindDots{letter-spacing:1px;font-size:19px;white-space:nowrap}
+}
+/* two big groups side by side in the middle of a tablet, not in its left corner */
+@media (min-width:700px){.phGroups{grid-template-columns:repeat(auto-fit,minmax(300px,440px));justify-content:center}}
+/* narrow phones: three-digit points must not push the languages off the edge */
+@media (max-width:380px){
+  header{gap:5px;padding-inline:8px}
+  .power{padding:6px 10px;font-size:18px;gap:3px}
+  header .lang{gap:0;padding:4px 3px}
+  header .lang button{padding:5px 5px}
+  #homeGrid .hcard.wide .hl,#homeGrid .hcard.last .hl{font-size:.98rem}
+}
+
+/* ---- unlock pattern, resets and the full download (js/lock.js) ---- */
+.pNote{font-size:13px;line-height:1.35}
+#lockPanel.warn{outline:4px solid var(--bolt)}
+#stkPanel .row{align-items:center;padding:6px 0}
+#stkPanel .row .btn{margin-top:0;padding:7px 13px}
+#offBar{display:none;height:14px;border-radius:99px;background:#E6EAF5;overflow:hidden;margin-top:10px}
+#offBar div{height:100%;width:0;background:#2EB872;border-radius:99px;transition:width .2s}
+#lock{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;background:rgba(10,14,40,.72);padding:14px}
+#lock.on{display:flex}
+.lkBox{background:#fff;color:var(--ink);border-radius:26px;padding:18px;width:min(92vw,360px);max-height:96vh;max-height:96dvh;overflow-y:auto;
+  display:flex;flex-direction:column;gap:10px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lkTitle{font-size:24px;line-height:1.15}
+.lkSub{min-height:20px;font-size:15px;font-weight:700}
+.lkSub.bad{color:#C62828;animation:shake .4s}
+.lkPad{width:min(100%,56vh);width:min(100%,56dvh);aspect-ratio:1;margin:0 auto;touch-action:none;background:#EEF1F8;border-radius:20px;user-select:none;-webkit-user-select:none}
+.lkPad.off{opacity:.35;pointer-events:none}
+.lkDot{fill:#8E9BC2}
+.lkDot.hit{fill:#2B5BD7;stroke:#2B5BD7;stroke-opacity:.25;stroke-width:22}
+.lkLine{fill:none;stroke:#2B5BD7;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.lkBox .btn{margin-top:0}
+.lkNo{background:#EEF1F8}
+.lkForgot{background:none;border:0;padding:8px;font:inherit;font-size:14px;font-weight:700;color:#4A5A8C;text-decoration:underline;cursor:pointer}

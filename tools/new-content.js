@@ -367,9 +367,9 @@ const things = [
     ['A compass shows which way is north.', 'La brújula indica dónde está el norte.', 'Ein Kompass zeigt, wo Norden ist.'],
     ['The needle always swings to point the same way.', 'La aguja siempre gira para señalar el mismo lado.', 'Die Nadel dreht sich immer so, dass sie in dieselbe Richtung zeigt.']
   ]),
-  thing('crayon', 'explore', n('the', 'crayon', 'el', 'crayón', 'm', 'der', 'Buntstift', 'm'), [
-    ['A crayon draws and colours on paper.', 'El crayón dibuja y colorea en el papel.', 'Ein Buntstift zeichnet und malt auf Papier.'],
-    ['Each crayon is a different colour.', 'Cada crayón es de un color distinto.', 'Jeder Buntstift hat eine andere Farbe.']
+  thing('crayon', 'explore', n('the', 'crayon', 'el', 'crayón', 'm', 'der', 'Wachsmalstift', 'm'), [
+    ['A crayon draws and colours on paper.', 'El crayón dibuja y colorea en el papel.', 'Ein Wachsmalstift zeichnet und malt auf Papier.'],
+    ['Each crayon is a different colour.', 'Cada crayón es de un color distinto.', 'Jeder Wachsmalstift hat eine andere Farbe.']
   ]),
   thing('pliers', 'building', n('the', 'pliers', 'los', 'alicates', 'm', 'die', 'Zange', 'f'), [
     ['Pliers grip and bend things.', 'Los alicates agarran y doblan cosas.', 'Eine Zange greift und biegt Dinge.'],

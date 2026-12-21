@@ -248,6 +248,7 @@ function photoBack(){
   if((PH.kind==='a'||PH.kind==='t'||PH.kind==='v')&&(from==='hide'||from==='cheer')){PUZ=null;showTab('home');return;}
   if((PH.kind==='a'||PH.kind==='t'||PH.kind==='v')&&from==='pick'){startHide();return;}
   PUZ=null;
+  if(PH.kind==='d'){PH.screen='list';PH.playId=null;renderPhoto();return;}
   let top=0;
   if(from==='card'&&PH.kind!=='b'){PH.screen='list';top=PH.listTop;}
   else{PH.screen='pick';top=from==='card'||from==='list'?PH.pickTop:0;}
@@ -542,7 +543,8 @@ function renderList(){
   }).join('');
   const now=inline?'<div class="phNow" id="phNow"></div>':'';
   const head=inline?`<div class="phHead">${barHTML(meta?meta.emoji:'')}${now}</div>`:barHTML(meta?meta.emoji:'');
-  photoRoot().innerHTML=head+`<div class="phGrid">${tiles}</div>`;
+  const quiz=PH.kind==='d'?toolsHTML():'';
+  photoRoot().innerHTML=head+quiz+`<div class="phGrid">${tiles}</div>`;
   if(inline){const item=PH.playId&&photoList().find(x=>x.id===PH.playId);if(item)fillNow(item);else fillGroupTitle();}
 }
 function renderCard(item,fresh){
@@ -589,17 +591,18 @@ function bodyPass(){
 /* ---- Listen and find: the voice says a name, he taps the right photo out of four.
    A wrong tap says what that one is (so even a miss teaches a word); after two
    misses the right one glows. A right answer: the name again and one fact. ---- */
-function findPool(){return PH.kind==='v'?PHOTO_PACK.vehicles:PH.kind==='t'?(PHOTO_PACK.things||[]):PH.kind==='y'?(PHOTO_PACK.body||[]).filter(x=>!x.diagram):PH.kind==='a'?PHOTO_PACK.animals:PHOTO_PACK.people;}
+function findPool(){return PH.kind==='d'?(PHOTO_PACK.dinos||[]):PH.kind==='v'?PHOTO_PACK.vehicles:PH.kind==='t'?(PHOTO_PACK.things||[]):PH.kind==='y'?(PHOTO_PACK.body||[]).filter(x=>!x.diagram):PH.kind==='a'?PHOTO_PACK.animals:PHOTO_PACK.people;}
 function findPlural(item){
   const n=partNames(item)[lang];
   if(n&&n.number==='sg')return false;
   if(n&&(n.number==='pl'||n.gender==='pl'))return true;
+  if(n&&n.gender)return false;   // "die Lunge", "der Darm": one in German, two in English
   return Object.values(partNames(item)).some(x=>x&&(x.number==='pl'||x.gender==='pl'));
 }
 function findQ(item){
   const n=partNames(item)[lang].full,pl=findPlural(item);
   if(lang==='de')return (pl?'Wo sind ':'Wo ist ')+n+'?';
-  if(lang==='nb')return 'Hvor er '+n+'?';
+  if(lang==='nb')return nbWhere(n);
   if(lang==='es')return (pl?'¿Dónde están ':'¿Dónde está ')+n+'?';
   return 'Where '+(pl?'are ':'is ')+n+'?';
 }

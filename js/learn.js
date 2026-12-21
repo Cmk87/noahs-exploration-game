@@ -112,7 +112,7 @@ let PJ={};try{PJ=JSON.parse(localStorage.getItem('sl_journal')||'{}')||{};}catch
 const PJ_DAY=864e5;
 function pjSave(){
   try{const now=Date.now(),keys=Object.keys(PJ);
-    if(keys.length>1500)keys.sort((a,b)=>(PJ[a].at||0)-(PJ[b].at||0)).slice(0,keys.length-1500).forEach(k=>delete PJ[k]);
+    if(keys.length>900)keys.sort((a,b)=>(PJ[a].at||0)-(PJ[b].at||0)).slice(0,keys.length-900).forEach(k=>delete PJ[k]);
     keys.forEach(k=>{const r=PJ[k];if(r&&r.ms)r.ms=r.ms.filter(t=>now-t<60*PJ_DAY);});
     localStorage.setItem('sl_journal',JSON.stringify(PJ));}catch(e){}
 }
@@ -196,12 +196,12 @@ function promptText(html){
   if(targets.length>1){const [a,b]=targets;
     if(lang==='es')return `¿Dónde están ${A(a)} ${a.es[1]} y ${A(b)} ${b.es[1]}?`;
     if(lang==='de')return `Wo sind ${A(a)} ${a.de[1]} und ${A(b)} ${b.de[1]}?`;
-    if(lang==='nb')return `Hvor er ${A(a)} ${a.nb[1]} og ${A(b)} ${b.nb[1]}?`;
+    if(lang==='nb')return `Finn ${A(a)} ${a.nb[1]} og ${A(b)} ${b.nb[1]}!`;
     return `Where are ${a.en.join(' ')} and ${b.en.join(' ')}?`;}
   const word=target[lang][1],art=A(target),pl=plOf(target);
   if(lang==='es')return `¿Dónde ${pl?'están':'está'} ${art} ${word}?`;
   if(lang==='de')return `Wo ${pl?'sind':'ist'} ${art} ${word}?`;
-  if(lang==='nb')return `Hvor er ${art} ${word}?`;
+  if(lang==='nb')return html&&art?`Finn ${art} ${word}!`:nbWhere(`${art} ${word}`);
   return `Where ${pl?'are':'is'} ${art} ${word}?`;
 }
 function sayPrompt(){if(plMode){say(plQuestion());return;}if(!target)return;say(artMode?`Der, die oder das… ${target.de[1]}?`:promptText());}
@@ -283,7 +283,7 @@ function plPhrase(it,n,hl){
 function plQuestion(){const {it,n}=plMode;
   if(lang==='de')return n===1?`Wo ist ${plPhrase(it,1)}?`:`Wo sind ${plPhrase(it,n)}?`;
   if(lang==='en')return n===1?`Where is ${plPhrase(it,1)}?`:`Where are ${plPhrase(it,n)}?`;
-  if(lang==='nb')return `Hvor er ${plPhrase(it,n)}?`;
+  if(lang==='nb')return `Finn ${plPhrase(it,n)}!`;
   return `¿Dónde hay ${plPhrase(it,n)}?`;}
 function pluralRound(L){
   const it=pick(PLURALS),max=L>=5?4:3,counts=shuffle([1,2,3,4].slice(0,max)),n=counts[0];
@@ -349,7 +349,8 @@ function choose(o,el){
     misses++;targets.forEach(noteMiss);
     el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),450);nope();
     const todo=targets.filter(t=>!gotT.includes(t));
-    if(misses===1)sayPrompt();
+    if(misses===1){const round=targets;            // say what he tapped, then ask again: a miss teaches a word too
+      speakFresh(o[lang].join(' '),lang,0.8,()=>{if(targets===round&&!roundDone&&misses===1&&activeTab==='words')sayPrompt();});}
     else if(misses===2&&lang!=='es')sayBridge(todo.map(t=>t[lang][1]).join(', ')+'…',todo.map(t=>t.es[1]).join(', '));
     else if(misses>=3){[...document.querySelectorAll('#grid .card')].forEach(c=>{
       if(todo.some(t=>t.e===c.textContent))c.classList.add('hint');});sayPrompt();}
@@ -417,7 +418,7 @@ function firstRound(L){
     pic.className='cw';pic.textContent=o.e;lab.className='cl';f.textContent=w[0];lab.append(f,w.slice(1));b.append(pic,lab);
     b.onclick=()=>earPick(o,b);g.appendChild(b);});
   document.getElementById('earLevelPill').textContent='🎧 '+L;
-  setTimeout(()=>{if(earFirst===c)sayAt(firstQ(),0.72);},400);   // the round may already be over
+  setTimeout(()=>{if(earFirst===c&&activeTab==='ear')sayAt(firstQ(),0.72);},400);   // the round may already be over
   return true;
 }
 
@@ -441,7 +442,7 @@ function soundScore(a,b){
   return sc;
 }
 function earSay(rate){
-  if(!earTarget) return;
+  if(!earTarget||activeTab!=='ear') return;       // a delayed repeat must not talk over the next screen
   const sp=document.getElementById('earAgain');
   sp.classList.add('playing');
   setTimeout(()=>sp.classList.remove('playing'),1600);

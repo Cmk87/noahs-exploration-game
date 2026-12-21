@@ -100,9 +100,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "skjelett",
-          "full": "et skjelett",
+          "article": "",
+          "noun": "skjelettet",
+          "full": "skjelettet",
           "gender": "n"
         }
       },
@@ -145,9 +145,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "hodeskalle",
-          "full": "en hodeskalle",
+          "article": "",
+          "noun": "hodeskallen",
+          "full": "hodeskallen",
           "gender": "m"
         }
       },
@@ -191,9 +191,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "et",
-          "noun": "ribbein",
-          "full": "et ribbein",
+          "article": "",
+          "noun": "ribbeina",
+          "full": "ribbeina",
           "gender": "n"
         }
       },
@@ -236,9 +236,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "en",
-          "noun": "ryggrad",
-          "full": "en ryggrad",
+          "article": "",
+          "noun": "ryggraden",
+          "full": "ryggraden",
           "gender": "m"
         }
       },
@@ -281,9 +281,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "et",
-          "noun": "lårbein",
-          "full": "et lårbein",
+          "article": "",
+          "noun": "lårbeinet",
+          "full": "lårbeinet",
           "gender": "n"
         }
       },
@@ -328,9 +328,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "muskel",
-          "full": "en muskel",
+          "article": "",
+          "noun": "musklene",
+          "full": "musklene",
           "gender": "m"
         }
       },
@@ -373,9 +373,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "biceps",
-          "full": "en biceps",
+          "article": "",
+          "noun": "bicepsen",
+          "full": "bicepsen",
           "gender": "m"
         }
       },
@@ -420,9 +420,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "magemuskel",
-          "full": "en magemuskel",
+          "article": "",
+          "noun": "magemusklene",
+          "full": "magemusklene",
           "gender": "m"
         }
       },
@@ -465,9 +465,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "smil",
-          "full": "et smil",
+          "article": "",
+          "noun": "smilet",
+          "full": "smilet",
           "gender": "n"
         }
       },
@@ -510,9 +510,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "en",
-          "noun": "legg",
-          "full": "en legg",
+          "article": "",
+          "noun": "leggen",
+          "full": "leggen",
           "gender": "m"
         }
       },
@@ -555,9 +555,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "blod",
-          "full": "et blod",
+          "article": "",
+          "noun": "blodet",
+          "full": "blodet",
           "gender": "n"
         }
       },
@@ -607,9 +607,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "hjerte",
-          "full": "et hjerte",
+          "article": "",
+          "noun": "hjertet",
+          "full": "hjertet",
           "gender": "n"
         }
       },
@@ -659,9 +659,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "et",
-          "noun": "hjerteslag",
-          "full": "et hjerteslag",
+          "article": "",
+          "noun": "hjerteslaget",
+          "full": "hjerteslaget",
           "gender": "n"
         }
       },
@@ -713,9 +713,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "blodåre",
-          "full": "en blodåre",
+          "article": "",
+          "noun": "blodårene",
+          "full": "blodårene",
           "gender": "m"
         }
       },
@@ -759,9 +759,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "rød blodcelle",
-          "full": "en rød blodcelle",
+          "article": "",
+          "noun": "de røde blodcellene",
+          "full": "de røde blodcellene",
           "gender": "m"
         }
       },
@@ -803,9 +803,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "en",
-          "noun": "pust",
-          "full": "en pust",
+          "article": "",
+          "noun": "pusten",
+          "full": "pusten",
           "gender": "m"
         }
       },
@@ -856,9 +856,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "en",
-          "noun": "lunge",
-          "full": "en lunge",
+          "article": "",
+          "noun": "lungene",
+          "full": "lungene",
           "gender": "m"
         }
       },
@@ -907,9 +907,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "et",
-          "noun": "luftrør",
-          "full": "et luftrør",
+          "article": "",
+          "noun": "luftrøret",
+          "full": "luftrøret",
           "gender": "n"
         }
       },
@@ -952,9 +952,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "et",
-          "noun": "åndedrag",
-          "full": "et åndedrag",
+          "article": "",
+          "noun": "åndedraget",
+          "full": "åndedraget",
           "gender": "n"
         }
       },
@@ -1003,9 +1003,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "gjesp",
-          "full": "et gjesp",
+          "article": "",
+          "noun": "gjespet",
+          "full": "gjespet",
           "gender": "n"
         }
       },
@@ -1056,9 +1056,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "nerve",
-          "full": "en nerve",
+          "article": "",
+          "noun": "nervene",
+          "full": "nervene",
           "gender": "m"
         }
       },
@@ -1101,9 +1101,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "en",
-          "noun": "hjerne",
-          "full": "en hjerne",
+          "article": "",
+          "noun": "hjernen",
+          "full": "hjernen",
           "gender": "m"
         }
       },
@@ -1145,9 +1145,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "en",
-          "noun": "ryggmarg",
-          "full": "en ryggmarg",
+          "article": "",
+          "noun": "ryggmargen",
+          "full": "ryggmargen",
           "gender": "m"
         }
       },
@@ -1189,9 +1189,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "en",
-          "noun": "nervecelle",
-          "full": "en nervecelle",
+          "article": "",
+          "noun": "nervecellen",
+          "full": "nervecellen",
           "gender": "m"
         }
       },
@@ -1233,9 +1233,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "søvn",
-          "full": "en søvn",
+          "article": "",
+          "noun": "søvnen",
+          "full": "søvnen",
           "gender": "m"
         }
       },
@@ -1284,9 +1284,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "mage",
-          "full": "en mage",
+          "article": "",
+          "noun": "magen",
+          "full": "magen",
           "gender": "m"
         }
       },
@@ -1337,9 +1337,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "munn",
-          "full": "en munn",
+          "article": "",
+          "noun": "munnen",
+          "full": "munnen",
           "gender": "m"
         }
       },
@@ -1389,9 +1389,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "magesekk",
-          "full": "en magesekk",
+          "article": "",
+          "noun": "magesekken",
+          "full": "magesekken",
           "gender": "m"
         }
       },
@@ -1441,9 +1441,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "tarm",
-          "full": "en tarm",
+          "article": "",
+          "noun": "tarmen",
+          "full": "tarmen",
           "gender": "m"
         }
       },
@@ -1485,9 +1485,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "en",
-          "noun": "lever",
-          "full": "en lever",
+          "article": "",
+          "noun": "leveren",
+          "full": "leveren",
           "gender": "m"
         }
       },
@@ -1531,9 +1531,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "sans",
-          "full": "en sans",
+          "article": "",
+          "noun": "sansene",
+          "full": "sansene",
           "gender": "m"
         }
       },
@@ -1576,9 +1576,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "syn",
-          "full": "et syn",
+          "article": "",
+          "noun": "synet",
+          "full": "synet",
           "gender": "n"
         }
       },
@@ -1615,9 +1615,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "øye",
-          "full": "et øye",
+          "article": "",
+          "noun": "øyet",
+          "full": "øyet",
           "gender": "n"
         }
       },
@@ -1652,9 +1652,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "en",
-          "noun": "hørsel",
-          "full": "en hørsel",
+          "article": "",
+          "noun": "hørselen",
+          "full": "hørselen",
           "gender": "m"
         }
       },
@@ -1692,9 +1692,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "øre",
-          "full": "et øre",
+          "article": "",
+          "noun": "øret",
+          "full": "øret",
           "gender": "n"
         }
       },
@@ -1729,9 +1729,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "en",
-          "noun": "luktesans",
-          "full": "en luktesans",
+          "article": "",
+          "noun": "luktesansen",
+          "full": "luktesansen",
           "gender": "m"
         }
       },
@@ -1775,9 +1775,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "en",
-          "noun": "nese",
-          "full": "en nese",
+          "article": "",
+          "noun": "nesen",
+          "full": "nesen",
           "gender": "m"
         }
       },
@@ -1806,9 +1806,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "en",
-          "noun": "smakssans",
-          "full": "en smakssans",
+          "article": "",
+          "noun": "smakssansen",
+          "full": "smakssansen",
           "gender": "m"
         }
       },
@@ -1845,9 +1845,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "en",
-          "noun": "tunge",
-          "full": "en tunge",
+          "article": "",
+          "noun": "tungen",
+          "full": "tungen",
           "gender": "m"
         }
       },
@@ -1882,9 +1882,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "en",
-          "noun": "følesans",
-          "full": "en følesans",
+          "article": "",
+          "noun": "følesansen",
+          "full": "følesansen",
           "gender": "m"
         }
       },
@@ -1924,9 +1924,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "fingertupp",
-          "full": "en fingertupp",
+          "article": "",
+          "noun": "fingertuppene",
+          "full": "fingertuppene",
           "gender": "m"
         }
       },
@@ -1961,9 +1961,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "en",
-          "noun": "hud",
-          "full": "en hud",
+          "article": "",
+          "noun": "huden",
+          "full": "huden",
           "gender": "m"
         }
       },
@@ -1992,7 +1992,8 @@
         "en": {
           "article": "the",
           "noun": "hair",
-          "full": "the hair"
+          "full": "the hair",
+          "number": "sg"
         },
         "es": {
           "article": "el",
@@ -2008,9 +2009,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "et",
-          "noun": "hår",
-          "full": "et hår",
+          "article": "",
+          "noun": "håret",
+          "full": "håret",
           "gender": "n"
         }
       },
@@ -2055,9 +2056,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "tann",
-          "full": "en tann",
+          "article": "",
+          "noun": "tennene",
+          "full": "tennene",
           "gender": "m"
         }
       },
@@ -2107,9 +2108,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "fingernegl",
-          "full": "en fingernegl",
+          "article": "",
+          "noun": "fingerneglen",
+          "full": "fingerneglen",
           "gender": "m"
         }
       },
@@ -2152,9 +2153,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "et",
-          "noun": "fingeravtrykk",
-          "full": "et fingeravtrykk",
+          "article": "",
+          "noun": "fingeravtrykket",
+          "full": "fingeravtrykket",
           "gender": "n"
         }
       },
@@ -2197,9 +2198,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "et",
-          "noun": "hode",
-          "full": "et hode",
+          "article": "",
+          "noun": "hodet",
+          "full": "hodet",
           "gender": "n"
         }
       },
@@ -2244,9 +2245,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "skulder",
-          "full": "en skulder",
+          "article": "",
+          "noun": "skuldrene",
+          "full": "skuldrene",
           "gender": "m"
         }
       },
@@ -2289,9 +2290,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "arm",
-          "full": "en arm",
+          "article": "",
+          "noun": "armen",
+          "full": "armen",
           "gender": "m"
         }
       },
@@ -2334,9 +2335,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "albue",
-          "full": "en albue",
+          "article": "",
+          "noun": "albuen",
+          "full": "albuen",
           "gender": "m"
         }
       },
@@ -2379,9 +2380,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "en",
-          "noun": "hånd",
-          "full": "en hånd",
+          "article": "",
+          "noun": "hånden",
+          "full": "hånden",
           "gender": "m"
         }
       },
@@ -2424,9 +2425,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "navle",
-          "full": "en navle",
+          "article": "",
+          "noun": "navlen",
+          "full": "navlen",
           "gender": "m"
         }
       },
@@ -2476,9 +2477,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "kne",
-          "full": "et kne",
+          "article": "",
+          "noun": "kneet",
+          "full": "kneet",
           "gender": "n"
         }
       },
@@ -2521,9 +2522,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "fot",
-          "full": "en fot",
+          "article": "",
+          "noun": "foten",
+          "full": "foten",
           "gender": "m"
         }
       },
@@ -2568,9 +2569,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "tå",
-          "full": "en tå",
+          "article": "",
+          "noun": "tærne",
+          "full": "tærne",
           "gender": "m"
         }
       },
@@ -2613,9 +2614,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "kjeve",
-          "full": "en kjeve",
+          "article": "",
+          "noun": "kjeven",
+          "full": "kjeven",
           "gender": "m"
         }
       },
@@ -2658,9 +2659,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "kragebein",
-          "full": "et kragebein",
+          "article": "",
+          "noun": "kragebeinet",
+          "full": "kragebeinet",
           "gender": "n"
         }
       },
@@ -2703,9 +2704,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "bekken",
-          "full": "et bekken",
+          "article": "",
+          "noun": "bekkenet",
+          "full": "bekkenet",
           "gender": "n"
         }
       },
@@ -2748,9 +2749,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "et",
-          "noun": "overarmsbein",
-          "full": "et overarmsbein",
+          "article": "",
+          "noun": "overarmsbeinet",
+          "full": "overarmsbeinet",
           "gender": "n"
         }
       },
@@ -2793,9 +2794,9 @@
           "gender": "n"
         },
         "nb": {
-          "article": "et",
-          "noun": "skinnebein",
-          "full": "et skinnebein",
+          "article": "",
+          "noun": "skinnebeinet",
+          "full": "skinnebeinet",
           "gender": "n"
         }
       },
@@ -2838,9 +2839,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "halsmuskel",
-          "full": "en halsmuskel",
+          "article": "",
+          "noun": "halsmuskelen",
+          "full": "halsmuskelen",
           "gender": "m"
         }
       },
@@ -2885,9 +2886,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "brystmuskel",
-          "full": "en brystmuskel",
+          "article": "",
+          "noun": "brystmusklene",
+          "full": "brystmusklene",
           "gender": "m"
         }
       },
@@ -2930,9 +2931,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "skuldermuskel",
-          "full": "en skuldermuskel",
+          "article": "",
+          "noun": "skuldermuskelen",
+          "full": "skuldermuskelen",
           "gender": "m"
         }
       },
@@ -2977,9 +2978,9 @@
           "number": "pl"
         },
         "nb": {
-          "article": "en",
-          "noun": "underarmsmuskel",
-          "full": "en underarmsmuskel",
+          "article": "",
+          "noun": "underarmsmusklene",
+          "full": "underarmsmusklene",
           "gender": "m"
         }
       },
@@ -3022,9 +3023,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "lårmuskel",
-          "full": "en lårmuskel",
+          "article": "",
+          "noun": "lårmuskelen",
+          "full": "lårmuskelen",
           "gender": "m"
         }
       },
@@ -3067,9 +3068,9 @@
           "gender": "f"
         },
         "nb": {
-          "article": "et",
-          "noun": "spiserør",
-          "full": "et spiserør",
+          "article": "",
+          "noun": "spiserøret",
+          "full": "spiserøret",
           "gender": "n"
         }
       },
@@ -3112,9 +3113,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "hals",
-          "full": "en hals",
+          "article": "",
+          "noun": "halsen",
+          "full": "halsen",
           "gender": "m"
         }
       },
@@ -3158,9 +3159,9 @@
           "gender": "m"
         },
         "nb": {
-          "article": "en",
-          "noun": "underarm",
-          "full": "en underarm",
+          "article": "",
+          "noun": "underarmen",
+          "full": "underarmen",
           "gender": "m"
         }
       },
