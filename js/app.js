@@ -718,7 +718,7 @@ function goToSleep(){
   closeRewardIfOpen();$('sleep').classList.add('on');
   $('sleepTitle').textContent={es:'¡Buenas noches!',en:'Good night!',de:'Gute Nacht!',nb:'God natt!'}[lang];
   $('sleepSub').textContent={es:'Rexi está cansado. ¡Hasta mañana!',en:'Rexi is tired. See you tomorrow!',de:'Rexi ist müde. Bis morgen!',nb:'Rexi er trøtt. Vi ses i morgen!'}[lang];
-  $('sleepMore').textContent={es:'🔒 Padres: más tiempo',en:'🔒 Parents: more time',de:'🔒 Eltern: mehr Zeit',nb:'🔒 Foreldre: mer tid'}[lang];
+  $('sleepMore').textContent=lockT().btn;
   say({es:'¡Buenas noches! Rexi está cansado. ¡Hasta mañana!',en:'Good night! Rexi is tired. See you tomorrow!',de:'Gute Nacht! Rexi ist müde. Bis morgen!',nb:"God natt! Rexi er trøtt. Vi ses i morgen!"}[lang]);
   [523,440,392,330].forEach((f,i)=>beep(f,i*0.45,0.6,'sine',0.12));
   const cn=$('sleepCv');(function loop(){if(!$('sleep').classList.contains('on'))return;

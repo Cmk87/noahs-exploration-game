@@ -283,7 +283,7 @@ function share(language) {
 
 async function main() {
   for (const folder of ['js', 'town-audio']) {
-    for (const name of fs.readdirSync(path.join(root, folder)).filter(file => file.endsWith('.js'))) {
+    for (const name of fs.readdirSync(path.join(root, folder)).filter(file => file.endsWith('.js') && file !== 'lock.js')) {
       inTown = name.startsWith('city');
       collect(parse(fs.readFileSync(path.join(root, folder, name), 'utf8'), { ecmaVersion: 'latest' }));
     }

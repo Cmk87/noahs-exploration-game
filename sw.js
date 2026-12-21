@@ -3,7 +3,7 @@
    also fetches the newest files in the background, so an update shows up at the next
    launch. A new CACHE version downloads the whole new set at once. */
 importScripts('./flags/catalog.js');
-const CACHE='explorer-v96';
+const CACHE='explorer-v97';
 const TOWN_AUDIO='explorer-town-audio-1';
 const VOICE_PACK='explorer-voice-pack-1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-180.png','./icons/maskable-icon-512.png','./css/app.css','./fonts/baloo-2-latin-700-normal.woff2','./fonts/baloo-2-latin-800-normal.woff2','./fonts/nunito-latin-600-normal.woff2','./fonts/nunito-latin-800-normal.woff2',
