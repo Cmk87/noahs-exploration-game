@@ -33,10 +33,20 @@ p.add_argument("--cache", required=True, type=Path)
 p.add_argument("--language", required=True, choices=CARRIERS)
 p.add_argument("--longest", type=int, default=9, help="longest word to check, in letters")
 p.add_argument("--part", default="0/1")
+p.add_argument("--known", type=Path, help="an older voice-pack/index.js: words recorded there are not checked again")
 p.add_argument("--whisper", default="small")
 p.add_argument("--whisper-dir")
 a = p.parse_args()
 part, parts = map(int, a.part.split("/"))
+known = {}
+if a.known:
+    text = a.known.read_text(encoding="utf-8")
+    known = json.loads(text[text.index("{"):text.rindex("}") + 1]).get(a.language, {})
+words = [t for t in json.loads(a.lines.read_text(encoding="utf-8-sig"))[a.language]
+         if t not in known and re.fullmatch(rf"[^\W\d_]{{3,{a.longest}}}[!?.]?", t)][part::parts]
+if not words:
+    print(a.language, "no words to check")
+    raise SystemExit
 
 options = onnxruntime.SessionOptions()
 options.intra_op_num_threads = options.inter_op_num_threads = 1
@@ -106,8 +116,6 @@ def write(file, audio):
     file.write_bytes(data)
 
 
-words = [t for t in json.loads(a.lines.read_text(encoding="utf-8-sig"))[a.language]
-         if re.fullmatch(rf"[^\W\d_]{{3,{a.longest}}}[!?.]?", t)][part::parts]
 ledger = a.cache / f"checked-{a.language}-{part}-{parts}.json"
 done = json.loads(ledger.read_text(encoding="utf-8")) if ledger.exists() else {}
 began = time.time()

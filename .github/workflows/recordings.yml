@@ -1,0 +1,74 @@
+# A changed or new text, for example edited from a phone, gets its recordings by itself.
+name: Record new lines
+on:
+  push:
+    branches: [main]
+    paths: ['js/**', '*/*.json', 'tools/*voice*', 'tools/check-short-clips.py', 'voice-pack/index.js', '.github/workflows/recordings.yml']
+  workflow_dispatch:
+permissions:
+  contents: write   # commits the new clips
+  pages: write      # and publishes them: a commit made by a workflow does not start that by itself
+concurrency:
+  group: recordings   # one at a time; the newest waiting run picks up everything
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Look for lines without a recording
+        id: look
+        run: |
+          code=0; node tools/voice-lines.cjs --missing > "$RUNNER_TEMP/missing.txt" || code=$?
+          cat "$RUNNER_TEMP/missing.txt"
+          if [ "$code" = 0 ]; then echo "needed=no" >> "$GITHUB_OUTPUT"
+          elif grep -q 'without a recording' "$RUNNER_TEMP/missing.txt"; then echo "needed=yes" >> "$GITHUB_OUTPUT"
+          else exit "$code"; fi
+      - uses: actions/setup-python@v5
+        if: steps.look.outputs.needed == 'yes'
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        if: steps.look.outputs.needed == 'yes'
+        with:
+          path: |
+            ~/voices
+            ~/whisper
+          key: voices-${{ hashFiles('tools/fetch-voices.py') }}
+      - name: Record them
+        if: steps.look.outputs.needed == 'yes'
+        run: |
+          pip install -q piper-tts==1.8.0 lameenc==1.9.0 faster-whisper av
+          python tools/fetch-voices.py ~/voices
+          cp voice-pack/index.js "$RUNNER_TEMP/before.js"
+          node tools/voice-lines.cjs > "$RUNNER_TEMP/lines.json"
+          build() { python tools/build-voice-pack.py --models ~/voices --lines "$RUNNER_TEMP/lines.json" --cache "$RUNNER_TEMP/clips" --jobs 4; }
+          build
+          python tools/check-short-clips.py --models ~/voices --lines "$RUNNER_TEMP/lines.json" --cache "$RUNNER_TEMP/clips" \
+            --language en --known "$RUNNER_TEMP/before.js" --whisper-dir ~/whisper
+          build
+          node tools/voice-lines.cjs --missing
+          node tests/recorded-voices.js
+      - name: Publish
+        if: steps.look.outputs.needed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add voice-pack
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m 'Record new lines'
+          for try in 1 2 3; do
+            if git push -q origin HEAD:main; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+            git pull -q --rebase origin main
+          done
+          exit 1

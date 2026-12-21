@@ -14,7 +14,11 @@ The recordings use [Thorsten CC0](https://huggingface.co/Thorsten-Voice/Piper-Th
 [LJ Speech](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD),
 and [Talesyntese](https://huggingface.co/rhasspy/piper-voices/blob/main/no/no_NO/talesyntese/medium/MODEL_CARD).
 
-To regenerate recordings after changing lesson text, install `piper-tts==1.8.0` and
+**Changed a text? Nothing to do.** After every push to `main`, `.github/workflows/recordings.yml` looks for lines
+without a recording, records them, checks new English words with a speech recogniser, commits the clips and
+publishes the site again. Until then the device's voice reads the new lines.
+
+To regenerate recordings by hand, install `piper-tts==1.8.0` and
 `lameenc==1.9.0`. Run `npm ci` and `npx playwright install chromium` before building the pack.
 
 ```sh
