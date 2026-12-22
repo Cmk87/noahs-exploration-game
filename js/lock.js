@@ -126,7 +126,7 @@ const RESET_T={
 };
 function renderResets(){
   const T=RESET_T[lang]||RESET_T.en;$('pStkTitle').textContent=T[0];$('stkMsg').textContent='';
-  const rows=()=>{$('stkRowA').textContent=T[1](CITY.FOUND.size,CITY.total());$('stkRowB').textContent=T[2](dinoHave(),DINOS.length);};
+  const rows=()=>{$('stkRowA').textContent=T[1](CITY.foundN(),CITY.total());$('stkRowB').textContent=T[2](dinoHave(),DINOS.length);};
   rows();
   const wire=(id,ask,go)=>{$(id).textContent='↺ '+T[3];$(id).onclick=()=>{ac();if(!confirm(ask))return;go();rows();$('stkMsg').textContent=T[6];};};
   wire('stkResetBtn',T[4],()=>{CITY.resetBook();stkReset();});
@@ -249,3 +249,21 @@ async function offStart(){
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
   if(e.data!=='voices-stored')return;
   if(offRun){offRun.stored=true;if(offRun.done)offRun.done();}else if(activeTab==='parent')renderOffline(true);});
+
+/* the notice at the top of the parent section when a new version is ready (see watchVersion in js/app.js) */
+function renderNew(){
+  $('pNew').style.display=newVersion?'':'none';
+  $('pNewText').textContent={es:'✨ Hay una versión nueva.',en:'✨ A new version is ready.',de:'✨ Eine neue Version ist da.',nb:'✨ En ny versjon er klar.'}[lang];
+  $('pNewGo').textContent={es:'Usarla ahora',en:'Use it now',de:'Jetzt benutzen',nb:'Bruk den nå'}[lang];
+  $('pNewGo').onclick=()=>{ac();useNewVersion();};
+}
+/* The parent section in four parts. Every box in index.html says which one it belongs to (data-part). */
+let parentPart='progress';
+const PARTS_P=[['progress','📊',{es:'Progreso',en:'Progress',de:'Fortschritt',nb:'Fremgang'}],['time','⏰',{es:'Tiempo y bloqueo',en:'Time and lock',de:'Zeit und Sperre',nb:'Tid og lås'}],
+  ['voice','🗣️',{es:'Idiomas',en:'Languages',de:'Sprachen',nb:'Språk'}],['data','💾',{es:'Datos',en:'Data',de:'Daten',nb:'Data'}]];
+function renderParts(){
+  const box=$('pParts'),gap=$('gearBtn').classList.contains('warn');box.innerHTML='';
+  PARTS_P.forEach(([id,ic,name])=>{const b=document.createElement('button');b.type='button';b.dataset.part=id;b.className='pPart'+(id===parentPart?' on':'')+(id==='voice'&&gap?' warn':'');
+    b.setAttribute('aria-pressed',String(id===parentPart));b.innerHTML=`<span>${ic}</span>`;b.append(name[lang]);b.onclick=()=>{ac();parentPart=id;renderParts();};box.appendChild(b);});
+  document.querySelectorAll('#parent .panel[data-part]').forEach(p=>p.classList.toggle('pHide',p.dataset.part!==parentPart));
+}

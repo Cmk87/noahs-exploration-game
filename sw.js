@@ -3,7 +3,7 @@
    also fetches the newest files in the background, so an update shows up at the next
    launch. A new CACHE version downloads the whole new set at once. */
 importScripts('./flags/catalog.js');
-const CACHE='explorer-v98';
+const CACHE='explorer-v99';
 const TOWN_AUDIO='explorer-town-audio-1';
 const VOICE_PACK='explorer-voice-pack-1';
 const BUNDLES='explorer-voice-bundles-1';   // many recordings in one file, from "Download everything" (js/lock.js)
@@ -49,6 +49,8 @@ self.addEventListener('install',e=>{e.waitUntil(Promise.all([
   caches.open(IMG).then(async c=>{const all=FILES.filter(isImg);for(let i=0;i<all.length;i+=8)await Promise.all(all.slice(i,i+8).map(f=>cachePicture(c,f)));}),
   caches.open(IMG).then(cacheFlagPictures)
 ]));self.skipWaiting();});
+// The browser forgets skipWaiting() if the old version is busy at that moment, so the page asks again (js/app.js).
+self.addEventListener('message',e=>{if(e.data==='take-over')e.waitUntil(self.skipWaiting());});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>![CACHE,IMG,TOWN_AUDIO,VOICE_PACK,BUNDLES].includes(k)).map(k=>caches.delete(k)))));self.clients.claim();});
 
 /* One recording out of the big files. Their names start with language and part: de-17-….bin */
@@ -125,9 +127,15 @@ self.addEventListener('fetch',e=>{
     return;}
   // The app's own files open straight from the device, so a launch never waits for the internet.
   // A fresh copy is fetched in the background at the same time and used at the next launch.
-  const refresh=fetch(req,{cache:'no-cache'});
-  e.waitUntil(refresh.then(res=>res.ok?caches.open(CACHE).then(c=>c.put(req,res.clone())):0).catch(()=>{}));
-  e.respondWith(caches.open(CACHE).then(c=>c.match(req,{ignoreSearch:!!url.search})
-    .then(r=>r||(req.mode==='navigate'?c.match('./index.html'):r)))
-    .then(r=>r||refresh.then(res=>res.clone())).catch(()=>refresh.then(res=>res.clone())));
+  // The fresh copy is read to its end by the store alone. A second copy that nobody reads would keep this event open
+  // for minutes, and a new version cannot take over while an event of the old one is open.
+  const stored=caches.open(CACHE).then(c=>c.match(req,{ignoreSearch:!!url.search}).then(r=>r||(req.mode==='navigate'?c.match('./index.html'):r))).catch(()=>undefined);
+  const refresh=stored.then(have=>fetch(req,{cache:'no-cache'}).then(res=>{
+    if(!res.ok)return res;
+    const keep=copy=>caches.open(CACHE).then(c=>c.put(req,copy)).catch(()=>{});
+    if(have)return keep(res);
+    const copy=res.clone();e.waitUntil(keep(copy));return res;
+  }));
+  e.waitUntil(refresh.catch(()=>{}));
+  e.respondWith(stored.then(have=>have||refresh));
 });

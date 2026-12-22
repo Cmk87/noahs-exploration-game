@@ -324,79 +324,81 @@
 </div>
 
 <div class="view" id="v-parent"><div id="parent">
-  <div class="panel">
+  <div class="panel" id="pNew" style="display:none"><span id="pNewText"></span> <button class="btn" id="pNewGo"></button></div>
+  <div id="pParts"></div>
+  <div class="panel" data-part="progress">
     <h3 id="pReportTitle">📊</h3>
     <div id="repBars"></div>
     <div id="repWords"></div>
   </div>
-  <div class="panel">
+  <div class="panel" data-part="data">
     <h3 id="pNameTitle">His name</h3>
     <input id="nameInput" value="" maxlength="12" placeholder="MAX">
     <button class="btn" id="saveName">OK</button>
   </div>
-  <div class="panel">
+  <div class="panel" data-part="progress">
     <h3 id="pPowerTitle">⚡</h3>
     <div class="row"><span id="pPowerVal">0</span>
       <span><button class="btn" id="pPlus">+10 ⚡</button> <button class="btn" id="pZero">0</button></span></div>
   </div>
-  <div class="panel">
+  <div class="panel" data-part="voice">
     <h3 id="pLangTitle">🗣️</h3>
     <div id="langBtns" class="segs" style="padding:0;flex-wrap:wrap"></div>
     <div id="langInfo" style="font-size:13px;margin-top:6px"></div>
   </div>
-  <div class="panel">
+  <div class="panel" data-part="voice">
     <h3 id="pBridgeTitle">🌉</h3>
     <div id="bridgeBtns" class="segs" style="padding:0;flex-wrap:wrap"></div>
     <div id="bridgeInfo" style="font-size:13px;margin-top:6px"></div>
   </div>
-  <div class="panel">
+  <div class="panel" data-part="time">
     <h3 id="pLimitTitle">⏰</h3>
     <div id="limitBtns" class="segs" style="padding:0;flex-wrap:wrap"></div>
     <div id="limitInfo" style="font-size:13px;margin-top:6px"></div>
   </div>
-  <div class="panel" id="lockPanel">
+  <div class="panel" data-part="time" id="lockPanel">
     <h3 id="pLockTitle">🔒</h3>
     <div id="lockInfo" class="pNote"></div>
     <button class="btn" id="lockSet"></button> <button class="btn" id="lockOff"></button>
   </div>
-  <div class="panel" id="offPanel">
+  <div class="panel" data-part="voice" id="offPanel">
     <h3 id="pOffTitle">📥</h3>
     <div id="offInfo" class="pNote"></div>
     <div id="offBar"><div></div></div>
     <button class="btn" id="offGo"></button>
   </div>
-  <div class="panel">
+  <div class="panel" data-part="time">
     <h3 id="pAdvTitle">🗺️</h3>
     <div id="advSizes" class="segs" style="padding:0"></div>
   </div>
-  <div class="panel">
+  <div class="panel" data-part="voice">
     <div id="voiceCheck"></div>
     <h3 id="pVoiceTitle">🔊</h3>
     <select id="voiceSel"></select>
     <button class="btn" id="voiceTest">▶</button>
     <div id="voiceTip" style="font-size:13px;margin-top:8px;line-height:1.35"></div>
   </div>
-  <div class="panel">
+  <div class="panel" data-part="progress">
     <h3 id="pLevelTitle">Levels</h3>
     <div id="levelRows"></div>
     <button class="btn" id="resetLevels">↺</button>
   </div>
-  <div class="panel">
+  <div class="panel" data-part="progress">
     <h3 id="pMissTitle">Most-missed words</h3>
     <div id="missRows"><div class="row"><span>—</span><span>0</span></div></div>
     <button class="btn" id="resetStats">Reset</button>
   </div>
-  <div class="panel" id="stkPanel">
+  <div class="panel" data-part="progress" id="stkPanel">
     <h3 id="pStkTitle">📒</h3>
     <div class="row"><span id="stkRowA"></span><button class="btn" id="stkResetBtn"></button></div>
     <div class="row"><span id="stkRowB"></span><button class="btn" id="dinoResetBtn"></button></div>
     <div id="stkMsg" class="pNote"></div>
   </div>
-  <div class="panel" id="syncPanel">
+  <div class="panel" data-part="data" id="syncPanel">
     <h3 id="syncTitle">🔁 Sync devices</h3>
     <div id="syncBody"></div>
   </div>
-  <div class="panel">
+  <div class="panel" data-part="data">
     <h3 id="pBackupTitle">💾</h3>
     <div id="pBackupText" style="font-size:13px;line-height:1.35"></div>
     <button class="btn" id="backupSave">💾 ⬇</button>

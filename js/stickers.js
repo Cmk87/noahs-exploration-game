@@ -26,7 +26,7 @@ const STK_FALLBACK={jellyfish:'🎐',policedog:'🐩',beaver:'🦫',ptera:'🦅'
 let STK_SEEN=new Set();try{STK_SEEN=new Set(JSON.parse(localStorage.getItem('sl_stkseen')||'[]'));}catch(e){}
 /* the town empties the book by itself once it is full (js/city.js bookFull) */
 function stkReset(){STK_SEEN=new Set();try{localStorage.setItem('sl_stkseen','[]');}catch(e){}if(activeTab==='stickers')showStickers();}
-const stickersNew=()=>window.CITY?[...CITY.FOUND].filter(id=>!STK_SEEN.has(id)).length:0;
+const stickersNew=()=>window.CITY?[...CITY.FOUND].filter(id=>CITY.ENT[id]&&CITY.ENT[id].animal&&!STK_SEEN.has(id)).length:0;
 let stkOK={};
 function stkIcon(id){const e=CITY.ENT[id];if(stkOK[e.ic]===undefined)stkOK[e.ic]=typeof emojiOK!=='function'||emojiOK(e.ic);
   return stkOK[e.ic]?e.ic:(STK_FALLBACK[id]||'🐾');}
@@ -47,11 +47,11 @@ function stkPicture(id,size,found){
     `<span class="${cls}">${stkIcon(id)}</span>`;
 }
 function showStickers(){
-  const F=CITY.FOUND,tot=CITY.total(),L={de:0,en:1,es:2,nb:3}[lang];
-  const round=CITY.round(),done=CITY.done(),left=tot-F.size;
-  $('stkHead').innerHTML={es:`Mi álbum: ${F.size} de ${tot}`,en:`My stickers: ${F.size} of ${tot}`,de:`Mein Stickerbuch: ${F.size} von ${tot}`,nb:`Klistremerkene mine: ${F.size} av ${tot}`}[lang]
+  const F=CITY.FOUND,have=CITY.foundN(),tot=CITY.total(),L={de:0,en:1,es:2,nb:3}[lang];
+  const round=CITY.round(),done=CITY.done(),left=tot-have;
+  $('stkHead').innerHTML={es:`Mi álbum: ${have} de ${tot}`,en:`My stickers: ${have} of ${tot}`,de:`Mein Stickerbuch: ${have} von ${tot}`,nb:`Klistremerkene mine: ${have} av ${tot}`}[lang]
     +(round>1?`<div class="stkRound">${'🏆'.repeat(Math.min(done,5))}${done>5?'×'+done:''} ${{es:'Ronda',en:'Round',de:'Runde',nb:"Runde"}[lang]} ${round}</div>`:'');
-  $('stkFill').style.width=(F.size/tot*100)+'%';
+  $('stkFill').style.width=(have/tot*100)+'%';
   const book=$('stkBook');book.innerHTML='';$('stkCard').classList.remove('on');
   if(left===0){   // the whole book: a big trophy, and the choice to start again from zero
     const top=document.createElement('div');top.className='stkFull';
@@ -88,8 +88,8 @@ function showStickers(){
   for(const id of F)STK_SEEN.add(id);try{localStorage.setItem('sl_stkseen',JSON.stringify([...STK_SEEN]));}catch(e){}
   const nw=stickersNew();
   say(left===0?{es:'¡Tu álbum está completo! ¿Quieres buscarlos todos otra vez?',en:'Your sticker book is complete! Do you want to find them all again?',de:'Dein Stickerbuch ist voll! Willst du alle nochmal suchen?',nb:"Klistremerkealbumet ditt er fullt! Vil du finne alle igjen?"}[lang]
-    :F.size&&left<=10?{es:`¡Tienes ${F.size} pegatinas! Solo faltan ${left}.`,en:`You have ${F.size} stickers! Only ${left} left.`,de:`Du hast schon ${F.size} Sticker! Nur noch ${left} fehlen.`,nb:`Du har ${F.size} klistremerker! Bare ${left} igjen.`}[lang]
-    :F.size?{es:`¡Tienes ${F.size} pegatinas!`,en:`You have ${F.size} stickers!`,de:`Du hast schon ${F.size} Sticker!`,nb:`Du har ${F.size} klistremerker!`}[lang]
+    :have&&left<=10?{es:`¡Tienes ${have} pegatinas! Solo faltan ${left}.`,en:`You have ${have} stickers! Only ${left} left.`,de:`Du hast schon ${have} Sticker! Nur noch ${left} fehlen.`,nb:`Du har ${have} klistremerker! Bare ${left} igjen.`}[lang]
+    :have?{es:`¡Tienes ${have} pegatinas!`,en:`You have ${have} stickers!`,de:`Du hast schon ${have} Sticker!`,nb:`Du har ${have} klistremerker!`}[lang]
     :{es:'Tu álbum está vacío. ¡Busca animales y personajes en la ciudad!',en:'Your book is empty. Look for animals and people in the town!',de:'Dein Stickerbuch ist noch leer. Suche Tiere und Leute in der Stadt!',nb:"Boka di er tom. Let etter dyr og folk i byen!"}[lang]);
 }
 /* one language at a time: the card speaks the app language; small flags say the same in another */

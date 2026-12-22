@@ -149,6 +149,7 @@ function jobRound(){
   if(JM==='play'){jobPicker();return;}
   const L=level('jobs',3),n=L>=2?4:3,pool=shuffle(JOBS),cb=comeBack('jobs:'+JM,k=>JOBS.some(x=>x.k===k));   // a job he missed comes back soon
   if(cb){const i=pool.findIndex(x=>x.k===cb);pool.unshift(pool.splice(i,1)[0]);}
+  else{const i=pool.indexOf(aheadTake('jobs:'+JM,x=>!JR||x!==JR.j));if(i>0)pool.unshift(pool.splice(i,1)[0]);}
   const j=pool[0],opts=shuffle(pool.slice(0,n));
   JR={kind:JM,j,miss:0,done:false,fem:Math.random()<0.5,opts:opts.map(o=>({j:o,fem:o===j?null:Math.random()<0.5,skin:Math.floor(Math.random()*4)}))};
   JR.opts.forEach(o=>{if(o.fem===null)o.fem=JR.fem;});
@@ -156,6 +157,8 @@ function jobRound(){
   const grid=document.createElement('div');grid.className='jGrid n'+n;st.appendChild(grid);
   JR.opts.forEach(o=>grid.appendChild(workerCard(o.j,o.fem,o.skin,el=>jobPick(o,el))));
   $('jobPrompt').textContent=JM==='need'?j.need[lang]:JT.thingQ[lang];say($('jobPrompt').textContent);
+  const next=pool[n]||pool[1];   // while he looks: the answer, and the next question
+  warmVoice([jSay(JM==='need'?j.help:j.use,j,JR.fem)]);aheadSet('jobs:'+JM,next,JM==='need'?next.need[lang]:null);
 }
 function jobPick(o,el){
   ac();const r=JR;if(!r||r.done)return;

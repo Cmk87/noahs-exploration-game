@@ -219,7 +219,7 @@ function newRound(){
   if(lang==='de'&&L>=3&&Math.random()<0.2&&artRound(SET,L))return;
   let pool=SET.filter(v=>!recent.includes(v.e));
   if(pool.length<Math.min(8,SET.length)){const last=recent[recent.length-1];recent=[];pool=SET.filter(v=>v.e!==last);if(!pool.length)pool=SET.slice();}   // never the same picture twice in a row
-  {const cb=comeBack('words',k=>SET.some(v=>v.e===k));target=cb?SET.find(v=>v.e===cb):srsPick(pool);}   // a missed word may come back although it was shown just now
+  {const cb=comeBack('words',k=>SET.some(v=>v.e===k));target=cb?SET.find(v=>v.e===cb):aheadTake('words',v=>pool.includes(v))||srsPick(pool);}   // a missed word may come back although it was shown just now
   recent.push(target.e);if(recent.length>12)recent.shift();
   targets=[target];
   if(cfg.two)targets.push(srsPick(pool.filter(v=>v.e!==target.e)));
@@ -244,6 +244,9 @@ function newRound(){
     b.setAttribute('aria-label',o[lang].join(' '));
     b.style.animationDelay=(i*0.04)+'s';b.onclick=()=>choose(o,b);g.appendChild(b);});
   sayPrompt();
+  {const now=targets,q=targets.length>1?null:srsPick(SET.filter(v=>!recent.includes(v.e)).length?SET.filter(v=>!recent.includes(v.e)):SET);
+    warmVoice([now.map(t=>t[lang][1]).join(' '+AND[lang]+' '),...options.map(o=>o[lang][1])]);
+    if(q&&q!==target){const t=target,ts=targets;target=q;targets=[q];const line=promptText();target=t;targets=ts;aheadSet('words',q,line);}}
 }
 /* ---- plurals: "Wo sind drei Hunde?" — German plurals are irregular, so
    every form here is written out (and checked) by hand ---- */
@@ -456,7 +459,7 @@ function newEarRound(){
   if(L>=3&&Math.random()<0.25&&firstRound(L))return;
   let pool=VOCAB.filter(v=>!earRecent.includes(v.e));
   if(pool.length<10){earRecent=[];pool=VOCAB.slice();}
-  {const cb=comeBack('ear',k=>VOCAB.some(v=>v.e===k));earTarget=cb?VOCAB.find(v=>v.e===cb):srsPick(pool);}
+  {const cb=comeBack('ear',k=>VOCAB.some(v=>v.e===k));earTarget=cb?VOCAB.find(v=>v.e===cb):aheadTake('ear',v=>pool.includes(v))||srsPick(pool);}
   earRecent.push(earTarget.e); if(earRecent.length>14) earRecent.shift();
   const w=earTarget[lang][1],rest=VOCAB.filter(v=>v.e!==earTarget.e),k=cfg.n-1;
   let others;
@@ -477,6 +480,8 @@ function newEarRound(){
     g.appendChild(b);
   });
   setTimeout(()=>earSay(),450);
+  const next=srsPick(VOCAB.filter(v=>!earRecent.includes(v.e)));
+  warmVoice([earTarget[lang].join(' ')+'!']);aheadSet('ear',next,next&&next[lang][1]);
 }
 function earPick(o,el){
   ac();if(earDone)return;

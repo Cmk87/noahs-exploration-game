@@ -180,6 +180,10 @@ language), so nothing is fetched while playing. They come as about a hundred big
 download goes on with the app closed or the phone locked; on an iPhone the app has to stay open, and a stopped
 download continues where it was. The big files are a snapshot: up to 500 newer lines per language stay single files.
 
+A new version is fetched in the background. If it is ready while the start screen still shows, the app switches at
+once; later on, the parent section offers a button for it. The recordings of the next question and of the answers are
+loaded while the child is still looking (`warmVoice` and `aheadSet` in `js/audio.js`).
+
 `js/preload.js` reads all pictures into memory from the start screen on, so sections open without a delay.
 
 ## Sync devices

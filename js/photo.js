@@ -648,12 +648,12 @@ function findRound(){
     const src=fresh.length?fresh:from;
     const cb=comeBack(mode,k=>{const x=all.find(a=>a.id===k);return x&&((PH.kind==='a'&&x.habitat===cat)||((PH.kind==='t'||PH.kind==='v')&&x.group===cat))&&(!PUZ.item||PUZ.item.id!==k);});
     const bag=src.length?src:all;
-    item=cb?all.find(x=>x.id===cb):bag[Math.floor(Math.random()*bag.length)];
+    item=cb?all.find(x=>x.id===cb):aheadTake(mode,x=>bag.includes(x))||bag[Math.floor(Math.random()*bag.length)];
   }else{
     const fresh=all.filter(x=>!PUZ.seen.includes(x.id));
     const src=fresh.length?fresh:all;
     const cb=comeBack(mode,k=>all.some(x=>x.id===k)&&(!PUZ.item||PUZ.item.id!==k));
-    item=cb?all.find(x=>x.id===cb):src[Math.floor(Math.random()*src.length)];
+    item=cb?all.find(x=>x.id===cb):aheadTake(mode,x=>src.includes(x))||src[Math.floor(Math.random()*src.length)];
   }
   PUZ.seen.push(item.id);
   const pool=all.filter(x=>x.id!==item.id);
@@ -663,6 +663,12 @@ function findRound(){
   PUZ.item=item;PUZ.opts=opts;PUZ.locked=false;PUZ.miss=0;
   PH.screen='hide';renderFind();
   photoSay(findQ(item));
+  // while he looks: what the tapped pictures will say, and the next question
+  const f=photoFact(item);
+  warmVoice([partNames(item)[lang].full+'!',item.quick?item.quick[lang]:f&&f[lang],...opts.filter(x=>x!==item).map(findThat)]);
+  if(cats&&!PH.quizOrder.length)PH.quizOrder=shuffleIds(cats);
+  const near=(cats?findOfCat(PH.quizOrder[0]):all).filter(x=>!PUZ.seen.includes(x.id));
+  if(near.length&&PUZ.got<4){const it=near[Math.floor(Math.random()*near.length)];aheadSet(mode,it,findQ(it));}
 }
 function renderFind(){
   const opts=PUZ.opts.map(it=>`<button type="button" class="phChoice" data-act="find" data-id="${it.id}"><img src="${it.image}" alt="" draggable="false"></button>`).join('');
@@ -705,7 +711,7 @@ function startGrow(){
 }
 function growRound(){
   const all=PHOTO_PACK.pairs.slice();
-  const pair=all[Math.floor(Math.random()*all.length)];
+  const pair=aheadTake('grow',x=>all.includes(x)&&x!==PUZ.pair)||all[Math.floor(Math.random()*all.length)];
   const pool=all.filter(x=>x.id!==pair.id);
   const opts=[pair];
   while(opts.length<3&&pool.length)opts.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
@@ -713,6 +719,7 @@ function growRound(){
   PUZ.pair=pair;PUZ.opts=opts;PUZ.locked=false;PUZ.miss=0;
   PH.screen='grow';renderGrow();
   photoSay(pair.baby.names[lang].full);
+  const next=all[Math.floor(Math.random()*all.length)];warmVoice([pair.adult.names[lang].full]);aheadSet('grow',next,next.baby.names[lang].full);
 }
 function renderGrow(){
   const opts=PUZ.opts.map(p=>`<button type="button" class="phChoice" data-act="growPick" data-ok="${p.id===PUZ.pair.id?'1':'0'}"><img src="${p.adult.image}" alt="" draggable="false"></button>`).join('');

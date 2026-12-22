@@ -165,11 +165,13 @@ const REVEAL_SAY={
 let SAVE={found:[],stars:0};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('sl_city')||'{}'));}catch(e){}
 const FOUND=new Set(SAVE.found);
 const store=()=>{SAVE.found=[...FOUND];try{localStorage.setItem('sl_city',JSON.stringify(SAVE));}catch(e){}};
-const paws=()=>{const left=ANIMALS.length-FOUND.size;$('cPaws').textContent=`🐾 ${FOUND.size}/${ANIMALS.length}`;$('cPaws').classList.toggle('close',left>0&&left<=10);};
+/* only stickers that are in the book count: an old saved name stays saved, but must not make the book look full */
+const foundN=()=>{let n=0;for(const a of ANIMALS)if(FOUND.has(a[0]))n++;return n;};
+const paws=()=>{const n=foundN(),left=ANIMALS.length-n;$('cPaws').textContent=`🐾 ${n}/${ANIMALS.length}`;$('cPaws').classList.toggle('close',left>0&&left<=10);};
 /* a newly found animal: how many are still missing — said at round numbers, and every one from 5 down;
    from 3 down with a hint where one of them hides */
 function leftLine(){
-  const left=ANIMALS.length-FOUND.size,L=li();if(!left)return '';
+  const left=ANIMALS.length-foundN(),L=li();if(!left)return '';
   if(left<=5||[10,15,20,30,40,50].includes(left)){
     let t=left===1?['Nur noch ein Sticker fehlt!','Only one sticker left!','¡Solo falta una pegatina!','Bare ett klistremerke igjen!'][L]
       :left<=5?[`Nur noch ${left} Sticker fehlen!`,`Only ${left} stickers left!`,`¡Solo faltan ${left} pegatinas!`,`Bare ${left} klistremerker igjen!`][L]
@@ -189,7 +191,7 @@ function resetBook(){const n=Math.floor((SAVE.round||1)/1000)+1;SAVE.round=n*100
 const FULL_SAY=['Du hast alle Sticker gefunden! Dein Stickerbuch ist voll! Gleich geht es von vorne los.','You found all the stickers! Your sticker book is full! Soon it starts all over again.','¡Encontraste todas las pegatinas! ¡Tu álbum está completo! Enseguida empieza otra vez.','Du har funnet alle klistremerkene! Albumet ditt er fullt! Snart begynner det på nytt.'];
 let resetting=false;
 function bookFull(x,y){if(resetting)return;resetting=true;burst(x,y,'star',40,'#FFD23F',1.5);if(typeof fanfare==='function')fanfare();
-  later(8,()=>{resetting=false;if(FOUND.size<ANIMALS.length)return;newRound();if(typeof stkReset==='function')stkReset();
+  later(8,()=>{resetting=false;if(foundN()<ANIMALS.length)return;newRound();if(typeof stkReset==='function')stkReset();
     const r=bookRound();say([`Runde ${r}! Das Stickerbuch ist wieder leer. Diesmal gibt es goldene Sticker. Los, such sie alle!`,`Round ${r}! The sticker book is empty again. This time the stickers are gold. Go and find them all!`,`¡Ronda ${r}! El álbum está vacío otra vez. Esta vez las pegatinas son de oro. ¡A buscarlas todas!`,`Runde ${r}! Albumet er tomt igjen. Nå er klistremerkene av gull. Finn dem alle!`][li()]);});}
 
 /* ---------- sounds ---------- */
@@ -923,7 +925,7 @@ function drawPads(){PADS.forEach(([x,y],i)=>{ell(x,y,13,5,'#3E9A45');poly('#5BBD
   ln('#2E7A2E',0.8,-3,-2,3,-2);ell(-6,0,3,1.5,'#4CA83A');ell(6,0,3,1.5,'#4CA83A');g.restore();hit('frog',x-10,y-14,x+10,y+3,{moving:1,small:1});}
 const FISH=[];
 function fishJump(x,y){FISH.push({x,y,t:0,f:Math.random()<0.5?1:-1});SND.splash();}
-function drawFish(){for(let i=FISH.length-1;i>=0;i--){const f=FISH[i];f.t+=1/60;const u=f.t/0.9;if(u>1){FISH.splice(i,1);continue;}
+function drawFish(){for(let i=FISH.length-1;i>=0;i--){const f=FISH[i];f.t+=T-(f.at||T);f.at=T;const u=f.t/0.9;if(u>1){FISH.splice(i,1);continue;}
   const x=f.x+f.f*(u-0.5)*36,y=f.y-Math.sin(u*Math.PI)*26,a=Math.atan2(-Math.cos(u*Math.PI)*26*Math.PI,f.f*36);
   g.save();g.translate(x,y);g.rotate(a);g.scale(f.f,1);ell(0,0,8,4,'#FF8A3D');poly('#FF8A3D',-6,0,-12,-4,-12,4);circ(4,-1,1,'#222');g.restore();
   if(u<0.08||u>0.92)for(let k=0;k<2;k++)PARTS.push({x,y:f.y,vx:rnd(-20,20),vy:rnd(-50,-20),life:0,max:0.6,k:'drop',r:4,c:'#FFFFFF',gr:150});}}
@@ -1060,11 +1062,12 @@ function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=D
 new ResizeObserver(fit).observe(cv);
 const ptr=new Map();let gs=null,lastTap=0,lastXY=[0,0];
 const pxy=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
-cv.addEventListener('pointerdown',e=>{e.preventDefault();ac();try{cv.setPointerCapture(e.pointerId);}catch(_){}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();touched=performance.now();ac();try{cv.setPointerCapture(e.pointerId);}catch(_){}
   ptr.set(e.pointerId,pxy(e));camAnim=null;
   if(ptr.size===1)gs={t:performance.now(),p:pxy(e),moved:false,cam:{...CAM}};
   if(ptr.size===2){const [a,b]=[...ptr.values()];TRAIN.ride=false;gs={pinch:true,d:Math.hypot(a[0]-b[0],a[1]-b[1]),mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],cam:{...CAM},moved:true};}});
 cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId)||!gs)return;e.preventDefault();ptr.set(e.pointerId,pxy(e));
+  touched=performance.now();
   if(ptr.size>=2&&gs.pinch){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],C0=gs.cam;
     const wx=C0.x+gs.mid[0]/C0.k,wy=C0.y+gs.mid[1]/C0.k;CAM.k=C0.k*d/gs.d;CAM.x=wx-mid[0]/CAM.k;CAM.y=wy-mid[1]/CAM.k;clampCam(CAM);return;}
   if(ptr.size===1&&!gs.pinch){const p=pxy(e),dx=p[0]-gs.p[0],dy=p[1]-gs.p[1];if(Math.hypot(dx,dy)>8)gs.moved=true;
@@ -1146,7 +1149,7 @@ function trigger(id,b,x,y,ref){
   let line=quiet?'':typeof r==='string'?r:lineFor(e),fresh=false;
   if(e.animal&&!FOUND.has(id)){FOUND.add(id);store();paws();fresh=true;logFind('stk');line+=' '+W.found[li()];burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();
     if(typeof addPower==='function')addPower(2);
-    if(FOUND.size===ANIMALS.length)later(2.5,()=>{bookFull(x,y);say(FULL_SAY[li()]);});
+    if(foundN()===ANIMALS.length)later(2.5,()=>{bookFull(x,y);say(FULL_SAY[li()]);});
     else line+=leftLine();}
   if(line)say(line);
   bubble(e,b,ref&&ref.label);
@@ -1210,7 +1213,7 @@ function findTap(e,b,x,y,ref){
     if(FIND.stk){   // the sticker he was looking for: it goes into the book, and the search ends
       let line=W.yes[li()]+' '+cap(e.n[li()])+'! '+W.found[li()];
       if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();logFind('stk');if(typeof addPower==='function')addPower(2);
-        if(FOUND.size===ANIMALS.length){later(2,()=>bookFull(x,y));line+=' '+FULL_SAY[li()];}
+        if(foundN()===ANIMALS.length){later(2,()=>bookFull(x,y));line+=' '+FULL_SAY[li()];}
         else line+=leftLine();}
       say(line);later(3,()=>{if(FIND&&FIND.stk){FIND=null;$('cFind').classList.remove('on');showQ();}});return;}
     say(W.yes[li()]+' '+cap(e.n[li()])+'!');later(3,()=>{if(FIND)findNext();});}
@@ -1218,7 +1221,7 @@ function findTap(e,b,x,y,ref){
     let fresh=false;const rv=FIND.stk&&REVEAL[want.id],opens=rv&&e.id===rv.id&&(rv.ref===undefined||ref===rv.ref);
     if(FIND.stk&&TAP[e.id])TAP[e.id](ref,x,y);   // while he searches for a sticker, everything still works (the ice cave must still open)
     if(opens){FIND.lvl=Math.max(FIND.lvl,1);say(W.that(e.n[li()])+' '+W.lookOut[li()]);return;}
-    if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();fresh=true;logFind('stk');got=' '+W.found[li()]+(FOUND.size===ANIMALS.length?' '+FULL_SAY[li()]:leftLine());if(FOUND.size===ANIMALS.length)bookFull(x,y);burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();if(typeof addPower==='function')addPower(2);}
+    if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();fresh=true;logFind('stk');got=' '+W.found[li()]+(foundN()===ANIMALS.length?' '+FULL_SAY[li()]:leftLine());if(foundN()===ANIMALS.length)bookFull(x,y);burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();if(typeof addPower==='function')addPower(2);}
     else{FIND.miss++;nope();}
     if(FIND.stk){
       const tb=tgtBox(want.id),d=tb?Math.hypot(x-(tb[0]+tb[2])/2,y-(tb[1]+tb[3])/2):1e9;
@@ -1342,10 +1345,15 @@ function render(now){
     g.globalAlpha=1;g.globalCompositeOperation='source-over';}
   placeBubble();
 }
+/* How often the town is drawn. A 120 or 144 Hz screen would draw it twice as often as anyone can see, so it gets
+   every second round; and when nobody has touched the map for a while, 30 pictures a second are enough. */
+let touched=0,drawn=0;
+const drawSkip=now=>now-drawn<(now-touched>8000&&!camAnim&&!TRAIN.ride&&!BUB&&!FIND?29:10);
 let last=performance.now(),cityRaf=0;
-function cityKick(){if(!document.hidden&&activeTab==='city'&&!cityRaf){last=performance.now();cityRaf=requestAnimationFrame(frame);}}
+function cityKick(){if(!document.hidden&&activeTab==='city'&&!cityRaf){last=touched=performance.now();cityRaf=requestAnimationFrame(frame);}}
 function frame(now){cityRaf=0;if(document.hidden||activeTab!=='city'){last=now;return;}
-  const dt=Math.min(0.05,(now-last)/1000);last=now;T+=dt;update(dt);render(now);cityRaf=requestAnimationFrame(frame);}
+  if(drawSkip(now)){cityRaf=requestAnimationFrame(frame);return;}
+  drawn=now;const dt=Math.min(0.05,(now-last)/1000);last=now;T+=dt;update(dt);render(now);cityRaf=requestAnimationFrame(frame);}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)cityKick();});
 const K={rr,circ,ell,poly,ln,star,shade,FONT,sign,win,gableB,flatB,kid,SKIN,HAIR,ent,ENT,ANIMALS,S,hit,fx,act,later,puff,burst,textP,PARTS,LIT,LIGHTS,
   SND,swp,tree,TCOL,sr,sm,li,ST,TAP,VIEW,TAU,wheel,shakeTree,g,rideTrain,TRAIN,STOP_WEST,flyTo,viewOf,
@@ -1363,6 +1371,6 @@ if(typeof cityEdge==='function')cityEdge(K);
   .forEach(id=>{const e=ENT[id];if(e&&!e.animal){e.animal=1;ANIMALS.push([id,e.ic,e.n,e.l]);}});
 paws();
 if(document.fonts)document.fonts.load(FONT(20)).catch(()=>{});
-window.CITY={STATIC:()=>STATIC,newRound,resetBook,round:bookRound,done:bookDone,total:()=>ANIMALS.length,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,
+window.CITY={STATIC:()=>STATIC,newRound,resetBook,round:bookRound,done:bookDone,total:()=>ANIMALS.length,foundN,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,
   setNight:v=>{nightOn=v;NIGHT=v?1:0;},act,FIND:()=>FIND,findNext,callTrain};
 })();

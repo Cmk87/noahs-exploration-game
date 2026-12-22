@@ -173,7 +173,21 @@ function findClips(text,L){
   }
   return clips;
 }
+/* Recordings fetched before they are needed: the next question and the answers of the current one are loaded while
+   he is still looking at the pictures. Once stored on the device (sw.js) they start without a pause. */
+const WARMED=new Set();
+function warmClips(clips){
+  if(navigator.connection&&navigator.connection.saveData)return;
+  for(const u of clips)if(!WARMED.has(u)){WARMED.add(u);fetch(u,{priority:'low'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(()=>WARMED.delete(u));}
+}
+function warmVoice(lines,L){for(const t of lines)if(t)warmClips(recordedClips(t,L||lang));}
+/* The next question of a game, chosen one round early so that its recording is ready. It is only used if it still
+   fits (ok), so a missed word that is due, another language or another category always go first. */
+const AHEAD={};
+function aheadTake(game,ok){const a=AHEAD[game];delete AHEAD[game];return a&&a.l===lang&&ok(a.it)?a.it:null;}
+function aheadSet(game,it,line){if(!it)return;AHEAD[game]={it,l:lang};warmVoice([line]);}
 function speakRecorded(clips,rate,done,fallback){
+  warmClips(clips.slice(1));
   const context=ac();
   stopVoice();
   const state={timeout:null,source:null,player:null,request:null};

@@ -71,8 +71,8 @@ function buildHome(){
         extra=power>=DIG_COST?'🎁 !':`${power} / ${DIG_COST} ${uiIcon('bolt')}`;
         bar=`<span class="dig-bar" aria-hidden="true"><span class="dig-fill" style="width:${pct}%"></span></span>`;
       }
-      if(t.id==='city'&&window.CITY)extra='🐾 '+CITY.FOUND.size+' / '+CITY.total();
-      if(t.id==='stickers'&&window.CITY){const nw=stickersNew();extra=nw?`✨ ${nw} ${{es:'nuevos',en:'new',de:'neu',nb:'nye'}[lang]}`:CITY.FOUND.size+' / '+CITY.total();}
+      if(t.id==='city'&&window.CITY)extra='🐾 '+CITY.foundN()+' / '+CITY.total();
+      if(t.id==='stickers'&&window.CITY){const nw=stickersNew();extra=nw?`✨ ${nw} ${{es:'nuevos',en:'new',de:'neu',nb:'nye'}[lang]}`:CITY.foundN()+' / '+CITY.total();}
       b.classList.toggle('has-count',!!extra);
       const cls=HOME_FRAMED.has(t.id)?'framed':'clay-cut';
       const visual=`<span class="hi home-icon ${cls}" aria-hidden="true">${illustration?`<img src="${illustration}" alt="">`:t.icon}</span>`;
@@ -119,7 +119,7 @@ function showTab(id, opt){
   if(id==='baby'){showBaby();}
   if(id==='body'){showBody();}
   if(id==='dig'){if(pane==='digLock')showDigLock();else resumeGame();}
-  if(id==='parent'){renderParent();}
+  if(id==='parent'){renderParent();lookForNewVersion();}
   if(typeof mascotKick==='function')mascotKick();
 }
 function setLang(code,btn){
@@ -228,6 +228,7 @@ function renderNote(recs){
   box.innerHTML=h;
 }
 function renderParent(){
+  renderNew();renderParts();
   const ui=lang;
   const L={es:['Su nombre','Niveles','Palabras que más falla','Borrar'],
            en:['His name','Levels','Most-missed words','Reset'],
@@ -342,7 +343,7 @@ const VC_NAME={de:'Deutsch',nb:'Norsk',en:'English',es:'Español'};
 const VC_SAMPLE={de:'Hallo! Ich spreche Deutsch.',nb:"Hei! Jeg snakker norsk.",en:'Hello! I speak English.',es:'¡Hola! Hablo español.'};
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function voiceGaps(){return LANGS_ON.filter(L=>!voiceName(L)&&!langVoices(L).length);}
-function markGear(){const m=voiceGaps();$('gearBtn').classList.toggle('warn',!!(m&&m.length));}
+function markGear(){const m=voiceGaps();$('gearBtn').classList.toggle('warn',!!(m&&m.length));if(activeTab==='parent')renderParts();}
 function renderVoiceCheck(){
   const ui=lang;
   const box=$('voiceCheck'),miss=voiceGaps(),T={
@@ -763,7 +764,33 @@ mascotCv.addEventListener('pointerdown',e=>{e.preventDefault();ac();mascot('wave
 
 /* ---- installable app: offline cache + auto-update (only when served over http/https) ---- */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchVersion).catch(()=>{}));
+/* A new version is downloaded in the background. If it is ready while the start screen is still showing, the app
+   switches at once; later on, a button in the parent section offers it. */
+let newVersion=false,versionReg=null,versionOld=null;
+function watchVersion(reg){
+  versionReg=reg;versionOld=navigator.serviceWorker.controller;if(!versionOld)return;    // the very first visit
+  const watch=w=>{if(!w)return;const look=()=>{if(w.state==='installed'||w.state==='activated')versionReady();};w.addEventListener('statechange',look);look();};
+  reg.addEventListener('updatefound',()=>watch(reg.installing));watch(reg.installing);watch(reg.waiting);
+  navigator.serviceWorker.addEventListener('controllerchange',versionReady);
+}
+function versionReady(){
+  if(newVersion)return;newVersion=true;
+  let just=0;try{just=+sessionStorage.getItem('sl_updated')||0;}catch(e){}
+  if(!appStarted&&gate.style.display!=='none'&&Date.now()-just>60000)useNewVersion(()=>!appStarted);
+  else if(activeTab==='parent')renderNew();
+}
+/* ask the new version to take over (more than once, see sw.js), then load it */
+function useNewVersion(still=()=>true){
+  let left=20;
+  const go=()=>{
+    if(!still())return;                               // he has tapped the start screen in the meantime
+    if(navigator.serviceWorker.controller===versionOld&&left-->0){if(versionReg.waiting)versionReg.waiting.postMessage('take-over');setTimeout(go,250);return;}
+    try{sessionStorage.setItem('sl_updated',String(Date.now()));}catch(e){}location.reload();
+  };
+  go();
+}
+function lookForNewVersion(){if(versionReg&&versionOld)versionReg.update().catch(()=>{});}
 
 /* ---- boot ---- */
 applyLangs();          // at the end, once every section's code is loaded
