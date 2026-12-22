@@ -136,59 +136,116 @@ function renderResets(){
 /* ---- every recording on the device: after this nothing is fetched while playing ----
    The app itself and all pictures are stored at installation (sw.js); only the voices come one by one. */
 const OFF_T={
-  es:{t:'📥 Descargar todo',need:(mb,l)=>`La app y las imágenes ya están en el aparato. Las voces (${l}) se descargan al jugar. Aquí se guardan todas de una vez: faltan unos ${mb} MB. Mejor con wifi.`,all:l=>`✅ Todas las voces (${l}) están en este aparato. Funciona sin internet.`,go:'Descargar',stop:'Pausar',run:(a,b)=>`${a} de ${b} grabaciones…`,bad:'No se pudo descargar todo (sin internet o sin espacio). Se puede continuar más tarde.',none:'La voz de este idioma viene del propio aparato: no hay nada que descargar.'},
-  en:{t:'📥 Download everything',need:(mb,l)=>`The app and its pictures are already on this device. The voices (${l}) are fetched while playing. This stores all of them at once: about ${mb} MB to go. Best on Wi-Fi.`,all:l=>`✅ All voices (${l}) are on this device. It works without internet.`,go:'Download',stop:'Pause',run:(a,b)=>`${a} of ${b} recordings…`,bad:'Not everything could be downloaded (no internet or no space). You can continue later.',none:'This language uses the voice of the device: there is nothing to download.'},
-  de:{t:'📥 Alles herunterladen',need:(mb,l)=>`Die App und ihre Bilder sind schon auf dem Gerät. Die Stimmen (${l}) werden beim Spielen geladen. Hier werden alle auf einmal gespeichert: noch etwa ${mb} MB. Am besten im WLAN.`,all:l=>`✅ Alle Stimmen (${l}) sind auf diesem Gerät. Es geht jetzt ohne Internet.`,go:'Herunterladen',stop:'Pause',run:(a,b)=>`${a} von ${b} Aufnahmen…`,bad:'Nicht alles konnte geladen werden (kein Internet oder kein Platz). Es geht später an derselben Stelle weiter.',none:'Diese Sprache nutzt die Stimme des Geräts: Es gibt nichts herunterzuladen.'},
-  nb:{t:'📥 Last ned alt',need:(mb,l)=>`Appen og bildene er allerede på enheten. Stemmene (${l}) hentes mens man spiller. Her lagres alle på én gang: omtrent ${mb} MB gjenstår. Helst på wifi.`,all:l=>`✅ Alle stemmene (${l}) er på denne enheten. Det virker uten internett.`,go:'Last ned',stop:'Pause',run:(a,b)=>`${a} av ${b} opptak…`,bad:'Alt kunne ikke lastes ned (ikke internett eller ikke plass). Det kan fortsette senere.',none:'Dette språket bruker stemmen på enheten: det er ingenting å laste ned.'}
+  es:{t:'📥 Descargar todo',need:(mb,l)=>`La app y las imágenes ya están en el aparato. Las voces (${l}) se descargan al jugar. Aquí se guardan todas de una vez: faltan unos ${mb} MB. Mejor con wifi.`,all:l=>`✅ Todas las voces (${l}) están en este aparato. Funciona sin internet.`,go:'Descargar',stop:'Pausar',run:(a,b)=>`${a} de ${b} MB.`,close:'Puedes cerrar la app o bloquear el móvil: la descarga sigue.',open:'Deja la app abierta; si la cierras, sigue después donde estaba.',bad:'No se pudo descargar todo (sin internet o sin espacio). Se puede continuar más tarde.',none:'La voz de este idioma viene del propio aparato: no hay nada que descargar.'},
+  en:{t:'📥 Download everything',need:(mb,l)=>`The app and its pictures are already on this device. The voices (${l}) are fetched while playing. This stores all of them at once: about ${mb} MB to go. Best on Wi-Fi.`,all:l=>`✅ All voices (${l}) are on this device. It works without internet.`,go:'Download',stop:'Pause',run:(a,b)=>`${a} of ${b} MB.`,close:'You can close the app or lock the phone: the download goes on.',open:'Keep the app open; if you close it, it continues later where it stopped.',bad:'Not everything could be downloaded (no internet or no space). You can continue later.',none:'This language uses the voice of the device: there is nothing to download.'},
+  de:{t:'📥 Alles herunterladen',need:(mb,l)=>`Die App und ihre Bilder sind schon auf dem Gerät. Die Stimmen (${l}) werden beim Spielen geladen. Hier werden alle auf einmal gespeichert: noch etwa ${mb} MB. Am besten im WLAN.`,all:l=>`✅ Alle Stimmen (${l}) sind auf diesem Gerät. Es geht jetzt ohne Internet.`,go:'Herunterladen',stop:'Pause',run:(a,b)=>`${a} von ${b} MB.`,close:'Du kannst die App schließen oder das Handy sperren: Es lädt weiter.',open:'Bitte die App offen lassen. Nach dem Schließen geht es später an derselben Stelle weiter.',bad:'Nicht alles konnte geladen werden (kein Internet oder kein Platz). Es geht später an derselben Stelle weiter.',none:'Diese Sprache nutzt die Stimme des Geräts: Es gibt nichts herunterzuladen.'},
+  nb:{t:'📥 Last ned alt',need:(mb,l)=>`Appen og bildene er allerede på enheten. Stemmene (${l}) hentes mens man spiller. Her lagres alle på én gang: omtrent ${mb} MB gjenstår. Helst på wifi.`,all:l=>`✅ Alle stemmene (${l}) er på denne enheten. Det virker uten internett.`,go:'Last ned',stop:'Pause',run:(a,b)=>`${a} av ${b} MB.`,close:'Du kan lukke appen eller låse telefonen: Nedlastingen fortsetter.',open:'La appen være åpen. Lukker du den, fortsetter det senere der det stoppet.',bad:'Alt kunne ikke lastes ned (ikke internett eller ikke plass). Det kan fortsette senere.',none:'Dette språket bruker stemmen på enheten: det er ingenting å laste ned.'}
 };
-const OFF_CACHE={voice:'explorer-voice-pack-1',town:'explorer-town-audio-1'};   // the same names as in sw.js
-const OFF_KB=11;     // average size of one recording
+/* The clips come as about a hundred big files (tools/build-voice-bundles.py) plus the newest lines one by one; sw.js finds
+   a clip in either. Android Chrome downloads in the background, also with the app closed or the phone locked. Elsewhere
+   (iPhone) the app has to stay open: the screen is kept on, and what has arrived is never fetched again. */
+const OFF_CACHE='explorer-voice-bundles-1',OFF_LOOSE='explorer-voice-pack-1',OFF_TOWN='explorer-town-audio-1';   // the same names as in sw.js
 let offRun=null;
-function offFiles(langs=[...new Set([...LANGS_ON,...BRIDGE])]){
-  const out=new Map();
-  langs.forEach(l=>{Object.values(voicePack[l]||{}).forEach(f=>out.set(new URL('voice-pack/'+f,location.href).href,'voice'));
-    if(l==='de'&&voicePack.de&&typeof CITY_DE_CLIPS!=='undefined')Object.values(CITY_DE_CLIPS).forEach(f=>out.set(new URL('town-audio/'+f+'.mp3',location.href).href,'town'));});
-  return out;
-}
+const offUrl=f=>new URL(f,location.href).href;
+const offLangs=()=>[...new Set([...LANGS_ON,...BRIDGE])].filter(l=>voicePack[l]);
+/* What is still needed: [url, bytes, cache] */
 async function offMissing(){
-  const have=new Set();
-  for(const c of Object.values(OFF_CACHE))(await (await caches.open(c)).keys()).forEach(r=>have.add(r.url));
-  return [...offFiles()].filter(([u])=>!have.has(u));
+  const list=await (await fetch('voice-pack/bundles.json')).json();
+  const keys=async c=>new Set((await (await caches.open(c)).keys()).map(r=>r.url));
+  const [big,single,town]=[await keys(OFF_CACHE),await keys(OFF_LOOSE),await keys(OFF_TOWN)],need=[];
+  offRun||(offMissing.list=list);
+  const partOf=(name,l)=>parseInt(name.split('-').pop().slice(0,2),16)*list.parts[l]>>8;
+  for(const l of [...offLangs(),...(offLangs().includes('de')?['town']:[])]){
+    const loose=new Set(list.loose[l]),base=l==='town'?'town-audio/':'voice-pack/',have=l==='town'?town:single;
+    const names=l==='town'?Object.values(CITY_DE_CLIPS).map(n=>n+'.mp3'):Object.values(voicePack[l]);
+    const open=new Set(names.filter(n=>!loose.has(n)&&!have.has(offUrl(base+n))).map(n=>partOf(n,l)));   // parts not yet complete from playing
+    for(const [file,bytes] of list.bundles[l]){const u=offUrl('voice-pack/all/'+file);if(!big.has(u)&&open.has(+file.split('-')[1]))need.push([u,bytes,OFF_CACHE]);}
+    for(const n of loose)if(!have.has(offUrl(base+n)))need.push([offUrl(base+n),11000,l==='town'?OFF_TOWN:OFF_LOOSE]);
+  }
+  return need;
 }
-async function renderOffline(){
+const offMB=need=>Math.max(1,Math.round(need.reduce((s,x)=>s+x[1],0)/1e6));
+async function offBackground(){   // a background download that is under way, if any
+  try{const reg=await navigator.serviceWorker.ready;if(!reg.backgroundFetch)return null;
+    for(const id of await reg.backgroundFetch.getIds()){const f=await reg.backgroundFetch.get(id);if(f&&f.result==='')return f;}}catch(e){}
+  return null;
+}
+async function renderOffline(ended){
   const T=OFF_T[lang]||OFF_T.en,box=$('offInfo'),go=$('offGo');
-  $('pOffTitle').textContent=T.t;$('offPanel').style.display=/^https?:$/.test(location.protocol)&&'caches' in window?'':'none';
-  if(offRun||!('caches' in window))return;
-  const total=offFiles().size;$('offBar').style.display='none';
-  if(!total){box.textContent=T.none;go.style.display='none';return;}
-  const names=[...new Set([...LANGS_ON,...BRIDGE])].filter(l=>voicePack[l]).map(l=>l==='nb'?'NO':l.toUpperCase()).join(', ');
-  let miss;try{miss=await offMissing();}catch(e){$('offPanel').style.display='none';return;}
+  $('pOffTitle').textContent=T.t;
+  const can=/^https?:$/.test(location.protocol)&&'caches' in window&&'serviceWorker' in navigator;$('offPanel').style.display=can?'':'none';
+  if(offRun||!can)return;
+  $('offBar').style.display='none';
+  if(!offLangs().length){box.textContent=T.none;go.style.display='none';return;}
+  if(!ended&&navigator.serviceWorker.controller){const f=await offBackground();if(f&&!offRun){offFollow(f);return;}}
+  const names=offLangs().map(l=>l==='nb'?'NO':l.toUpperCase()).join(', ');
+  let need;try{need=await offMissing();}catch(e){box.textContent=T.bad;go.style.display='none';return;}
   if(offRun)return;
-  box.textContent=miss.length?T.need(Math.max(1,Math.round(miss.length*OFF_KB/1024)),names):T.all(names);
-  go.style.display=miss.length?'':'none';go.textContent='⬇ '+T.go;go.onclick=()=>{ac();offStart();};
+  box.textContent=need.length?T.need(offMB(need),names):T.all(names);
+  go.style.display=need.length?'':'none';go.textContent='⬇ '+T.go;go.onclick=()=>{ac();offStart();};
+}
+function offShow(done,total,note){
+  $('offBar').style.display='block';$('offBar').firstElementChild.style.width=Math.min(100,done/total*100)+'%';
+  $('offInfo').textContent=(OFF_T[lang]||OFF_T.en).run(Math.round(done/1e6),Math.round(total/1e6))+' '+note;
+}
+function offButtonStop(stop){const go=$('offGo');go.style.display='';go.textContent='⏸ '+(OFF_T[lang]||OFF_T.en).stop;go.onclick=()=>{ac();stop();};}
+function offFollow(f){   // the browser does the work; this only shows how far it is
+  const run=offRun={f};offButtonStop(()=>f.abort());
+  const note=()=>(OFF_T[lang]||OFF_T.en).close,show=()=>offShow(f.downloaded,f.downloadTotal||1,note());show();
+  f.addEventListener('progress',show);
+  const timer=setInterval(async()=>{
+    if(f.result==='')return show();
+    clearInterval(timer);const bad=f.result!=='success'&&f.failureReason!=='aborted';
+    $('offGo').style.display='none';
+    if(!run.stored)await new Promise(done=>{run.done=done;setTimeout(done,120000);});   // sw.js is storing the files now and says when it is ready
+    offEnd(bad);
+  },1000);
+}
+async function offEnd(bad){
+  offRun=null;
+  try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage('voices-stored');if(!(await offMissing()).length)await offTidy();}catch(e){}
+  await renderOffline(true);if(bad)$('offInfo').textContent=(OFF_T[lang]||OFF_T.en).bad;
+}
+async function offTidy(){   // drop big files of an older version, and single clips that a big file already holds
+  const list=offMissing.list,cache=await caches.open(OFF_CACHE),now=new Set(Object.values(list.bundles).flat().map(([f])=>offUrl('voice-pack/all/'+f)));
+  const keys=(await cache.keys()).map(r=>r.url);
+  for(const u of keys)if(!now.has(u))await cache.delete(u);
+  if(![...now].every(u=>keys.includes(u)))return;
+  for(const [name,base,ls] of [[OFF_LOOSE,'voice-pack/',['de','en','nb']],[OFF_TOWN,'town-audio/',['town']]]){
+    const c=await caches.open(name),keep=[];
+    for(const n of ls.flatMap(l=>list.loose[l]||[])){const r=await c.match(offUrl(base+n));if(r)keep.push([offUrl(base+n),r]);}
+    if((await c.keys()).length===keep.length)continue;
+    const kept=await Promise.all(keep.map(async([u,r])=>[u,new Response(await r.blob(),{headers:{'Content-Type':'audio/mpeg'}})]));
+    await caches.delete(name);const fresh=await caches.open(name);for(const [u,r] of kept)await fresh.put(u,r);
+  }
 }
 async function offStart(){
-  if(offRun)return;const run=offRun={stop:false},bar=$('offBar'),go=$('offGo');
-  const T=()=>OFF_T[lang]||OFF_T.en;
-  go.textContent='⏸ '+T().stop;go.onclick=()=>{ac();run.stop=true;};bar.style.display='block';
-  let failed=false;
+  if(offRun)return;const run=offRun={stop:false},T=()=>OFF_T[lang]||OFF_T.en;
+  let failed=false,wake=null;
   try{
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});   // ask the browser not to clear it when space runs low
-    const total=offFiles().size,miss=await offMissing();let done=total-miss.length,next=0,errors=0;
-    const show=()=>{bar.firstElementChild.style.width=done/total*100+'%';$('offInfo').textContent=T().run(done,total);};show();
-    const worker=async()=>{while(next<miss.length&&!run.stop&&errors<8){const [url,kind]=miss[next++];
-      try{const r=await fetch(url);if(!r.ok)throw 0;
-        const c=await caches.open(OFF_CACHE[kind]),copy=r.clone();await r.arrayBuffer();
-        if(!await c.match(url))await c.put(url,copy);   // the service worker normally has stored it already
-        done++;if(done%10===0)show();}
+    const need=await offMissing(),total=need.reduce((s,x)=>s+x[1],0);
+    if(!need.length){offRun=null;return renderOffline();}
+    try{
+      const reg=navigator.serviceWorker.controller&&await navigator.serviceWorker.ready;
+      if(reg&&reg.backgroundFetch){
+        const f=await reg.backgroundFetch.fetch('voices-'+Date.now(),need.map(x=>x[0]),{title:T().t.replace('📥 ','')+' · The Little Explorer',icons:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png'}],downloadTotal:Math.round(total*1.02)});
+        return offFollow(f);
+      }
+    }catch(e){}   // not allowed or not possible here: then with the app open
+    let done=0,next=0,errors=0;const note=T().open;
+    const lockScreen=()=>{if(navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen').then(w=>{wake=w;if(offRun!==run)w.release();},()=>{});};
+    lockScreen();document.addEventListener('visibilitychange',run.wake=lockScreen);
+    offButtonStop(()=>{run.stop=true;});offShow(0,total,note);
+    const worker=async()=>{while(next<need.length&&!run.stop&&errors<8){const [url,bytes,cache]=need[next++];
+      try{const r=await fetch(url);if(!r.ok)throw 0;await (await caches.open(cache)).put(url,r);done+=bytes;offShow(done,total,T().open);}
       catch(e){errors++;}}};
-    await Promise.all(Array.from({length:8},worker));
-    if(!run.stop&&!errors){   // recordings of older versions are of no use any more
-      const wanted=offFiles(ALL_LANGS);
-      for(const c of Object.values(OFF_CACHE)){const cache=await caches.open(c);for(const r of await cache.keys())if(!wanted.has(r.url))await cache.delete(r);}
-    }
+    await Promise.all(Array.from({length:5},worker));
     failed=errors>0;
   }catch(e){failed=true;}
-  offRun=null;await renderOffline();
-  if(failed)$('offInfo').textContent=OFF_T[lang].bad;
+  document.removeEventListener('visibilitychange',run.wake);if(wake)wake.release().catch(()=>{});
+  await offEnd(failed);
 }
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
+  if(e.data!=='voices-stored')return;
+  if(offRun){offRun.stored=true;if(offRun.done)offRun.done();}else if(activeTab==='parent')renderOffline(true);});

@@ -149,7 +149,17 @@ const W={found:['Gefunden!','Found it!','¡Lo encontraste!','Funnet!'],yes:['Ja,
   warm:['Warm! Du bist nah dran.','Warm! You are getting close.','¡Templado! Te estás acercando.','Varmt! Du nærmer deg.'],
   cold:['Kalt! Schau woanders.','Cold! Look somewhere else.','¡Frío! Busca en otro sitio.','Kaldt! Se et annet sted.'],
   closer:['Ich zeig dir, wo du suchen musst.','I will show you where to look.','Te enseño dónde buscar.','Jeg skal vise deg hvor du skal lete.'],
-  sparkle:['Schau, wo es glitzert!','Look where it sparkles!','¡Mira donde brilla!','Se der det glitrer!']};
+  sparkle:['Schau, wo es glitzert!','Look where it sparkles!','¡Mira donde brilla!','Se der det glitrer!'],
+  lookOut:['Gut gemacht! Schau, wer da rauskommt!','Well done! Look who is coming out!','¡Muy bien! ¡Mira quién sale!','Bra! Se hvem som kommer ut!']};
+/* stickers that only come out when something else is tapped first: what to tap, and how to say it */
+const REVEAL={yeti:{id:'icecave'},knight:{id:'castle'},mummy:{id:'pyramid',ref:'big'},elephant:{id:'gate'},kraken:{id:'pirate'},babydino:{id:'nest'}};
+const REVEAL_SAY={
+  yeti:['Der Yeti wohnt in der Eishöhle hoch oben in den Bergen. Tippe auf die Eishöhle!','The yeti lives in the ice cave high up in the mountains. Tap the ice cave!','El yeti vive en la cueva de hielo, en lo alto de las montañas. ¡Toca la cueva de hielo!','Yetien bor i ishula høyt oppe i fjellet. Trykk på ishula!'],
+  knight:['Der Ritter wohnt in der Burg. Tippe auf die Burg, dann geht das Tor auf!','The knight lives in the castle. Tap the castle and the gate opens!','El caballero vive en el castillo. ¡Toca el castillo y se abre la puerta!','Ridderen bor i borgen. Trykk på borgen, så åpner porten seg!'],
+  mummy:['Die Mumie schläft in der großen Pyramide. Tippe auf die Pyramide!','The mummy sleeps in the big pyramid. Tap the pyramid!','La momia duerme en la gran pirámide. ¡Toca la pirámide!','Mumien sover i den store pyramiden. Trykk på pyramiden!'],
+  elephant:['Der Elefant ist im Lagerhaus. Tippe auf ein Tor vom Lagerhaus!','The elephant is in the warehouse. Tap a warehouse gate!','El elefante está en el almacén. ¡Toca una puerta del almacén!','Elefanten er i lagerhuset. Trykk på en port på lagerhuset!'],
+  kraken:['Der Riesenkrake wohnt unter dem Piratenschiff. Tippe auf das Piratenschiff!','The giant octopus lives under the pirate ship. Tap the pirate ship!','El pulpo gigante vive bajo el barco pirata. ¡Toca el barco pirata!','Den store kraken bor under piratskipet. Trykk på piratskipet!'],
+  babydino:['Das Dino-Baby ist noch im Ei. Tippe auf das Nest!','The baby dinosaur is still in its egg. Tap the nest!','El bebé dinosaurio sigue en el huevo. ¡Toca el nido!','Dinosaurungen er fortsatt i egget. Trykk på redet!']};
 
 /* ---------- saved progress ---------- */
 let SAVE={found:[],stars:0};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('sl_city')||'{}'));}catch(e){}
@@ -1205,20 +1215,26 @@ function findTap(e,b,x,y,ref){
       say(line);later(3,()=>{if(FIND&&FIND.stk){FIND=null;$('cFind').classList.remove('on');showQ();}});return;}
     say(W.yes[li()]+' '+cap(e.n[li()])+'!');later(3,()=>{if(FIND)findNext();});}
   else{bubble(e,b,ref&&ref.label);let got='';
-    let fresh=false;
+    let fresh=false;const rv=FIND.stk&&REVEAL[want.id],opens=rv&&e.id===rv.id&&(rv.ref===undefined||ref===rv.ref);
+    if(FIND.stk&&TAP[e.id])TAP[e.id](ref,x,y);   // while he searches for a sticker, everything still works (the ice cave must still open)
+    if(opens){FIND.lvl=Math.max(FIND.lvl,1);say(W.that(e.n[li()])+' '+W.lookOut[li()]);return;}
     if(e.animal&&!FOUND.has(e.id)){FOUND.add(e.id);store();paws();fresh=true;logFind('stk');got=' '+W.found[li()]+(FOUND.size===ANIMALS.length?' '+FULL_SAY[li()]:leftLine());if(FOUND.size===ANIMALS.length)bookFull(x,y);burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();if(typeof addPower==='function')addPower(2);}
     else{FIND.miss++;nope();}
     if(FIND.stk){
       const tb=tgtBox(want.id),d=tb?Math.hypot(x-(tb[0]+tb[2])/2,y-(tb[1]+tb[3])/2):1e9;
       let hint=got?got.trim():(d<140?W.hot:d<360?W.warm:W.cold)[li()];
-      if(!got&&FIND.miss>=4&&FIND.lvl<2){searchRing();hint+=' '+W.sparkle[li()];}
-      else if(!got&&FIND.miss>=2&&FIND.lvl<1){searchCloser();hint+=' '+W.closer[li()];}
+      if(!got&&FIND.miss>=4&&FIND.lvl<2){searchRing();hint+=' '+W.sparkle[li()]+revealLine(want.id);}
+      else if(!got&&FIND.miss>=2&&FIND.lvl<1){searchCloser();hint+=' '+W.closer[li()]+revealLine(want.id);}
+      else if(!got&&FIND.miss>=3)hint+=revealLine(want.id);
       say(W.that(e.n[li()])+' '+hint);return;}
     const sentence=W.that(e.n[li()])+got+' '+W.where(ENT[FIND.id].n[li()]);
     say(sentence);}}
 /* sticker search: the book sends him to an area to look for one animal he has not found yet.
    Hints grow with time and wrong taps: warm/cold on every tap, then the camera comes closer, then the golden ring. */
-function tgtBox(id){const e=ENT[id];if(e&&e.at&&!(e.animal&&HITS.some(h=>h.id===id&&h.moving)))return e.at;const h=HITS.find(h=>h.id===id);return h?h.b:(e&&e.at)||null;}
+const revBox=id=>{const r=REVEAL[id];if(!r)return null;const h=HITS.find(h=>h.id===r.id&&(r.ref===undefined||h.ref===r.ref));return h?h.b:(ENT[r.id]&&ENT[r.id].at)||null;};
+const hiddenNow=id=>!!REVEAL[id]&&!HITS.some(h=>h.id===id);
+const revealLine=id=>hiddenNow(id)?' '+REVEAL_SAY[id][li()]:'';
+function tgtBox(id){const e=ENT[id];if(hiddenNow(id)){const rb=revBox(id);if(rb)return rb;}if(e&&e.at&&!(e.animal&&HITS.some(h=>h.id===id&&h.moving)))return e.at;const h=HITS.find(h=>h.id===id);return h?h.b:(e&&e.at)||null;}
 function startSearch(id){
   const e=ENT[id];if(!e)return;
   FIND={id,miss:0,stk:1,t0:T,lvl:0};$('cFind').classList.add('on');showQ();say(W.hidden[li()]);}
@@ -1227,8 +1243,8 @@ function searchCloser(){if(!FIND||!FIND.stk)return;FIND.lvl=Math.max(FIND.lvl,1)
   flyTo(viewOf(cx-R,cy-R*0.8,cx+R,cy+R*0.8,1),900);}
 function searchRing(){if(!FIND||!FIND.stk)return;if(FIND.lvl<1)searchCloser();FIND.lvl=2;}
 function searchTick(){if(!FIND||!FIND.stk||FIND.done||activeTab!=='city')return;const w=T-FIND.t0;
-  if(w>12&&FIND.lvl<1){searchCloser();say(W.closer[li()]);}
-  else if(w>26&&FIND.lvl<2){searchRing();say(W.sparkle[li()]);}}
+  if(w>12&&FIND.lvl<1){searchCloser();say(W.closer[li()]+revealLine(FIND.id));}
+  else if(w>26&&FIND.lvl<2){searchRing();say(W.sparkle[li()]+revealLine(FIND.id));}}
 $('cFind').onclick=()=>{ac();if(FIND){FIND=null;$('cFind').classList.remove('on');showQ();return;}$('cFind').classList.add('on');findNext();};
 function drawHint(){if(!FIND||FIND.done||(FIND.stk?FIND.lvl<2:FIND.miss<2))return;const b=FIND.stk?tgtBox(FIND.id):ENT[FIND.id].at;if(!b)return;
   const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,r=Math.max(b[2]-b[0],b[3]-b[1])/2+14+Math.sin(T*6)*5;
@@ -1250,8 +1266,11 @@ let pendingFocus=null;
 function show(){fit();paws();cityKick();
   if(pendingFocus){const {id,c,ids}=pendingFocus;pendingFocus=null;TRAIN.ride=false;if(!primed)primeAt();
     const e=ENT[id],known=FOUND.has(id)&&e.at;let b=known,R=260;
-    if(!known){   // not found yet: show the whole area where this group of animals lives, not the animal itself
-      const bs=(ids||[]).map(x=>ENT[x]&&ENT[x].at).filter(Boolean);b=bs.length?[Math.min(...bs.map(q=>q[0])),Math.min(...bs.map(q=>q[1])),Math.max(...bs.map(q=>q[2])),Math.max(...bs.map(q=>q[3]))]:[c[0]-60,c[1]-60,c[0]+60,c[1]+60];
+    const near=REVEAL[id]?revBox(id):e&&e.at;
+    if(!known&&near){   // not found yet: the neighbourhood of the sticker (or of what hides it), a little off centre
+      const cx=(near[0]+near[2])/2+(Math.random()-0.5)*240,cy=(near[1]+near[3])/2+(Math.random()-0.5)*180;b=[cx-80,cy-80,cx+80,cy+80];R=420;}
+    else if(!known){   // not found yet and it moves around: show the part of its area near the book's spot
+      const bs=(ids||[]).map(x=>ENT[x]&&ENT[x].at).filter(q=>q&&Math.hypot((q[0]+q[2])/2-c[0],(q[1]+q[3])/2-c[1])<1400);b=bs.length?[Math.min(...bs.map(q=>q[0])),Math.min(...bs.map(q=>q[1])),Math.max(...bs.map(q=>q[2])),Math.max(...bs.map(q=>q[3]))]:[c[0]-60,c[1]-60,c[0]+60,c[1]+60];
       R=Math.max(420,(b[2]-b[0])/2+120,(b[3]-b[1])/2+120);}
     const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
     if(FIND&&!FIND.stk){FIND=null;$('cFind').classList.remove('on');showQ();}
@@ -1333,6 +1352,7 @@ const K={rr,circ,ell,poly,ln,star,shade,FONT,sign,win,gableB,flatB,kid,SKIN,HAIR
   GROUND0:[],GROUND1:[],UPDATE:[],DYN:[],TOP:[],ZONES:[],shake:0,FIND:()=>FIND,FOUND:()=>FOUND,setDY:v=>{HDY=v;},LIT};
 if(typeof cityWild==='function')cityWild(K);
 if(typeof cityValley==='function')cityValley(K);
+if(typeof cityJungle==='function')cityJungle(K);
 if(typeof cityFar==='function')cityFar(K);
 if(typeof cityWest==='function')cityWest(K);
 if(typeof cityIndustry==='function')cityIndustry(K);

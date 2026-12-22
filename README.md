@@ -133,6 +133,21 @@ at night the campfire tells a ghost story with a ghost rising out of a tent. The
 canoe that tips over, a kid who catches a boot, a big fish or a little one, and a hammock that throws its
 sleeper out. Tap the caravan and a family pitches a tent step by step, until the wind blows it away.
 
+Below the dino valley lies the jungle (`js/city-jungle.js`). There is an old stepped temple with torches
+and a golden idol: tap it and the adventurer, with his hat and whip, runs in, grabs the idol and runs out
+with a stone ball rolling after him. He makes it over the rope bridge, and the ball splashes into the
+stream. Also in the jungle: a giant snake hanging from a branch that hisses, a gorilla that drums on its
+chest, a monkey swinging on a vine and throwing a banana, a black panther whose eyes glow in a dark bush
+until it steps out, a toucan that flies a loop, a chameleon that changes colour and catches a fly, a giant
+flower that stinks, a wobbly rope bridge, mist, drums now and then, and fireflies at night. The gorilla,
+monkey, panther, snake, toucan, chameleon and adventurer are stickers in a new Jungle section.
+
+Some stickers only come out when something else is tapped: the yeti (ice cave), the knight (castle), the
+mummy (big pyramid), the elephant (a warehouse gate), the giant octopus (pirate ship) and the baby dinosaur
+(nest). When the sticker book sends you looking for one of these, the warm/cold hints, the camera and the
+golden ring point at the thing to tap, and after a few misses the voice says what to tap. Everything you
+tap keeps working during a search. The yeti and the knight also come out by themselves now and then.
+
 ## Draw a road
 
 ✏️ Straße / Road / Camino is a prize game (`js/play.js`), unlocked the same way as the others. A finger paints a track. Letting go sends the vehicle he picked — the same pictures as 🚗 Vehicles — along that line, with its noise and a cheer at the end. The background follows the vehicle: a town for cars, countryside and rails for the train, sky for the plane and helicopter, water for the boat, and fields for the tractor. A very long scribble stops growing once the road is full, and the start of the line stays. Drawing the line is the fine-motor practice.
@@ -159,8 +174,13 @@ needs a multiplication. Once set, the pattern is also asked after holding the ge
 30 seconds, and a forgotten pattern can be replaced after a longer sum. The pattern (`sl_lock`) stays on
 the device: it is neither synced nor part of the backup.
 
-"Download everything" in the parent section stores all recordings of the chosen languages at once
-(about 85 MB per language), so nothing is fetched while playing.
+"Download everything" in the parent section stores all recordings of the chosen languages at once (about 90 MB per
+language), so nothing is fetched while playing. They come as about a hundred big files
+(`tools/build-voice-bundles.py`, `voice-pack/all/`), and `sw.js` takes single clips out of them. In Chrome on Android the
+download goes on with the app closed or the phone locked; on an iPhone the app has to stay open, and a stopped
+download continues where it was. The big files are a snapshot: up to 500 newer lines per language stay single files.
+
+`js/preload.js` reads all pictures into memory from the start screen on, so sections open without a delay.
 
 ## Sync devices
 

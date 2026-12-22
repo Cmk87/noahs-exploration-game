@@ -52,6 +52,7 @@ jobs:
           python tools/check-short-clips.py --models ~/voices --lines "$RUNNER_TEMP/lines.json" --cache "$RUNNER_TEMP/clips" \
             --language en --known "$RUNNER_TEMP/before.js" --whisper-dir ~/whisper
           build
+          python tools/build-voice-bundles.py
           node tools/voice-lines.cjs --missing
           node tests/recorded-voices.js
       - name: Publish
