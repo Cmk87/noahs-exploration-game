@@ -43,7 +43,7 @@ function serve(q, r, version, extra) {
   let f = decodeURIComponent(q.url.split('?')[0]); if (f.endsWith('/')) f += 'index.html';
   if (f.endsWith('.mp3')) asked.push(f.slice(1));
   fs.readFile(path.join(root, f), (e, b) => {
-    if (!e && f === '/sw.js') b = Buffer.from(b.toString().replace(/const CACHE='explorer-v\d+'/, "const CACHE='explorer-v9999" + version + "'"));
+    if (!e && f === '/sw.js') b = Buffer.from(b.toString().replace(/const CACHE='explorer-v\d+'/, "const CACHE='explorer-v10099" + version + "'"));
     if (!e && f === '/index.html' && extra) b = Buffer.from(b.toString().replace('</head>', () => extra + '</head>'));
     r.writeHead(e ? 404 : 200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); r.end(e ? '' : b);
   });

@@ -67,6 +67,11 @@ are easy to tap and distant islands do not make the view too wide.
 The app opens on the original activity grid with icons and small illustrations for Town and Sticker Book. 🏠 in the
 header always comes back to it. **Tierbabys** lives inside **Tiere**.
 
+**Quick guide.** The very first time the app is started on a device, a short tour (7 steps, skippable, in the current
+language and spoken) points at the adventure, the ⚡ points, Town and the sticker book, the flags, 🏠 and the parent gear
+(hold 4 seconds). A device that already has saved progress skips it. Parents can show it again under ⚙ → 🧭 Quick guide
+(`js/tour.js`).
+
 Vehicles and Things introduce each picture with its name and one short fact in the current language.
 Vehicle sounds are available from the speaker button on the selected card.
 🏙️ **Stadt / Town** (`js/city.js`) is an explorable little town: pinch and drag the map, tap anything to
@@ -239,4 +244,4 @@ Leaving an unfinished prize game takes two taps on 🏠, so a stray tap cannot w
 ## Saved data (localStorage)
 
 `sl_power` (⚡ points), `sl_skill` (difficulty levels), `sl_srs` (spaced repetition), `sl_adv`/`sl_advsize` (adventure), `sl_log` (daily minutes and accuracy), `sl_limit` (time limit), `sl_voice_*`, `sl_dinos` (museum), `sl_treasure` (treasure counts), `sl_name`, `sl_stats`, `sl_write` (writing-words misses, retries and successes, per language)
-(missed words).
+(missed words). `nx_tour_seen` remembers the quick guide on this device; it has no `sl_` prefix, so it is not synced.

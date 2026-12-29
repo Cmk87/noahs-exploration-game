@@ -294,6 +294,9 @@ function renderParent(){
   [['short',{es:'Corta (4)',en:'Short (4)',de:'Kurz (4)',nb:'Kort (4)'}],['normal',{es:'Normal (6)',en:'Normal (6)',de:'Normal (6)',nb:'Normal (6)'}],['long',{es:'Larga (8)',en:'Long (8)',de:'Lang (8)',nb:'Lang (8)'}]].forEach(([k,l])=>{
     const b=document.createElement('button');b.className='seg'+(advSize===k?' on':'');b.textContent=l[ui];
     b.onclick=()=>{advSize=k;try{localStorage.setItem('sl_advsize',k);}catch(e){}if(ADV&&!ADV.started)advEnsure(true);renderParent();};sz.appendChild(b);});
+  $('pTourTitle').textContent={es:'🧭 Guía rápida',en:'🧭 Quick guide',de:'🧭 Kurzanleitung',nb:'🧭 Hurtigguide'}[ui];
+  $('pTourText').textContent={es:'Un recorrido corto por la app, como la primera vez.',en:'A short tour of the app, like the very first time.',de:'Eine kurze Tour durch die App, wie beim allerersten Start.',nb:'En kort omvisning i appen, som første gang.'}[ui];
+  $('tourAgain').textContent={es:'▶ Mostrar la guía',en:'▶ Show the guide',de:'▶ Tour zeigen',nb:'▶ Vis guiden'}[ui];
   $('pBackupTitle').textContent={es:'💾 Copia de seguridad',en:'💾 Backup',de:'💾 Sicherung',nb:'💾 Sikkerhetskopi'}[ui];
   $('pBackupText').textContent=typeof syncState==='function'&&(syncState()||{}).code?
    {es:'El progreso se comparte con el código familiar. Una copia aparte protege si se pierde el código o algo se borra por error.',
@@ -403,6 +406,7 @@ setTimeout(markGear,1500);   // some browsers fill the voice list without an eve
 function backupData(){const d={app:'the-little-explorer',v:1,saved:new Date().toISOString(),data:{}};
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('sl_')&&k!=='sl_pgame'&&k!=='sl_sync_dev'&&k!=='sl_lock')d.data[k]=localStorage.getItem(k);}}catch(e){}
   return d;}
+$('tourAgain').onclick=()=>{ac();showTab('home');setTimeout(tourStart,300);};
 $('backupSave').onclick=async()=>{
   const d=backupData(),name='explorer-backup-'+d.saved.slice(0,10)+'.json';
   const blob=new Blob([JSON.stringify(d)],{type:'application/json'});
@@ -516,10 +520,11 @@ function unlock(e){
   if(timeLimit&&logDay().sec>=(timeLimit+(logDay().extra||0))*60){goToSleep();return;}
   const hello=ADV.done?{es:'¡Hola! Ya has hecho tu aventura de hoy.',en:'Hi! You already did today\'s adventure.',de:'Hallo! Dein Abenteuer heute hast du schon geschafft.',nb:'Hei! Du har allerede gjort dagens eventyr.'}[lang]
     :{es:'¡Hola! ¿Empezamos la aventura?',en:'Hi! Shall we start the adventure?',de:'Hallo! Wollen wir das Abenteuer starten?',nb:'Hei! Skal vi starte eventyret?'}[lang];
-  say(hello);
+  const touring=tourMaybe();   // the very first start on this device: a short guide instead of the hello (js/tour.js)
+  if(!touring)say(hello);
   if(pgRefunded)setTimeout(()=>{flyBolt(DIG_COST,'+'+DIG_COST+'⚡');renderPower(true);say({es:'Tu juego se interrumpió. ¡Te devuelvo tus puntos!',en:'Your game was interrupted. Here are your points back!',de:'Dein Spiel wurde unterbrochen. Du bekommst deine Punkte zurück!',nb:'Spillet ditt ble avbrutt. Her får du poengene dine tilbake!'}[lang]);},2600);
-  setTimeout(()=>{loadVoices();if(activeTab==='home'&&!speechReady&&!voiceBusy())say(hello);},900);
-  setTimeout(()=>{if(activeTab==='home'&&!speechReady&&!voiceBusy())showWarn();},3000);
+  setTimeout(()=>{loadVoices();if(activeTab==='home'&&!speechReady&&!voiceBusy()){if(tourBox)tourShow(tourIdx);else if(!touring)say(hello);}},900);
+  setTimeout(()=>{if(activeTab==='home'&&!speechReady&&!voiceBusy()&&!tourBox)showWarn();},3000);
   fit();fitSky();
 }
 /* Coming back to the app after an interruption:
