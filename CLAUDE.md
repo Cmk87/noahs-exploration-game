@@ -34,8 +34,9 @@ So, right after pulling, on a machine that can reach huggingface.co:
 4. If the workflow on `main` is failing, look at its latest run (`gh run list --workflow recordings.yml`) and
    tell the user what broke.
 
-Last known state (29 Dec 2026): a language review changed about 335 lines (nb 186, de 93, en 56). They should be
-recorded by the workflow after that merge; step 1 shows whether any are left.
+`--missing` only knows the lines that `tools/voice-lines.cjs` collects. Plain texts are found by themselves; lines
+put together while playing ("Tap the number {n}.") are not. A new section with such lines needs them added to
+`extras()` there, and its tab added to `TABS` in `tests/voice-coverage.js`, which plays the app and lists real gaps.
 
 ## Working on this repo
 

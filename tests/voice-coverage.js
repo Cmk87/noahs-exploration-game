@@ -19,7 +19,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, {'Content-Type': types[path.extname(file)] || 'application/octet-stream'}).end(body);
   } catch { res.writeHead(404).end(); }
 });
-const TABS = ['adv','trace','read','words','ear','act','jobs','space','geo','stickers','king','dinos','folk','ride','things','body'];
+const TABS = ['adv','trace','read','words','ear','nums','baby','act','jobs','space','geo','stickers','king','dinos','folk','ride','things','body'];
 const PRIZES = ['dig','mem','bal','fw','bag','aq','fed','rp','sup','road'];
 
 async function open(browser, language, errors, missing) {

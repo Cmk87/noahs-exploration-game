@@ -117,6 +117,40 @@ function extras(language, add) {
   NUMWORD[language].forEach(word => add(word));
   // writing: the praise says the word; the road says where it went
   for (const v of PHOTO_PACK.vehicles) add(TRACK_YAY[language] + ' ' + v.names[language].noun);
+  // numbers & time (js/numbers.js): the same ranges as its rounds
+  const said = text => add(text.charAt(0).toUpperCase() + text.slice(1));
+  for (const k of ['count', 'more', 'less', 'right']) add(NUM_TXT[k][language]);
+  for (let n = 1; n <= 10; n++) {
+    add(Array.from({length: n}, (_, i) => numWord(i + 1)).join(', ') + '!');
+    said(numFill(NUM_TXT.find[language], {n: numWord(n)}));
+    for (let b = 1; b < n; b++) {
+      said(numFill(NUM_TXT.plus[language], {a: numWord(n - b), b: numWord(b)}));
+      if (n >= 3 && n <= 9 && b <= 4) said(numFill(NUM_TXT[b === 1 ? 'minus1' : 'minus'][language], {a: numWord(n), b: numWord(b)}));
+      if (n <= 8 && n - b <= 3) for (const k of ['isMore', 'isLess']) said(numFill(NUM_TXT[k][language], {a: numWord(n), b: numWord(b)}));
+    }
+  }
+  for (let h = 1; h <= 12; h++) {
+    add(hourWords(h, language) + '!');
+    said(numFill(CLOCK_Q[language], {h: hourWords(h, language)}));
+  }
+  for (let i = 0; i < 7; i++) {
+    const day = dayName(new Date(2026, 0, 5 + i), language), next = dayName(new Date(2026, 0, 6 + i), language);
+    add(day, numFill(TODAY_TXT[language], {d: day, m: next}));
+  }
+  for (const part of [...DAYPARTS, ...SEASONS]) add(part.n[language] + '!', ...part.q.map(q => q[language]));
+  add(SEASON_NOW[language]);
+  // free play with the dino, three to six words at once ("the happy small" + "young" + "wet dino" + "is singing"):
+  // pieces, because the whole sentences are far too many. Whole phrases with up to two words are recorded above.
+  const chips = [['happy','sad','angry','scared','surprised','tired','hungry','sick'], ['small','big'], ['old','young'],
+    ['wet'], ['dirty','clean'], ['red','blue','yellow','green']].map(keys => keys.map(DA));
+  const bare = adjs => nounPhrase(adjs, false).split(' ').slice(1).join(' ');   // without "the"
+  const cut = text => text.split(' ').slice(0, -1).join(' ');                   // without "dino"
+  const all = chips.flat();
+  for (const a of all) {
+    add(cut(bare([a])), bare([a]));
+    for (const b of all) if (a.dim !== b.dim) add(cut(nounPhrase([a, b], false)));   // both orders of wet and dirty
+  }
+  for (const age of chips[2]) for (const x of [...chips[3], ...chips[4]]) add(cut(bare([age, x])));
   // jobs: the teacher's letters
   for (const letter of 'abcdefghijklmnopqrstuvwxyz') add(TASKS.teacher.go[language] + ' ' + letterSpoken(letter));
 }
