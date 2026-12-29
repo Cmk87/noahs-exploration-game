@@ -239,20 +239,23 @@
     });
     return { keys: keys, adopt: adopt };
   }
+  /* A family code is an animal or nature word and four characters: TIGER-K7P2 (64 × 32⁴, about 67 million).
+     Codes made before were longer (TIGER-4821-K7QM9P2X); they keep working. */
   function syncNormalizeCode(s) {
-    return String(s || '').toUpperCase().replace(/\s+/g, '').replace(/[^A-Z0-9-]/g, '');
+    let c = String(s || '').toUpperCase().replace(/\s+/g, '').replace(/[^A-Z0-9-]/g, '');
+    if (c.indexOf('-') < 0 && /^[A-Z]{3,}[A-Z0-9]{4}$/.test(c) && WORDS.indexOf(c.slice(0, -4)) >= 0) c = c.slice(0, -4) + '-' + c.slice(-4);   // typed without the dash
+    return c;
   }
   function syncCodeOk(s) {
-    return /^[A-Z]+-\d{4}-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/.test(syncNormalizeCode(s));
+    const c = syncNormalizeCode(s);
+    return /^[A-Z]+-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/.test(c) || /^[A-Z]+-\d{4}-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/.test(c);
   }
   function syncMakeCode(rand) {
     const r = rand || Math.random;
     const word = WORDS[Math.floor(r() * WORDS.length)];
-    let digits = '';
-    for (let i = 0; i < 4; i++) digits += Math.floor(r() * 10);
     let secret = '';
-    for (let i = 0; i < 8; i++) secret += SECRET[Math.floor(r() * SECRET.length)];
-    return word + '-' + digits + '-' + secret;
+    for (let i = 0; i < 4; i++) secret += SECRET[Math.floor(r() * SECRET.length)];
+    return word + '-' + secret;
   }
   return {
     SYNC_SKIP: SYNC_SKIP,

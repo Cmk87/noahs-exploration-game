@@ -69,7 +69,7 @@ header always comes back to it. **Tierbabys** lives inside **Tiere**.
 
 **Quick guide.** The very first time the app is started on a device, a short tour (7 steps, skippable, in the current
 language and spoken) points at the adventure, the ⚡ points, Town and the sticker book, the flags, 🏠 and the parent gear
-(hold 4 seconds). A device that already has saved progress skips it. Parents can show it again under ⚙ → 🧭 Quick guide
+(hold 4 seconds), and ends by asking for the child's name (optional, only if none is saved). A device that already has saved progress skips it. Parents can show it again under ⚙ → 🧭 Quick guide
 (`js/tour.js`).
 
 Vehicles and Things introduce each picture with its name and one short fact in the current language.
@@ -192,6 +192,12 @@ loaded while the child is still looking (`warmVoice` and `aheadSet` in `js/audio
 `js/preload.js` reads all pictures into memory from the start screen on, so sections open without a delay.
 
 ## Sync devices
+
+A family code is short, like `TIGER-K7P2` (a word and four characters; older long codes still work). The device that
+made it shows the code and a QR code. On the other device a parent types the code (small letters and no dash are fine)
+or scans the QR code with the camera: it opens the app with `#join=CODE`, which asks once and joins. On an iPhone with
+the app on the home screen, type the code inside the app, because the camera opens Safari, which keeps separate data.
+QR codes are made with `js/vendor/qrcode.js` (qrcode-generator, MIT).
 
 Behind the parent gear (hold 4 seconds). One device creates a family code such as `TIGER-4821-K7QM9P2X`. The other types that code once. Stars, points, stickers, weak words and settings then merge, and progress does not go backwards. Points are kept as earned and spent per device (`sl_points`), so spent points stay spent. A new round of the sticker book or dinosaur museum starts empty on every device. The child's name is not sent. `js/sync-config.js` points at the Supabase project. The SQL is in `supabase/migrations/`.
 

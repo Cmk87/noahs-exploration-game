@@ -120,8 +120,9 @@ check(syncIsProgress('sl_points') && !syncIsProgress('sl_power') && syncIsProgre
 
 {
   const code = syncMakeCode(() => 0.5);
-  check(syncCodeOk(code) && syncCodeOk('  tiger-4821-k7qm9p2x ') && syncNormalizeCode(' tiger-4821-k7qm9p2x ') === 'TIGER-4821-K7QM9P2X', 'a family code is a word, four digits and a secret ' + code);
-  check(!syncCodeOk('TIGER-4821') && !syncCodeOk('TIGER-4821-OOOOOOOO'), 'a short code or an ambiguous secret is refused');
+  check(/^[A-Z]+-[A-Z2-9]{4}$/.test(code) && syncCodeOk(code) && syncCodeOk(' tiger-k7p2 ') && syncNormalizeCode(' tiger k7p2') === 'TIGER-K7P2' && syncNormalizeCode('tigerk7p2') === 'TIGER-K7P2', 'a family code is a word and four characters ' + code);
+  check(syncCodeOk('  tiger-4821-k7qm9p2x ') && syncNormalizeCode(' tiger-4821-k7qm9p2x ') === 'TIGER-4821-K7QM9P2X', 'the older long codes still work');
+  check(!syncCodeOk('TIGER-4821') && !syncCodeOk('TIGER-K7P') && !syncCodeOk('TIGER-OOOO') && !syncCodeOk('TIGER-4821-OOOOOOOO'), 'a code with a 0, 1, O or I, or of the wrong length, is refused');
   const codes = new Set();
   for (let i = 0; i < 20; i++) codes.add(syncMakeCode());
   check(codes.size === 20, 'codes are not stuck on one value');
