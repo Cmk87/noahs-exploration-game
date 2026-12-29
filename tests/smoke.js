@@ -23,7 +23,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await hookSay();
   await page.mouse.click(180, 320);
   await page.waitForTimeout(300);
-  check(await page.evaluate(() => activeTab === 'home' && document.querySelectorAll('#homeGrid .hcard').length === 18 && !document.querySelector('#homeGrid [data-id="baby"]')), 'opens on the familiar 18-section home with baby animals in Animals');
+  check(await page.evaluate(() => activeTab === 'home' && document.querySelectorAll('#homeGrid .hcard').length === 19 && !!document.querySelector('#homeGrid [data-id="nums"]') && !document.querySelector('#homeGrid [data-id="baby"]')), 'opens on the 19-section home (with Numbers) and baby animals in Animals');
   check(await page.evaluate(() => lang === 'de'), 'starts in German');
   check(await page.evaluate(async () => {
     const flags=[...document.querySelectorAll('header .lang .flag-image')];
@@ -411,7 +411,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await page.click('#cFind');
   check(await page.evaluate(() => !!CITY.FIND() && !!CITY.ENT[CITY.FIND().id].at), 'city: "where is …?" picks a target');
   await page.evaluate(() => showTab('stickers'));
-  check(await page.evaluate(() => document.querySelectorAll('#stkBook .stk').length === CITY.total() && document.querySelectorAll('#stkBook .stk.got').length === CITY.FOUND.size), 'sticker book shows every animal, found ones as stickers');
+  check(await page.evaluate(() => document.querySelectorAll('#stkBook .stkArea:not(.stkVisit) .stk').length === CITY.total() && document.querySelectorAll('#stkBook .stkArea:not(.stkVisit) .stk.got').length === CITY.FOUND.size), 'sticker book shows every animal, found ones as stickers');
   check(await page.evaluate(() => !document.getElementById('museum') && document.querySelectorAll('#stkBook .stkDino').length === DINOS.length), 'dinosaur museum lives in the sticker book, not on the prize screen');
   await page.evaluate(() => { if (!found.includes('trex')) found.push('trex'); try { localStorage.setItem('sl_dinos', JSON.stringify(found)); } catch (e) {} showStickers(); });
   check(await page.evaluate(() => [...document.querySelectorAll('#stkBook .stkDino.got')].some(b => /Tyrannosaurus|Tiranosaurio/i.test(b.textContent) && b.querySelector('img') && /trex\.webp/.test(b.querySelector('img').getAttribute('src')))), 'a dinosaur saved earlier shows its living picture');

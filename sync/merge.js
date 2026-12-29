@@ -10,7 +10,7 @@
      device's own sync bookkeeping. Nothing here identifies a person or a device. */
   const SYNC_SKIP = { sl_name: 1, sl_pgame: 1, sl_sync: 1, sl_synctime: 1, sl_syncurl: 1, sl_power: 1, sl_lock: 1 };   // sl_power is only the total of sl_points; the unlock pattern stays on its device
   const MAX_NUM = { sl_dinoround: 1 };
-  const UNION_ARR = { sl_dinos: 1, sl_stkseen: 1 };
+  const UNION_ARR = { sl_visitors: 1, sl_dinos: 1, sl_stkseen: 1 };
   const MAX_MAP = { sl_treasure: 1, sl_stats: 1 };
   const LATEST = { sl_langs: 1, sl_bridge: 1, sl_limit: 1, sl_advsize: 1 };
   const WORDS = ['TIGER','LION','BEAR','WOLF','FOX','DEER','FROG','CRAB','GOAT','LAMB','PONY','MOLE','SWAN','DOVE','HAWK','LARK','PUMA','LYNX','ORCA','KIWI','NEWT','TOAD','MOTH','WASP','DUCK','SEAL','GOOSE','HORSE','MOUSE','SHEEP','WHALE','ZEBRA','PANDA','KOALA','LLAMA','CAMEL','EAGLE','ROBIN','FINCH','BISON','MOOSE','HERON','SNAIL','CORAL','MAPLE','OLIVE','PEACH','MANGO','LEMON','APPLE','COMET','CLOUD','RIVER','STONE','SHELL','FLAME','STORM','OCEAN','MEADOW','FOREST','DESERT','CANYON','ISLAND','CASTLE'];
@@ -237,6 +237,8 @@
          change how it is written (field order, default fields), and that is not news. */
       if (lv !== m.v && (lv == null || mergeValue(k, lv, lt, lv, lt).v !== m.v)) adopt[k] = m.v;
     });
+    /* a family that moved to a shorter code leaves a forwarding note (js/sync.js); merging must not drop it */
+    if (remoteKeys && remoteKeys.nx_moved) keys.nx_moved = remoteKeys.nx_moved;
     return { keys: keys, adopt: adopt };
   }
   /* A family code is an animal or nature word and four characters: TIGER-K7P2 (64 × 32⁴, about 67 million).

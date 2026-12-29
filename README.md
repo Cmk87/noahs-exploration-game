@@ -51,6 +51,7 @@ The tabs are big icons that all fit on one row; tapping one also says its name.
 | ✍️ Write | A menu of short words (cat, Hund, sol…), lowercase, capitals or digits, then trace them with stroke order and arrows |
 | 🖼️ Words | "Where is the …?" picture quiz, 15 categories, ~370 words, 8 difficulty levels |
 | 👂 Listen | Hear a word, tap the picture, 6 levels up to sound-alike distractors |
+| 🔢 Numbers | 🔢 Count: how many, which side has more/fewer, tap the number, add and take away (5 levels, up to 10); 🕐 Time: the week with today marked, times of day, seasons, full hours on a clock (3 levels); ✍️ opens number tracing. Answers are pictures, numbers or clocks, so no reading is needed. Can be a stop in the daily adventure (`js/numbers.js`) |
 | 🦖 Dino Show | Verbs and adjectives acted out by an animated dino (43 verbs, 22 adjectives); "how many dinos…?" (plural verbs) and "who is NOT…?" (negation) rounds; answers echoed as full sentences; 🎮 free-play sentence builder; act-it-out breaks |
 | 🪐 Space | Orrery of the solar system, plus a planets grid and famous space pictures, with a quiz |
 | 🌍 World | Starts with familiar countries and frames the country and its neighbors. The map can still be zoomed and explored, and the continent, flag, and ocean quizzes have their own buttons. Antarctica is a tappable ice cap |
@@ -161,6 +162,13 @@ A small rocket still appears under the picture when a word is finished in Writin
 
 ## Sticker book
 
+**Visitors (bonus page).** The town follows the calendar (`js/city-events.js`): snow in winter, leaves in autumn,
+petals in spring. One or two special guests float around the town square and can be collected as bonus stickers
+on a ✨ Visitors page, which does not count towards the 100: a different rare visitor every week (unicorn, dragon,
+flamingo, kangaroo, peacock, sloth), the penguin in winter, the Easter bunny around Easter, the pumpkin ghost at
+Halloween, and a cake on the child's birthday (⚙ → name → 🎂), when balloons and confetti fill the town and the
+start screen plays a birthday tune. Missing hidden stickers (yeti, knight, …) say what to tap to make them appear.
+
 📒 on the home screen (`js/stickers.js`): all town animals and characters (robber, guard, general,
 soldier, pilot, Santa, witch, knight, astronaut, …) grouped by area (town, forest, farm,
 mountains, dino valley, castle, beach and sea, North Pole, spooky corner, Wild West, space centre,
@@ -191,6 +199,13 @@ loaded while the child is still looking (`warmVoice` and `aheadSet` in `js/audio
 
 `js/preload.js` reads all pictures into memory from the start screen on, so sections open without a delay.
 
+## Children
+
+Several children can share one device (⚙ → 👧👦 Children, `js/profiles.js`). Each child has their own stickers,
+points, levels, adventure, name, birthday and family code. The active child's data is in the normal `sl_` keys;
+the others are parked in `nx_prof_<id>`. Switching reloads the app straight to the home screen. With two or more
+children, the home screen shows a small picker. The unlock pattern and voice choices stay with the device.
+
 ## Sync devices
 
 A family code is short, like `TIGER-K7P2` (a word and four characters; older long codes still work). The device that
@@ -198,6 +213,10 @@ made it shows the code and a QR code. On the other device a parent types the cod
 or scans the QR code with the camera: it opens the app with `#join=CODE`, which asks once and joins. On an iPhone with
 the app on the home screen, type the code inside the app, because the camera opens Safari, which keeps separate data.
 QR codes are made with `js/vendor/qrcode.js` (qrcode-generator, MIT).
+"📷 Scan code" reads the QR code with the device's own camera (BarcodeDetector where available, otherwise
+`js/vendor/jsqr.js`, jsQR, Apache 2.0, loaded only when scanning). This also works inside an iPhone home-screen app.
+A family still on an old long code can press "✂️ Make a shorter code": everything is copied to the new code and
+the old place keeps a forwarding note (`nx_moved`), so the other devices switch over by themselves on their next sync.
 
 Behind the parent gear (hold 4 seconds). One device creates a family code such as `TIGER-4821-K7QM9P2X`. The other types that code once. Stars, points, stickers, weak words and settings then merge, and progress does not go backwards. Points are kept as earned and spent per device (`sl_points`), so spent points stay spent. A new round of the sticker book or dinosaur museum starts empty on every device. The child's name is not sent. `js/sync-config.js` points at the Supabase project. The SQL is in `supabase/migrations/`.
 
@@ -250,4 +269,4 @@ Leaving an unfinished prize game takes two taps on 🏠, so a stray tap cannot w
 ## Saved data (localStorage)
 
 `sl_power` (⚡ points), `sl_skill` (difficulty levels), `sl_srs` (spaced repetition), `sl_adv`/`sl_advsize` (adventure), `sl_log` (daily minutes and accuracy), `sl_limit` (time limit), `sl_voice_*`, `sl_dinos` (museum), `sl_treasure` (treasure counts), `sl_name`, `sl_stats`, `sl_write` (writing-words misses, retries and successes, per language)
-(missed words). `nx_tour_seen` remembers the quick guide on this device; it has no `sl_` prefix, so it is not synced.
+(missed words). `sl_visitors` (bonus visitors, merged by union), `sl_bday` (birthday, MM-DD). `nx_profiles` / `nx_prof_<id>` hold the children on this device. `nx_tour_seen` remembers the quick guide on this device; it has no `sl_` prefix, so it is not synced.

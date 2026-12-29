@@ -406,6 +406,8 @@ header .lang .flag-image{width:1.28em;height:.96em;vertical-align:middle}
 /* Tablet upright (520px+ portrait): 5x2 Explore so entire Home fits without scrolling */
 @media (min-width:520px){
   .home-row-explore{grid-template-columns:repeat(5,1fr)}
+  .home-row-learn{grid-template-columns:repeat(4,1fr)}
+  #homeGrid .home-row-learn .hcard:last-child{grid-column:auto}
   #homeGrid .hcard{min-height:94px;padding:7px 5px}
   #homeGrid .hcard.wide,#homeGrid .hcard.last{min-height:94px;padding:10px 18px}
   #homeGrid .home-icon{width:54px;height:50px}
@@ -420,7 +422,8 @@ header .lang .flag-image{width:1.28em;height:.96em;vertical-align:middle}
   #homeGrid{gap:clamp(7px,1.2dvh,12px)}
   .home-learn{padding:clamp(7px,1.1dvh,11px) 12px clamp(9px,1.3dvh,13px)}
   .home-row-hero{grid-template-columns:1.15fr 1fr;gap:14px}
-  .home-row-learn{grid-template-columns:repeat(6,1fr);gap:11px}
+  .home-row-learn{grid-template-columns:repeat(7,1fr);gap:11px}
+  #homeGrid .home-row-learn .hcard:last-child{grid-column:auto}
   .home-row-explore{grid-template-columns:repeat(5,1fr);gap:11px}
   #homeGrid .hcard{
     min-height:clamp(86px,calc((100dvh - 255px) / 3.25),128px);
@@ -853,3 +856,76 @@ header .lang .flag-image{width:1.28em;height:.96em;vertical-align:middle}
 #tour .tour-name{display:none;width:100%;box-sizing:border-box;margin-top:10px;border:3px solid var(--ink);border-radius:12px;
   padding:9px 12px;font:800 20px/1.2 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:#FFFBE6}
 #tour.naming .tour-name{display:block}
+
+/* ---- numbers & time (js/numbers.js) ---- */
+#numHead{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;flex-wrap:wrap;margin:6px 0 4px}
+#numHead .segs{padding:0}
+#numLevel{font-size:18px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:2px 12px}
+#numLevel.pop{animation:slam .5s cubic-bezier(.2,1.7,.4,1)}
+#numAgain{border:3px solid var(--ink);border-radius:10px;background:var(--beam);padding:6px 14px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;line-height:1;font-size:26px;color:var(--ink)}
+#numAgain:active{transform:translate(4px,4px);box-shadow:none}
+#numQ{text-transform:none;color:#fff;font-size:min(6vw,26px);text-align:center;padding:4px 16px;min-height:1.3em;line-height:1.2}
+#numStage{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:6px 12px;min-height:110px;width:100%}
+.numPile{background:#F4F7FF;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:8px 10px;line-height:1.15;text-align:center}
+.numObj{display:inline-block;font-size:min(10vw,48px);margin:2px;animation:cardIn .4s cubic-bezier(.2,1.6,.4,1) both;transition:transform .2s,opacity .6s,filter .2s}
+.numObj.lit{transform:scale(1.35);filter:drop-shadow(0 0 8px #FFD400)}
+.numObj.gone{opacity:0;transform:translateY(-60px) scale(.6)}
+.numSign{font:800 min(12vw,56px)/1 'Baloo 2',system-ui,sans-serif;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.numBigQ{font-size:64px}
+#numGrid{display:grid;gap:12px;width:100%;padding:8px 14px 14px;max-width:520px}
+#numGrid.numDigits.n3{grid-template-columns:repeat(3,1fr)}
+#numGrid.numDigits.n4{grid-template-columns:repeat(4,1fr)}
+#numGrid.numDigits.n6{grid-template-columns:repeat(3,1fr)}
+.numDigit{aspect-ratio:1/1;border:4px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);font:800 min(14vw,64px)/1 'Baloo 2',system-ui,sans-serif;
+  box-shadow:5px 5px 0 var(--ink);cursor:pointer;animation:cardIn .4s cubic-bezier(.2,1.6,.4,1) both}
+#numGrid.numSides{grid-template-columns:1fr 1fr}
+.numSide{border:0;background:none;padding:0;cursor:pointer;animation:cardIn .4s cubic-bezier(.2,1.6,.4,1) both}
+.numSide .numPile{min-height:120px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+.numSide .numPile br{display:none}
+.numSide .numObj{font-size:min(8vw,38px)}
+#numGrid.numPics{grid-template-columns:1fr 1fr}
+.numPic{border:4px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 6px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:4px;animation:cardIn .4s cubic-bezier(.2,1.6,.4,1) both}
+.numPicIc{font-size:min(14vw,60px);line-height:1.1}
+.numPicN{font:800 17px/1.1 'Baloo 2',system-ui,sans-serif}
+#numGrid.numClocks{grid-template-columns:repeat(3,1fr)}
+.numClock{border:4px solid var(--ink);border-radius:18px;background:#FFF6D6;padding:8px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;animation:cardIn .4s cubic-bezier(.2,1.6,.4,1) both}
+.numClock svg{display:block;width:100%;height:auto}
+.numDigit.right,.numPic.right,.numClock.right,.numSide.right .numPile{background:var(--bolt);animation:slam .45s cubic-bezier(.2,1.7,.4,1)}
+.numDigit.wrong,.numPic.wrong,.numClock.wrong,.numSide.wrong .numPile{animation:shake .4s;background:#FFD7D4}
+.numDigit.hint,.numPic.hint,.numClock.hint,.numSide.hint .numPile{box-shadow:0 0 0 5px var(--beam),5px 5px 0 var(--ink)}
+.numWeek{display:flex;gap:4px;width:100%;justify-content:center;margin-bottom:4px}
+.numDay{flex:1;max-width:64px;border:3px solid var(--ink);border-radius:10px;padding:6px 0;font:800 13px/1 'Baloo 2',system-ui,sans-serif;color:var(--ink);cursor:pointer;text-transform:capitalize}
+.numDay.d0{background:#FF9AA2}.numDay.d1{background:#FFC48A}.numDay.d2{background:#FFE58A}.numDay.d3{background:#A8E6A1}
+.numDay.d4{background:#9AD7F5}.numDay.d5{background:#B9A8F5}.numDay.d6{background:#F5A8DC}
+.numDay.today{transform:scale(1.18);box-shadow:0 0 0 4px #fff,4px 4px 0 var(--ink);z-index:1}
+#numStage{flex:1 0 auto;align-content:center}
+#numGrid{margin-bottom:6px}
+#numStage .numObj{font-size:min(13vw,62px)}
+#numStage .numPile+.numSign+.numPile .numObj,#numStage .numSign~.numPile .numObj{font-size:min(10vw,48px)}
+#v-nums{padding-bottom:10px}
+/* a single card left over on the last row of a home section stretches across it */
+.home-row-learn .hcard:last-child:nth-child(3n+1){grid-column:1/-1}
+
+/* ---- children (js/profiles.js) and birthday ---- */
+#homeKids{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-2px 0 8px}
+.kidChip{border:3px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:800 15px/1 'Baloo 2',system-ui,sans-serif;padding:5px 12px 5px 6px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.kidChip span{font-size:22px}
+.kidChip.on{background:var(--bolt);color:var(--ink);border-color:var(--ink)}
+.profRow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.profRow b{flex:1}
+.profRow small{opacity:.8}
+.profIc{font-size:26px}
+.profRow .btn{margin:0;padding:6px 12px;font-size:14px}
+.profDel{border:0;background:none;color:inherit;font-size:18px;cursor:pointer;opacity:.7;padding:4px 8px}
+.profAdd{display:flex;gap:6px;margin-top:8px;align-items:center}
+.profAdd select,.profAdd input{border:none;border-radius:12px;padding:9px 8px;font:800 16px/1.2 'Baloo 2',system-ui,sans-serif}
+.profAdd input{flex:1;min-width:0}
+.profAdd .btn{margin:0;white-space:nowrap}
+.bdayRow{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bdayRow label{font-size:13px;flex-basis:100%}
+.bdayRow input{border:none;border-radius:12px;padding:8px 10px;font:800 16px/1.2 'Baloo 2',system-ui,sans-serif}
+.stk.here{border:3px solid var(--bolt);box-shadow:0 0 0 3px rgba(255,212,0,.35);animation:pulse .8s ease-in-out infinite alternate}
+#homeKids:empty{display:none}
+#numStage:has(.numWeek){flex-grow:0;align-content:flex-start;min-height:0}
+#numStage:has(.numWeek)+#numGrid{margin:auto 0}

@@ -1144,7 +1144,7 @@ function logFind(k){if(typeof logDay!=='function')return;const d=logDay();d[k]=(
 function lineFor(e){return e.l?e.l[li()]:cap(e.n[li()])+'!';}
 function trigger(id,b,x,y,ref){
   const e=ENT[id];if(!e)return;
-  if(FIND){findTap(e,b,x,y,ref);return;}
+  if(FIND&&!e.visitor){findTap(e,b,x,y,ref);return;}   // a visitor is always just collected, never a wrong answer
   const r=TAP[id]&&TAP[id](ref,x,y),quiet=r===true;      // a TAP may also return its own line (a reindeer's name)
   let line=quiet?'':typeof r==='string'?r:lineFor(e),fresh=false;
   if(e.animal&&!FOUND.has(id)){FOUND.add(id);store();paws();fresh=true;logFind('stk');line+=' '+W.found[li()];burst((b[0]+b[2])/2,b[1],'star',14,'#FFD23F');SND.yay();
@@ -1366,11 +1366,13 @@ if(typeof cityWest==='function')cityWest(K);
 if(typeof cityIndustry==='function')cityIndustry(K);
 if(typeof cityArmy==='function')cityArmy(K);
 if(typeof cityEdge==='function')cityEdge(K);
+if(typeof cityEvents==='function')cityEvents(K);
 /* people and characters are stickers too, not only animals */
 ['robber','guard','general','soldier','pilot','santa','elf','vampire','witch','ghost','skeleton','sheriff','cowboy','pharaoh','mummy','astronaut','knight','yeti','castaway']
   .forEach(id=>{const e=ENT[id];if(e&&!e.animal){e.animal=1;ANIMALS.push([id,e.ic,e.n,e.l]);}});
 paws();
 if(document.fonts)document.fonts.load(FONT(20)).catch(()=>{});
-window.CITY={STATIC:()=>STATIC,newRound,resetBook,round:bookRound,done:bookDone,total:()=>ANIMALS.length,foundN,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,
-  setNight:v=>{nightOn=v;NIGHT=v?1:0;},act,FIND:()=>FIND,findNext,callTrain};
+window.CITY={STATIC:()=>STATIC,findState:()=>FIND,newRound,resetBook,round:bookRound,done:bookDone,total:()=>ANIMALS.length,foundN,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,
+  setNight:v=>{nightOn=v;NIGHT=v?1:0;},act,FIND:()=>FIND,findNext,callTrain,
+  revealTip:id=>REVEAL_SAY[id]?REVEAL_SAY[id][li()]:'',visitFocus:()=>later(0.4,()=>flyTo(viewOf(385-320,600-320,385+320,600+320,1),900))};
 })();
