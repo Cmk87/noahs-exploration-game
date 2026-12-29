@@ -33,7 +33,7 @@ const TOUR_STEPS=[
   // only when no name is saved yet: the app greets the child by name and offers it for tracing
   {ic:'✏️',name:1,
    t:{es:'¿Cómo se llama tu peque?',en:'What is your child’s name?',de:'Wie heißt dein Kind?',nb:'Hva heter barnet ditt?'},
-   b:{es:'Opcional: así la app le saluda por su nombre y puede practicar a escribirlo. Se queda en este aparato.',en:'Optional: the app then says hello by name and offers it for tracing practice. It stays on this device.',de:'Freiwillig: Dann begrüßt die App dein Kind mit Namen und bietet ihn zum Nachspuren an. Er bleibt auf diesem Gerät.',nb:'Valgfritt: Da hilser appen med navn og tilbyr det til skriveøving. Det blir på denne enheten.'}}
+   b:{es:'Opcional: así la app le saluda por su nombre y puede practicar cómo se escribe. Se queda en este aparato.',en:'Optional: the app then says hello by name and offers it for tracing practice. It stays on this device.',de:'Freiwillig: Dann begrüßt die App dein Kind mit Namen und bietet ihn zum Nachspuren an. Er bleibt auf diesem Gerät.',nb:'Valgfritt: Da hilser appen med navn og tilbyr det til skriveøving. Det blir på denne enheten.'}}
 ];
 const TOUR_UI={next:{es:'Siguiente',en:'Next',de:'Weiter',nb:'Neste'},
   skip:{es:'Saltar',en:'Skip',de:'Überspringen',nb:'Hopp over'},

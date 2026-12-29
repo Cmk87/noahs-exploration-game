@@ -216,7 +216,7 @@
           "en": "Baby pigs can learn their own names!",
           "es": "¡Los cerditos pueden aprender su propio nombre!",
           "de": "Ferkel können ihren eigenen Namen lernen!",
-          "nb": "Griseunger kan lære sine egne navn!"
+          "nb": "Grisunger kan lære navnet sitt!"
         }
       ]
     },
@@ -345,7 +345,7 @@
           "en": "Chickens are relatives of the dinosaurs!",
           "es": "¡Las gallinas son parientes de los dinosaurios!",
           "de": "Hühner sind mit den Dinosauriern verwandt!",
-          "nb": "Høns er slektninger av dinosaurene!"
+          "nb": "Høns er i slekt med dinosaurene!"
         },
         {
           "en": "A hen can lay an egg almost every day!",
@@ -388,7 +388,7 @@
       "facts": [
         {
           "en": "Duck feathers are waterproof, so ducks stay dry in the water!",
-          "es": "¡Las plumas del pato no se mojan, así que sale seco del agua!",
+          "es": "¡Las plumas del pato no se mojan, así que el pato sale seco del agua!",
           "de": "Entenfedern sind wasserdicht – die Ente bleibt im Wasser trocken!",
           "nb": "Andefjær er vanntette, så ender holder seg tørre i vannet!"
         },
@@ -664,7 +664,7 @@
         },
         {
           "en": "A newborn bear cub is smaller than a guinea pig!",
-          "es": "¡Un osito recién nacido es más pequeño que un cobaya!",
+          "es": "¡Un osito recién nacido es más pequeño que un conejillo de indias!",
           "de": "Ein neugeborenes Bärenbaby ist kleiner als ein Meerschweinchen!",
           "nb": "En nyfødt bjørneunge er mindre enn et marsvin!"
         }
@@ -708,8 +708,8 @@
           "nb": "Rådyrunger har hvite flekker som hjelper dem å gjemme seg i skogen!"
         },
         {
-          "en": "Boy deer lose their antlers and grow brand-new ones every year!",
-          "es": "¡Los ciervos machos pierden sus cuernos y les crecen unos nuevos cada año!",
+          "en": "Male deer lose their antlers and grow brand-new ones every year!",
+          "es": "¡Los ciervos machos pierden la cornamenta y les crecen unos nuevos cada año!",
           "de": "Rehböcke verlieren jedes Jahr ihr Geweih und bekommen ein ganz neues!",
           "nb": "Rådyrbukker mister geviret og får et helt nytt hvert år!"
         }
@@ -886,7 +886,7 @@
           "en": "Capuchin monkeys can crack nuts open with stones, like a hammer!",
           "es": "¡Los monos capuchinos rompen nueces con piedras, como si fueran un martillo!",
           "de": "Kapuzineraffen knacken Nüsse mit Steinen, wie mit einem Hammer!",
-          "nb": "Kapusineraper kan knekke opp nøtter med steiner, som en hammer!"
+          "nb": "Kapusineraper kan knekke opp nøtter med steiner, som med en hammer!"
         },
         {
           "en": "Capuchin monkeys rub smelly plants on their fur to keep bugs away!",
@@ -1073,7 +1073,7 @@
           "en": "Every frog starts life as a little tadpole swimming in the water!",
           "es": "¡Todas las ranas empiezan siendo renacuajos que nadan en el agua!",
           "de": "Jeder Frosch fängt als kleine Kaulquappe im Wasser an!",
-          "nb": "Hver frosk begynner livet som en liten rumpetroll som svømmer i vannet!"
+          "nb": "Hver frosk begynner livet som et lite rumpetroll som svømmer i vannet!"
         }
       ]
     },
@@ -1201,7 +1201,7 @@
         {
           "en": "Giraffes are the tallest animals in the world!",
           "es": "¡Las jirafas son los animales más altos del mundo!",
-          "de": "Giraffen sind die größten Tiere der Welt!",
+          "de": "Giraffen sind die höchsten Tiere der Welt!",
           "nb": "Sjiraffer er de høyeste dyrene i verden!"
         },
         {
@@ -1298,7 +1298,7 @@
           "en": "Hippos can't really swim; they walk and bounce along the bottom of the river!",
           "es": "¡Los hipopótamos no saben nadar de verdad: caminan y dan saltitos por el fondo del río!",
           "de": "Nilpferde können nicht richtig schwimmen – sie laufen und hüpfen über den Flussboden!",
-          "nb": "Flodhester kan ikke egentlig svømme; de går og spretter langs bunnen av elva!"
+          "nb": "Flodhester kan egentlig ikke svømme; de går og spretter langs bunnen av elva!"
         }
       ]
     },
@@ -2195,7 +2195,7 @@
           "en": "A ladybug can eat thousands of tiny plant-eating bugs in its life!",
           "es": "¡Una mariquita puede comerse miles de bichitos que dañan las plantas!",
           "de": "Ein Marienkäfer kann in seinem Leben Tausende Blattläuse fressen!",
-          "nb": "Ei marihøne kan spise tusenvis av bittesmå småkryp som spiser planter i løpet av livet!"
+          "nb": "Ei marihøne kan spise tusenvis av bladlus i løpet av livet!"
         },
         {
           "en": "A ladybug's bright colors tell birds: I taste yucky!",
@@ -2829,7 +2829,7 @@
         },
         {
           "en": "A black panther is this same cat, with black fur.",
-          "es": "Una pantera negra es este mismo gato, con el pelo negro.",
+          "es": "Una pantera negra es este mismo felino, con el pelo negro.",
           "de": "Ein schwarzer Panther ist dieselbe Katze, mit schwarzem Fell.",
           "nb": "En svart panter er den samme katten, med svart pels."
         }
@@ -2939,7 +2939,8 @@
           "article": "el",
           "noun": "ave del paraíso",
           "full": "el ave del paraíso",
-          "gender": "m"
+          "gender": "f",
+          "note": "Feminine noun; takes 'el' because it starts with stressed a- (plural: las aves del paraíso)."
         },
         "de": {
           "article": "der",
@@ -3677,8 +3678,8 @@
       "sound": null,
       "facts": [
         {
-          "en": "An arctic fox has a thick white coat in the snow.",
-          "es": "El zorro ártico tiene un pelaje blanco y grueso en la nieve.",
+          "en": "In winter, an arctic fox has a thick white coat.",
+          "es": "En invierno, el zorro ártico tiene un pelaje blanco y espeso.",
           "de": "Ein Polarfuchs hat im Schnee ein dickes weißes Fell.",
           "nb": "En fjellrev har en tykk hvit pels i snøen."
         },
@@ -3723,7 +3724,7 @@
       "facts": [
         {
           "en": "A peacock can fan out a huge tail covered in eye spots.",
-          "es": "El pavo real puede abrir una cola enorme llena de ocelos.",
+          "es": "El pavo real puede abrir una cola enorme llena de manchas que parecen ojos.",
           "de": "Ein Pfau kann einen riesigen Schwanz aufschlagen, voller Augenflecken.",
           "nb": "En påfugl kan slå ut en kjempestor hale dekket av øyeflekker."
         },
@@ -3731,7 +3732,7 @@
           "en": "The bright tail is how he shows off.",
           "es": "Con esa cola brillante se luce.",
           "de": "Mit dem leuchtenden Schwanz zeigt er sich.",
-          "nb": "Den skinnende halen er måten han viser seg fram på."
+          "nb": "Med den skinnende halen viser han seg fram."
         }
       ]
     },
@@ -3821,7 +3822,7 @@
           "en": "It scoops up fish in that pouch.",
           "es": "Recoge los peces con esa bolsa.",
           "de": "Mit dem Beutel schöpft er Fische.",
-          "nb": "Den øser opp fisk i den pungen."
+          "nb": "Den øser opp fisk med pungen."
         }
       ]
     },
@@ -4046,7 +4047,7 @@
           "en": "An ant can lift many times its own weight.",
           "es": "Una hormiga puede levantar mucho más de lo que pesa.",
           "de": "Eine Ameise kann ein Vielfaches ihres eigenen Gewichts heben.",
-          "nb": "Ei maur kan løfte mange ganger sin egen vekt."
+          "nb": "En maur kan løfte mange ganger sin egen vekt."
         }
       ]
     },
@@ -4174,7 +4175,7 @@
         {
           "en": "This camel has one hump, which stores fat for times with little food.",
           "es": "Este camello tiene una joroba, que guarda grasa para cuando hay poca comida.",
-          "de": "Dieses Kamel hat einen Höcker, der Fett speichert für Zeiten mit wenig Futter.",
+          "de": "Dieses Kamel hat einen Höcker, der Fett für Zeiten mit wenig Futter speichert.",
           "nb": "Denne kamelen har én pukkel, som lagrer fett til tider med lite mat."
         },
         {
@@ -4225,7 +4226,7 @@
         {
           "en": "Llamas live in the mountains and can carry a small pack.",
           "es": "Las llamas viven en las montañas y pueden llevar una carga pequeña.",
-          "de": "Lamas leben in den Bergen und können ein kleines Gepäck tragen.",
+          "de": "Lamas leben in den Bergen und können leichtes Gepäck tragen.",
           "nb": "Lamaer bor i fjellene og kan bære en liten sekk."
         }
       ]

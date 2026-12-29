@@ -90,7 +90,7 @@ ent('balloon','🎈',['der Luftballon','the balloon','el globo','ballongen'],['E
 ent('site','🚧',['die Baustelle','the building site','la obra','byggeplassen'],['Die Baustelle! Hier wird ein Haus gebaut.','The building site! They are building a house.','¡La obra! Aquí construyen una casa.','Byggeplassen! Her bygger de et hus.'],{find:1});
 ent('crane','🏗️',['der Kran','the crane','la grúa','kranen'],['Der Kran! Er hebt schwere Sachen.','The crane! It lifts heavy things.','¡La grúa! Levanta cosas pesadas.','Kranen! Den løfter tunge ting.'],{find:1});
 ent('digger','🚜',['der Bagger','the digger','la excavadora','gravemaskinen'],['Der Bagger! Er gräbt ein Loch.','The digger! It digs a hole.','¡La excavadora! Hace un agujero.','Gravemaskinen! Den graver et hull.'],{find:1});
-ent('station','🚉',['der Bahnhof','the train station','la estación de tren','jernbanestasjonen'],['Der Bahnhof! Von hier fährt der Zug in den Wilden Westen.','The train station! The train goes to the Wild West from here.','¡La estación de tren! De aquí sale el tren al Lejano Oeste.','Jernbanestasjonen! Herfra går toget til Ville vesten.'],{find:1});
+ent('station','🚉',['der Bahnhof','the train station','la estación de tren','jernbanestasjonen'],['Der Bahnhof! Von hier fährt der Zug in den Wilden Westen.','The train station! The train goes to the Wild West from here.','¡La estación de tren! De aquí sale el tren al Lejano Oeste.','Jernbanestasjonen! Herfra går toget til Det ville vesten.'],{find:1});
 ent('train','🚂',['der Zug','the train','el tren','toget'],['Der Zug! Tschu-tschu!','The train! Choo choo!','¡El tren! ¡Chu chu!','Toget! Tsjo-tsjo!']);
 ent('rail','🛤️',['das Gleis','the railway','la vía del tren','togskinnene'],['Das Gleis! Hier fährt der Zug.','The railway! The train runs here.','¡La vía! Por aquí pasa el tren.','Togskinnene! Her kjører toget.']);
 ent('power','⚡',['das Kraftwerk','the power station','la central eléctrica','kraftverket'],['Das Kraftwerk! Es macht Strom für die Lampen.','The power station! It makes electricity for the lights.','¡La central eléctrica! Hace la luz para las casas.','Kraftverket! Det lager strøm til lampene.'],{find:1});
@@ -123,7 +123,7 @@ ent('ambulance','🚑',['der Krankenwagen','the ambulance','la ambulancia','ambu
 ent('heli','🚁',['der Rettungshubschrauber','the rescue helicopter','el helicóptero de rescate','redningshelikopteret'],['Der Rettungshubschrauber! Er fliegt los und hilft Menschen.','The rescue helicopter! Off it goes to help people.','¡El helicóptero de rescate! Despega para ayudar a la gente.','Redningshelikopteret! Det flyr av sted for å hjelpe folk.'],{find:1});
 ent('tourheli','🚁',['der gelbe Hubschrauber','the yellow helicopter','el helicóptero amarillo','det gule helikopteret'],['Der gelbe Hubschrauber! Er fliegt eine Runde über die ganze Welt.','The yellow helicopter! It flies a tour around the whole world.','¡El helicóptero amarillo! Da una vuelta por todo el mundo.','Det gule helikopteret! Det flyr en tur rundt hele verden.'],{find:1});
 ent('heliport','🅷',['der Hubschrauberlandeplatz','the heliport','el helipuerto','helikopterplassen'],['Der Hubschrauberlandeplatz! Hier landen die Hubschrauber, genau auf dem großen H.','The heliport! The helicopters land right on the big H.','¡El helipuerto! Los helicópteros aterrizan justo en la H grande.','Helikopterplassen! Her lander helikoptrene, midt på den store H-en.'],{find:1});
-ent('windsock','🎏',['der Windsack','the windsock','la manga de viento','vindposen'],['Der Windsack! Er zeigt dem Piloten, woher der Wind weht.','The windsock! It shows the pilot where the wind is blowing from.','¡La manga de viento! Le dice al piloto de dónde sopla el viento.','Vindposen! Den viser piloten hvor vinden kommer fra.'],{find:1});
+ent('windsock','🎏',['der Windsack','the windsock','la manga de viento','vindpølsa'],['Der Windsack! Er zeigt dem Piloten, woher der Wind weht.','The windsock! It shows the pilot where the wind is blowing from.','¡La manga de viento! Le dice al piloto de dónde sopla el viento.','Vindpølsa! Den viser piloten hvor vinden kommer fra.'],{find:1});
 const ANIMALS=[
   ['bear','🐻',['der Bär','the bear','el oso','bjørnen'],['Der Bär! Er ist aufgewacht. Gäähn!','The bear! It woke up. Yaaawn!','¡El oso! Se ha despertado. ¡Aaah!','Bjørnen! Den har våknet. Gjeeesp!']],
   ['fox','🦊',['der Fuchs','the fox','el zorro','reven'],['Der Fuchs! Er hat sich im Busch versteckt.','The fox! It was hiding in the bush.','¡El zorro! Estaba escondido en el arbusto.','Reven! Den gjemte seg i busken.']],
@@ -131,7 +131,7 @@ const ANIMALS=[
   ['deer','🦌',['das Reh','the deer','el corzo','rådyret'],['Das Reh! Es springt durch den Wald.','The deer! It jumps through the forest.','¡El corzo! Salta por el bosque.','Rådyret! Det hopper gjennom skogen.']],
   ['squirrel','🐿️',['das Eichhörnchen','the squirrel','la ardilla','ekornet'],['Das Eichhörnchen! Es sammelt Nüsse.','The squirrel! It collects nuts.','¡La ardilla! Recoge nueces.','Ekornet! Det samler nøtter.']],
   ['hedgehog','🦔',['der Igel','the hedgehog','el erizo','pinnsvinet'],['Der Igel! Er schläft unter den Blättern.','The hedgehog! It sleeps under the leaves.','¡El erizo! Duerme bajo las hojas.','Pinnsvinet! Det sover under bladene.']],
-  ['rabbit','🐰',['der Hase','the rabbit','el conejo','haren'],['Der Hase! Hopp, hopp!','The rabbit! Hop, hop!','¡El conejo! ¡Salta, salta!','Haren! Hopp, hopp!']],
+  ['rabbit','🐰',['der Hase','the rabbit','el conejo','kaninen'],['Der Hase! Hopp, hopp!','The rabbit! Hop, hop!','¡El conejo! ¡Salta, salta!','Haren! Hopp, hopp!']],
   ['cat','🐱',['die Katze','the cat','el gato','katten'],['Die Katze! Miau!','The cat! Meow!','¡El gato! ¡Miau!','Katten! Mjau!']],
   ['frog','🐸',['der Frosch','the frog','la rana','frosken'],['Der Frosch! Quak!','The frog! Ribbit!','¡La rana! ¡Croac!','Frosken! Kvekk!']],
   ['duck','🦆',['die Ente','the duck','el pato','anda'],['Die Ente und ihre Küken! Quak quak!','The duck and her ducklings! Quack quack!','¡El pato y sus patitos! ¡Cuac cuac!','Anda og ungene hennes! Kvakk kvakk!']],
@@ -143,9 +143,9 @@ ANIMALS.forEach(([id,ic,n,l])=>ent(id,ic,n,l,{animal:1}));
 const SIGN={police:['POLIZEI','POLICE','POLICÍA','POLITI'],fire:['FEUERWEHR','FIRE STATION','BOMBEROS','BRANNSTASJON'],hospital:['KRANKENHAUS','HOSPITAL','HOSPITAL','SYKEHUS'],
   school:['SCHULE','SCHOOL','ESCUELA','SKOLE'],bakery:['BÄCKEREI','BAKERY','PANADERÍA','BAKERI'],station:['BAHNHOF','STATION','ESTACIÓN','STASJON'],post:['POST','POST OFFICE','CORREOS','POST']};
 const W={found:['Gefunden!','Found it!','¡Lo encontraste!','Funnet!'],yes:['Ja, richtig!','Yes, well done!','¡Sí, muy bien!','Ja, riktig!'],
-  where:n=>[`Wo ist ${n}?`,`Where is ${n}?`,`¿Dónde está ${n}?`,`Hvor er ${n}?`][li()],that:n=>[`Das ist ${n}.`,`That is ${n}.`,`Eso es ${n}.`,`Det er ${n}.`][li()],
+  where:n=>[`Wo ist ${n}?`,`Where is ${n}?`,`¿Dónde está ${n}?`,`Hvor er ${n}?`][li()],that:n=>[`Das ist ${n}.`,`That is ${n}.`,`Es ${n}.`,`Det er ${n}.`][li()],
   hidden:['Finde den versteckten Sticker! Er ist hier irgendwo.','Find the hidden sticker! It is somewhere around here.','¡Encuentra la pegatina escondida! Está por aquí.','Finn det gjemte klistremerket! Det er her et sted.'],
-  hot:['Ganz warm! Es ist ganz nah!','Very warm! It is really close!','¡Caliente, caliente! ¡Está muy cerca!','Kjempevarmt! Det er helt nær!'],
+  hot:['Ganz warm! Es ist ganz nah!','Very warm! It is really close!','¡Caliente, caliente! ¡Está muy cerca!','Kjempevarmt! Det er like ved!'],
   warm:['Warm! Du bist nah dran.','Warm! You are getting close.','¡Templado! Te estás acercando.','Varmt! Du nærmer deg.'],
   cold:['Kalt! Schau woanders.','Cold! Look somewhere else.','¡Frío! Busca en otro sitio.','Kaldt! Se et annet sted.'],
   closer:['Ich zeig dir, wo du suchen musst.','I will show you where to look.','Te enseño dónde buscar.','Jeg skal vise deg hvor du skal lete.'],
@@ -158,7 +158,7 @@ const REVEAL_SAY={
   knight:['Der Ritter wohnt in der Burg. Tippe auf die Burg, dann geht das Tor auf!','The knight lives in the castle. Tap the castle and the gate opens!','El caballero vive en el castillo. ¡Toca el castillo y se abre la puerta!','Ridderen bor i borgen. Trykk på borgen, så åpner porten seg!'],
   mummy:['Die Mumie schläft in der großen Pyramide. Tippe auf die Pyramide!','The mummy sleeps in the big pyramid. Tap the pyramid!','La momia duerme en la gran pirámide. ¡Toca la pirámide!','Mumien sover i den store pyramiden. Trykk på pyramiden!'],
   elephant:['Der Elefant ist im Lagerhaus. Tippe auf ein Tor vom Lagerhaus!','The elephant is in the warehouse. Tap a warehouse gate!','El elefante está en el almacén. ¡Toca una puerta del almacén!','Elefanten er i lagerhuset. Trykk på en port på lagerhuset!'],
-  kraken:['Der Riesenkrake wohnt unter dem Piratenschiff. Tippe auf das Piratenschiff!','The giant octopus lives under the pirate ship. Tap the pirate ship!','El pulpo gigante vive bajo el barco pirata. ¡Toca el barco pirata!','Den store kraken bor under piratskipet. Trykk på piratskipet!'],
+  kraken:['Der Riesenkrake wohnt unter dem Piratenschiff. Tippe auf das Piratenschiff!','The giant octopus lives under the pirate ship. Tap the pirate ship!','El pulpo gigante vive bajo el barco pirata. ¡Toca el barco pirata!','Kraken bor under piratskipet. Trykk på piratskipet!'],
   babydino:['Das Dino-Baby ist noch im Ei. Tippe auf das Nest!','The baby dinosaur is still in its egg. Tap the nest!','El bebé dinosaurio sigue en el huevo. ¡Toca el nido!','Dinosaurungen er fortsatt i egget. Trykk på redet!']};
 
 /* ---------- saved progress ---------- */
@@ -1207,6 +1207,8 @@ const isArea=e=>e&&e.at&&!e.animal&&(e.at[2]-e.at[0])*(e.at[3]-e.at[1])>=100000;
 function findTap(e,b,x,y,ref){
   if(FIND.done)return;
   const want=ENT[FIND.id];
+  // two things with the same name (the tent at the camp site and at the army camp): either one is right
+  if(!FIND.stk&&e.id!==FIND.id&&want&&e.n&&want.n&&e.n[li()]===want.n[li()]){e=want;ref=undefined;}
   if(e.id!==FIND.id&&isArea(want)&&x>=want.at[0]&&x<=want.at[2]&&y>=want.at[1]&&y<=want.at[3]){e=want;ref=undefined;b=[x-30,y-30,x+30,y+30];}
   if(e.id===FIND.id){FIND.done=true;SAVE.stars++;store();showQ();if(typeof award==='function')award(Math.min(FIND.miss,2),1);TAP[e.id]&&TAP[e.id](ref,x,y);
     burst((b[0]+b[2])/2,(b[1]+b[3])/2,'star',22,'#FFD23F');SND.yay();bubble(e,b,ref&&ref.label);
@@ -1216,7 +1218,7 @@ function findTap(e,b,x,y,ref){
         if(foundN()===ANIMALS.length){later(2,()=>bookFull(x,y));line+=' '+FULL_SAY[li()];}
         else line+=leftLine();}
       say(line);later(3,()=>{if(FIND&&FIND.stk){FIND=null;$('cFind').classList.remove('on');showQ();}});return;}
-    say(W.yes[li()]+' '+cap(e.n[li()])+'!');later(3,()=>{if(FIND)findNext();});}
+    say(W.yes[li()]+' '+cap(e.n[li()])+'!');{const F=FIND;later(3,()=>{if(FIND&&FIND===F)findNext();});}}   // not if Find was switched off and on meanwhile
   else{bubble(e,b,ref&&ref.label);let got='';
     let fresh=false;const rv=FIND.stk&&REVEAL[want.id],opens=rv&&e.id===rv.id&&(rv.ref===undefined||ref===rv.ref);
     if(FIND.stk&&TAP[e.id])TAP[e.id](ref,x,y);   // while he searches for a sticker, everything still works (the ice cave must still open)
@@ -1264,7 +1266,7 @@ setInterval(()=>{const n=clockNight();if(n!==autoNight){autoNight=n;nightOn=n;se
 $('cNight').onclick=()=>{ac();nightOn=!nightOn;setNightBtn();
   say(nightOn?['Gute Nacht, Stadt!','Good night, town!','¡Buenas noches, ciudad!','God natt, byen!'][li()]:['Guten Morgen!','Good morning!','¡Buenos días!','God morgen!'][li()]);};
 /* called by the app when the language changes or the tab opens */
-function onLang(){if(FIND){showQ();say(W.where(ENT[FIND.id].n[li()]));}else if(BUB)bubble(BUB.e,BUB.b,BUB.label);}
+function onLang(){if(FIND){showQ();if(!FIND.done)say(FIND.stk?W.hidden[li()]:W.where(ENT[FIND.id].n[li()]));}else if(BUB)bubble(BUB.e,BUB.b,BUB.label);}   // a hidden sticker stays a secret
 let pendingFocus=null;
 function show(){fit();paws();cityKick();
   if(pendingFocus){const {id,c,ids}=pendingFocus;pendingFocus=null;TRAIN.ride=false;if(!primed)primeAt();
@@ -1372,7 +1374,7 @@ if(typeof cityEvents==='function')cityEvents(K);
   .forEach(id=>{const e=ENT[id];if(e&&!e.animal){e.animal=1;ANIMALS.push([id,e.ic,e.n,e.l]);}});
 paws();
 if(document.fonts)document.fonts.load(FONT(20)).catch(()=>{});
-window.CITY={STATIC:()=>STATIC,findState:()=>FIND,newRound,resetBook,round:bookRound,done:bookDone,total:()=>ANIMALS.length,foundN,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,
+window.CITY={STATIC:()=>STATIC,findState:()=>FIND,startSearch,newRound,resetBook,round:bookRound,done:bookDone,total:()=>ANIMALS.length,foundN,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,
   setNight:v=>{nightOn=v;NIGHT=v?1:0;},act,FIND:()=>FIND,findNext,callTrain,
   revealTip:id=>REVEAL_SAY[id]?REVEAL_SAY[id][li()]:'',visitFocus:()=>later(0.4,()=>flyTo(viewOf(385-320,600-320,385+320,600+320,1),900))};
 })();

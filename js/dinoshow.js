@@ -17,7 +17,7 @@ const ADJ=[
  {k:'many',  es:['muchos','pocos'],        en:['many','few'],        de:['viele','wenige'],nb:['mange','få'], plural:1},
  {k:'hot',   es:['caliente','frío'],       en:['hot','cold'],        de:['heiß','kalt'],nb:['varm','kald']},
  {k:'fast',  es:['rápido','lento'],        en:['fast','slow'],       de:['schnell','langsam'],nb:['rask','langsom'], anim:1},
- {k:'loud',  es:['fuerte','silencioso'],   en:['loud','quiet'],      de:['laut','leise'],nb:['høy','stille'], sound:1}
+ {k:'loud',  es:['fuerte','silencioso'],   en:['loud','quiet'],      de:['laut','leise'],nb:['bråkete','stille'], sound:1}
 ];
 let actAnim=[];
 
@@ -233,7 +233,7 @@ const DADJ=[
  {k:'sick',     dim:'mood', es:['enfermo','está'],    en:'sick',     de:'krank',nb:'syk',     st:{mood:'sick'}},
  {k:'strong',   dim:'strength',es:['fuerte','es'],    en:'strong',   de:'stark',nb:'sterk',     st:{verb:'lift',strong:1}},
  {k:'weak',     dim:'strength',es:['débil','es'],     en:'weak',     de:'schwach',nb:'svak',   st:{verb:'lift',strong:-1}},
- {k:'loud',     dim:'loud', es:['ruidoso','es'],      en:'loud',     de:'laut',nb:'høy',      st:{verb:'roar'}},
+ {k:'loud',     dim:'loud', es:['ruidoso','es'],      en:'loud',     de:'laut',nb:'bråkete',      st:{verb:'roar'}},
  {k:'quiet',    dim:'loud', es:['silencioso','es'],   en:'quiet',    de:'leise',nb:'stille',     st:{verb:'shh'}},
  {k:'red',      dim:'color',es:['rojo','es'],         en:'red',      de:'rot',nb:'rød',       st:{color:'red'}},
  {k:'blue',     dim:'color',es:['azul','es'],         en:'blue',     de:'blau',nb:'blå',      st:{color:'blue'}},
@@ -703,7 +703,7 @@ function dSentence(adjs,v,hl){
 function dIs(a,hl){
   const html=!!hl;hl=hl||(x=>x);const T=w=>html?`<span class="art g-m">${w}</span>`:w;
   if(lang==='de')return `${T('Der')} Dino ist ${hl(a.de)}!`;
-  if(lang==='nb')return `${T('En')} dino er ${hl(a.nb||a.en)}!`;
+  if(lang==='nb')return `${T('Dinoen')} er ${hl(a.nb||a.en)}!`;
   if(lang==='en')return `The dino is ${hl(a.en)}!`;
   return `¡${T('El')} dino ${a.es[1]} ${hl(a.es[0])}!`;
 }
@@ -720,7 +720,7 @@ function pickVerbs(n,pool){
 function stOf(v,adjs,seed){const s={verb:v?v.k:'stand',seed,toff:seed*0.37};adjs.forEach(a=>Object.assign(s,a.st));return s;}
 let actNextT=null;
 function newActRound(){
-  clearTimeout(actNextT);
+  clearTimeout(actNextT);tprBusy=false;
   actMiss=0;actDone=false;actAnim=[];actRound++;
   const grid=$('actGrid'),tpr=$('tprBox');grid.innerHTML='';grid.className='';$('actSentence').innerHTML='';
   const L=level('act',ACT_MAX);$('actLevel').textContent='🎯 '+L;
@@ -824,8 +824,8 @@ function actQuestion(){
   if(T.kind==='neg'){const v=T.v;return lang==='de'?`Wer ${v.dn||v.de[0]+' nicht'}?`:lang==='en'?`Who is not ${v.en}?`:`¿Quién no está ${v.es}?`;}
   if(T.kind==='count'){const v=T.v;return lang==='de'?`Wie viele Dinos ${v.dp}?`:lang==='en'?`How many dinos are ${v.enp||v.en}?`:`¿Cuántos dinos están ${v.ep||v.es}?`;}
   if(T.kind==='obj'){const w=T.word,many=T.def.plural;
-    if(many)return lang==='es'?`¿Dónde hay ${w}?`:lang==='de'?`Wo sind ${w}?`:`Which one has ${w}?`;
-    const cop=['long'].includes(T.def.k)?'es':'está';
+    if(many)return lang==='es'?`¿Dónde hay ${w}?`:lang==='de'?`Wo sind ${w}?`:`Which one has ${w==='many'?'lots':w==='few'?'only a few':w}?`;
+    const cop=['long','big','fast','loud','strong','old','tall','heavy'].includes(T.def.k)?'es':'está';   // es for lasting qualities, está for states
     return lang==='es'?`¿Cuál ${cop} ${w}?`:lang==='de'?`Welches ist ${w}?`:`Which one is ${w}?`;}
   const v=T.v,np=nounPhrase(T.adjs,true);
   return lang==='de'?`Finde ${np}, der ${v.de[1]}!`:lang==='en'?`Find ${np} that is ${v.en}!`:`¡Busca ${np} que está ${v.es}!`;
@@ -886,7 +886,7 @@ function actChoose(correct,el){
 }
 let tprBusy=false;
 $('tprDone').onclick=()=>{ac();if(tprBusy)return;tprBusy=true;bigWin();addPower();advTick('act');
-  setTimeout(()=>{tprBusy=false;if(activeTab==='act'&&actMode==='quiz')newActRound();},900);};
+  clearTimeout(actNextT);actNextT=setTimeout(()=>{tprBusy=false;if(activeTab==='act'&&actMode==='quiz')newActRound();},900);};   // a new round (Skip, language) cancels it
 $('actAgain').onclick=()=>{ac();if(actMode==='play')playSay();else actAsk();};
 $('actSkip').onclick=()=>{ac();if(actMode==='quiz')newActRound();};
 
@@ -1093,4 +1093,4 @@ function buildActModes(){
     b.title={quiz:{es:'Juego',en:'Quiz',de:'Quiz',nb:'Quiz'},play:{es:'Libre',en:'Play',de:'Spielen',nb:'Lek'},parrot:{es:'Repetir',en:'Repeat',de:'Nachsprechen',nb:'Gjenta'},story:{es:'Historia',en:'Story',de:'Geschichte',nb:'Historie'}}[m][lang];
     b.onclick=()=>{ac();if(actMode!==m)setActMode(m);};box.appendChild(b);});
 }
-function showAct(){buildActModes();if(actMode==='story'){if(!STORY)storyNew();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else if(actMode==='parrot'){if(!PARROT)parrotNext();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else if(actMode==='play'){buildPlay();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else{newActRound();actAnimKick();}}
+function showAct(relang){buildActModes();if(relang){STORY=null;PARROT=null;}if(actMode==='story'){if(!STORY)storyNew();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else if(actMode==='parrot'){if(!PARROT)parrotNext();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else if(actMode==='play'){buildPlay();if(!playAnim)playAnim=requestAnimationFrame(playLoop);}else{newActRound();actAnimKick();}}

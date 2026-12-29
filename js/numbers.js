@@ -32,25 +32,25 @@ const DAYPARTS=[
       {es:'¿Cuándo sale el sol?',en:'When does the sun come up?',de:'Wann geht die Sonne auf?',nb:'Når står sola opp?'}]},
   {k:'noon',ic:'☀️',n:{es:'El mediodía',en:'Midday',de:'Mittag',nb:'Midt på dagen'},
    q:[{es:'¿Cuándo está el sol muy alto en el cielo?',en:'When is the sun high up in the sky?',de:'Wann steht die Sonne ganz hoch am Himmel?',nb:'Når står sola høyt på himmelen?'},
-      {es:'¿Cuándo comemos al mediodía?',en:'When do we eat lunch?',de:'Wann essen wir zu Mittag?',nb:'Når spiser vi lunsj?'}]},
+      {es:'¿Cuándo comemos?',en:'When do we eat lunch?',de:'Wann essen wir zu Mittag?',nb:'Når spiser vi lunsj?'}]},
   {k:'evening',ic:'🌇',n:{es:'La tarde',en:'Evening',de:'Abend',nb:'Kveld'},
    q:[{es:'¿Cuándo se pone el sol?',en:'When does the sun go down?',de:'Wann geht die Sonne unter?',nb:'Når går sola ned?'},
-      {es:'¿Cuándo se pone el sol y el cielo está rojo?',en:'When does the sun go down and the sky turn red?',de:'Wann geht die Sonne unter und der Himmel wird rot?',nb:'Når går sola ned og himmelen blir rød?'}]},
+      {es:'¿Cuándo se pone el sol y el cielo está rojo?',en:'When does the sun go down and the sky turn red?',de:'Wann geht die Sonne unter und färbt den Himmel rot?',nb:'Når går sola ned og gjør himmelen rød?'}]},
   {k:'night',ic:'🌙',n:{es:'La noche',en:'Night',de:'Nacht',nb:'Natt'},
-   q:[{es:'¿Cuándo dormimos y brillan las estrellas?',en:'When do we sleep while the stars shine?',de:'Wann schlafen wir und die Sterne leuchten?',nb:'Når sover vi mens stjernene lyser?'},
+   q:[{es:'¿Cuándo dormimos y brillan las estrellas?',en:'When is it dark and starry, and we sleep?',de:'Wann schlafen wir, während die Sterne leuchten?',nb:'Når sover vi mens stjernene lyser?'},
       {es:'¿Cuándo está la luna en el cielo?',en:'When is the moon in the sky?',de:'Wann ist der Mond am Himmel?',nb:'Når er månen på himmelen?'}]}];
 const SEASONS=[
   {k:'spring',ic:'🌷',n:{es:'La primavera',en:'Spring',de:'Frühling',nb:'Vår'},
-   q:[{es:'¿Cuándo salen las primeras flores y los pájaros hacen nidos?',en:'When do the first flowers grow and birds build nests?',de:'Wann wachsen die ersten Blumen und die Vögel bauen Nester?',nb:'Når kommer de første blomstene og fuglene bygger reir?'}]},
+   q:[{es:'¿Cuándo salen las primeras flores y los pájaros hacen nidos?',en:'When do the first flowers grow and birds build nests?',de:'Wann wachsen die ersten Blumen und bauen die Vögel Nester?',nb:'Når kommer de første blomstene, og når bygger fuglene reir?'}]},
   {k:'summer',ic:'🏖️',n:{es:'El verano',en:'Summer',de:'Sommer',nb:'Sommer'},
-   q:[{es:'¿Cuándo hace mucho calor y vamos a bañarnos?',en:'When is it very hot so we go swimming?',de:'Wann ist es ganz heiß und wir gehen baden?',nb:'Når er det veldig varmt, så vi bader?'}]},
+   q:[{es:'¿Cuándo hace mucho calor y vamos a bañarnos?',en:'When is it hot enough to go swimming?',de:'Wann ist es so heiß, dass wir baden gehen?',nb:'Når er det veldig varmt, så vi bader?'}]},
   {k:'autumn',ic:'🍂',n:{es:'El otoño',en:'Autumn',de:'Herbst',nb:'Høst'},
    q:[{es:'¿Cuándo se ponen las hojas de colores y se caen?',en:'When do the leaves turn colourful and fall down?',de:'Wann werden die Blätter bunt und fallen herunter?',nb:'Når blir bladene fargerike og faller ned?'}]},
   {k:'winter',ic:'⛄',n:{es:'El invierno',en:'Winter',de:'Winter',nb:'Vinter'},
-   q:[{es:'¿Cuándo nieva y hacemos un muñeco de nieve?',en:'When does it snow so we can build a snowman?',de:'Wann schneit es und wir bauen einen Schneemann?',nb:'Når snør det, så vi kan lage snømann?'}]}];
-const SEASON_NOW={es:'¿Qué estación es ahora?',en:'Which season is it now?',de:'Welche Jahreszeit ist jetzt?',nb:'Hvilken årstid er det nå?'};
+   q:[{es:'¿Cuándo nieva y hacemos un muñeco de nieve?',en:'When does it snow so we can build a snowman?',de:'Wann schneit es, sodass wir einen Schneemann bauen können?',nb:'Når snør det, så vi kan lage snømann?'}]}];
+const SEASON_NOW={es:'¿Qué estación es ahora?',en:'Which season is it now?',de:'Welche Jahreszeit haben wir jetzt?',nb:'Hvilken årstid er det nå?'};
 const seasonNow=d=>{const m=(d||new Date()).getMonth();return m<2||m===11?'winter':m<5?'spring':m<8?'summer':'autumn';};   // northern half of the world
-const CLOCK_Q={es:'¿Qué reloj marca {h}?',en:'Which clock says {h}?',de:'Wo ist es {h}?',nb:'Hvilken klokke viser {h}?'};
+const CLOCK_Q={es:'¿Qué reloj marca {h}?',en:'Which clock says {h}?',de:'Welche Uhr zeigt {h}?',nb:'Finn {h}!'};
 function hourWords(h,L){
   if(L==='es')return h===1?'la una':'las '+NUM_W.es[h];
   if(L==='en')return NUM_W.en[h]+' o’clock';
@@ -192,12 +192,12 @@ function weekStrip(){
 }
 function numTimeRound(){
   const L=level('time',3);$('numLevel').textContent='🕐 '+L;
-  const stage=$('numStage');stage.appendChild(weekStrip());
   /* once a day per language: what day it is today and tomorrow */
   const now=new Date(),tm=new Date(now);tm.setDate(now.getDate()+1);
   const todayLine=numFill(TODAY_TXT[lang],{d:dayName(now,lang),m:dayName(tm,lang)});
   const tag=today()+lang;
-  if(numWeekSaid!==tag){numWeekSaid=tag;say(todayLine);NR={kind:'week',done:true};
+  if(numWeekSaid!==tag){numWeekSaid=tag;$('numStage').appendChild(weekStrip());   // the week only goes with "today is …", not with the clock or season questions
+    say(todayLine);NR={kind:'week',done:true};
     $('numQ').textContent=todayLine;
     numT=setTimeout(()=>{if(activeTab==='nums'&&numMode==='time')numRound();},4200);return;}
   const r=Math.random();

@@ -15,8 +15,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Tiranosaurio rex",
-          "full": "el Tiranosaurio rex",
+          "noun": "tiranosaurio rex",
+          "full": "el tiranosaurio rex",
           "gender": "m"
         },
         "de": {
@@ -52,8 +52,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Velociraptor",
-          "full": "el Velociraptor",
+          "noun": "velociraptor",
+          "full": "el velociraptor",
           "gender": "m"
         },
         "de": {
@@ -89,8 +89,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Triceratops",
-          "full": "el Triceratops",
+          "noun": "triceratops",
+          "full": "el triceratops",
           "gender": "m"
         },
         "de": {
@@ -126,8 +126,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Estegosaurio",
-          "full": "el Estegosaurio",
+          "noun": "estegosaurio",
+          "full": "el estegosaurio",
           "gender": "m"
         },
         "de": {
@@ -163,8 +163,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Braquiosaurio",
-          "full": "el Braquiosaurio",
+          "noun": "braquiosaurio",
+          "full": "el braquiosaurio",
           "gender": "m"
         },
         "de": {
@@ -200,8 +200,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Diplodocus",
-          "full": "el Diplodocus",
+          "noun": "diplodocus",
+          "full": "el diplodocus",
           "gender": "m"
         },
         "de": {
@@ -237,8 +237,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Anquilosaurio",
-          "full": "el Anquilosaurio",
+          "noun": "anquilosaurio",
+          "full": "el anquilosaurio",
           "gender": "m"
         },
         "de": {
@@ -274,8 +274,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Parasaurolophus",
-          "full": "el Parasaurolophus",
+          "noun": "parasaurolophus",
+          "full": "el parasaurolophus",
           "gender": "m"
         },
         "de": {
@@ -311,8 +311,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Espinosaurio",
-          "full": "el Espinosaurio",
+          "noun": "espinosaurio",
+          "full": "el espinosaurio",
           "gender": "m"
         },
         "de": {
@@ -348,8 +348,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Paquicefalosaurio",
-          "full": "el Paquicefalosaurio",
+          "noun": "paquicefalosaurio",
+          "full": "el paquicefalosaurio",
           "gender": "m"
         },
         "de": {
@@ -385,8 +385,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Carnotauro",
-          "full": "el Carnotauro",
+          "noun": "carnotauro",
+          "full": "el carnotauro",
           "gender": "m"
         },
         "de": {
@@ -405,7 +405,7 @@
       "facts": [
         {
           "en": "It had two horns over its eyes and even tinier arms than Tyrannosaurus.",
-          "es": "Tenía dos cuernos sobre los ojos y unos brazos aún más pequeños que el tiranosaurio.",
+          "es": "Tenía dos cuernos sobre los ojos y unos brazos aún más pequeños que los del tiranosaurio.",
           "de": "Er hatte zwei Hörner über den Augen und noch kleinere Ärmchen als der Tyrannosaurus.",
           "nb": "Den hadde to horn over øynene og enda mindre armer enn Tyrannosaurus."
         }
@@ -422,8 +422,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Dilofosaurio",
-          "full": "el Dilofosaurio",
+          "noun": "dilofosaurio",
+          "full": "el dilofosaurio",
           "gender": "m"
         },
         "de": {
@@ -459,8 +459,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Estiracosaurio",
-          "full": "el Estiracosaurio",
+          "noun": "estiracosaurio",
+          "full": "el estiracosaurio",
           "gender": "m"
         },
         "de": {
@@ -496,8 +496,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Iguanodonte",
-          "full": "el Iguanodonte",
+          "noun": "iguanodonte",
+          "full": "el iguanodonte",
           "gender": "m"
         },
         "de": {
@@ -533,8 +533,8 @@
         },
         "es": {
           "article": "el",
-          "noun": "Terizinosaurio",
-          "full": "el Terizinosaurio",
+          "noun": "terizinosaurio",
+          "full": "el terizinosaurio",
           "gender": "m"
         },
         "de": {

@@ -21,7 +21,7 @@ const VISITOR_LIST=[
   {id:'v_peacock',ic:'🦚',when:'week',n:['der Pfau','the peacock','el pavo real','påfuglen'],
    l:['Ein Pfau! Er schlägt ein Rad mit bunten Federn. Wie schön!','A peacock! It spreads its colourful feathers like a fan. How pretty!','¡Un pavo real! Abre su cola de plumas de colores. ¡Qué bonito!','En påfugl! Den slår ut de fargerike fjærene sine. Så fint!']},
   {id:'v_sloth',ic:'🦥',when:'week',n:['das Faultier','the sloth','el perezoso','dovendyret'],
-   l:['Ein Faultier! Es ist ganz, ganz langsam... und gähnt. Aaah!','A sloth! It is very, very slow... and it yawns. Aaah!','¡Un perezoso! Es muy, muy lento... y bosteza. ¡Aaah!','Et dovendyr! Det er veldig, veldig sakte... og gjesper. Aaah!']},
+   l:['Ein Faultier! Es ist ganz, ganz langsam... und gähnt. Aaah!','A sloth! It is very, very slow... and it yawns. Aaah!','¡Un perezoso! Es muy, muy lento... y bosteza. ¡Aaah!','Et dovendyr! Det beveger seg veldig, veldig sakte... og gjesper. Aaah!']},
   {id:'v_penguin',ic:'🐧',when:'winter',n:['der Winter-Pinguin','the winter penguin','el pingüino de invierno','vinterpingvinen'],
    l:['Ein Pinguin! Er kommt nur im Winter, wenn es schneit. Er watschelt so lustig!','A penguin! It only comes in winter when it snows. It waddles so funnily!','¡Un pingüino! Solo viene en invierno, cuando nieva. ¡Camina muy gracioso!','En pingvin! Den kommer bare om vinteren når det snør. Den vagger så morsomt!']},
   {id:'v_bunny',ic:'🐰',when:'easter',n:['der Osterhase','the Easter bunny','el conejo de Pascua','påskeharen'],

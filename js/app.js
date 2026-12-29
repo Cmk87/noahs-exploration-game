@@ -1,3 +1,4 @@
+let wordsLang='';   // the language the Words question was asked in (set in showTab/setLang)
 /* =============================================================
    9. TABS / LANGUAGE / PARENT
 ============================================================= */
@@ -6,7 +7,7 @@ const TABS=[
   {id:'trace', icon:'✍️', es:'Escribir',en:'Write',   de:'Schreiben',nb:"Skrive"},
   {id:'read',  icon:'📚', es:'Leer',    en:'Reading', de:'Lesen',nb:"Lese"},
   {id:'words', icon:'🖼️', es:'Palabras',en:'Words',   de:'Wörter',nb:"Ord"},
-  {id:'ear',   icon:'👂', es:'Escucha', en:'Listen',  de:'Hören',nb:"Lytt"},
+  {id:'ear',   icon:'👂', es:'Escucha', en:'Listen',  de:'Hören',nb:"Lytte"},
   {id:'nums',  icon:'🔢', es:'Números', en:'Numbers', de:'Zahlen',nb:"Tall"},
   {id:'act',   icon:'🦖', es:'Dino Show',en:'Dino Show',de:'Dino-Show',nb:"Dinoshow"},
   {id:'jobs',  icon:'👷', es:'Oficios', en:'Jobs',    de:'Berufe',nb:"Jobber"},
@@ -107,7 +108,7 @@ function showTab(id, opt){
   if(id==='trace'){if(opt&&opt.traceMode)enterTrace(opt.traceMode);else showTrace(true);}
   if(id==='read'){showRead();}
   if(id==='jobs'){showJobs();}
-  if(id==='words'){buildChips();if(!target)newRound();else sayPrompt();}
+  if(id==='words'){buildChips();if(!target||wordsLang!==lang)newRound();else sayPrompt();wordsLang=lang;}
   if(id==='ear'){newEarRound();}
   if(id==='nums'){showNums();}
   if(id==='act'){showAct();}
@@ -128,6 +129,7 @@ function showTab(id, opt){
 }
 function setLang(code,btn){
   bridgeStop();stopVoice();
+  if(typeof holdT!=='undefined'&&holdT){clearTimeout(holdT);holdT=null;const pr=$('praise');if(pr)pr.style.display='none';}   // praise pause of the old language
   lang=code;
   document.documentElement.lang=code;
   try{localStorage.setItem('sl_current_lang',code);}catch(e){}
@@ -145,12 +147,12 @@ function setLang(code,btn){
     else if(mode==='words'){renderWordHead();say(writeCur[lang]);}
     else sayCurrent();
   }
-  else if(activeTab==='words'){buildChips();newRound();}
+  else if(activeTab==='words'){buildChips();newRound();wordsLang=lang;}
   else if(activeTab==='ear')newEarRound();
   else if(activeTab==='nums')showNums();
   else if(activeTab==='read')readRound();
   else if(activeTab==='jobs')jobOnLang();
-  else if(activeTab==='act')showAct();
+  else if(activeTab==='act')showAct(true);
   else if(activeTab==='space'){if(typeof spaceRelang==='function'&&SPACEBOOK)spaceRelang();else{spaceQuiz=false;selectPlanet(selected);}}
   else if(activeTab==='geo'){if(GEO.mode!=='explore')setGeoMode(GEO.mode);else showGeo();}
   else if(activeTab==='city')CITY.onLang();
@@ -210,7 +212,7 @@ function renderNote(recs){
      de:{title:'📝 Notiz der Woche',none:'Noch nichts: Die Notiz füllt sich beim Spielen.',tricky:'🔁 Fällt noch schwer',trickyI:'in den letzten 7 Tagen verfehlt und noch nicht zweimal hintereinander richtig; kommt bald wieder dran',
         learned:'🌟 Sitzt jetzt',learnedI:'vorher verfehlt, jetzt beim ersten Versuch richtig',fresh:'🆕 Neu kennengelernt',coll:'🐾 Neue Sticker',dino:'🦴 Neue Dinos',
         acc:'beim ersten Versuch richtig',prev:'Vorwoche',time:'Min. gespielt'},
-     nb:{title:'📝 Notatet denne uka',none:'Ingenting ennå: notatet fylles etter hvert som det blir lekt.',tricky:'🔁 Fortsatt vanskelig',trickyI:'bommet de siste 7 dagene og ikke riktig to ganger på rad ennå; de kommer snart igjen',
+     nb:{title:'📝 Notatet denne uka',none:'Ingenting ennå: notatet fylles etter hvert som barnet leker.',tricky:'🔁 Fortsatt vanskelig',trickyI:'bommet de siste 7 dagene og ikke riktig to ganger på rad ennå; de kommer snart igjen',
         learned:'🌟 Kan det nå',learnedI:'bommet før, nå riktig på første forsøk',fresh:'🆕 Nye ting',coll:'🐾 Nye klistremerker',dino:'🦴 Nye dinosaurer',
         acc:'riktig på første forsøk',prev:'uka før',time:'min lekt'}}[lang];
   const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -423,7 +425,7 @@ function renderVoices(){
     es:'La voz es la del móvil. Para que suene natural, instala una voz de alta calidad. iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → elige una voz "Premium" o "Mejorada". Android: Ajustes → Idiomas → Síntesis de voz → Google → Instalar datos de voz. Luego elígela aquí.',
     en:'The voice is the phone\'s own. To sound natural, install a high-quality voice. iPhone: Settings → Accessibility → Spoken Content → Voices → pick a "Premium" or "Enhanced" voice. Android: Settings → Languages → Text-to-speech → Google → Install voice data. Then choose it here.',
     de:'Die Stimme kommt vom Handy. Für eine natürliche Stimme eine hochwertige Stimme installieren. iPhone: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → eine „Premium“- oder „Erweitert“-Stimme laden. Android: Einstellungen → Sprachen → Sprachausgabe → Google → Sprachdaten installieren. Dann hier auswählen.',
-    nb:'Velg en norsk stemme som er installert på denne enheten.'}[lang];
+    nb:'Stemmen kommer fra telefonen. For en naturlig stemme kan du installere en stemme av høy kvalitet. iPhone: Innstillinger → Tilgjengelighet → Opplest innhold → Stemmer → velg en «Premium»- eller «Forbedret»-stemme. Android: Innstillinger → Språk → Tekst til tale → Google → Installer taledata. Velg den så her.'}[lang];
 }
 $('voiceSel').onchange=e=>{try{localStorage.setItem('sl_voice_'+lang,e.target.value);}catch(err){}
   say(VC_SAMPLE[lang]);};
@@ -450,8 +452,11 @@ $('backupFile').onchange=e=>{
   const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!['the-little-explorer','noahs-exploration-game'].includes(d.app)||!d.data)throw 0;
       if(!confirm({es:'¿Reemplazar el progreso actual con esta copia?',en:'Replace the current progress with this backup?',de:'Aktuellen Fortschritt durch diese Sicherung ersetzen?',nb:'Erstatte nåværende fremgang med denne sikkerhetskopien?'}[lang]))return;
-      Object.keys(localStorage).filter(k=>k.startsWith('sl_')&&k!=='sl_lock').forEach(k=>localStorage.removeItem(k));
-      Object.entries(d.data).forEach(([k,v])=>{if(k.startsWith('sl_')&&k!=='sl_lock')localStorage.setItem(k,v);});
+      /* The unlock pattern and this device's family-sync settings stay. Clearing is not sent to family sync as
+         deletions (that would wipe newer progress on the other devices); the restored values are. */
+      const keep=k=>k==='sl_lock'||k.startsWith('sl_sync');
+      Object.keys(localStorage).filter(k=>k.startsWith('sl_')&&!keep(k)).forEach(k=>Storage.prototype.removeItem.call(localStorage,k));
+      Object.entries(d.data).forEach(([k,v])=>{if(k.startsWith('sl_')&&!keep(k))localStorage.setItem(k,v);});
       location.reload();
     }catch(err){$('backupMsg').textContent={es:'❌ Ese archivo no es una copia válida',en:'❌ That file is not a valid backup',de:'❌ Das ist keine gültige Sicherung',nb:'❌ Den filen er ikke en gyldig sikkerhetskopi'}[lang];}};
   r.readAsText(f);e.target.value='';
@@ -560,7 +565,7 @@ function unlock(e){
   gate.style.display='none';
   advEnsure();showTab('home');
   if(timeLimit&&logDay().sec>=(timeLimit+(logDay().extra||0))*60){goToSleep();return;}
-  const hello=ADV.done?{es:'¡Hola! Ya has hecho tu aventura de hoy.',en:'Hi! You already did today\'s adventure.',de:'Hallo! Dein Abenteuer heute hast du schon geschafft.',nb:'Hei! Du har allerede gjort dagens eventyr.'}[lang]
+  const hello=ADV.done?{es:'¡Hola! Ya has hecho tu aventura de hoy.',en:'Hi! You\'ve already done today\'s adventure.',de:'Hallo! Dein Abenteuer heute hast du schon geschafft.',nb:'Hei! Du har allerede gjort dagens eventyr.'}[lang]
     :{es:'¡Hola! ¿Empezamos la aventura?',en:'Hi! Shall we start the adventure?',de:'Hallo! Wollen wir das Abenteuer starten?',nb:'Hei! Skal vi starte eventyret?'}[lang];
   const touring=tourMaybe();   // the very first start on this device: a short guide instead of the hello (js/tour.js)
   const party=!touring&&birthdayParty();
@@ -722,7 +727,7 @@ function advArrive(tab){
   if(tab==='jobs'&&jobBusy()){setTimeout(()=>advArrive(tab),400);return;}   // don't pull him off a job he is still playing
   rainEmoji(['⭐','🗺️','✨'],16);[784,988,1175,1568].forEach((f,i)=>beep(f,i*0.09,0.2,'triangle',0.16));
   if(ADV.done){showTab('adv');setTimeout(advFinish,600);}
-  else{say({es:'¡Parada conseguida! ¡Sigamos!',en:'Stop done! On we go!',de:'Station geschafft! Weiter geht\'s!',nb:'Stoppet er fullført! Vi går videre!'}[lang]);showTab('adv');}
+  else{say({es:'¡Parada conseguida! ¡Sigamos!',en:'That stop is done! On we go!',de:'Station geschafft! Weiter geht\'s!',nb:'Stoppet er fullført! Vi går videre!'}[lang]);showTab('adv');}
 }
 function advFinish(){
   fanfare();rainEmoji(['🏆','⭐','🦖','🎉','✨'],34);
@@ -759,7 +764,7 @@ setInterval(()=>{
   if(!timeLimit)return;
   const left=(timeLimit+(d.extra||0))*60-d.sec;
   if(left<=300&&left>295-5&&!warned5){warned5=true;mascot('wave',2500);
-    say({es:'¡Quedan cinco minutos!',en:'Five more minutes!',de:'Noch fünf Minuten!',nb:'Fem minutter igjen!'}[lang]);}
+    say({es:'¡Quedan cinco minutos!',en:'Five minutes left!',de:'Noch fünf Minuten!',nb:'Fem minutter igjen!'}[lang]);}
   if(left<=0)goToSleep();
 },5000);
 function goToSleep(){

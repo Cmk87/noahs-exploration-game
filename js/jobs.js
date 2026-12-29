@@ -9,16 +9,16 @@
    A right answer in the first two also opens that job's little game.
 ============================================================= */
 const JOBS=[
- {k:'fire',c:'#3A3F52',n:{de:['der Feuerwehrmann','die Feuerwehrfrau'],en:['the firefighter','the firefighter'],nb:['en brannkonstabel','en brannkonstabel'],es:['el bombero','la bombera']},
+ {k:'fire',c:'#3A3F52',n:{de:['der Feuerwehrmann','die Feuerwehrfrau'],en:['the firefighter','the firefighter'],nb:['en brannmann','en brannkvinne'],es:['el bombero','la bombera']},
   scene:'🏠🔥',fixed:'🏠💧',thing:'🧯',
-  need:{de:'Oh nein, das Haus brennt! Wer hilft?',en:'Oh no, the house is on fire! Who can help?',nb:'Å nei, huset brenner! Hvem kan hjelpe?',es:'¡Oh no, la casa se quema! ¿Quién ayuda?'},
+  need:{de:'Oh nein, das Haus brennt! Wer hilft?',en:'Oh no, the house is on fire! Who can help?',nb:'Å nei, huset brenner! Hvem kan hjelpe?',es:'¡Oh, no! ¡La casa se está quemando! ¿Quién ayuda?'},
   help:{de:'{P} löscht das Feuer!',en:'{P} puts out the fire!',nb:'{P} slukker brannen!',es:'¡{P} apaga el fuego!'},
   use:{de:'{P} löscht mit dem Feuerlöscher das Feuer.',en:'{P} puts out fires with the fire extinguisher.',nb:'{P} slukker branner med brannslokkeren.',es:'{P} apaga el fuego con el extintor.'}},
  {k:'police',c:'#2F4F9A',n:{de:['der Polizist','die Polizistin'],en:['the police officer','the police officer'],nb:['en politibetjent','en politibetjent'],es:['el policía','la policía']},
   scene:'🚗🚦🚙',fixed:'🚦👍',thing:'🚨',
   need:{de:'Auf der Kreuzung gibt es ein Durcheinander! Wer hilft?',en:'There is a muddle at the crossroads! Who can help?',nb:'Det er rot i krysset! Hvem kan hjelpe?',es:'¡Hay un lío en el cruce! ¿Quién ayuda?'},
   help:{de:'{P} regelt den Verkehr!',en:'{P} directs the traffic!',nb:'{P} styrer trafikken!',es:'¡{P} dirige el tráfico!'},
-  use:{de:'{P} fährt mit Blaulicht zum Einsatz.',en:'{P} drives to help with flashing lights.',nb:'{P} kjører og hjelper med blålys.',es:'{P} va a ayudar con la sirena puesta.'}},
+  use:{de:'{P} fährt mit Blaulicht zum Einsatz.',en:'{P} drives to help with flashing lights.',nb:'{P} kjører med blålys for å hjelpe.',es:'{P} va a ayudar con la sirena puesta.'}},
  {k:'doctor',c:'#FFFFFF',n:{de:['der Arzt','die Ärztin'],en:['the doctor','the doctor'],nb:['en lege','en lege'],es:['el médico','la médica']},
   scene:'🤒',fixed:'😊',thing:'🩺',
   need:{de:'Das Kind ist krank. Wer hilft?',en:'The child is ill. Who can help?',nb:'Barnet er sykt. Hvem kan hjelpe?',es:'El niño está enfermo. ¿Quién ayuda?'},
@@ -34,9 +34,9 @@ const JOBS=[
   need:{de:'Die Familie hat Hunger auf frisches Brot. Wer hilft?',en:'The family is hungry for fresh bread. Who can help?',nb:'Familien er sulten på ferskt brød. Hvem kan hjelpe?',es:'La familia tiene hambre de pan recién hecho. ¿Quién ayuda?'},
   help:{de:'{P} backt frisches Brot!',en:'{P} bakes fresh bread!',nb:'{P} baker ferskt brød!',es:'¡{P} hornea pan fresco!'},
   use:{de:'{P} backt Brezeln.',en:'{P} bakes pretzels.',nb:'{P} baker kringler.',es:'{P} hornea pretzels.'}},
- {k:'builder',c:'#FF8A3D',n:{de:['der Bauarbeiter','die Bauarbeiterin'],en:['the builder','the builder'],nb:['en byggmester','en byggmester'],es:['el albañil','la albañil']},
+ {k:'builder',c:'#FF8A3D',n:{de:['der Bauarbeiter','die Bauarbeiterin'],en:['the builder','the builder'],nb:['en bygningsarbeider','en bygningsarbeider'],es:['el albañil','la albañil']},
   scene:'🏚️',fixed:'🏠✨',thing:'🧱',
-  need:{de:'Das Haus ist kaputt. Wer hilft?',en:'The house is broken. Who can help?',nb:'Huset er ødelagt. Hvem kan hjelpe?',es:'La casa está rota. ¿Quién ayuda?'},
+  need:{de:'Das Haus ist kaputt. Wer hilft?',en:'The house is broken. Who can help?',nb:'Huset er ødelagt. Hvem kan hjelpe?',es:'La casa se ha caído. ¿Quién ayuda?'},
   help:{de:'{P} baut das Haus wieder auf!',en:'{P} builds the house up again!',nb:'{P} bygger huset opp igjen!',es:'¡{P} vuelve a construir la casa!'},
   use:{de:'{P} baut mit Ziegelsteinen eine Mauer.',en:'{P} builds a wall with bricks.',nb:'{P} bygger en mur av murstein.',es:'{P} construye un muro con ladrillos.'}},
  {k:'teacher',c:'#9A6ACF',n:{de:['der Lehrer','die Lehrerin'],en:['the teacher','the teacher'],nb:['en lærer','en lærer'],es:['el maestro','la maestra']},
@@ -64,7 +64,7 @@ const JT={
   thingQ:{de:'Wem gehört das?',en:'Who does this belong to?',nb:'Hvem sitt er dette?',es:'¿De quién es esto?'},
   pick:{de:'Was möchtest du heute sein?',en:'What do you want to be today?',nb:'Hva vil du være i dag?',es:'¿Qué quieres ser hoy?'},
   isA:{de:'Das ist {P}.',en:'That is {P}.',nb:'Det er {P}.',es:'Ese es {P}.'},isAf:{de:'Das ist {P}.',en:'That is {P}.',nb:'Det er {P}.',es:'Esa es {P}.'},
-  play:{de:'Mitspielen!',en:'Play!',nb:'Vær med!',es:'¡Jugar!'},again:{de:'Nochmal',en:'Again',nb:'Igjen',es:'Otra vez'},other:{de:'Andere Arbeit',en:'Another job',nb:'En annen jobb',es:'Otro trabajo'}};
+  play:{de:'Mitspielen!',en:'Play!',nb:'Vær med!',es:'¡Jugar!'},again:{de:'Nochmal',en:'Again',nb:'Igjen',es:'Otra vez'},other:{de:'Ein anderer Beruf',en:'Another job',nb:'En annen jobb',es:'Otro oficio'}};
 SKILL_START.jobs={de:1,en:1,es:1,nb:1};SKILL_MAX.jobs=3;
 const jcap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const jName=(j,fem,L)=>j.n[L||lang][fem?1:0];
@@ -189,11 +189,7 @@ function jobOnLang(){
   if(end){const btns=[...end.children];if(btns[0])btns[0].textContent=JT.again[lang];if(btns[1])btns[1].textContent=JT.other[lang];
     $('jobPrompt').textContent=T.done[lang];return;}
   if(T.houses)$('jobPrompt').textContent=mailAsk(r.want);
-  else if(T.letters){const L=document.querySelector('.jBoard');
-    const c=L?L.textContent.toLowerCase():'';
-    if(L)L.textContent=lang==='de'?c.toUpperCase():c;
-    $('jobPrompt').textContent=T.go[lang]+(L?' '+L.textContent:'');
-    say(T.go[lang]+(c?' '+letterSpoken(c):''));return;}
+  else if(T.letters){jobTask(r.j,r.fem,r.skin);return;}   // pictures and answer depend on the language's letter words
   else $('jobPrompt').textContent=T.go[lang];
   say($('jobPrompt').textContent);
 }
@@ -214,7 +210,7 @@ const TASKS={
     go:{de:'Winke die Autos über die Kreuzung! Tippe auf jedes Auto.',en:'Wave the cars across the crossroads! Tap each car.',nb:'Vink bilene over krysset! Trykk på hver bil.',es:'¡Haz pasar los coches por el cruce! Toca cada coche.'},
     done:{de:'Alle Autos sind sicher über die Kreuzung!',en:'All the cars got safely across!',nb:'Alle bilene kom trygt over!',es:'¡Todos los coches cruzaron sin peligro!'}},
   doctor:{bg:'#EAF6FF',deco:[['🧸',50,55,130]],targets:[[38,46],[60,62],[44,76]],from:'🔴',to:'🩹',count:1,
-    go:{de:'Der Teddy hat drei Aua-Stellen. Klebe Pflaster drauf!',en:'Teddy has three sore spots. Put plasters on them!',nb:'Bamsen har tre vondter. Sett på plaster!',es:'El osito tiene tres heridas. ¡Ponle tiritas!'},
+    go:{de:'Der Teddy hat drei Aua-Stellen. Klebe Pflaster drauf!',en:'Teddy has three sore spots. Put plasters on them!',nb:'Bamsen har tre vonde steder. Sett på plaster!',es:'El osito tiene tres heridas. ¡Ponle tiritas!'},
     done:{de:'Der Teddy ist wieder gesund!',en:'Teddy is better again!',nb:'Bamsen er frisk igjen!',es:'¡El osito ya está bien!'}},
   vet:{bg:'#E6F4E6',deco:[],targets:[[25,55],[50,55],[75,55]],from:['🐶','🐱','🐰'],to:'💖',keep:1,count:1,
     go:{de:'Drei Tiere sind krank. Tippe sie an und mach sie gesund!',en:'Three animals are sick. Tap them to make them better!',nb:'Tre dyr er syke. Trykk på dem så de blir friske!',es:'Tres animales están enfermos. ¡Tócalos para curarlos!'},
@@ -235,7 +231,7 @@ const TASKS={
     done:{de:'Alle Tiere sind satt!',en:'All the animals are full!',nb:'Alle dyrene er mette!',es:'¡Todos los animales están llenos!'}},
   pilot:{bg:'#BFE6FA',deco:[['✈️',12,50,54,'plane']],targets:[[40,24],[62,62],[86,34]],from:'⭐',to:'',fly:1,count:1,
     go:{de:'Flieg zu allen Sternen! Tippe auf die Sterne.',en:'Fly to all the stars! Tap the stars.',nb:'Fly til alle stjernene! Trykk på stjernene.',es:'¡Vuela hasta todas las estrellas! Toca las estrellas.'},
-    done:{de:'Wir sind gelandet! Gute Reise!',en:'We have landed! Have a good trip!',nb:'Vi har landet! God tur!',es:'¡Hemos aterrizado! ¡Buen viaje!'}}};
+    done:{de:'Wir sind gelandet! Gute Reise!',en:'We have landed! Have a good trip!',nb:'Vi har landet! God tur!',es:'¡Hemos aterrizado! ¡Disfrutad de las vacaciones!'}}};
 const ANIMAL_SAYS={de:['Muh!','Oink!','Mäh!','Gack!'],nb:['Mø!','Nøff!','Bæ!','Klukk!'],en:['Moo!','Oink!','Baa!','Cluck!'],es:['¡Muu!','¡Oinc!','¡Bee!','¡Coc!']};
 function jobTask(j,fem,skin){
   clearTimeout(jobT);const T=TASKS[j.k],r={kind:'task',j,fem,skin,n:0};JR=r;

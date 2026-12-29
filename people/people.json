@@ -174,7 +174,7 @@
           "nb": "Mayaene hadde et eget tegn for tallet null, formet som et lite skjell!"
         },
         {
-          "en": "The Maya played a ball game where you could not touch the rubber ball with your hands, you bounced it with your hips!",
+          "en": "The Maya played a ball game where you could not touch the rubber ball with your hands. You bounced it with your hips!",
           "es": "¡Los mayas jugaban a un juego de pelota en el que no se podía tocar la pelota con las manos: la golpeaban con la cadera!",
           "de": "Die Maya spielten ein Ballspiel, bei dem man den Gummiball nicht mit den Händen berühren durfte – man stieß ihn mit der Hüfte!",
           "nb": "Mayaene spilte et ballspill der du ikke kunne ta på gummiballen med hendene. Du spratt den med hoftene!"
@@ -329,12 +329,12 @@
         {
           "en": "A boy started learning to be a knight when he was only about seven years old, as a helper called a page!",
           "es": "¡Un niño empezaba a aprender a ser caballero con unos siete años, como ayudante llamado paje!",
-          "de": "Ein Junge fing schon mit etwa sieben Jahren an, Ritter zu lernen – zuerst als Helfer, als Page!",
+          "de": "Ein Junge begann schon mit etwa sieben Jahren seine Ausbildung zum Ritter – zuerst als Helfer, als Page!",
           "nb": "En gutt begynte å lære å bli ridder da han bare var omtrent sju år, som en hjelper som kalles pasje!"
         },
         {
           "en": "When a helmet covered his face, a knight was recognized by the colorful pictures on his shield and clothes, called a coat of arms!",
-          "es": "¡Cuando el casco le tapaba la cara, al caballero se le reconocía por los dibujos de colores de su escudo, llamados blasón!",
+          "es": "¡Cuando el casco le tapaba la cara, al caballero se le reconocía por los dibujos de colores de su escudo: ¡su blasón!",
           "de": "Wenn der Helm sein Gesicht verdeckte, erkannte man den Ritter an den bunten Bildern auf Schild und Umhang – seinem Wappen!",
           "nb": "Når hjelmen dekket ansiktet, kjente man igjen ridderen på de fargerike bildene på skjoldet og klærne. Det kalles et våpenskjold!"
         }
@@ -602,7 +602,7 @@
           "en": "The Mongols made the biggest empire of connected lands the world has ever seen!",
           "es": "¡Los mongoles formaron el imperio de tierras unidas más grande que ha existido!",
           "de": "Die Mongolen hatten das größte zusammenhängende Reich, das es je auf der Welt gab!",
-          "nb": "Mongolene hadde det største riket der landene hang sammen, som verden noensinne har sett!"
+          "nb": "Mongolene hadde det største sammenhengende riket verden noen gang har sett!"
         }
       ]
     },
@@ -686,8 +686,8 @@
         },
         "nb": {
           "article": "en",
-          "noun": "Lakota",
-          "full": "en Lakota",
+          "noun": "lakota",
+          "full": "en lakota",
           "gender": "m"
         }
       },
@@ -740,8 +740,8 @@
         },
         "nb": {
           "article": "en",
-          "noun": "Haudenosaunee",
-          "full": "en Haudenosaunee",
+          "noun": "haudenosaunee",
+          "full": "en haudenosaunee",
           "gender": "m"
         }
       },
@@ -862,12 +862,12 @@
       "facts": [
         {
           "en": "Some famous pirates were women, like Anne Bonny and Mary Read!",
-          "es": "¡Algunas piratas famosas eran mujeres, como Anne Bonny y Mary Read!",
+          "es": "¡Algunos piratas famosos eran mujeres, como Anne Bonny y Mary Read!",
           "de": "Manche berühmten Piraten waren Frauen, zum Beispiel Anne Bonny und Mary Read!",
           "nb": "Noen kjente pirater var kvinner, som Anne Bonny og Mary Read!"
         },
         {
-          "en": "Real pirates almost never buried their treasure, they usually spent it right away!",
+          "en": "Real pirates almost never buried their treasure. They usually spent it right away!",
           "es": "¡Los piratas de verdad casi nunca enterraban sus tesoros: normalmente se los gastaban enseguida!",
           "de": "Echte Piraten haben ihren Schatz fast nie vergraben – meistens gaben sie ihn gleich aus!",
           "nb": "Ekte pirater gravde nesten aldri ned skatten sin. De brukte den opp med en gang!"
@@ -954,8 +954,8 @@
         },
         "nb": {
           "article": "en",
-          "noun": "inuit",
-          "full": "en inuit",
+          "noun": "inuitt",
+          "full": "en inuitt",
           "gender": "m"
         }
       },
@@ -970,13 +970,13 @@
           "en": "A skilled Inuit hunter can build a small igloo out of snow blocks in about an hour!",
           "es": "¡Un cazador inuit con experiencia puede construir un iglú pequeño con bloques de nieve en más o menos una hora!",
           "de": "Ein geübter Inuit-Jäger kann ein kleines Iglu aus Schneeblöcken in etwa einer Stunde bauen!",
-          "nb": "En flink inuitjeger kan bygge en liten iglo av snøblokker på omtrent en time!"
+          "nb": "En flink inuittjeger kan bygge en liten iglo av snøblokker på omtrent en time!"
         },
         {
           "en": "An Inuit mom's parka, called an amauti, has a cozy pouch in the back to carry her baby!",
           "es": "¡El abrigo de una mamá inuit, llamado amauti, tiene una bolsa calentita en la espalda para llevar al bebé!",
           "de": "Der Parka einer Inuit-Mama heißt Amauti und hat hinten eine warme Tasche für ihr Baby!",
-          "nb": "Parkasen til en inuitmamma, som kalles amauti, har en koselig pose på ryggen til babyen!"
+          "nb": "Parkasen til en inuittmamma, som kalles amauti, har en koselig pose på ryggen til babyen!"
         }
       ]
     },
@@ -1448,7 +1448,7 @@
           "en": "In flamenco, the clapping hands and stamping feet are part of the music!",
           "es": "¡En el flamenco, las palmas y el taconeo también son parte de la música!",
           "de": "Beim Flamenco gehören das Klatschen und das Stampfen mit den Füßen mit zur Musik!",
-          "nb": "I flamenco er klappingen og stampingene med føttene en del av musikken!"
+          "nb": "I flamenco er klappingen og stampingen med føttene en del av musikken!"
         },
         {
           "en": "Flamenco is so special that it is protected as a treasure for the whole world!",
@@ -1591,8 +1591,8 @@
         },
         "nb": {
           "article": "en",
-          "noun": "Māori",
-          "full": "en Māori",
+          "noun": "māori",
+          "full": "en māori",
           "gender": "m"
         }
       },
@@ -1645,8 +1645,8 @@
         },
         "nb": {
           "article": "en",
-          "noun": "Asháninka",
-          "full": "en Asháninka",
+          "noun": "asháninka",
+          "full": "en asháninka",
           "gender": "m"
         }
       },
@@ -1661,7 +1661,7 @@
           "en": "Asháninka women weave long robes called cushmas from cotton they grow themselves, and a man's has a V-shaped neck!",
           "es": "¡Las mujeres asháninka tejen túnicas largas llamadas cushmas con algodón que cultivan ellas mismas, y la de los hombres tiene el cuello en V!",
           "de": "Asháninka-Frauen weben lange Gewänder, die Cushmas, aus selbst angebauter Baumwolle – die der Männer haben einen V-Ausschnitt!",
-          "nb": "Asháninka-kvinner vever lange kapper som kalles cushma, av bomull de dyrker selv. Mannens kappe har en V-hals!"
+          "nb": "Asháninka-kvinner vever lange kapper som kalles cushma, av bomull de dyrker selv. Mennenes kapper har V-hals!"
         },
         {
           "en": "They paint fine red lines on their faces with paste from the seeds of the achiote plant!",
@@ -1751,8 +1751,8 @@
         },
         "nb": {
           "article": "en",
-          "noun": "Diné (Navajo)",
-          "full": "en Diné (Navajo)",
+          "noun": "diné (navajo)",
+          "full": "en diné (navajo)",
           "gender": "m"
         }
       },

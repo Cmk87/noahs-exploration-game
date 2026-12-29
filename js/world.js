@@ -19,7 +19,7 @@ const CONTINENTS=[
  {k:'SA',col:'#C890F0',lab:[-60,-15],view:[-84,-56,-33,13],
   es:['América del Sur','Aquí está la selva del Amazonas.'],en:['South America','The Amazon rainforest is here.'],de:['Südamerika','Hier ist der Amazonas-Regenwald.'],nb:['Sør-Amerika','Her er Amazonas-regnskogen.']},
  {k:'OC',col:'#F0D85A',lab:[134,-25],view:[110,-48,180,-5],
-  es:['Oceanía','Aquí están Australia y los canguros.'],en:['Oceania','Australia and the kangaroos are here.'],de:['Ozeanien','Hier sind Australien und die Kängurus.'],nb:['Oseania','Her er Australia og kenguruene.']},
+  es:['Oceanía','Aquí están Australia y los canguros.'],en:['Oceania','Here is Australia, where the kangaroos live.'],de:['Ozeanien','Hier sind Australien und die Kängurus.'],nb:['Oseania','Her er Australia og kenguruene.']},
  {k:'AN',col:'#E4F0F6',lab:[0,-75],view:[-180,-85,180,-60],
   es:['la Antártida','Es el lugar más frío, lleno de pingüinos.'],en:['Antarctica','It is the coldest place, full of penguins.'],de:['die Antarktis','Der kälteste Ort, voller Pinguine.'],nb:['Antarktis','Det er det kaldeste stedet, fullt av pingviner.']}
 ];
@@ -81,13 +81,16 @@ const COUNTRIES=WORLD_COUNTRIES.map(([a2,cont,enc])=>{
   return {a2,cont,rings,path,mainBox,box:[bx0,by0,bx1,by1],lab:best,area:bestA/2,shade:(h%7)/7};
 });
 const C_BY={};for(const c of COUNTRIES)if(!C_BY[c.a2]||c.area>C_BY[c.a2].area)C_BY[c.a2]=c;   // Australia also has a tiny reef entry
-const cName=c=>(WORLD_NAMES[lang]&&WORLD_NAMES[lang][c.a2])||c.a2;
+/* the generated names (i18n-iso-countries) in a few places read like a list entry, not like speech */
+const NAME_FIX={en:{FK:'Falkland Islands',VI:'US Virgin Islands',AX:'Åland Islands',GM:'Gambia'},
+  es:{PG:'Papúa Nueva Guinea',SR:'Surinam',BJ:'Benín',BW:'Botsuana',BH:'Baréin',FJ:'Fiyi',GW:'Guinea-Bisáu'}};
+const cName=c=>(NAME_FIX[lang]&&NAME_FIX[lang][c.a2])||(WORLD_NAMES[lang]&&WORLD_NAMES[lang][c.a2])||c.a2;
 /* countries that take an article (and sometimes a plural verb) in a sentence */
 const C_ART={
  de:{NL:['die',1],US:['die',1],AE:['die',1],PH:['die',1],BS:['die',1],SB:['die',1],CH:['die'],TR:['die'],UA:['die'],MN:['die'],SK:['die'],
      DO:['die'],CG:['die'],GM:['die'],CF:['die'],CI:['die'],EH:['die'],AQ:['die'],IR:['der'],IQ:['der'],SD:['der'],SS:['der'],TD:['der'],LB:['der'],YE:['der'],CD:['der'],VA:['der'],NE:['der']},
- en:{NL:['the',1],CF:['the'],US:['the'],GB:['the'],PH:['the',1],BS:['the',1],SB:['the',1],AE:['the'],DO:['the'],VA:['the'],CD:['the'],CG:['the']},
- es:{NL:['los',1],GB:['el'],AE:['los',1],AQ:['la'],CF:['la'],DO:['la'],CD:['la']},
+ en:{NL:['the',1],CF:['the'],US:['the'],GB:['the'],PH:['the',1],BS:['the',1],SB:['the',1],FO:['the',1],KY:['the',1],MH:['the',1],TC:['the',1],GM:['the'],AE:['the'],DO:['the'],VA:['the'],CD:['the'],CG:['the']},
+ es:{NL:['los',1],GB:['el'],AE:['los',1],AQ:['la'],CF:['la'],DO:['la'],CD:['la'],FO:['las',1],FK:['las',1],KY:['las',1],SB:['las',1],MH:['las',1],BM:['las',1],BS:['las',1],KM:['las',1],SC:['las',1],TC:['las',1]},
  nb:{}};
 function cNP(c){const a=(C_ART[lang]||{})[c.a2];return {np:(a?a[0]+' ':'')+cName(c),pl:!!(a&&a[1])};}
 const deDel=t=>t.replace(/\bde el\b/g,'del');
