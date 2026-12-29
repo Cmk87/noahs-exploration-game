@@ -230,10 +230,10 @@ function renderNote(recs){
 function renderParent(){
   renderNew();renderParts();
   const ui=lang;
-  const L={es:['Su nombre','Niveles','Palabras que más falla','Borrar'],
-           en:['His name','Levels','Most-missed words','Reset'],
-           de:['Sein Name','Level','Meist verfehlte Wörter','Zurücksetzen'],
-           nb:['Navnet hans','Nivåer','Ord som ofte bommes','Nullstill']}[ui];
+  const L={es:['Nombre del niño/a','Niveles','Palabras que más falla','Borrar'],
+           en:['Child’s name','Levels','Most-missed words','Reset'],
+           de:['Name des Kindes','Level','Meist verfehlte Wörter','Zurücksetzen'],
+           nb:['Barnets navn','Nivåer','Ord som ofte bommes','Nullstill']}[ui];
   document.getElementById('pNameTitle').textContent=L[0];
   renderVoices();
   /* ---- this week ---- */

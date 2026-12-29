@@ -5,10 +5,14 @@ const SYNC_TEXT = {
   en: {
     title: '🔁 Sync devices',
     notSet: 'Not set up yet. Add the Supabase address and the anon key in js/sync-config.js, then publish the site again.',
-    help: 'One device creates a code. The other types that same code once. Stars, points and stickers then stay together. No name is sent.',
+    help: 'One device creates a code. On the other, type the code once or scan its QR code with the camera. Stars, points and stickers then stay together. No name is sent.',
+    scan: 'On the other device: type this code under ⚙ → Sync devices, or scan the QR code with the camera.',
+    iphone: 'iPhone with the app on the home screen: type the code inside the app (the camera opens Safari, which keeps its own copy).',
+    joinAsk: 'Join the family code {c}? Stars, points and stickers are combined with the other devices.',
+    joinSwitch: 'This device already syncs with {o}. Switch to {c}?',
     create: 'Create family code',
     join: 'Join',
-    placeholder: 'TIGER-4821-XXXXXXXX',
+    placeholder: 'TIGER-K7P2',
     active: 'This device is syncing',
     stop: 'Stop syncing',
     stopAsk: 'Stop syncing this device? The other device keeps its copy.',
@@ -20,10 +24,14 @@ const SYNC_TEXT = {
   de: {
     title: '🔁 Geräte abgleichen',
     notSet: 'Noch nicht eingerichtet. Die Supabase-Adresse und den anon-Schlüssel in js/sync-config.js eintragen und die Seite neu veröffentlichen.',
-    help: 'Ein Gerät macht einen Code. Das andere tippt genau diesen Code einmal ein. Sterne, Punkte und Sticker bleiben dann zusammen. Es wird kein Name geschickt.',
+    help: 'Ein Gerät macht einen Code. Auf dem anderen den Code einmal eintippen oder den QR-Code mit der Kamera scannen. Sterne, Punkte und Sticker bleiben dann zusammen. Es wird kein Name geschickt.',
+    scan: 'Auf dem anderen Gerät: diesen Code unter ⚙ → Geräte abgleichen eintippen oder den QR-Code mit der Kamera scannen.',
+    iphone: 'iPhone mit der App auf dem Home-Bildschirm: den Code in der App eintippen (die Kamera öffnet Safari, das eine eigene Kopie hat).',
+    joinAsk: 'Dem Familiencode {c} beitreten? Sterne, Punkte und Sticker werden mit den anderen Geräten zusammengelegt.',
+    joinSwitch: 'Dieses Gerät gleicht schon mit {o} ab. Zu {c} wechseln?',
     create: 'Familiencode erstellen',
     join: 'Beitreten',
-    placeholder: 'TIGER-4821-XXXXXXXX',
+    placeholder: 'TIGER-K7P2',
     active: 'Dieses Gerät gleicht ab',
     stop: 'Abgleich stoppen',
     stopAsk: 'Abgleich auf diesem Gerät stoppen? Das andere Gerät behält seine Kopie.',
@@ -35,10 +43,14 @@ const SYNC_TEXT = {
   es: {
     title: '🔁 Sincronizar',
     notSet: 'Aún no está preparado. Escribe la dirección de Supabase y la clave anon en js/sync-config.js y vuelve a publicar.',
-    help: 'Un aparato crea un código. El otro escribe ese mismo código una vez. Estrellas, puntos y stickers se quedan juntos. No se envía ningún nombre.',
+    help: 'Un aparato crea un código. En el otro, escribe el código una vez o escanea su código QR con la cámara. Estrellas, puntos y stickers se quedan juntos. No se envía ningún nombre.',
+    scan: 'En el otro aparato: escribe este código en ⚙ → Sincronizar, o escanea el código QR con la cámara.',
+    iphone: 'iPhone con la app en la pantalla de inicio: escribe el código dentro de la app (la cámara abre Safari, que guarda su propia copia).',
+    joinAsk: '¿Unirse al código familiar {c}? Estrellas, puntos y stickers se juntan con los otros aparatos.',
+    joinSwitch: 'Este aparato ya se sincroniza con {o}. ¿Cambiar a {c}?',
     create: 'Crear código familiar',
     join: 'Unirse',
-    placeholder: 'TIGER-4821-XXXXXXXX',
+    placeholder: 'TIGER-K7P2',
     active: 'Este aparato se sincroniza',
     stop: 'Dejar de sincronizar',
     stopAsk: '¿Dejar de sincronizar este aparato? El otro conserva su copia.',
@@ -50,10 +62,14 @@ const SYNC_TEXT = {
   nb: {
     title: '🔁 Synk enheter',
     notSet: 'Ikke satt opp ennå. Skriv Supabase-adressen og anon-nøkkelen i js/sync-config.js, og publiser siden på nytt.',
-    help: 'Én enhet lager en kode. Den andre skriver den samme koden én gang. Stjerner, poeng og klistremerker blir da sammen. Ikke noe navn blir sendt.',
+    help: 'Én enhet lager en kode. På den andre skriver du koden én gang eller skanner QR-koden med kameraet. Stjerner, poeng og klistremerker blir da sammen. Ikke noe navn blir sendt.',
+    scan: 'På den andre enheten: skriv denne koden under ⚙ → Synkroniser enheter, eller skann QR-koden med kameraet.',
+    iphone: 'iPhone med appen på hjemskjermen: skriv koden inne i appen (kameraet åpner Safari, som har sin egen kopi).',
+    joinAsk: 'Bli med i familiekoden {c}? Stjerner, poeng og klistremerker slås sammen med de andre enhetene.',
+    joinSwitch: 'Denne enheten synkroniserer allerede med {o}. Bytte til {c}?',
     create: 'Lag familie-kode',
     join: 'Bli med',
-    placeholder: 'TIGER-4821-XXXXXXXX',
+    placeholder: 'TIGER-K7P2',
     active: 'Denne enheten synker',
     stop: 'Stopp synk',
     stopAsk: 'Stoppe synk på denne enheten? Den andre enheten beholder sin kopi.',
@@ -212,6 +228,31 @@ async function syncPush() {
   } catch (e) { syncMsg = syncT().offline; }
   syncRender();
 }
+/* The QR code holds a link to this app with the code after #join=. Scanned with a phone camera it opens the app,
+   which asks once whether to join (syncJoinLink). */
+function syncJoinUrl(code) { return location.href.split('#')[0].split('?')[0] + '#join=' + encodeURIComponent(code); }
+function syncQr(code) {
+  if (typeof qrcode !== 'function') return '';
+  try { const q = qrcode(0, 'M'); q.addData(syncJoinUrl(code)); q.make(); return q.createSvgTag({ cellSize: 5, margin: 3, scalable: true }); }
+  catch (e) { return ''; }
+}
+function syncJoin(code) {
+  syncSaveState({ code, rev: 0 });
+  syncMsg = '';
+  syncRender();
+  syncPull().catch(() => {});
+}
+function syncJoinLink() {
+  const m = /[#&]join=([^&]+)/.exec(location.hash || '');
+  if (!m) return;
+  try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {}
+  const code = SyncMerge.syncNormalizeCode(decodeURIComponent(m[1]));
+  if (!SyncMerge.syncCodeOk(code) || !syncConfigured()) return;
+  const st = syncState(), T = syncT();
+  if (st && st.code === code) return;
+  const ask = (st && st.code ? T.joinSwitch.replace('{o}', st.code) : T.joinAsk).replace('{c}', code);
+  if (confirm(ask)) syncJoin(code);
+}
 function syncRender() {
   const box = document.getElementById('syncBody');
   const title = document.getElementById('syncTitle');
@@ -224,7 +265,7 @@ function syncRender() {
     return;
   }
   if (st && st.code) {
-    box.innerHTML = `<p class="syncNote">${T.active}</p><div class="syncCode">${st.code}</div><p class="syncNote">${syncMsg || ''}</p><button type="button" class="btn" id="syncStop">${T.stop}</button>`;
+    box.innerHTML = `<p class="syncNote">${T.active}</p><div class="syncCode">${st.code}</div><p class="syncNote">${T.scan}</p><div class="syncQr">${syncQr(st.code)}</div><p class="syncNote syncSmall">${T.iphone}</p><p class="syncNote">${syncMsg || ''}</p><button type="button" class="btn" id="syncStop">${T.stop}</button>`;
     const b = document.getElementById('syncStop');
     if (b) b.onclick = () => {
       if (!confirm(T.stopAsk)) return;
@@ -250,13 +291,13 @@ function syncRender() {
   document.getElementById('syncJoin').onclick = () => {
     const code = SyncMerge.syncNormalizeCode(document.getElementById('syncCodeInput').value);
     if (!SyncMerge.syncCodeOk(code)) { syncMsg = T.bad; syncRender(); return; }
-    syncSaveState({ code, rev: 0 });
-    syncMsg = '';
-    syncPull().catch(() => {});
+    syncJoin(code);
   };
 }
 function syncBoot() {
   syncRender();
+  syncJoinLink();
+  window.addEventListener('hashchange', syncJoinLink);   // the app was already open when the link came in
   if (syncState() && syncState().code && syncConfigured()) syncPull().catch(() => {});
   window.addEventListener('focus', () => { if (syncState() && syncState().code) syncPull().catch(() => {}); });
   document.addEventListener('visibilitychange', () => {
