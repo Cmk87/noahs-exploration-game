@@ -83,6 +83,7 @@ function showStickers(){
       b.innerHTML=`${stkPicture(id,'stkPic',got)}<span class="stkName">${got?e.n[L]:'?'}</span>${fresh?`<span class="stkNew">${{es:'nuevo',en:'new',de:'neu',nb:"ny"}[lang]}</span>`:''}`;
       b.onclick=()=>{ac();stkOpen(id,center,ic,name);};grid.appendChild(b);}
     sec.appendChild(grid);book.appendChild(sec);}
+  stkVisitors(book);
   stkMuseum(book);
   // what was new is now seen (the badges stay visible until the book is opened again)
   for(const id of F)STK_SEEN.add(id);try{localStorage.setItem('sl_stkseen',JSON.stringify([...STK_SEEN]));}catch(e){}
@@ -116,15 +117,37 @@ function stkOpen(id,center,ic,area){
   c.innerHTML=got
     ?`${stkPicture(id,'stkBig',true)}<div class="stkBigName">${name}</div><div class="stkLine">${e.l?e.l[L]:''}</div>
       <div class="stkBtns"><button id="stkSay">🔊</button><button id="stkGo">🔍 ${{es:'Mostrar en la ciudad',en:'Show me in town',de:'In der Stadt zeigen',nb:"Vis meg i byen"}[lang]}</button><button id="stkX">✕</button></div>`
-    :`${stkPicture(id,'stkBig',false)}<div class="stkBigName">?</div><div class="stkLine">${{es:'Todavía no lo has encontrado. Busca aquí: ',en:'Not found yet. Look here: ',de:'Noch nicht gefunden. Suche hier: ',nb:"Ikke funnet ennå. Se her: "}[lang]}${ic} ${area[lang]}</div>
+    :`${stkPicture(id,'stkBig',false)}<div class="stkBigName">?</div><div class="stkLine">${{es:'Todavía no lo has encontrado. Busca aquí: ',en:'Not found yet. Look here: ',de:'Noch nicht gefunden. Suche hier: ',nb:"Ikke funnet ennå. Se her: "}[lang]}${ic} ${area[lang]}${CITY.revealTip&&CITY.revealTip(id)?`<br><b>💡 ${CITY.revealTip(id)}</b>`:''}</div>
       <div class="stkBtns"><button id="stkGo">🔍 ${{es:'¡Vamos a buscar!',en:"Let's go and look!",de:'Los, suchen!',nb:"Kom, så leter vi!"}[lang]}</button><button id="stkX">✕</button></div>`;
   c.classList.add('on');
   const words={},IX={de:0,en:1,es:2,nb:3};['de','en','es','nb'].forEach(c=>{const i=IX[c];words[c]=e.l&&e.l[i]?e.l[i]:e.n[i].charAt(0).toUpperCase()+e.n[i].slice(1)+'!';});
   if(got){say(words[lang]);const btns=c.querySelector('.stkBtns');stkFlags(words).forEach(f=>btns.insertBefore(f,$('stkGo')));}
-  else say({es:'Todavía no lo has encontrado. Búscalo en: ',en:'You have not found this one yet. Look in: ',de:'Den hast du noch nicht gefunden. Suche hier: ',nb:"Denne har du ikke funnet ennå. Se i: "}[lang]+area[lang]);
+  else say({es:'Todavía no lo has encontrado. Búscalo en: ',en:'You have not found this one yet. Look in: ',de:'Den hast du noch nicht gefunden. Suche hier: ',nb:"Denne har du ikke funnet ennå. Se i: "}[lang]+area[lang]+(CITY.revealTip&&CITY.revealTip(id)?'. '+CITY.revealTip(id):''));
   const s=$('stkSay');if(s)s.onclick=()=>{ac();say(words[lang]);};
   $('stkX').onclick=()=>{ac();c.classList.remove('on');};
   $('stkGo').onclick=()=>{ac();c.classList.remove('on');CITY.showAt(id,center,(STK_AREAS.find(A=>A[4].includes(id))||[])[4]);showTab('city');};
+}
+/* bonus guests from the town calendar (js/city-events.js): not part of the 100 */
+function stkVisitors(book){
+  if(typeof VISITOR_LIST==='undefined')return;
+  const L={de:0,en:1,es:2,nb:3}[lang],now=visitorsToday(),have=VISITOR_LIST.filter(v=>VISITORS_FOUND.has(v.id)).length;
+  const sec=document.createElement('div');sec.className='stkArea stkVisit'+(have===VISITOR_LIST.length?' full':'');sec.dataset.area='visitors';
+  sec.innerHTML=`<div class="stkTitle"><span>✨ ${{es:'Visitantes',en:'Visitors',de:'Besucher',nb:'Besøkende'}[lang]}</span><span class="stkCount">${have}/${VISITOR_LIST.length}</span></div>`;
+  const grid=document.createElement('div');grid.className='stkGrid';
+  const HERE={es:'¡en la ciudad!',en:'in town!',de:'in der Stadt!',nb:'i byen!'};
+  VISITOR_LIST.forEach(v=>{const got=VISITORS_FOUND.has(v.id),here=now.includes(v.id),b=document.createElement('button');
+    b.className='stk'+(got?' got':' miss')+(here&&!got?' here':'');
+    b.innerHTML=`<span class="stkPic${got?'':' miss'}">${v.ic}</span><span class="stkName">${got?v.n[L]:'?'}</span>${here&&!got?`<span class="stkNew">${HERE[lang]}</span>`:''}`;
+    b.onclick=()=>{ac();const c=$('stkCard'),name=v.n[L].charAt(0).toUpperCase()+v.n[L].slice(1);
+      const hint=here?{es:'¡Ahora mismo está en la ciudad, cerca de la fuente!',en:'It is in town right now, near the fountain!',de:'Gerade ist er in der Stadt, beim Brunnen!',nb:'Akkurat nå er den i byen, ved fontenen!'}[lang]:VISITOR_HINT[v.when][lang];
+      c.innerHTML=got?`<span class="stkBig">${v.ic}</span><div class="stkBigName">${name}</div><div class="stkLine">${v.l[L]}</div><div class="stkBtns"><button id="stkSay">🔊</button><button id="stkX">✕</button></div>`
+        :`<span class="stkBig miss">${v.ic}</span><div class="stkBigName">?</div><div class="stkLine">${hint}</div><div class="stkBtns">${here?`<button id="stkGo">🔍 ${{es:'¡Vamos a buscar!',en:"Let's go and look!",de:'Los, suchen!',nb:'Kom, så leter vi!'}[lang]}</button>`:''}<button id="stkX">✕</button></div>`;
+      c.classList.add('on');say(got?v.l[L]:hint);
+      const s=$('stkSay');if(s)s.onclick=()=>{ac();say(v.l[L]);};
+      $('stkX').onclick=()=>{ac();c.classList.remove('on');};
+      const go=$('stkGo');if(go)go.onclick=()=>{ac();c.classList.remove('on');showTab('city');CITY.visitFocus();};};
+    grid.appendChild(b);});
+  sec.appendChild(grid);book.appendChild(sec);
 }
 /* dinosaurs dug up in the prize game, and the little treasures that came with them.
    Same saved lists as before (sl_dinos / sl_treasure); they just live with the other finds. */

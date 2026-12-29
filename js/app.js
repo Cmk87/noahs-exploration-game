@@ -7,6 +7,7 @@ const TABS=[
   {id:'read',  icon:'📚', es:'Leer',    en:'Reading', de:'Lesen',nb:"Lese"},
   {id:'words', icon:'🖼️', es:'Palabras',en:'Words',   de:'Wörter',nb:"Ord"},
   {id:'ear',   icon:'👂', es:'Escucha', en:'Listen',  de:'Hören',nb:"Lytt"},
+  {id:'nums',  icon:'🔢', es:'Números', en:'Numbers', de:'Zahlen',nb:"Tall"},
   {id:'act',   icon:'🦖', es:'Dino Show',en:'Dino Show',de:'Dino-Show',nb:"Dinoshow"},
   {id:'jobs',  icon:'👷', es:'Oficios', en:'Jobs',    de:'Berufe',nb:"Jobber"},
   {id:'space', icon:'🪐', es:'Espacio', en:'Space',   de:'Weltall',nb:"Verdensrommet"},
@@ -21,10 +22,10 @@ const TABS=[
   {id:'body',  icon:'🧒', es:'Mi cuerpo',en:'My body', de:'Mein Körper',nb:"Kroppen min"},
   {id:'dig',   icon:'🎁', es:'Premios', en:'Prizes',  de:'Preise',nb:"Premier"}
 ];
-const ALLVIEWS=['home','adv','trace','read','jobs','words','ear','act','city','space','geo','stickers','king','dinos','folk','ride','things','baby','body','dig','parent'];
+const ALLVIEWS=['home','adv','trace','read','jobs','words','ear','nums','act','city','space','geo','stickers','king','dinos','folk','ride','things','baby','body','dig','parent'];
 activeTab='home';                  // declared in core.js; the app always starts on the home screen
 /* The home screen: one big card per section. 🏠 in the header always comes back here. */
-const CARD_COL={adv:['#FFB938','#FF8A3D'],trace:['#FF7A7A','#E8445A'],read:['#FFD54F','#F29A16'],jobs:['#8FA8D6','#4A6AA8'],words:['#4FC3F7','#2F7FE0'],ear:['#B58CFF','#7A5AE0'],
+const CARD_COL={adv:['#FFB938','#FF8A3D'],nums:['#5ED3A0','#1E9E6E'],trace:['#FF7A7A','#E8445A'],read:['#FFD54F','#F29A16'],jobs:['#8FA8D6','#4A6AA8'],words:['#4FC3F7','#2F7FE0'],ear:['#B58CFF','#7A5AE0'],
   act:['#6FD86A','#2EA84F'],city:['#3DD6C0','#1C9E9A'],stickers:['#FFB347','#E07B1A'],geo:['#4FD1F5','#2A8BD0'],space:['#7A7FF0','#4A3FB8'],
   king:['#8FD46A','#2E8B57'],dinos:['#8FBF6A','#3E7A45'],folk:['#F0B07A','#C46B3A'],ride:['#5EB0FF','#2A6FD0'],things:['#F0C36A','#C4842A'],baby:['#F7A8C8','#E06A9A'],body:['#F7A8B8','#E2557A'],dig:['#FF8FC8','#E0559A']};
 const HOME_ICONS={
@@ -39,13 +40,15 @@ const HOME_FRAMED=new Set(['city','stickers']);
 const HOME_ZONES=[
   {key:'hero',ids:['adv','dig']},
   {key:'learn',label:{es:'Aprender y jugar',en:'Learn & Play',de:'Lernen & Spielen',nb:'Lær og lek'},
-   ids:['trace','read','words','ear','act','jobs']},
+   ids:['trace','read','words','ear','nums','act','jobs']},
   {key:'explore',label:{es:'Explorar y coleccionar',en:'Explore & Collect',de:'Entdecken & Sammeln',nb:'Utforsk og samle'},
    ids:['city','stickers','geo','space','king','dinos','ride','things','folk','body']}
 ];
 function buildHome(){
   const box=$('homeGrid');box.innerHTML='';
-  $('homeHello').textContent=kidName?{es:'¡Hola, ',en:'Hi, ',de:'Hallo, ',nb:'Hei, '}[lang]+kidName+'!':{es:'¿Qué jugamos?',en:'What shall we play?',de:'Was spielen wir?',nb:'Hva skal vi leke?'}[lang];
+  homeProfiles();
+  if(typeof birthdayToday==='function'&&birthdayToday()){$('homeHello').textContent={es:'¡Feliz cumpleaños',en:'Happy birthday',de:'Alles Gute zum Geburtstag',nb:'Gratulerer med dagen'}[lang]+(kidName?', '+kidName:'')+'! 🎂';}
+  else $('homeHello').textContent=kidName?{es:'¡Hola, ',en:'Hi, ',de:'Hallo, ',nb:'Hei, '}[lang]+kidName+'!':{es:'¿Qué jugamos?',en:'What shall we play?',de:'Was spielen wir?',nb:'Hva skal vi leke?'}[lang];
   const byId=Object.fromEntries(TABS.map(t=>[t.id,t]));
   HOME_ZONES.forEach(z=>{
     const sec=document.createElement('section');
@@ -106,6 +109,7 @@ function showTab(id, opt){
   if(id==='jobs'){showJobs();}
   if(id==='words'){buildChips();if(!target)newRound();else sayPrompt();}
   if(id==='ear'){newEarRound();}
+  if(id==='nums'){showNums();}
   if(id==='act'){showAct();}
   if(id==='space'){if(typeof spaceHome==='function')spaceHome();spaceQuiz=false;selectPlanet(selected);if(typeof skyKick==='function')skyKick();}
   if(id==='geo'){showGeo(true);}
@@ -143,6 +147,7 @@ function setLang(code,btn){
   }
   else if(activeTab==='words'){buildChips();newRound();}
   else if(activeTab==='ear')newEarRound();
+  else if(activeTab==='nums')showNums();
   else if(activeTab==='read')readRound();
   else if(activeTab==='jobs')jobOnLang();
   else if(activeTab==='act')showAct();
@@ -193,20 +198,20 @@ function applyLangs(){
 }
 
 /* the weekly note: plain words for a parent, from the practice journal (learn.js) and the day log */
-const PJ_ICON={words:'🖼️',ear:'👂',art:'der/die/das',read:'📚',geoK:'🌍',geoF:'🏳️',geoC:'🗺️',geoO:'🌊',space:'🪐','jobs:need':'👷','jobs:thing':'👷','find:a':'🦁','find:p':'👥','find:v':'🚗','find:t':'🧰','find:d':'🦕','find:y':'🧒'};
+const PJ_ICON={nums:'🔢',time:'🕐',words:'🖼️',ear:'👂',art:'der/die/das',read:'📚',geoK:'🌍',geoF:'🏳️',geoC:'🗺️',geoO:'🌊',space:'🪐','jobs:need':'👷','jobs:thing':'👷','find:a':'🦁','find:p':'👥','find:v':'🚗','find:t':'🧰','find:d':'🦕','find:y':'🧒'};
 function renderNote(recs){
   let box=$('repNote');if(!box){box=document.createElement('div');box.id='repNote';$('repWords').after(box);}
   const T={es:{title:'📝 Nota de la semana',none:'Todavía nada: la nota se llena mientras juega.',tricky:'🔁 Todavía le cuesta',trickyI:'falladas estos 7 días y aún no acertadas dos veces seguidas; vuelven a salir enseguida',
         learned:'🌟 Ya lo sabe',learnedI:'antes las fallaba, ahora las acierta a la primera',fresh:'🆕 Cosas nuevas',coll:'🐾 Pegatinas nuevas',dino:'🦴 Dinosaurios nuevos',
         acc:'acertadas a la primera',prev:'semana anterior',time:'min jugados'},
-     en:{title:'📝 This week\'s note',none:'Nothing yet: the note fills up as he plays.',tricky:'🔁 Still tricky',trickyI:'missed in the last 7 days and not yet right twice in a row; they come back again soon',
+     en:{title:'📝 This week\'s note',none:'Nothing yet: the note fills up with play.',tricky:'🔁 Still tricky',trickyI:'missed in the last 7 days and not yet right twice in a row; they come back again soon',
         learned:'🌟 Got it now',learnedI:'missed before, now right on the first try',fresh:'🆕 New things met',coll:'🐾 New stickers',dino:'🦴 New dinosaurs',
         acc:'right on the first try',prev:'week before',time:'min played'},
-     de:{title:'📝 Notiz der Woche',none:'Noch nichts: Die Notiz füllt sich, während er spielt.',tricky:'🔁 Fällt ihm noch schwer',trickyI:'in den letzten 7 Tagen verfehlt und noch nicht zweimal hintereinander richtig; kommt bald wieder dran',
-        learned:'🌟 Kann er jetzt',learnedI:'vorher verfehlt, jetzt beim ersten Versuch richtig',fresh:'🆕 Neu kennengelernt',coll:'🐾 Neue Sticker',dino:'🦴 Neue Dinos',
+     de:{title:'📝 Notiz der Woche',none:'Noch nichts: Die Notiz füllt sich beim Spielen.',tricky:'🔁 Fällt noch schwer',trickyI:'in den letzten 7 Tagen verfehlt und noch nicht zweimal hintereinander richtig; kommt bald wieder dran',
+        learned:'🌟 Sitzt jetzt',learnedI:'vorher verfehlt, jetzt beim ersten Versuch richtig',fresh:'🆕 Neu kennengelernt',coll:'🐾 Neue Sticker',dino:'🦴 Neue Dinos',
         acc:'beim ersten Versuch richtig',prev:'Vorwoche',time:'Min. gespielt'},
-     nb:{title:'📝 Notatet denne uka',none:'Ingenting ennå: notatet fylles mens han leker.',tricky:'🔁 Fortsatt vanskelig',trickyI:'bommet de siste 7 dagene og ikke riktig to ganger på rad ennå; de kommer snart igjen',
-        learned:'🌟 Kan han nå',learnedI:'bommet før, nå riktig på første forsøk',fresh:'🆕 Nye ting',coll:'🐾 Nye klistremerker',dino:'🦴 Nye dinosaurer',
+     nb:{title:'📝 Notatet denne uka',none:'Ingenting ennå: notatet fylles etter hvert som det blir lekt.',tricky:'🔁 Fortsatt vanskelig',trickyI:'bommet de siste 7 dagene og ikke riktig to ganger på rad ennå; de kommer snart igjen',
+        learned:'🌟 Kan det nå',learnedI:'bommet før, nå riktig på første forsøk',fresh:'🆕 Nye ting',coll:'🐾 Nye klistremerker',dino:'🦴 Nye dinosaurer',
         acc:'riktig på første forsøk',prev:'uka før',time:'min lekt'}}[lang];
   const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const chip=(r,n)=>`<span class="nChip">${PJ_ICON[r.m]||''} ${languageFlag(r.l)} ${esc(r.t)}${n?` <b>${n}×</b>`:''}</span>`;
@@ -225,7 +230,23 @@ function renderNote(recs){
   if(W.learned.length)h+=`<div class="nSec"><b>${T.learned}</b> <small>(${T.learnedI})</small><div>${W.learned.slice(0,12).map(r=>chip(r)).join('')}</div></div>`;
   if(W.fresh.length){const by={};W.fresh.forEach(r=>{const i=PJ_ICON[r.m]||'·';by[i]=(by[i]||0)+1;});
     h+=`<div class="nSec"><b>${T.fresh}: ${W.fresh.length}</b> <small>(${Object.entries(by).map(([i,n])=>i+' '+n).join(' · ')})</small></div>`;}
+  h+=`<button type="button" class="btn" id="noteShare">${{es:'📤 Compartir la nota',en:'📤 Share the note',de:'📤 Notiz teilen',nb:'📤 Del notatet'}[lang]}</button><span id="noteShareMsg" class="nNone"></span>`;
   box.innerHTML=h;
+  /* the note as plain text, e.g. for the other parent */
+  $('noteShare').onclick=async()=>{ac();
+    const mins=recs.reduce((a,r)=>a+r.sec/60,0),adv=recs.reduce((a,r)=>a+(r.adv||0),0),who=kidName||({es:'Explorador',en:'Explorer',de:'Entdecker',nb:'Utforsker'}[lang]);
+    const lines=[`${T.title.replace('📝 ','')} · ${who}`,`⏱️ ${Math.round(mins)} ${T.time} · 🗺️ ${adv}`];
+    if(pct(now)!=null)lines.push(`✅ ${pct(now)}% ${T.acc}`);
+    if(now.stk)lines.push(`${T.coll}: ${now.stk}`);
+    if(now.dino)lines.push(`${T.dino}: ${now.dino}`);
+    if(W.learned.length)lines.push(`${T.learned}: ${W.learned.slice(0,12).map(r=>r.t).join(', ')}`);
+    if(W.tricky.length)lines.push(`${T.tricky}: ${W.tricky.slice(0,12).map(r=>r.t).join(', ')}`);
+    if(W.fresh.length)lines.push(`${T.fresh}: ${W.fresh.length}`);
+    const text=lines.join('\n'),msg=$('noteShareMsg');
+    try{if(navigator.share){await navigator.share({title:lines[0],text});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    try{await navigator.clipboard.writeText(text);msg.textContent=' ✓ '+{es:'Copiada',en:'Copied',de:'Kopiert',nb:'Kopiert'}[lang];}
+    catch(e){msg.textContent='';window.prompt('',text);}
+  };
 }
 function renderParent(){
   renderNew();renderParts();
@@ -235,6 +256,9 @@ function renderParent(){
            de:['Name des Kindes','Level','Meist verfehlte Wörter','Zurücksetzen'],
            nb:['Barnets navn','Nivåer','Ord som ofte bommes','Nullstill']}[ui];
   document.getElementById('pNameTitle').textContent=L[0];
+  renderProfiles();
+  $('bdayLabel').textContent={es:'🎂 Cumpleaños (una pequeña sorpresa ese día)',en:'🎂 Birthday (a little surprise on the day)',de:'🎂 Geburtstag (eine kleine Überraschung an dem Tag)',nb:'🎂 Bursdag (en liten overraskelse den dagen)'}[ui];
+  {let b='';try{b=localStorage.getItem('sl_bday')||'';}catch(e){}$('bdayInput').value=b?(b==='02-29'?2028:new Date().getFullYear())+'-'+b:'';$('bdayClear').style.display=b?'':'none';}
   renderVoices();
   /* ---- this week ---- */
   $('pReportTitle').textContent={es:'📊 Esta semana',en:'📊 This week',de:'📊 Diese Woche',nb:'📊 Denne uka'}[ui];
@@ -281,7 +305,7 @@ function renderParent(){
       const next=on?BRIDGE.filter(x=>x!==c):ALL_LANGS.filter(x=>x===c||BRIDGE.includes(x));
       BRIDGE=next;try{localStorage.setItem('sl_bridge',BRIDGE.join(','));}catch(e){}renderParent();};
     bgb.appendChild(b);});
-  $('bridgeInfo').textContent={es:'La voz habla en el idioma elegido arriba. En las fotos, las pegatinas y la ciudad, una banderita de cada idioma marcado aquí repite la palabra en ese idioma cuando él la toca. Es independiente de los idiomas de arriba.',en:'The voice speaks the language chosen at the top. On photos, stickers and in the town, a little flag for each language ticked here says the word in that language when he taps it. This is separate from the languages above.',de:'Die Stimme spricht die oben gewählte Sprache. Bei Fotos, Stickern und in der Stadt sagt ein Fähnchen für jede hier angehakte Sprache das Wort in dieser Sprache, wenn er es antippt. Unabhängig von den Sprachen oben.',nb:'Stemmen snakker språket som er valgt øverst. På bilder, klistremerker og i byen sier et lite flagg for hvert språk som er huket av her ordet på det språket når han trykker på det. Dette er uavhengig av språkene over.'}[ui];
+  $('bridgeInfo').textContent={es:'La voz habla en el idioma elegido arriba. En las fotos, las pegatinas y la ciudad, una banderita de cada idioma marcado aquí repite la palabra en ese idioma al tocarla. Es independiente de los idiomas de arriba.',en:'The voice speaks the language chosen at the top. On photos, stickers and in the town, a little flag for each language ticked here says the word in that language when tapped. This is separate from the languages above.',de:'Die Stimme spricht die oben gewählte Sprache. Bei Fotos, Stickern und in der Stadt sagt ein Fähnchen für jede hier angehakte Sprache das Wort in dieser Sprache beim Antippen. Unabhängig von den Sprachen oben.',nb:'Stemmen snakker språket som er valgt øverst. På bilder, klistremerker og i byen sier et lite flagg for hvert språk som er huket av her ordet på det språket når man trykker på det. Dette er uavhengig av språkene over.'}[ui];
   $('pLimitTitle').textContent={es:'⏰ Tiempo de juego al día',en:'⏰ Play time per day',de:'⏰ Spielzeit pro Tag',nb:'⏰ Spilletid per dag'}[ui];
   const lb=$('limitBtns');lb.innerHTML='';
   [0,15,20,30,45].forEach(m=>{const b=document.createElement('button');b.className='seg'+(timeLimit===m?' on':'');
@@ -319,7 +343,7 @@ function renderParent(){
   $('pPowerTitle').textContent={es:'Puntos de premio (40 ⚡ = 1 premio)',en:'Prize points (40 ⚡ = 1 prize)',de:'Preispunkte (40 ⚡ = 1 Preis)',nb:'Premiepoeng (40 ⚡ = 1 premie)'}[ui];
   $('pPowerVal').textContent='⚡ '+power;
   const lr=document.getElementById('levelRows');lr.innerHTML='';
-  const MN={read:'📚',words:'🖼️',ear:'👂',act:'🦖',space:'🪐',geoK:'🌍',geoF:'🏳️',jobs:'👷',find:'👂📷'};
+  const MN={read:'📚',words:'🖼️',ear:'👂',nums:'🔢',time:'🕐',act:'🦖',space:'🪐',geoK:'🌍',geoF:'🏳️',jobs:'👷',find:'👂📷'};
   ALL_LANGS.forEach(c=>{
     const cells=Object.keys(MN).map(m=>{const r=skillRec(m,c),acc=r.h.length?Math.round(r.h.reduce((a,b)=>a+b,0)/r.h.length*100)+'%':'–';
       const current=m==='geoK'||m==='geoF'?countryTier(m,c):level(m,SKILL_MAX[m],c);
@@ -336,8 +360,12 @@ function renderParent(){
 document.getElementById('saveName').onclick=()=>{
   kidName=(document.getElementById('nameInput').value||'').trim();
   try{localStorage.setItem('sl_name',kidName);}catch(e){}
+  if(typeof profKeepName==='function')profKeepName();
   beep(880,0,0.15,'square',0.2);
 };
+$('bdayInput').onchange=()=>{const v=$('bdayInput').value,m=/^\d{4}-(\d{2})-(\d{2})$/.exec(v);
+  try{if(m)localStorage.setItem('sl_bday',m[1]+'-'+m[2]);else localStorage.removeItem('sl_bday');}catch(e){}renderParent();beep(880,0,0.15,'square',0.2);};
+$('bdayClear').onclick=()=>{try{localStorage.removeItem('sl_bday');}catch(e){}renderParent();};
 $('pPlus').onclick=()=>{power+=10;savePower();renderPower(true);renderParent();};
 $('pZero').onclick=()=>{power=0;savePower();renderPower(true);renderParent();};
 /* Voice check: which of the switched-on languages has a voice on this device?
@@ -513,6 +541,20 @@ const gate=document.getElementById('gate');
 /* Give the start button its own activation and ignore accidental double taps. */
 let gateEat=0;
 document.addEventListener('click',e=>{if(performance.now()<gateEat){e.stopPropagation();e.preventDefault();}},true);
+/* on the child's birthday (set in the parent section): confetti, a little tune and a wish, once a day */
+function birthdayParty(){
+  if(typeof birthdayToday!=='function'||!birthdayToday())return false;
+  let done='';try{done=localStorage.getItem('nx_bday_party')||'';}catch(e){}
+  const tag=today()+(typeof profState==='function'?'|'+(profState().cur||''):'');   // once a day for each child
+  if(done===tag)return false;
+  try{localStorage.setItem('nx_bday_party',tag);}catch(e){}
+  setTimeout(()=>{rainEmoji(['🎂','🎈','🎉','🎁','✨'],36);
+    // "Happy Birthday" (traditional tune)
+    [[392,0,.2],[392,.25,.12],[440,.4,.35],[392,.8,.35],[523,1.2,.35],[494,1.6,.6]].forEach(([f,t,d])=>beep(f,t,d,'triangle',0.16));
+    say({es:'¡Feliz cumpleaños',en:'Happy birthday',de:'Alles Gute zum Geburtstag',nb:'Gratulerer med dagen'}[lang]+(kidName?', '+kidName:'')+'! '+
+      {es:'En la ciudad te espera una sorpresa.',en:'There is a surprise waiting for you in the town.',de:'In der Stadt wartet eine Überraschung auf dich.',nb:'Det venter en overraskelse på deg i byen.'}[lang]);},500);
+  return true;
+}
 function unlock(e){
   e.preventDefault();ac();loadVoices();gateEat=performance.now()+700;appStarted=true;
   gate.style.display='none';
@@ -521,7 +563,8 @@ function unlock(e){
   const hello=ADV.done?{es:'¡Hola! Ya has hecho tu aventura de hoy.',en:'Hi! You already did today\'s adventure.',de:'Hallo! Dein Abenteuer heute hast du schon geschafft.',nb:'Hei! Du har allerede gjort dagens eventyr.'}[lang]
     :{es:'¡Hola! ¿Empezamos la aventura?',en:'Hi! Shall we start the adventure?',de:'Hallo! Wollen wir das Abenteuer starten?',nb:'Hei! Skal vi starte eventyret?'}[lang];
   const touring=tourMaybe();   // the very first start on this device: a short guide instead of the hello (js/tour.js)
-  if(!touring)say(hello);
+  const party=!touring&&birthdayParty();
+  if(!touring&&!party)say(hello);
   if(pgRefunded)setTimeout(()=>{flyBolt(DIG_COST,'+'+DIG_COST+'⚡');renderPower(true);say({es:'Tu juego se interrumpió. ¡Te devuelvo tus puntos!',en:'Your game was interrupted. Here are your points back!',de:'Dein Spiel wurde unterbrochen. Du bekommst deine Punkte zurück!',nb:'Spillet ditt ble avbrutt. Her får du poengene dine tilbake!'}[lang]);},2600);
   setTimeout(()=>{loadVoices();if(activeTab==='home'&&!speechReady&&!voiceBusy()){if(tourBox)tourShow(tourIdx);else if(!touring)say(hello);}},900);
   setTimeout(()=>{if(activeTab==='home'&&!speechReady&&!voiceBusy()&&!tourBox)showWarn();},3000);
@@ -536,7 +579,7 @@ function unlock(e){
 const AWAY_HOME=5*60*1000;
 let hiddenAt=0,lastTouch=Date.now();
 const canResume=()=>gate.style.display==='none'&&!$('sleep').classList.contains('on');
-const RESUME_SAY={trace:'sayBtn',read:'readHear',words:'repeatBtn',ear:'earAgain',geo:'geoSay',space:'spaceSayBtn'};
+const RESUME_SAY={nums:'numAgain',trace:'sayBtn',read:'readHear',words:'repeatBtn',ear:'earAgain',geo:'geoSay',space:'spaceSayBtn'};
 function resumeSay(){
   if(activeTab==='act'){const b={parrot:'parrotHear',story:'storyHear'}[actMode]||'actAgain';$(b).click();return;}
   if(activeTab==='city'){CITY.onLang();return;}
@@ -574,14 +617,14 @@ document.body.addEventListener('scroll',()=>{if(document.body.scrollTop)document
    favourite). Each stop has a small goal; the path ends in a chest.
    The first adventure of the day pays a bonus.
 ============================================================= */
-const ADV_GOAL={trace:2,words:4,ear:3,act:4,read:3,jobs:3};
+const ADV_GOAL={trace:2,words:4,ear:3,act:4,read:3,jobs:3,nums:3};
 const ADV_LEN={short:4,normal:6,long:8};
 let ADV=null,advSize='normal';
 try{ADV=JSON.parse(localStorage.getItem('sl_adv')||'null');advSize=localStorage.getItem('sl_advsize')||'normal';}catch(e){}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 const advSave=()=>{try{localStorage.setItem('sl_adv',JSON.stringify(ADV));}catch(e){}};
 function advPlan(){
-  const n=ADV_LEN[advSize]||6,bag=['words','act','trace','ear','read','act','words','read','ear','trace','jobs','jobs'];
+  const n=ADV_LEN[advSize]||6,bag=['words','act','trace','ear','read','act','words','read','ear','trace','jobs','jobs','nums','nums'];
   let plan;do{plan=shuffle(bag).slice(0,n);}while(plan.some((t,i)=>i&&t===plan[i-1]));
   return plan.map(tab=>({tab,got:0}));
 }
