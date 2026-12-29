@@ -83,7 +83,7 @@
         },
         {
           "en": "The heavy head does the hitting, and a grown-up holds the handle.",
-          "es": "La cabeza pesada es la que golpea, y una persona mayor sujeta el mango.",
+          "es": "La cabeza pesada es la que golpea, y una persona adulta sujeta el mango.",
           "de": "Der schwere Kopf schlägt, und ein Erwachsener hält den Stiel.",
           "nb": "Det tunge hodet slår, og en voksen holder i skaftet."
         }
@@ -133,7 +133,7 @@
         },
         {
           "en": "The tip fits the top of the screw, and a grown-up uses it.",
-          "es": "La punta encaja en la cabeza del tornillo, y lo usa una persona mayor.",
+          "es": "La punta encaja en la cabeza del tornillo, y lo usa una persona adulta.",
           "de": "Die Spitze passt auf den Schraubenkopf, und ein Erwachsener benutzt ihn.",
           "nb": "Spissen passer i toppen av skruen, og en voksen bruker den."
         }
@@ -183,7 +183,7 @@
         },
         {
           "en": "Only a grown-up uses a saw.",
-          "es": "El serrucho solo lo usa una persona mayor.",
+          "es": "El serrucho solo lo usa una persona adulta.",
           "de": "Eine Säge benutzt nur ein Erwachsener.",
           "nb": "Bare en voksen bruker en sag."
         }
@@ -233,7 +233,7 @@
         },
         {
           "en": "It is loud, and only a grown-up switches it on.",
-          "es": "Hace ruido, y solo una persona mayor lo enciende.",
+          "es": "Hace ruido, y solo una persona adulta lo enciende.",
           "de": "Sie ist laut, und nur ein Erwachsener schaltet sie ein.",
           "nb": "Den bråker, og bare en voksen slår den på."
         }
@@ -283,7 +283,7 @@
         },
         {
           "en": "The opening fits around the bolt, and a grown-up uses it.",
-          "es": "La boca encaja alrededor del tornillo, y la usa una persona mayor.",
+          "es": "La boca encaja alrededor del tornillo, y la usa una persona adulta.",
           "de": "Die Öffnung passt um den Bolzen, und ein Erwachsener benutzt ihn.",
           "nb": "Åpningen passer rundt bolten, og en voksen bruker den."
         }
@@ -377,13 +377,13 @@
       "facts": [
         {
           "en": "A ladder helps a grown-up reach a high place.",
-          "es": "La escalera de mano ayuda a una persona mayor a llegar a un sitio alto.",
+          "es": "La escalera de mano ayuda a una persona adulta a llegar a un sitio alto.",
           "de": "Eine Leiter hilft einem Erwachsenen, eine hohe Stelle zu erreichen.",
           "nb": "En stige hjelper en voksen å nå høyt opp."
         },
         {
           "en": "It stands on firm ground, and a grown-up is the one who climbs it.",
-          "es": "Se apoya en suelo firme, y quien sube es una persona mayor.",
+          "es": "Se apoya en suelo firme, y quien sube es una persona adulta.",
           "de": "Sie steht auf festem Boden, und ein Erwachsener steigt hinauf.",
           "nb": "Den står på fast bakke, og en voksen er den som klatrer."
         }
@@ -433,7 +433,7 @@
         },
         {
           "en": "The strong shell takes the bump instead of the head.",
-          "es": "La cáscara dura recibe el golpe en lugar de la cabeza.",
+          "es": "La carcasa dura recibe el golpe en lugar de la cabeza.",
           "de": "Die feste Schale fängt den Stoß ab, nicht der Kopf.",
           "nb": "Det sterke skallet tar støtet i stedet for hodet."
         }
@@ -633,7 +633,7 @@
         },
         {
           "en": "A grown-up pushes it into the ground.",
-          "es": "Una persona mayor la clava en el suelo.",
+          "es": "Una persona adulta la clava en el suelo.",
           "de": "Ein Erwachsener drückt ihn in den Boden.",
           "nb": "En voksen presser den ned i bakken."
         }
@@ -942,7 +942,7 @@
         "de": "Damit rollst du Teig flach.",
         "en": "It rolls dough flat.",
         "es": "Sirve para aplanar la masa.",
-        "nb": "Du kjevler deigen flat med den."
+        "nb": "Du kjevler deigen flat med det."
       }
     },
     {
@@ -983,7 +983,7 @@
         },
         {
           "en": "The cooker is hot, so a grown-up does the cooking.",
-          "es": "La cocina quema, así que cocina una persona mayor.",
+          "es": "La cocina quema, así que cocina una persona adulta.",
           "de": "Der Herd ist heiß, darum kocht ein Erwachsener.",
           "nb": "Komfyren er varm, så en voksen lager maten."
         }
@@ -1033,7 +1033,7 @@
         },
         {
           "en": "It keeps a grown-up’s hand safe when food comes out of the oven.",
-          "es": "Protege la mano de una persona mayor cuando la comida sale del horno.",
+          "es": "Protege la mano de una persona adulta cuando la comida sale del horno.",
           "de": "Er schützt die Hand eines Erwachsenen, wenn das Essen aus dem Ofen kommt.",
           "nb": "Den holder hånda til en voksen trygg når maten kommer ut av ovnen."
         }
@@ -1256,13 +1256,15 @@
         "en": {
           "article": "the",
           "noun": "pliers",
-          "full": "the pliers"
+          "full": "the pliers",
+          "number": "pl"
         },
         "es": {
           "article": "los",
           "noun": "alicates",
           "full": "los alicates",
-          "gender": "m"
+          "gender": "m",
+          "number": "pl"
         },
         "de": {
           "article": "die",
@@ -1286,7 +1288,7 @@
         },
         {
           "en": "A grown-up uses them to hold a small part tight.",
-          "es": "Una persona mayor los usa para sujetar bien una pieza pequeña.",
+          "es": "Una persona adulta los usa para sujetar bien una pieza pequeña.",
           "de": "Ein Erwachsener hält damit ein kleines Teil fest.",
           "nb": "En voksen bruker den til å holde en liten del fast."
         }
@@ -1336,7 +1338,7 @@
         },
         {
           "en": "A grown-up knocks it in with a hammer.",
-          "es": "Una persona mayor lo clava con un martillo.",
+          "es": "Una persona adulta lo clava con un martillo.",
           "de": "Ein Erwachsener schlägt ihn mit einem Hammer hinein.",
           "nb": "En voksen slår den inn med en hammer."
         }
@@ -1386,7 +1388,7 @@
         },
         {
           "en": "A grown-up turns it with a screwdriver.",
-          "es": "Una persona mayor lo gira con un destornillador.",
+          "es": "Una persona adulta lo gira con un destornillador.",
           "de": "Ein Erwachsener dreht sie mit einem Schraubendreher.",
           "nb": "En voksen skrur den med en skrutrekker."
         }
@@ -1486,7 +1488,7 @@
         },
         {
           "en": "A grown-up rolls it up and down.",
-          "es": "Una persona mayor lo pasa arriba y abajo.",
+          "es": "Una persona adulta lo pasa arriba y abajo.",
           "de": "Ein Erwachsener rollt sie auf und ab.",
           "nb": "En voksen ruller den opp og ned."
         }
@@ -1506,13 +1508,15 @@
         "en": {
           "article": "the",
           "noun": "safety goggles",
-          "full": "the safety goggles"
+          "full": "the safety goggles",
+          "number": "pl"
         },
         "es": {
           "article": "las",
           "noun": "gafas de seguridad",
           "full": "las gafas de seguridad",
-          "gender": "f"
+          "gender": "f",
+          "number": "pl"
         },
         "de": {
           "article": "die",
@@ -1536,7 +1540,7 @@
         },
         {
           "en": "A grown-up wears them for messy jobs.",
-          "es": "Una persona mayor las lleva en los trabajos que manchan.",
+          "es": "Una persona adulta las lleva en los trabajos que manchan.",
           "de": "Ein Erwachsener setzt sie bei schmutzigen Arbeiten auf.",
           "nb": "En voksen har dem på når arbeidet er grisete."
         }
@@ -1660,8 +1664,8 @@
         },
         "es": {
           "article": "la",
-          "noun": "horca",
-          "full": "la horca",
+          "noun": "horca de jardín",
+          "full": "la horca de jardín",
           "gender": "f"
         },
         "de": {
@@ -1680,7 +1684,7 @@
       "facts": [
         {
           "en": "A garden fork loosens the soil.",
-          "es": "La horca afloja la tierra.",
+          "es": "La horca de jardín afloja la tierra.",
           "de": "Eine Grabegabel lockert die Erde.",
           "nb": "En greip løsner jorda."
         },
@@ -1829,8 +1833,8 @@
       },
       "facts": [
         {
-          "en": "A seed packet holds the tiny starts of plants.",
-          "es": "El sobre de semillas guarda los comienzos diminutos de las plantas.",
+          "en": "A seed packet holds tiny seeds that grow into plants.",
+          "es": "El sobre de semillas guarda semillas pequeñitas que se convierten en plantas.",
           "de": "Eine Samentüte enthält die winzigen Anfänge von Pflanzen.",
           "nb": "En frøpose har de bitte små begynnelsene til planter."
         },
@@ -2086,7 +2090,7 @@
         },
         {
           "en": "A grown-up switches it on, because the water gets very hot.",
-          "es": "Lo enciende una persona mayor, porque el agua se pone muy caliente.",
+          "es": "Lo enciende una persona adulta, porque el agua se pone muy caliente.",
           "de": "Ein Erwachsener schaltet ihn ein, denn das Wasser wird sehr heiß.",
           "nb": "En voksen slår den på, for vannet blir veldig varmt."
         }
@@ -2136,7 +2140,7 @@
         },
         {
           "en": "A grown-up uses it to turn a pancake.",
-          "es": "Una persona mayor la usa para dar la vuelta a una tortita.",
+          "es": "Una persona adulta la usa para dar la vuelta a una tortita.",
           "de": "Ein Erwachsener wendet damit einen Pfannkuchen.",
           "nb": "En voksen bruker den til å snu en pannekake."
         }
@@ -2186,7 +2190,7 @@
         },
         {
           "en": "The grey tip is graphite, and it can be sharpened.",
-          "es": "La punta gris es grafito, y se puede sacar punta.",
+          "es": "La punta gris es grafito, y se le puede sacar punta.",
           "de": "Die graue Spitze ist Grafit, und man kann sie spitzen.",
           "nb": "Den grå spissen er grafitt, og den kan spisses."
         }
@@ -2244,7 +2248,7 @@
       "quick": {
         "de": "Damit malst du mit Farbe.",
         "en": "It puts paint on your picture.",
-        "es": "Sirve para pintar con pintura.",
+        "es": "Sirve para pintar.",
         "nb": "Du maler bilder med den."
       }
     },
@@ -2256,13 +2260,15 @@
         "en": {
           "article": "the",
           "noun": "scissors",
-          "full": "the scissors"
+          "full": "the scissors",
+          "number": "pl"
         },
         "es": {
           "article": "las",
           "noun": "tijeras",
           "full": "las tijeras",
-          "gender": "f"
+          "gender": "f",
+          "number": "pl"
         },
         "de": {
           "article": "die",
@@ -2595,7 +2601,7 @@
         "de": "Damit trocknest du dich ab.",
         "en": "It dries you off.",
         "es": "Sirve para secarte.",
-        "nb": "Du tørker deg med den."
+        "nb": "Du tørker deg med det."
       }
     },
     {

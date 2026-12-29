@@ -20,7 +20,7 @@ ent('shuttle','🚀',['das Space Shuttle','the space shuttle','el transbordador 
 ent('rocket','🚀',['die Rakete','the rocket','el cohete','raketten'],null,{find:1});
 ent('control','🧑‍🚀',['das Trainingszentrum','the astronaut training centre','el centro de entrenamiento','treningssenteret'],['Das Trainingszentrum! Hier üben die Astronauten für den Flug ins Weltall.','The training centre! Astronauts practise for their trip to space here.','¡El centro de entrenamiento! Aquí los astronautas practican para ir al espacio.','Treningssenteret! Her øver astronautene til turen ut i verdensrommet.'],{find:1});
 ent('grandstand','👀',['die Zuschauertribüne','the viewing stand','la tribuna','tribunen'],['Die Zuschauer! Sie warten auf den Raketenstart.','The visitors! They are waiting for the launch.','¡El público! Esperan el despegue.','Publikum! De venter på at raketten skal skytes opp.'],{find:1});
-ent('ufo','🛸',['das Ufo','the UFO','el ovni','ufoen'],['Ein Ufo! Bieb, bieb, bieb!','A UFO! Beep, beep, beep!','¡Un ovni! ¡Bip, bip, bip!','En ufo! Bip, bip, bip!'],{find:1});
+ent('ufo','🛸',['das Ufo','the UFO','el ovni','ufoen'],['Ein Ufo! Piep, piep, piep!','A UFO! Beep, beep, beep!','¡Un ovni! ¡Bip, bip, bip!','En ufo! Bip, bip, bip!'],{find:1});
 ent('buggy','🚙',['das Mondauto','the moon buggy','el coche lunar','månebilen'],['Das Mondauto! Damit fährt man auf dem Mond.','The moon buggy! You drive it on the moon.','¡El coche lunar! Con él se conduce en la Luna.','Månebilen! Med den kjører man på månen.'],{find:1});
 ent('jetpack','🚀',['der Raketenrucksack','the jetpack','la mochila cohete','jetpakken'],['Ein Astronaut mit Raketenrucksack! Er fliegt!','An astronaut with a jetpack! He is flying!','¡Un astronauta con mochila cohete! ¡Vuela!','En astronaut med jetpakke! Han flyr!'],{find:1});
 ANI('alien','👽',['das Alien','the alien','el extraterrestre','romvesenet'],['Ein Alien! Es sagt: Hallo, Erdling!','An alien! It says: Hello, Earthling!','¡Un extraterrestre! Dice: ¡Hola, terrícola!','Et romvesen! Det sier: Hei, jordboer!']);
@@ -29,14 +29,14 @@ ent('astronaut','👩‍🚀',['der Astronaut','the astronaut','el astronauta','
 ent('wildwest','🤠',['der Wilde Westen','the Wild West','el Lejano Oeste','det ville vesten'],['Der Wilde Westen! Yeehaw!','The Wild West! Yeehaw!','¡El Lejano Oeste! ¡Yijaa!','Det ville vesten! Jiihaa!'],{find:1});
 ent('desert','🏜️',['die Wüste','the desert','el desierto','ørkenen'],['Die Wüste! Hier ist es heiß und trocken.','The desert! It is hot and dry here.','¡El desierto! Aquí hace calor y está seco.','Ørkenen! Her er det varmt og tørt.'],{find:1});
 ent('weststation','🚉',['der Wildwest-Bahnhof','the Wild West station','la estación del Oeste','stasjonen i det ville vesten'],['Der Wildwest-Bahnhof! Hier hält der Zug.','The Wild West station! The train stops here.','¡La estación del Oeste! Aquí para el tren.','Stasjonen i det ville vesten! Her stopper toget.'],{find:1});
-ent('saloon','🍹',['der Saloon','the saloon','el salón','saloonen'],['Der Saloon! Hier gibt es Limonade und Klaviermusik.','The saloon! Lemonade and piano music.','¡El salón! Limonada y música de piano.','Saloonen! Her får man limonade og pianomusikk.'],{find:1});
+ent('saloon','🍹',['der Saloon','the saloon','la cantina','saloonen'],['Der Saloon! Hier gibt es Limonade und Klaviermusik.','The saloon! Lemonade and piano music.','¡El salón! Limonada y música de piano.','Saloonen! Her får man limonade og pianomusikk.'],{find:1});
 ent('sheriff','⭐',['der Sheriff','the sheriff','el sheriff','sheriffen'],['Der Sheriff! Er passt auf die Stadt auf.','The sheriff! The sheriff looks after the town.','¡El sheriff! Cuida del pueblo.','Sheriffen! Han passer på byen.'],{find:1});
 ent('store','🛒',['der Laden','the store','la tienda','butikken'],['Der Laden! Hier gibt es Bohnen, Seile und Hüte.','The store! Beans, ropes and hats.','¡La tienda! Hay judías, cuerdas y sombreros.','Butikken! Her får man bønner, tau og hatter.'],{find:1});
 ent('hotel','🏨',['das Hotel','the hotel','el hotel','hotellet'],null,{find:1});
 ent('cowboy','🤠',['der Cowboy','the cowboy','el vaquero','cowboyen'],['Der Cowboy! Yeehaw! Er wirft sein Lasso.','The cowboy! Yeehaw! He throws his lasso.','¡El vaquero! ¡Yijaa! Lanza su lazo.','Cowboyen! Jiihaa! Han kaster lassoen sin.'],{find:1});
 ent('stagecoach','🐎',['die Postkutsche','the stagecoach','la diligencia','diligensen'],['Die Postkutsche! Hü, ihr Pferde!','The stagecoach! Giddy-up, horses!','¡La diligencia! ¡Arre, caballos!','Diligensen! Hypp, hester!'],{find:1});
 ent('watertower','💧',['der Wasserturm','the water tower','el depósito de agua','vanntårnet'],['Der Wasserturm! Hier trinkt die Dampflok.','The water tower! The steam train drinks here.','¡El depósito de agua! Aquí bebe la locomotora.','Vanntårnet! Her drikker damplokomotivet.'],{find:1});
-ent('windpump','🌀',['die Windpumpe','the wind pump','el molino de agua','vindpumpa'],null);
+ent('windpump','🌀',['die Windpumpe','the wind pump','el molino de viento','vindpumpa'],null);
 ent('mine','⛏️',['die Goldmine','the gold mine','la mina de oro','gullgruva'],['Die Goldmine! Da kommt ein Wagen voll Gold!','The gold mine! Here comes a cart full of gold!','¡La mina de oro! ¡Sale un carro lleno de oro!','Gullgruva! Der kommer en vogn full av gull!'],{find:1});
 ent('cactus','🌵',['der Kaktus','the cactus','el cactus','kaktusen'],['Der Kaktus! Autsch, der ist stachelig.','The cactus! Ouch, it is prickly.','¡El cactus! ¡Ay, pincha!','Kaktusen! Au, den stikker!'],{find:1});
 ent('tumbleweed','🌾',['der Steppenläufer','the tumbleweed','la planta rodadora','steppeløperen'],['Der Steppenläufer! Der Wind rollt ihn durch die Wüste.','The tumbleweed! The wind rolls it through the desert.','¡La planta rodadora! El viento la lleva.','Steppeløperen! Vinden ruller den gjennom ørkenen.']);
@@ -230,7 +230,7 @@ K.UPDATE.push(dt=>{['shuttle','rocket'].forEach(id=>{const t=fx(id),P=PADS3[id];
   if(t>3&&t<9&&Math.random()<dt*40)puff(P.x+rnd(-40,40),P.base-4+SDY,{c:'#F4F4F6',r:rnd(10,18),vx:rnd(-70,70),vy:rnd(-25,-5),max:4});
   if(flying(id)&&Math.random()<dt*30){const y=P.base-rise(id)+SDY;puff(P.x+rnd(-10,10),y+40,{c:'#EEF0F4',r:rnd(8,13),vx:rnd(-10,10),vy:rnd(0,10),max:3});}});});
 function launch(id){const t=fx(id);if(t<25)return true;act(id);S3.count();
-  say(L3(['Drei, zwei, eins, Start!','Three, two, one, lift-off!','¡Tres, dos, uno, despegue!','Tre, to, en, take-off!']));
+  say(L3(['Drei, zwei, eins, Start!','Three, two, one, lift-off!','¡Tres, dos, uno, despegue!','Tre, to, en, avgang!']));
   const P=PADS3[id];['3','2','1'].forEach((n,i)=>later(i,()=>textP(P.x,P.base-290+SDY,n,'#FFFFFF',34)));
   later(3,()=>{S3.launch();K.shake=5;});later(5,()=>S3.cheer());
   later(4.5,()=>{if(K.FIND&&K.FIND())return;K.flyTo(K.viewOf(P.x-260,-700+SDY,P.x+260,P.base+120+SDY,1),1600);});return true;}

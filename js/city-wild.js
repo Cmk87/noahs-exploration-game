@@ -59,7 +59,7 @@ ANI('ibex','🐐',['der Steinbock','the ibex','la cabra montés','steinbukken'],
 ANI('marmot','🐹',['das Murmeltier','the marmot','la marmota','murmeldyret'],['Das Murmeltier! Es pfeift. Piiiep!','The marmot! It whistles. Eeeep!','¡La marmota! Silba. ¡Fiiii!','Murmeldyret! Det plystrer. Piiip!']);
 ANI('eagle','🦅',['der Adler','the eagle','el águila','ørnen'],['Der Adler! Er fliegt hoch über den Bergen.','The eagle! It flies high above the mountains.','¡El águila! Vuela muy alto sobre las montañas.','Ørnen! Den flyr høyt over fjellene.']);
 ANI('wolf','🐺',['der Wolf','the wolf','el lobo','ulven'],['Der Wolf! Auuuuu!','The wolf! Awooooo!','¡El lobo! ¡Auuuuu!','Ulven! Auuuuu!']);
-ANI('boar','🐗',['das Wildschwein','the wild boar','el jabalí','villsvinet'],['Das Wildschwein und seine Frischlinge!','The wild boar and its piglets!','¡El jabalí y sus rayones!','Villsvinet og grisungene!']);
+ANI('boar','🐗',['das Wildschwein','the wild boar','el jabalí','villsvinet'],['Das Wildschwein und seine Frischlinge!','The wild boar and its piglets!','¡El jabalí y sus crías!','Villsvinet og grisungene!']);
 ANI('badger','🦡',['der Dachs','the badger','el tejón','grevlingen'],['Der Dachs! Er wohnt in einer Höhle unter der Erde.','The badger! It lives in a hole under the ground.','¡El tejón! Vive en una madriguera.','Grevlingen! Den bor i et hull under jorda.']);
 ANI('woodpecker','🐦',['der Specht','the woodpecker','el pájaro carpintero','hakkespetten'],['Der Specht! Tock, tock, tock!','The woodpecker! Tock, tock, tock!','¡El pájaro carpintero! ¡Toc, toc, toc!','Hakkespetten! Tokk, tokk, tokk!']);
 ANI('stag','🦌',['der Hirsch','the stag','el ciervo','hjorten'],['Der Hirsch! Er hat ein großes Geweih.','The stag! It has big antlers.','¡El ciervo! Tiene una gran cornamenta.','Hjorten! Den har et stort gevir.']);
@@ -67,7 +67,7 @@ ANI('beaver','🦫',['der Biber','the beaver','el castor','beveren'],['Der Biber
 ANI('snail','🐌',['die Schnecke','the snail','el caracol','sneglen'],['Die Schnecke! Sie ist ganz langsam.','The snail! It is very slow.','¡El caracol! Es muy lento.','Sneglen! Den er veldig langsom.']);
 ANI('butterfly','🦋',['der Schmetterling','the butterfly','la mariposa','sommerfuglen'],['Der Schmetterling! Er flattert davon.','The butterfly! It flutters away.','¡La mariposa! Se va volando.','Sommerfuglen! Den flagrer av sted.']);
 ANI('dragon','🐉',['der Drache','the dragon','el dragón','dragen'],['Der Drache! Er spuckt Feuer!','The dragon! It breathes fire!','¡El dragón! ¡Echa fuego!','Dragen! Den spruter ild!']);
-ANI('horse','🐴',['das Pferd','the horse','el caballo','hesten'],['Das Pferd! Hüa!','The horse! Neigh!','¡El caballo! ¡Arre!','Hesten! Ihahaha!']);
+ANI('horse','🐴',['das Pferd','the horse','el caballo','hesten'],['Das Pferd! Wieher!','The horse! Neigh!','¡El caballo! ¡Iiiiih!','Hesten! Ihahaha!']);
 ANI('crab','🦀',['die Krabbe','the crab','el cangrejo','krabben'],['Die Krabbe! Sie läuft seitwärts.','The crab! It walks sideways.','¡El cangrejo! Camina de lado.','Krabben! Den går sidelengs.']);
 ANI('gull','🐦',['die Möwe','the seagull','la gaviota','måken'],['Die Möwe! Kreisch!','The seagull! Squawk!','¡La gaviota! ¡Cuac!','Måken! Skriik!']);
 ANI('starfish','⭐',['der Seestern','the starfish','la estrella de mar','sjøstjerna'],['Der Seestern! Er hat fünf Arme.','The starfish! It has five arms.','¡La estrella de mar! Tiene cinco brazos.','Sjøstjerna! Den har fem armer.']);
@@ -539,7 +539,7 @@ S(1770,[1520,1700,1590,1772],()=>{const x=1525,y=1770;rr(x,y-40,60,40,[0,0,3,3],
   hit('icecream',x-2,y-80,x+62,y);});
 S(1784,[2170,1700,2240,1786],()=>{const T=TT(),x=2200,y=1784;ln('#B07A4E',3,x-14,y,x-10,y-36);ln('#B07A4E',3,x+14,y,x+10,y-36);ln('#B07A4E',2,x-12,y-14,x+12,y-26);
   rr(x-16,y-56,32,22,3,'#FF5A5F');rr(x-12,y-52,24,10,2,'#FFFFFF');ln('#555',1.2,x+16,y-56,x+16,y-74);poly('#FF5A5F',x+16,y-74,x+28+Math.sin(T*5)*2,y-70,x+16,y-66);hit('lifeguard',2170,1700,2240,1786,{small:1});});
-ent('lifeguard','🛟',['der Rettungsturm','the lifeguard chair','la silla del socorrista','livvakttårnet'],['Der Rettungsturm! Von hier oben passt der Rettungsschwimmer auf alle Schwimmer auf.','The lifeguard chair! From up here the lifeguard watches over everyone in the water.','¡La silla del socorrista! Desde aquí arriba el socorrista vigila a todos los que nadan.','Livvakttårnet! Herfra passer livvakten på alle som bader.']);
+ent('lifeguard','🛟',['der Rettungsturm','the lifeguard chair','la silla del socorrista','badevakttårnet'],['Der Rettungsturm! Von hier oben passt der Rettungsschwimmer auf alle Schwimmer auf.','The lifeguard chair! From up here the lifeguard watches over everyone in the water.','¡La silla del socorrista! Desde aquí arriba el socorrista vigila a todos los que nadan.','Badevakttårnet! Herfra passer badevakten på alle som bader.']);
 /* crab, gull, starfish */
 S(1858,[560,1830,700,1862],()=>{const T=TT(),t=fx('crab'),x=630+Math.sin(T*(t<3?2.5:0.6))*50,y=1856,sn=t<3?Math.abs(Math.sin(t*12)):0;
   ell(x,y,12,3,'rgba(0,0,0,.12)');for(let k=0;k<3;k++){const o=Math.sin(T*10+k)*1.5;ln('#C8301F',1.4,x-8,y-4,x-16,y-1+k*2+o);ln('#C8301F',1.4,x+8,y-4,x+16,y-1+k*2-o);}

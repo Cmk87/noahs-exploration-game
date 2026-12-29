@@ -429,7 +429,7 @@ Object.assign(TAP,{
   northpole:()=>S4.bells(),santa:()=>{act('santa');S4.hoho();},santahouse:()=>S4.bells(),factory:()=>{act('factory');S4.machine();},elf:()=>{act('factory');S4.jingle();},
   presents:()=>{act('presents');S4.jingle();},sleigh:()=>{if(SL.t<0){SL.t=0;S4.bells();}else S4.jingle();},xmastree:()=>{act('xmastree');S4.bells();},rink:()=>{act('rink');S4.jingle();},
   stable:()=>{if(SL.t>=0)return;if(ROLL>=0&&TT()-ROLL<RSTART+9*RSTEP+1)return true;ROLL=TT();S4.jingle();
-    RD.forEach((r,i)=>K.later(RSTART+i*RSTEP,()=>sayAt(rdName(r),0.8)));K.later(RSTART+9*RSTEP+0.3,()=>say(L3(['Alle neun Rentiere!','All nine reindeer!','¡Los nueve renos!','Alle ni reinsdyrene!'])));return true;},gingerbread:()=>SND.ding(),snow:(r,x,y)=>burst(x,y,'drop',10,'#FFFFFF',0.6),
+    RD.forEach((r,i)=>K.later(RSTART+i*RSTEP,()=>sayAt(rdName(r),0.8)));K.later(RSTART+9*RSTEP+0.3,()=>say(L3(['Alle neun Rentiere!','All nine reindeer!','¡Los nueve renos!','Alle de ni reinsdyrene!'])));return true;},gingerbread:()=>SND.ding(),snow:(r,x,y)=>burst(x,y,'drop',10,'#FFFFFF',0.6),
   reindeer:ref=>{S4.jingle();if(!ref)return;const r=RD[ref.i];r.tap=TT();
     return ref.i===0?L3(['Das ist Rudolph mit der roten Nase!','This is Rudolph, the red-nosed reindeer!','¡Este es Rodolfo, el reno de la nariz roja!','Dette er Rudolf med den røde nesen!'])
       :L3([`Das ist ${rdName(r)}!`,`This is ${rdName(r)}!`,`¡Este es ${rdName(r)}!`,`Dette er ${rdName(r)}!`]);},polarbear:()=>{act('polarbear');S4.growl();},arcticfox:()=>{act('arcticfox');SND.squeak();},snowyowl:()=>{act('snowyowl');SND.hoot();},

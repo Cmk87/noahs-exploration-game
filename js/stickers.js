@@ -18,7 +18,7 @@ const STK_AREAS=[
   ['west','🤠',{es:'El Lejano Oeste',en:'The Wild West',de:'Der Wilde Westen',nb:"Det ville vesten"},[3400,1200],['bison','coyote','snake','roadrunner','vulture','lizard','sheriff','cowboy']],
   ['deep','🤿',{es:'Las profundidades del mar',en:'The deep sea',de:'Die Tiefsee',nb:"Dyphavet"},[2000,3400],['manta','spermwhale','jellyfish','squid','anglerfish']],
   ['egypt','🏺',{es:'Egipto',en:'Egypt',de:'Ägypten',nb:"Egypt"},[3450,630],['camel','pharaoh','mummy']],
-  ['space','🚀',{es:'El centro espacial',en:'The space centre',de:'Das Raumfahrtzentrum',nb:"Romfartssenteret"},[3500,100],['alien','astronaut']],
+  ['space','🚀',{es:'El centro espacial',en:'The space centre',de:'Das Raumfahrtzentrum',nb:"Romsenteret"},[3500,100],['alien','astronaut']],
   ['industry','🏭',{es:'La zona industrial',en:'The industrial area',de:'Das Industriegebiet',nb:"Industriområdet"},[4700,400],['rat','elephant']],
   ['jail','🚔',{es:'La cárcel',en:'The jail',de:'Das Gefängnis',nb:"Fengselet"},[4420,1250],['robber','guard','policedog']],
   ['army','🪖',{es:'La base militar y el portaaviones',en:'The army base and the aircraft carrier',de:'Militärstützpunkt und Flugzeugträger',nb:"Militærbasen og hangarskipet"},[5000,1600],['general','soldier','pilot']]];
@@ -122,7 +122,7 @@ function stkOpen(id,center,ic,area){
   c.classList.add('on');
   const words={},IX={de:0,en:1,es:2,nb:3};['de','en','es','nb'].forEach(c=>{const i=IX[c];words[c]=e.l&&e.l[i]?e.l[i]:e.n[i].charAt(0).toUpperCase()+e.n[i].slice(1)+'!';});
   if(got){say(words[lang]);const btns=c.querySelector('.stkBtns');stkFlags(words).forEach(f=>btns.insertBefore(f,$('stkGo')));}
-  else say({es:'Todavía no lo has encontrado. Búscalo en: ',en:'You have not found this one yet. Look in: ',de:'Den hast du noch nicht gefunden. Suche hier: ',nb:"Denne har du ikke funnet ennå. Se i: "}[lang]+area[lang]+(CITY.revealTip&&CITY.revealTip(id)?'. '+CITY.revealTip(id):''));
+  else say({es:'Todavía no lo has encontrado. Búscalo en: ',en:'You haven\'t found this one yet. Look in: ',de:'Den hast du noch nicht gefunden. Suche hier: ',nb:"Denne har du ikke funnet ennå. Se i: "}[lang]+area[lang]+(CITY.revealTip&&CITY.revealTip(id)?'. '+CITY.revealTip(id):''));
   const s=$('stkSay');if(s)s.onclick=()=>{ac();say(words[lang]);};
   $('stkX').onclick=()=>{ac();c.classList.remove('on');};
   $('stkGo').onclick=()=>{ac();c.classList.remove('on');CITY.showAt(id,center,(STK_AREAS.find(A=>A[4].includes(id))||[])[4]);showTab('city');};

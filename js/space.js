@@ -13,12 +13,12 @@ const PLANETS=[
  {orb:1.30, size:0.13,per:0.24,col:'#9E9188',col2:'#D3C9C0',
   es:['Mercurio','Es el más pequeño y el más rápido.'],
   en:['Mercury','It is the smallest and the fastest.'],
-  de:['Merkur','Er ist der kleinste und der schnellste.'],
+  de:['der Merkur','Er ist der kleinste und der schnellste.'],
   nb:['Merkur','Den er den minste og den raskeste.']},
  {orb:1.95, size:0.20,per:0.62,col:'#D9954A',col2:'#F7DCA9',
   es:['Venus','Es el planeta más caliente.'],
   en:['Venus','It is the hottest planet.'],
-  de:['Venus','Sie ist der heißeste Planet.'],
+  de:['die Venus','Sie ist der heißeste Planet.'],
   nb:['Venus','Den er den varmeste planeten.']},
  {orb:2.65, size:0.21,per:1.00,col:'#2E6FC4',col2:'#84CDEA',earth:1,moon:1,
   es:['la Tierra','Aquí vivimos nosotros.'],
@@ -49,7 +49,7 @@ const PLANETS=[
   es:['Neptuno','Es el más lejano y muy ventoso.'],
   en:['Neptune','It is the farthest away and very windy.'],
   de:['der Neptun','Er ist am weitesten weg und sehr windig.'],
-  nb:['Neptun','Den er lengst unna og veldig vindfull.']}
+  nb:['Neptun','Den er lengst unna, og det blåser veldig mye der.']}
 ];
 const BELT={inner:3.85,outer:4.20};
 

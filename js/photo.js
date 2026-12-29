@@ -27,6 +27,7 @@ const HAB_COL={farm:'#E7A23A',pets:'#E07A6A',forest:'#2F9A45',jungle:'#1B7A48',s
 const VEH_ORDER=['helpers','buildingSite','road','rails','air','water'];
 const PHOTO_VIEW={a:'v-king',p:'v-folk',v:'v-ride',b:'v-baby',y:'v-body',t:'v-things',d:'v-dinos'};
 const PH={kind:'a',screen:'pick',hab:null,grp:null,idx:0,fact:null,playId:null,pickTop:0,listTop:0};
+let photoSeqFinish=null;   // the praise of a right answer still waiting to lead to the next question
 let PUZ=null,photoGen=0,photoBound=false,photoDrag=null,photoSwallow=false;
 const factN={};
 
@@ -91,9 +92,17 @@ function photoDoneLine(){return {es:'¡Lo has conseguido!',en:'You did it!',de:'
    the rest wait their turn. */
 function photoSeq(lines,L,done){
   const gen=++photoGen,list=lines.filter(Boolean);
+  /* If anything else speaks meanwhile (a flag, 🔊, the phone sleeping), the voice never reports "finished"
+     and the round would stay locked for good. A watchdog finishes the sequence anyway, once. */
+  let finished=false,dog=0;const tab0=activeTab,screen0=PH.screen;
+  const finish=()=>{if(finished)return;finished=true;clearInterval(dog);if(photoSeqFinish===finish)photoSeqFinish=null;if(done&&activeTab===tab0&&PH.screen===screen0)done();};   // not once he has left the screen
+  // generous: about 140 ms per letter plus start-up, so a real voice is never cut short
+  if(done)photoSeqFinish=finish;
+  const deadline=Date.now()+3500+list.join(' ').length*140;
+  if(done)dog=setInterval(()=>{if(gen!==photoGen){clearInterval(dog);setTimeout(finish,500);}else if(Date.now()>deadline)finish();},400);
   const go=i=>{
     if(gen!==photoGen)return;
-    if(i>=list.length){if(done)done();return;}
+    if(i>=list.length){finish();return;}
     if(i===0)speakFresh(list[0],L,0.8,()=>go(1));
     else photoAfter(list[i],L,()=>go(i+1));
   };
@@ -163,6 +172,7 @@ function photoEnter(kind){
   renderPhoto();
 }
 function photoRelang(){
+  if(PUZ&&PUZ.locked&&photoSeqFinish){photoSeqFinish();return;}   // praise cut off by the flag: straight on to the next question, in the new language
   const root=document.querySelector('.view.on');if(!root)return;
   if((isInline()||PH.kind==='y')&&PH.screen==='list'){
     const item=PH.playId?photoList().find(x=>x.id===PH.playId):null;
@@ -215,7 +225,7 @@ function photoClick(e){
     if(PH.kind==='v'&&item?.id===PH.playId)photoSay(item.sound?.[lang]);
   }
   else if(act==='find')findAnswer(id,b);
-  else if(act==='findSay'){if(PUZ&&PUZ.item)photoSay(findQ(PUZ.item));}
+  else if(act==='findSay'){if(PUZ&&PUZ.locked&&photoSeqFinish){photoSeqFinish();return;}if(PUZ&&PUZ.item)photoSay(findQ(PUZ.item));}
   else if(act==='hide')startHide();
   else if(act==='babies')showTab('baby');
   else if(act==='animals')showTab('king');
@@ -610,7 +620,7 @@ function findThat(item){
   const n=partNames(item)[lang].full,pl=findPlural(item);
   if(lang==='de')return (pl?'Das sind ':'Das ist ')+n+'.';
   if(lang==='nb')return 'Det er '+n+'.';
-  if(lang==='es')return (pl?'Esos son ':'Eso es ')+n+'.';
+  if(lang==='es')return (pl?'Son ':'Es ')+n+'.';
   return (pl?'Those are ':'That is ')+n+'.';
 }
 function startHide(){
@@ -749,7 +759,7 @@ function growAnswer(ok,btn){
 function touchPrompt(item){
   const full=partNames(item)[lang].full,noun=partNames(item).en.noun;
   if(lang==='es')return '¡Toca '+full+'!';
-  if(lang==='de')return 'Fass '+full+' an!';
+  if(lang==='de')return 'Fass '+full.replace(/^der /,'deinen ').replace(/^die /,'deine ').replace(/^das /,'dein ')+' an!';   // accusative: Fass deinen Kopf an!
   if(lang==='nb')return 'Ta på '+full+'!';
   return 'Touch your '+noun+'!';
 }
@@ -780,9 +790,9 @@ function touchYes(){
   PUZ.locked=true;
   if(typeof award==='function')award(0);
   [523,659,784].forEach((f,i)=>beep(f,i*0.07,0.15,'triangle',0.15));
-  const gen=++photoGen,got=PUZ.got;
-  speakFresh(photoYay(),lang,0.8,()=>{
-    if(gen!==photoGen||!PUZ)return;
+  const got=PUZ.got;
+  photoSeq([photoYay()],lang,()=>{
+    if(!PUZ)return;
     PUZ.got=got+1;
     if(PUZ.got>=4)photoCheer('👆');
     else touchRound();

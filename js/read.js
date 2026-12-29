@@ -25,7 +25,7 @@ const RWORDS={
   nb:{two:[['👩','mam','ma'],['👨','pap','pa'],['🏠','hu','set'],['☀️','so','la'],['🛋️','so','fa'],['🦖','di','no'],
       ['🌹','ro','se'],['🐒','a','pe'],['🦆','an','da'],['🐸','fros','ken'],['🔍','lu','pe'],['🍐','pæ','re'],
       ['🍎','ep','le'],['🦁','lø','ve'],['🐯','ti','ger'],['🚗','bi','len']],
-    long:[['🍌','ba','nan'],['🍅','to','mat'],['🦒','si','raff'],['🚀','ra','kett'],['🚓','po','li','ti'],
+    long:[['🍌','ba','nan'],['🍅','to','mat'],['🦒','sji','raff'],['🚀','ra','kett'],['🚓','po','li','ti'],
       ['📷','ka','me','ra'],['🍉','me','lon'],['🦜','pa','pe','gøy','e'],['🦓','se','bra'],['🤖','ro','bot']]},
   en:{two:[['🐱','c=kuh','at'],['🎩','h=huh','at'],['🦇','b=buh','at'],['🐀','r=ruh','at'],['🐶','d=duh','og'],['🪵','l=luh','og'],
       ['☀️','s=suh','un'],['🐷','p=puh','ig=igg'],['🐔','h=huh','en'],['🖊️','p=puh','en'],['🔟','t=tuh','en'],['🦊','f=fuh','ox'],

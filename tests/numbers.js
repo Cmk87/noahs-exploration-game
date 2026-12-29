@@ -68,6 +68,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     const strip = [...document.querySelectorAll('.numWeek .numDay')], today = document.querySelector('.numWeek .today');
     const todayIdx = (new Date().getDay() + 6) % 7;
     const r = { days: strip.length, today: strip.indexOf(today) === todayIdx, intro: $('numQ').textContent };
+    numClear(); numRound(); r.stripLater = !document.querySelector('.numWeek');
     numClear(); numClockRound(); const h = +NR.key.slice(5), clocks = document.querySelectorAll('.numClock');
     r.clock = clocks.length === 3 && document.querySelectorAll('.numClock[data-ok="1"]').length === 1;
     r.clock = r.clock && document.querySelector('.numClock[data-ok="1"]').getAttribute('aria-label') === hourWords(h, lang);
@@ -76,6 +77,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     return r;
   });
   check(time.days === 7 && time.today, 'the week strip has seven days and marks today');
+  check(time.stripLater, 'the week only shows with “today is …”, not with the next questions');
   check(/Heute ist .+\. Morgen ist .+\./.test(time.intro), 'the first time it says which day it is: ' + time.intro);
   check(time.clock && time.season && time.daypart, 'clock, season and time-of-day questions have exactly one right answer');
   check(await page.evaluate(() => hourWords(1, 'de') === 'ein Uhr' && hourWords(1, 'es') === 'la una' && hourWords(3, 'es') === 'las tres' && hourWords(12, 'nb') === 'klokka tolv' && hourWords(1, 'nb') === 'klokka ett'), 'the hours are said the right way (ein Uhr, la una, klokka ett)');

@@ -9,7 +9,7 @@
       "es": "En la carretera",
       "de": "Auf der Straße",
       "emoji": "🚗",
-      "nb": "Veien"
+      "nb": "På veien"
     },
     {
       "id": "buildingSite",
@@ -33,7 +33,7 @@
       "es": "Sobre raíles",
       "de": "Auf Schienen",
       "emoji": "🚆",
-      "nb": "Skinner"
+      "nb": "På skinner"
     },
     {
       "id": "air",
@@ -41,7 +41,7 @@
       "es": "En el aire",
       "de": "In der Luft",
       "emoji": "✈️",
-      "nb": "Lufta"
+      "nb": "I lufta"
     },
     {
       "id": "water",
@@ -49,7 +49,7 @@
       "es": "En el agua",
       "de": "Auf dem Wasser",
       "emoji": "⛵",
-      "nb": "Vannet"
+      "nb": "På vannet"
     }
   ],
   "vehicles": [
@@ -259,10 +259,10 @@
           "nb": "Når en bil går i stykker, kjører bergingsbilen den til verkstedet for å bli reparert."
         },
         {
-          "en": "The back of this tow truck tilts down like a slide, and a strong rope called a winch pulls the car up on top.",
+          "en": "The back of this tow truck tilts down like a slide, and a winch pulls the car up on top with a strong cable.",
           "es": "La parte de atrás de esta grúa se inclina como un tobogán, y un cable fuerte con un torno sube el coche arriba.",
           "de": "Die Ladefläche kippt nach hinten wie eine Rutsche, und eine Seilwinde zieht das Auto hinauf.",
-          "nb": "Bakenden på denne bergingsbilen tipper ned som en sklie, og et sterkt tau som kalles en vinsj drar bilen opp på toppen."
+          "nb": "Bakenden på denne bergingsbilen tipper ned som en sklie, og en vinsj med et sterkt tau drar bilen opp på toppen."
         }
       ],
       "note": "Flatbed (tilt-bed) tow truck carrying a car.",
@@ -270,7 +270,7 @@
         "de": "Er schleppt kaputte Autos ab.",
         "en": "It tows broken-down cars.",
         "es": "Remolca coches averiados.",
-        "nb": "Den tauer biler som har stoppet."
+        "nb": "Den tauer biler som har gått i stykker."
       }
     },
     {
@@ -478,7 +478,7 @@
           "en": "Bulldozers move on metal tracks, like a tank, so they can drive over bumpy, muddy ground.",
           "es": "El bulldozer se mueve sobre orugas de metal, como un tanque, para avanzar por suelo con baches y barro.",
           "de": "Planierraupen fahren auf Metallketten – so kommen sie über holprigen, matschigen Boden.",
-          "nb": "Bulldosere kjører på metallbelter, som en tanks, så de kan kjøre på ujevn, gjørmete bakke."
+          "nb": "Bulldosere kjører på metallbelter, som en stridsvogn, så de kan kjøre på ujevn, gjørmete bakke."
         }
       ],
       "quick": {
@@ -532,7 +532,7 @@
         },
         {
           "en": "The biggest dump trucks in the world have tyres much taller than a grown-up!",
-          "es": "¡Los camiones volquete más grandes del mundo tienen ruedas mucho más altas que una persona mayor!",
+          "es": "¡Los camiones volquete más grandes del mundo tienen ruedas mucho más altas que una persona adulta!",
           "de": "Die größten Kipplaster der Welt haben Reifen, die viel höher sind als ein Erwachsener!",
           "nb": "De største dumperne i verden har dekk som er mye høyere enn en voksen!"
         }
@@ -751,7 +751,7 @@
         "de": "Ein Taxi fährt dich ans Ziel.",
         "en": "A taxi takes you where you want to go.",
         "es": "Un taxi te lleva adonde quieras ir.",
-        "nb": "En drosje kjører deg dit du vil."
+        "nb": "En taxi kjører deg dit du vil."
       }
     },
     {
@@ -840,13 +840,13 @@
         {
           "en": "Many city buses can 'kneel': they tilt down at the door so it's easier to climb on with a pushchair.",
           "es": "Muchos autobuses de ciudad se pueden 'arrodillar': se inclinan en la puerta para que sea más fácil subir con un carrito.",
-          "de": "Viele Stadtbusse können sich 'hinknien': Sie senken sich an der Tür, damit man mit dem Kinderwagen leichter einsteigt.",
+          "de": "Viele Stadtbusse können sich „hinknien“: Sie senken sich an der Tür, damit man mit dem Kinderwagen leichter einsteigt.",
           "nb": "Mange bybusser kan «knele»: de senker seg ved døra, så det er lettere å gå på med barnevogn."
         },
         {
           "en": "One bus can carry as many people as lots and lots of cars, so it keeps the streets less busy.",
           "es": "Un autobús lleva a tanta gente como muchísimos coches, y así hay menos tráfico en las calles.",
-          "de": "Ein Bus fährt so viele Menschen wie ganz viele Autos – so sind die Straßen weniger voll.",
+          "de": "In einen Bus passen so viele Menschen wie in ganz viele Autos – so sind die Straßen weniger voll.",
           "nb": "Én buss kan ta like mange mennesker som veldig mange biler, så gatene blir mindre fulle."
         }
       ],
@@ -1128,7 +1128,7 @@
           "en": "Spain has the longest high-speed railway in Europe!",
           "es": "¡España tiene la red de tren de alta velocidad más larga de Europa!",
           "de": "Spanien hat das längste Schnellzugnetz in Europa!",
-          "nb": "Spania har den lengste hurtigtogbanen i Europa!"
+          "nb": "Spania har det lengste hurtigtognettet i Europa!"
         }
       ],
       "quick": {
@@ -1741,7 +1741,7 @@
       "quick": {
         "de": "Du bewegst es mit einem Paddel.",
         "en": "You move it with a paddle.",
-        "es": "Lo mueves con una pala.",
+        "es": "Lo mueves con un remo.",
         "nb": "Du bruker en åre for å padle."
       }
     },
@@ -1886,7 +1886,7 @@
         },
         {
           "en": "You push with one foot, and then you glide.",
-          "es": "Se impulsa con un pie y luego se desliza.",
+          "es": "Te impulsas con un pie y luego te deslizas.",
           "de": "Man stößt sich mit einem Fuß ab und rollt dann.",
           "nb": "Du sparker fra med én fot, og så glir du."
         }
@@ -1937,7 +1937,7 @@
         },
         {
           "en": "A grown-up drives it, and the rider wears a helmet.",
-          "es": "Lo conduce una persona mayor, y quien monta lleva casco.",
+          "es": "Lo conduce una persona adulta, y quien monta lleva casco.",
           "de": "Ein Erwachsener fährt es, und der Fahrer trägt einen Helm.",
           "nb": "En voksen kjører den, og føreren har på hjelm."
         }
@@ -2294,7 +2294,7 @@
         },
         {
           "en": "It stays up by riding air that is rising.",
-          "es": "Se mantiene en el aire montado en el aire que sube.",
+          "es": "Se mantiene en el aire gracias al aire que sube.",
           "de": "Es bleibt oben, indem es auf steigender Luft reitet.",
           "nb": "Det holder seg oppe ved å ri på luft som stiger."
         }
@@ -2396,7 +2396,7 @@
         },
         {
           "en": "A grown-up flies it from the ground with a controller.",
-          "es": "Una persona mayor lo hace volar desde el suelo con un mando.",
+          "es": "Una persona adulta lo hace volar desde el suelo con un mando.",
           "de": "Ein Erwachsener steuert sie vom Boden aus mit einer Fernbedienung.",
           "nb": "En voksen flyr den fra bakken med en fjernkontroll."
         }
@@ -2404,7 +2404,7 @@
       "quick": {
         "de": "Du steuerst sie vom Boden aus.",
         "en": "You can steer it from the ground.",
-        "es": "Puedes dirigirla desde el suelo.",
+        "es": "Puedes dirigirlo desde el suelo.",
         "nb": "Du kan styre den fra bakken."
       }
     },
@@ -2556,7 +2556,7 @@
       ],
       "quick": {
         "de": "An Bord kannst du Urlaub machen.",
-        "en": "People take vacations on it.",
+        "en": "People go on holiday on it.",
         "es": "La gente viaja en él de vacaciones.",
         "nb": "Folk drar på ferie med det."
       }
@@ -2595,7 +2595,7 @@
         {
           "en": "A hovercraft floats on a cushion of air, over water or flat land.",
           "es": "El aerodeslizador flota sobre un colchón de aire, por el agua o por tierra llana.",
-          "de": "Ein Luftkissenboot schwebt auf einem Luftkissen über Wasser oder flaches Land.",
+          "de": "Ein Luftkissenboot schwebt auf einem Luftkissen über Wasser oder flachem Land.",
           "nb": "En luftputebåt svever på en pute av luft, over vann eller flatt land."
         },
         {
@@ -2608,7 +2608,7 @@
       "quick": {
         "de": "Ein Luftkissen trägt es über das Wasser.",
         "en": "A cushion of air lifts it above the water.",
-        "es": "Un cojín de aire lo eleva sobre el agua.",
+        "es": "Un colchón de aire lo eleva sobre el agua.",
         "nb": "En luftpute løfter den over vannet."
       }
     }

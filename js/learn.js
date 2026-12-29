@@ -2,7 +2,7 @@
    6. WORDS QUIZ  (adaptive)
 ============================================================= */
 const CATS=[
- {k:'*',    icon:'🌈', es:'Todo',    en:'All',      de:'Alles',nb:"Alle"},
+ {k:'*',    icon:'🌈', es:'Todo',    en:'All',      de:'Alles',nb:"Alt"},
  {k:'animal',icon:'🦁',es:'Animales',en:'Animals',  de:'Tiere',nb:"Dyr"},
  {k:'anat', icon:'🫀', es:'Cuerpo',  en:'Body',     de:'Körper',nb:"Kropp"},
  {k:'food', icon:'🍎', es:'Comida',  en:'Food',     de:'Essen',nb:"Mat"},
@@ -256,7 +256,7 @@ const PLURALS=[
  ['🐴','das','Pferd','Pferde','horse','horses','el','caballo','caballos','en','hest','hester'],['🐮','die','Kuh','Kühe','cow','cows','la','vaca','vacas','ei','ku','kyr'],
  ['🐷','das','Schwein','Schweine','pig','pigs','el','cerdo','cerdos','en','gris','griser'],['🐔','das','Huhn','Hühner','hen','hens','la','gallina','gallinas','ei','høne','høner'],
  ['🐝','die','Biene','Bienen','bee','bees','la','abeja','abejas','ei','bie','bier'],['🦋','der','Schmetterling','Schmetterlinge','butterfly','butterflies','la','mariposa','mariposas','en','sommerfugl','sommerfugler'],
- ['🐢','die','Schildkröte','Schildkröten','turtle','turtles','la','tortuga','tortugas','ei','skilpadde','skilpadder'],['🦆','die','Ente','Enten','duck','ducks','el','pato','patos','ei','and','ender'],
+ ['🐢','die','Schildkröte','Schildkröten','turtle','turtles','la','tortuga','tortugas','ei','skilpadde','skilpadder'],['🦆','die','Ente','Enten','duck','ducks','el','pato','patos','en','and','ender'],
  ['🐭','die','Maus','Mäuse','mouse','mice','el','ratón','ratones','ei','mus','mus'],['🐑','das','Schaf','Schafe','sheep','sheep','la','oveja','ovejas','en','sau','sauer'],
  ['🦁','der','Löwe','Löwen','lion','lions','el','león','leones','en','løve','løver'],['🐘','der','Elefant','Elefanten','elephant','elephants','el','elefante','elefantes','en','elefant','elefanter'],
  ['🐸','der','Frosch','Frösche','frog','frogs','la','rana','ranas','en','frosk','frosker'],['🐌','die','Schnecke','Schnecken','snail','snails','el','caracol','caracoles','en','snegle','snegler'],

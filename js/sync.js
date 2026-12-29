@@ -54,15 +54,15 @@ const SYNC_TEXT = {
     bad: 'Dieser Code sieht nicht richtig aus.',
     offline: 'Auf diesem Gerät gespeichert. Es wird gesendet, sobald das Internet wieder da ist.',
     ok: 'Abgeglichen.',
-    working: 'Gleichen ab…'
+    working: 'Wird abgeglichen…'
   },
   es: {
     title: '🔁 Sincronizar',
     notSet: 'Aún no está preparado. Escribe la dirección de Supabase y la clave anon en js/sync-config.js y vuelve a publicar.',
-    help: 'Un aparato crea un código. En el otro, escribe el código una vez o escanea su código QR con la cámara. Estrellas, puntos y stickers se quedan juntos. No se envía ningún nombre.',
+    help: 'Un aparato crea un código. En el otro, escribe el código una vez o escanea su código QR con la cámara. Estrellas, puntos y pegatinas se quedan juntos. No se envía ningún nombre.',
     scan: 'En el otro aparato: escribe este código en ⚙ → Sincronizar, o escanea el código QR con la cámara.',
     iphone: 'iPhone con la app en la pantalla de inicio: usa «📷 Escanear código» dentro de la app o escribe el código (la cámara normal abre Safari, que guarda su propia copia).',
-    joinAsk: '¿Unirse al código familiar {c}? Estrellas, puntos y stickers se juntan con los otros aparatos.',
+    joinAsk: '¿Unirse al código familiar {c}? Estrellas, puntos y pegatinas se juntan con los otros aparatos.',
     joinSwitch: 'Este aparato ya se sincroniza con {o}. ¿Cambiar a {c}?',
     scanBtn: '📷 Escanear código',
     scanHelp: 'Pon el código QR del otro aparato dentro del marco.',
@@ -84,7 +84,7 @@ const SYNC_TEXT = {
     working: 'Sincronizando…'
   },
   nb: {
-    title: '🔁 Synk enheter',
+    title: '🔁 Synkroniser enheter',
     notSet: 'Ikke satt opp ennå. Skriv Supabase-adressen og anon-nøkkelen i js/sync-config.js, og publiser siden på nytt.',
     help: 'Én enhet lager en kode. På den andre skriver du koden én gang eller skanner QR-koden med kameraet. Stjerner, poeng og klistremerker blir da sammen. Ikke noe navn blir sendt.',
     scan: 'På den andre enheten: skriv denne koden under ⚙ → Synkroniser enheter, eller skann QR-koden med kameraet.',
@@ -99,16 +99,16 @@ const SYNC_TEXT = {
     shortenAsk: 'Lage en ny, kortere kode for denne familien? De andre enhetene bytter selv neste gang de åpner appen.',
     shortened: 'Den nye koden er klar. De andre enhetene bytter selv.',
     moved: 'Denne familien har en ny, kortere kode. Byttet.',
-    create: 'Lag familie-kode',
+    create: 'Lag familiekode',
     join: 'Bli med',
     placeholder: 'TIGER-K7P2',
-    active: 'Denne enheten synker',
-    stop: 'Stopp synk',
-    stopAsk: 'Stoppe synk på denne enheten? Den andre enheten beholder sin kopi.',
+    active: 'Denne enheten synkroniserer',
+    stop: 'Stopp synkronisering',
+    stopAsk: 'Stoppe synkronisering på denne enheten? Den andre enheten beholder sin kopi.',
     bad: 'Den koden ser ikke riktig ut.',
     offline: 'Lagret på denne enheten. Den sender når internett er tilbake.',
-    ok: 'Synket.',
-    working: 'Synker…'
+    ok: 'Synkronisert.',
+    working: 'Synkroniserer…'
   }
 };
 function syncT() { return SYNC_TEXT[typeof lang === 'string' && SYNC_TEXT[lang] ? lang : 'en']; }

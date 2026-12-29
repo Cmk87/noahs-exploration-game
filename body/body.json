@@ -162,7 +162,7 @@
           "en": "A baby's skull has soft spots that slowly close up as the baby grows.",
           "es": "El cráneo de un bebé tiene partes blanditas que se cierran poco a poco al crecer.",
           "de": "Der Schädel eines Babys hat weiche Stellen, die sich beim Wachsen langsam schließen.",
-          "nb": "En babys hodeskalle har myke flekker som lukker seg sakte når babyen vokser."
+          "nb": "En babys hodeskalle har myke punkter som lukker seg sakte når babyen vokser."
         }
       ]
     },
@@ -1750,8 +1750,8 @@
           "nb": "Nesen kan skille tusenvis av forskjellige lukter."
         },
         {
-          "en": "When your nose is blocked, food tastes of less – smelling and tasting work together!",
-          "es": "Cuando tienes la nariz tapada, la comida sabe a menos: ¡el olfato y el gusto trabajan juntos!",
+          "en": "When your nose is blocked, food doesn't taste of much – smelling and tasting work together!",
+          "es": "Cuando tienes la nariz tapada, la comida casi no sabe a nada: ¡el olfato y el gusto trabajan juntos!",
           "de": "Wenn deine Nase zu ist, schmeckt das Essen nach weniger – Riechen und Schmecken arbeiten zusammen!",
           "nb": "Når nesen er tett, smaker maten mindre. Lukting og smaking jobber sammen!"
         }
@@ -2209,7 +2209,7 @@
         {
           "en": "Your head holds your brain, and it has your eyes, ears, nose and mouth.",
           "es": "Tu cabeza guarda tu cerebro, y en ella están tus ojos, orejas, nariz y boca.",
-          "de": "In deinem Kopf ist dein Gehirn, und an ihm sind Augen, Ohren, Nase und Mund.",
+          "de": "In deinem Kopf ist dein Gehirn, und außen am Kopf sind Augen, Ohren, Nase und Mund.",
           "nb": "I hodet ditt er hjernen, og der sitter øynene, ørene, nesen og munnen."
         },
         {
@@ -2351,7 +2351,7 @@
         },
         {
           "en": "Try to lick your elbow – almost nobody can do it!",
-          "es": "Intenta chuparte el codo: ¡casi nadie puede!",
+          "es": "Intenta lamerte el codo: ¡casi nadie puede!",
           "de": "Versuch mal, deinen Ellbogen abzulecken – das schafft fast niemand!",
           "nb": "Prøv å slikke albuen din. Nesten ingen klarer det!"
         }
