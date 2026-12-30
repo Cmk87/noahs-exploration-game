@@ -107,10 +107,16 @@ function smallDog(x,y,f,s){flip(x,y,f,()=>{const T=ST.T,w=Math.sin(T*18)*0.5;ell
 /* the T. rex: at home it paces; it can chase the Triceratops or the jeep, and it flees from lava */
 const TR={mode:null,t0:0,x0:0,y0:382};
 const trexHome=T=>2420+Math.sin(T*0.25)*60;
-const JEEP={x:2680,y:500,f:-1};
-/* the jeep trail winds through the middle of the valley, between the dinosaurs; a branch goes south out of the gate */
-const TRAIL=[[1770,500],[1900,474],[2050,500],[2240,476],[2420,500],[2600,474],[2745,500]];
-const trailY=x=>{for(let i=1;i<TRAIL.length;i++)if(x<=TRAIL[i][0]){const [ax,ay]=TRAIL[i-1],[bx,by]=TRAIL[i],u=Math.max(0,(x-ax)/(bx-ax));return ay+(by-ay)*ease(u);}return TRAIL[TRAIL.length-1][1];};
+const JEEP={x:2240,y:612,f:1};
+/* the jeep trail runs from the gate in the south up through the valley to the north end, past the T. rex */
+const TRAIL=[[2240,612],[2240,556],[2276,478],[2300,400],[2282,320],[2232,240],[2206,160],[2206,92]];
+const TRL=TRAIL.slice(1).reduce((a,q,i)=>a+Math.hypot(q[0]-TRAIL[i][0],q[1]-TRAIL[i][1]),0);
+function trailAt(d){d=Math.max(0,Math.min(TRL,d));for(let i=1;i<TRAIL.length;i++){const [ax,ay]=TRAIL[i-1],[bx,by]=TRAIL[i],l=Math.hypot(bx-ax,by-ay);if(d<=l||i===TRAIL.length-1){const u=Math.min(1,d/l);return {x:ax+(bx-ax)*u,y:ay+(by-ay)*u,dx:bx-ax};}d-=l;}}
+/* The jeep ride (tap the jeep at the gate): the gate opens and the jeep drives in and up to the north end (photos!).
+   Then the T. rex roars and chases it all the way back; the jeep shoots out through the gate, the gate slams shut,
+   and the T. rex roars at the gate before it stomps home. u: seconds since the tap. */
+const RIDE={inEnd:7,wait:8.5,outEnd:14};
+function jeepD(u){if(u<1)return 0;if(u<RIDE.inEnd)return TRL*ease((u-1)/(RIDE.inEnd-1));if(u<RIDE.wait)return TRL;if(u<RIDE.outEnd)return TRL*(1-ease((u-RIDE.wait)/(RIDE.outEnd-RIDE.wait)));return 0;}
 function trexState(){const T=ST.T,sc=SCARE();let x=trexHome(T),y=382,f=Math.cos(T*0.25)>0?1:-1,run=0,roarO=0;
   const tr=fx('trex');roarO=tr<2.5?Math.min(1,tr*4)*(tr>2?(2.5-tr)*2:1):0;
   if(TR.mode==='trike'){const u=T-TR.t0;
@@ -119,11 +125,11 @@ function trexState(){const T=ST.T,sc=SCARE();let x=trexHome(T),y=382,f=Math.cos(
     else if(u<4.6){x=1945+(u>4.1?ease((u-4.1)/0.5)*30:0);y=414;f=-1;}
     else if(u<8){const e=ease((u-4.6)/3.4);x=lerp(1975,trexHome(T),e);y=lerp(414,382,e);f=1;run=1;}
     else TR.mode=null;}
-  else if(TR.mode==='jeep'){const u=T-TR.t0;
-    if(u<1){x=TR.x0;roarO=Math.min(1,u*4);f=1;}
-    else if(u<5.5){const e=ease((u-1)/1.6);x=lerp(TR.x0,JEEP.x+130,e);y=lerp(382,trailY(JEEP.x+130)-4,e);f=-1;run=1;}
-    else if(u<6.6){x=lerp(JEEP.x+130,2010,ease((u-5.5)/0.4));y=trailY(x)-4;f=-1;roarO=u>5.8?Math.min(1,(u-5.8)*4)*(u>6.4?(6.6-u)*5:1):0;}
-    else if(u<10.5){const e=ease((u-6.6)/3.9);x=lerp(2010,trexHome(T),e);y=lerp(trailY(2010)-4,382,e);f=1;run=1;}
+  else if(TR.mode==='jeep'){const v=T-TR.t0,ju=T-(TR.jt0||-99),gate=trailAt(175);   // v = 0 at the roar, when the jeep turns back
+    if(v<1){x=TR.x0;roarO=Math.min(1,v*4);f=-1;}
+    else if(v<5.5){const p=trailAt(Math.max(175,jeepD(ju)+120)),e=ease((v-1)/1.4);x=lerp(TR.x0,p.x,e);y=lerp(382,p.y,e);f=p.x<x?-1:1;run=1;}
+    else if(v<7.6){x=gate.x;y=gate.y;f=-1;roarO=v>5.8?Math.min(1,(v-5.8)*4)*(v>7.2?(7.6-v)*2.5:1):0;}   // ROAR at the closed gate
+    else if(v<11.6){const e=ease((v-7.6)/4);x=lerp(gate.x,trexHome(T),e);y=lerp(gate.y,382,e);f=1;run=1;}
     else TR.mode=null;}
   else if(sc>0){x+=sc*230;f=1;run=sc<1?1:0;}
   return {x,y,f,run,roarO};}
@@ -156,7 +162,9 @@ const PSIGN=['DINO-PARK','DINO PARK','PARQUE DINO','DINOPARKEN'];
 TAP.parkgate=()=>{PARK.open=ST.T;[0,0.32,0.64,1.1].forEach(t=>swp(130,48,0.3,'sine',0.25,t));[-1,1].forEach(sd=>burst(PGX+sd*72,PGY-150,'star',8,'#FFB13B'));
   return L3(['Willkommen im Dino-Park! Bleib im Jeep, hier leben echte Dinosaurier!','Welcome to Dino Park! Stay in the jeep, real dinosaurs live here!','¡Bienvenidos al Parque Dino! Quédate en el jeep: aquí viven dinosaurios de verdad.','Velkommen til Dinoparken! Bli i jeepen, her bor ekte dinosaurer!']);};
 TAP.dinofence=(ref,x,y)=>{PARK.zap=ST.T;PARK.zx=x;PARK.zy=y;swp(2400,300,0.35,'sawtooth',0.06);burst(x,y,'star',10,'#FFF27A',0.7);};
-K.UPDATE.push(()=>{const chase=TR.mode==='jeep';if(chase&&!PARK.alarm){PARK.alarm=1;SND.wail&&SND.wail();}if(!TR.mode)PARK.alarm=0;});
+K.UPDATE.push(()=>{const chase=TR.mode==='jeep';if(chase&&!PARK.alarm){PARK.alarm=1;SND.wail&&SND.wail();}if(!TR.mode)PARK.alarm=0;
+  const ju=K.jeepRide?K.jeepRide():99;if(ju===99)PARK.slam=0;
+  else if(ju>RIDE.outEnd+0.3&&!PARK.slam){PARK.slam=1;S3.boom();K.shake=Math.max(K.shake||0,4);textP(PGX,PGY-190,L3(['RUMMS!','SLAM!','¡PUM!','SMELL!']),'#FFE14D',22);}});
 const post=(x,y)=>{rr(x-2.5,y-34,5,34,1.5,'#6B5A44');rr(x-3.5,y-36,7,4,1,'#4A3E30');};
 const wires=(x0,y0,x1,y1)=>{for(let k=0;k<3;k++)ln('rgba(150,160,175,.95)',1.2,x0,y0-10-k*9,x1,y1-10-k*9);};
 const warn=(x,y)=>{rr(x-9,y-28,18,13,2,'#FFD23F');g.fillStyle='#2B2233';g.font='bold 10px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('⚡',x,y-21);};
@@ -171,7 +179,8 @@ K.DYN.push(L=>{const T=ST.T;
     if(Math.random()<0.05){const side=Math.random()*4|0,u=Math.random();const [sx,sy]=side===0?[FW+u*(FE-FW),FN]:side===1?[FW+u*(FE-FW),FS]:side===2?[FW,FN+u*(FS-FN)]:[FE,FN+u*(FS-FN)];
       if(!(side===1&&Math.abs(sx-PGX)<GAP)){circ(sx,sy-10-9*(Math.random()*3|0),2.4,'#FFF27A');LIGHTS.push(sx,sy-18,20,'#FFF27A');}}
     if(T-PARK.zap<0.5){g.strokeStyle='#FFF27A';g.lineWidth=2;g.beginPath();g.moveTo(PARK.zx-20,PARK.zy);for(let k=1;k<6;k++)g.lineTo(PARK.zx-20+k*8,PARK.zy+(k%2?-6:6));g.stroke();LIGHTS.push(PARK.zx,PARK.zy,40,'#FFF27A');}}});}
-  if(inV(PGX-120,PGY-190,PGX+120,PGY+10))L.push({y:PGY+2,f:()=>{const o=ease(Math.min(1,(T-PARK.open)/0.8))*(T-PARK.open<9?1:Math.max(0,1-(T-PARK.open-9)/0.8)),alarm=TR.mode==='jeep'||TR.mode==='trike';
+  if(inV(PGX-120,PGY-190,PGX+120,PGY+10))L.push({y:PGY+2,f:()=>{const ju=K.jeepRide?K.jeepRide():99,jo=ju<3.4?ease(Math.min(1,ju/0.7))*(ju<2.6?1:1-(ju-2.6)/0.8):ju>RIDE.outEnd-1.6&&ju<RIDE.outEnd+0.35?ease(Math.min(1,(ju-RIDE.outEnd+1.6)/0.5))*(ju<RIDE.outEnd+0.1?1:1-(ju-RIDE.outEnd-0.1)/0.25):0,
+      o=Math.max(jo,ease(Math.min(1,(T-PARK.open)/0.8))*(T-PARK.open<9?1:Math.max(0,1-(T-PARK.open-9)/0.8))),alarm=TR.mode==='jeep'||TR.mode==='trike';
     // the grand gate: big doors that swing open, two tall log towers with roofs, four torches, warning lamps, the sign
     [-1,1].forEach(sd=>{const w=56*(1-o*0.85),x0=sd<0?PGX-58:PGX+58-w;rr(x0,PGY-80,w,80,3,'#8A5A3B');for(let k=1;k<5;k++)rr(x0,PGY-80+k*16,w,2.4,0,'#6E4630');
       if(w>20){ln('#5E3B26',3,x0+4,PGY-76,x0+w-4,PGY-4);ln('#5E3B26',3,x0+w-4,PGY-76,x0+4,PGY-4);}});
@@ -215,13 +224,9 @@ K.TOP.push(()=>{for(const b of VB){if(!inV(b.x-12,b.y-12,b.x+12,b.y+12))continue
 K.UPDATE.push(()=>{const t=fx('volcano');if(t>0.8&&t<1.0&&!K._scaredSaid){K._scaredSaid=1;textP(2200,300,'!!!','#FFD23F',22);}if(t>2)K._scaredSaid=0;});
 
 /* explorer jeep: parked on the track; tap it and the T. rex chases it */
-function jeepState(){const u=ST.T-(TR.jt0||-99);
-  if(u<1)return {x:2680,f:-1,go:0,u};
-  if(u<5.5)return {x:lerp(2680,1840,ease((u-1)/4.5)),f:-1,go:1,u};
-  if(u<10)return {x:1840,f:1,go:0,u};
-  if(u<16)return {x:lerp(1840,2680,ease((u-10)/6)),f:1,go:1,u};
-  if(u<17)return {x:2680,f:-1,go:0,u};
-  return {x:2680,f:-1,go:0,u:99};}
+function jeepState(){const u=ST.T-(TR.jt0||-99);if(u>RIDE.outEnd+2)return {...trailAt(0),f:1,go:0,u:99};
+  const p=trailAt(jeepD(u)),back=u>=RIDE.wait;return {x:p.x,y:p.y,f:back?-1:1,go:(u>1&&u<RIDE.inEnd)||(u>RIDE.wait&&u<RIDE.outEnd)?1:0,u};}
+K.jeepRide=()=>{const u=ST.T-(TR.jt0||-99);return u<RIDE.outEnd+2?u:99;};   // for the gate
 function drawJeep(x,y,f,go,flash){const T=ST.T,b=go?Math.sin(T*20)*1:0;
   ell(x,y+1,40,5,'rgba(20,50,20,.25)');
   flip(x,y+b,f,()=>{circ(-41,-20,7,'#2B2D3A');circ(-41,-20,3,'#8C93A3');
@@ -234,11 +239,11 @@ function drawJeep(x,y,f,go,flash){const T=ST.T,b=go?Math.sin(T*20)*1:0;
     if(go)cam(-30,-42,1,0);});
   wheel(x-22*f,y-6,8,T*(go?12:0));wheel(x+24*f,y-6,8,T*(go?12:0));
   if(flash>0){const fx2=x+30*f;g.globalAlpha=flash;circ(fx2,y-46,20*flash+5,'#FFFFFF');g.globalAlpha=1;LIGHTS.push(fx2,y-46,140*flash,'#FFFFFF');}}
-K.DYN.push(L=>{const s=jeepState();JEEP.x=s.x;JEEP.y=trailY(s.x);if(!inV(s.x-60,JEEP.y-60,s.x+60,JEEP.y+10))return;
-  L.push({y:JEEP.y,f:()=>{const u=s.u,ph=u>1.5&&u<5.5?((u-1.5)%0.9):9,fl=ph<0.25?1-ph/0.25:0;
+K.DYN.push(L=>{const s=jeepState();JEEP.x=s.x;JEEP.y=s.y;if(!inV(s.x-60,JEEP.y-60,s.x+60,JEEP.y+10))return;
+  L.push({y:JEEP.y,f:()=>{const u=s.u,ph=u>RIDE.inEnd-0.5&&u<RIDE.wait+3?((u-RIDE.inEnd)%0.9+0.9)%0.9:9,fl=ph<0.25?1-ph/0.25:0;
     drawJeep(s.x,JEEP.y,s.f,s.go,fl);
     if(ph<0.02&&Math.random()<0.8){textP(s.x+30,JEEP.y-62,L3(SAY.click),'#FFFFFF',13);beep(3200,0,0.03,'square',0.06);}
-    if(u>1.2&&u<1.4&&Math.random()<0.3)textP(s.x,JEEP.y-70,L3(SAY.help),'#FFD23F',16);
+    if(u>RIDE.wait+0.6&&u<RIDE.wait+2.5&&Math.random()<0.06)textP(s.x,JEEP.y-70,L3(SAY.help),'#FFD23F',16);
     if(s.go&&Math.random()<0.4)puff(s.x-s.f*40,JEEP.y-4,{c:'#D8C49A',r:5,max:0.9,vy:-6});
     hit('dinojeep',s.x-44,JEEP.y-50,s.x+44,JEEP.y,{small:1});}});});
 
@@ -327,10 +332,9 @@ FP.forEach(([x,y,k])=>S(y,[x-20,y-40,x+20,y+10],()=>{const t=fx('fp'+k),up=t<9?M
 
 /* ground: track for the jeep, swamp, scorched lava craters */
 K.GROUND0.push(()=>{if(!inV(1700,-20,2800,600))return;const T=ST.T;
-  if(inV(1740,440,2780,610)){g.save();g.lineCap='round';g.lineJoin='round';   // the trail: through the valley, and out through the gate
-    [[30,'#B8925A'],[24,'#C9A56A']].forEach(([lw,c])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(2240,604);g.lineTo(2240,trailY(2240));g.stroke();
-      g.beginPath();for(let x=1770;x<=2745;x+=12){const y=trailY(x);if(x===1770)g.moveTo(x,y);else g.lineTo(x,y);}g.stroke();});
-    g.fillStyle='rgba(120,90,50,.35)';for(let x=1790;x<2730;x+=26){const y=trailY(x);g.fillRect(x,y-6,12,2);g.fillRect(x+8,y+5,12,2);}g.restore();}
+  if(inV(2140,60,2360,630)){g.save();g.lineCap='round';g.lineJoin='round';   // the trail: from the gate in the south up to the north end
+    [[30,'#B8925A'],[24,'#C9A56A']].forEach(([lw,c])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();TRAIL.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.stroke();});
+    g.fillStyle='rgba(120,90,50,.35)';for(let d=14;d<TRL;d+=24){const p=trailAt(d);g.fillRect(p.x-7,p.y,3,9);g.fillRect(p.x+5,p.y+6,3,9);}g.restore();}
   if(inV(2490,190,2690,280)){ell(SPX,SPY,96,32,'#4E8F6E');ell(SPX,SPY-2,90,27,'#5FA7A8');ell(SPX-20,SPY-8,40,8,'rgba(255,255,255,.18)');
     for(let k=0;k<9;k++){const rx=SPX-92+k*23,ry=SPY+(k%2?20:-22)+Math.sin(k)*6;ln('#3E7A3E',2,rx,ry,rx+Math.sin(T+k)*2,ry-14);ell(rx+Math.sin(T+k)*2,ry-15,2,4,'#8A5A3B');}
     [[SPX+40,SPY+12],[SPX-55,SPY+6]].forEach(([lx,ly])=>{ell(lx,ly,8,3,'#4CAF50');});}
@@ -496,7 +500,7 @@ Object.assign(TAP,{
   trex:()=>{act('trex');S3.roar();if(!TR.mode&&SCARE()===0){TR.mode='trike';TR.t0=ST.T;TR.x0=trexHome(ST.T);later(3.6,()=>{textP(1840,350,L3(SAY.chaseTrike),'#FFD23F',15);S3.thump();});
     later(4.2,()=>textP(1980,300,L3(SAY.ouch),'#FFFFFF',15));return CHASE[li()];}},
   dinovalley:()=>{act('trex');S3.roar();},
-  dinojeep:()=>{if(jeepState().u<99)return true;TR.jt0=ST.T;S3.engine();if(!TR.mode){TR.mode='jeep';TR.t0=ST.T;TR.x0=trexHome(ST.T);act('trex');later(0.3,S3.roar);}},
+  dinojeep:()=>{if(jeepState().u<99)return true;TR.jt0=ST.T;S3.engine();later(RIDE.wait,()=>{if(!TR.mode||TR.mode==='jeep'){TR.mode='jeep';TR.t0=ST.T;TR.x0=trexHome(ST.T);act('trex');S3.roar();}});},
   explorer:()=>{act('explorer');S3.flash();textP(EXX+10,EXY-60,L3(SAY.click),'#FFFFFF',14);},
   para:()=>{act('para');S3.toot();textP(PAX-30,PAY-100,L3(SAY.toot),'#FFFFFF',15);},
   spino:()=>{act('spino');SND.splash();later(1.2,()=>{SND.splash();textP(SPX-60,SPY-70,L3(SAY.fish),'#FFFFFF',14);});},
