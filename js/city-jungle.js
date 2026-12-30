@@ -52,9 +52,14 @@ const S7={
 
 /* ---------- ground: dark jungle floor, a muddy path and a stream ---------- */
 const STX=2610;   // the stream runs from the dino valley down to the road; the path crosses it on the rope bridge
+const GTX=2240;   // the dino park gate (js/city-valley.js) and its trail
 const PATCH=[];for(let i=0;i<26;i++)PATCH.push([JX0+20+((i*137)%1020),JY0+14+((i*71)%150),18+(i*13)%30]);
 K.GROUND0.push(()=>{if(!inV(JX0,JY0,JX1,JY1))return;const T=ST.T;
   rr(JX0,JY0,JX1-JX0,JY1-JY0,16,'#3D8A43');for(const [x,y,r] of PATCH)ell(x,y,r*1.6,r*0.6,'#357A3B');
+  {const gr=g.createLinearGradient(0,JY0-26,0,JY0+18);gr.addColorStop(0,'rgba(61,138,67,0)');gr.addColorStop(1,'#3D8A43');g.fillStyle=gr;g.fillRect(JX0+8,JY0-26,JX1-JX0-16,44);}   // the valley grass fades into the jungle
+  // the jeep trail goes on from the dino park gate south through the jungle to the jungle path
+  g.save();g.lineCap='round';[[30,'#9A7A4A'],[24,'#B8925A']].forEach(([lw,c])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(GTX,JY0-10);g.bezierCurveTo(GTX+10,JY0+40,GTX+100,JY0+50,GTX+100,JY0+100);g.quadraticCurveTo(GTX+100,JY0+140,GTX+90,752);g.stroke();});   // round the east side of the temple
+  g.fillStyle='rgba(90,60,30,.3)';for(let y=JY0+70;y<748;y+=22){const x=GTX+98-(y-JY0-70)*0.08;g.fillRect(x-8,y,3,9);g.fillRect(x+5,y+8,3,9);}g.restore();
   g.strokeStyle='#8A6A45';g.lineWidth=14;g.lineCap='round';g.beginPath();g.moveTo(JX0+30,752);g.quadraticCurveTo(2000,740,2180,754);g.lineTo(2760,754);g.stroke();g.lineCap='butt';
   rr(STX-20,JY0,40,JY1-JY0,8,'#4A9CC0');g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.5;
   for(let k=0;k<6;k++){const y=JY0+((T*40+k*30)%(JY1-JY0));g.beginPath();g.moveTo(STX-8,y);g.lineTo(STX-2,y+8);g.stroke();}});
@@ -65,16 +70,21 @@ function jtree(x,y,s,c){ell(x+4,y+1,18*s,5*s,'rgba(0,30,0,.25)');rr(x-5*s,y-70*s
 function jpalm(x,y,s){const sw=Math.sin(ST.T*0.9+x)*0.05;g.strokeStyle='#8A6A3A';g.lineWidth=5*s;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+8*s,y-30*s,x+2*s,y-60*s);g.stroke();
   for(let k=0;k<6;k++){g.save();g.translate(x+2*s,y-60*s);g.rotate(-Math.PI+k/5*Math.PI+sw);ell(16*s,0,18*s,4.5*s,k%2?'#2E8B3E':'#3FA34F');g.restore();}}
 function fernJ(x,y,s){for(let k=0;k<5;k++){g.save();g.translate(x,y);g.rotate(-Math.PI*0.85+k/4*Math.PI*0.7);ell(11*s,0,12*s,3*s,k%2?'#2F7F37':'#3E9A45');g.restore();}}
-const BACK=[[1760,640,0.85,'#2F7A38'],[2030,630,0.8,'#2E7535'],[2330,632,0.85,'#2F7A38'],[2470,628,0.8,'#2E7535'],[2560,640,0.75,'#327E3A']];
+const BACK=[[1760,640,0.85,'#2F7A38'],[2030,630,0.8,'#2E7535'],[2420,636,0.85,'#2F7A38'],[2470,628,0.8,'#2E7535'],[2560,640,0.75,'#327E3A']];
 BACK.forEach(([x,y,s,c])=>S(y,[x-40,y-120,x+40,y+4],()=>jtree(x,y,s,c)));
 [[1790,700,0.8],[2050,705,0.7],[2460,700,0.75],[2675,705,0.8],[2760,690,0.7]].forEach(([x,y,s])=>S(y,[x-30,y-70,x+30,y+4],()=>jpalm(x,y,s)));
 [[1730,760],[1880,740],[2000,762],[2330,762],[2440,735],[2545,760],[2700,742],[2765,760],[1940,700],[2300,690]].forEach(([x,y])=>S(y,[x-16,y-14,x+16,y+2],()=>fernJ(x,y,1)));
 /* the canopy along the top edge, with vines hanging down */
-const VINES=[[1770,60],[1850,90],[1990,70],[2110,50],[2200,40],[2350,0],[2420,0],[2520,80],[2680,60],[2740,90]];
+const VINES=[[1770,60],[1850,90],[1990,70],[2110,50],[2200,0],[2350,0],[2420,0],[2520,80],[2680,60],[2740,90]];
 S(JY0+16,[JX0,JY0-24,JX1,JY0+100],()=>{const T=ST.T;
   for(const [vx,len] of VINES)if(len){g.strokeStyle='#2F6E2A';g.lineWidth=2;g.beginPath();g.moveTo(vx,JY0);g.quadraticCurveTo(vx+Math.sin(T+vx)*6,JY0+len*0.6,vx+Math.sin(T*0.8+vx)*4,JY0+len);g.stroke();
     for(let k=1;k<4;k++)ell(vx+Math.sin(T*0.8+vx)*4*k/4,JY0+len*k/4,3.5,2,'#3E9A45');}
-  for(let x=JX0+6;x<JX1;x+=34){const w=Math.sin(x*0.7)*6;circ(x,JY0+4+w*0.3,22+w,'#2E7A36');circ(x+16,JY0+10,16,'#3A8E40');}});
+  for(let x=JX0+6;x<JX1;x+=34){if(Math.abs(x-GTX)<56||Math.abs(x+16-GTX)<44)continue;   // an opening for the trail
+    const w=Math.sin(x*0.7)*6,edge=Math.abs(x-GTX)<110?0.7:1;circ(x,JY0+4+w*0.3,(22+w)*edge,'#2E7A36');circ(x+16,JY0+10,16*edge,'#3A8E40');}});
+/* palms and bushes frame the park gate, so the jungle grows up to it */
+[[2132,606,0.75],[2350,608,0.8]].forEach(([x,y,s])=>S(y,[x-30,y-70,x+30,y+4],()=>jpalm(x,y,s)));
+[[2160,612,1.3],[2322,614,1.3],[2110,600,1.1],[2378,602,1.1],[2200,628,0.9],[2395,700,0.9]].forEach(([x,y,s])=>S(y,[x-18,y-16,x+18,y+2],()=>{fernJ(x,y,s);}));
+[[2098,596],[2392,598]].forEach(([x,y])=>S(y,[x-20,y-24,x+20,y+2],()=>{circ(x-8,y-8,10,'#2E7A36');circ(x+8,y-9,11,'#3A8E40');circ(x,y-16,9,'#45A04B');[[x-6,y-14],[x+7,y-12],[x+1,y-20]].forEach(([fx2,fy])=>circ(fx2,fy,2.2,'#FF7AA8'));}));
 
 /* ---------- the giant stinking flower ---------- */
 const RFX=1745,RFY=712;
