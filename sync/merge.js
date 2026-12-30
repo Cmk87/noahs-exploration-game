@@ -17,7 +17,9 @@
   const SECRET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
   function syncIsProgress(k) {
-    return typeof k === 'string' && k.indexOf('sl_') === 0 && !SYNC_SKIP[k] && k.indexOf('sl_sync') !== 0;
+    // the language on screen and the chosen voice belong to the device: a parent's phone does not switch the child's
+    // tablet, and a voice picked on an iPhone does not exist on an Android tablet (the list of languages still syncs)
+    return typeof k === 'string' && k.indexOf('sl_') === 0 && !SYNC_SKIP[k] && k.indexOf('sl_sync') !== 0 && k !== 'sl_current_lang' && k.indexOf('sl_voice_') !== 0;
   }
   function parseJSON(s) { try { return JSON.parse(s); } catch (e) { return null; } }
   function num(s) { const n = +s; return isFinite(n) ? n : 0; }

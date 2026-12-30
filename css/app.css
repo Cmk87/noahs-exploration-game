@@ -828,8 +828,12 @@ header{gap:6px;padding-left:10px;padding-right:10px}
 @media (orientation:landscape) and (min-width:700px){#v-geo.flagsOn #map{height:min(calc(100vh - 460px),560px);height:min(calc(100dvh - 460px),560px)}}
 /* Dino Show free play: the dino and the sentence stay in view, the many buttons scroll in their own box */
 #actPlay.on{flex:1 1 auto;min-height:0}
-#actPlay.on #playCv{flex:0 0 auto;width:min(calc(100% - 28px),calc(100vh - 520px),420px);width:min(calc(100% - 28px),calc(100dvh - 520px),420px);min-width:170px}
-#actPlay.on #playVerbs{flex:1 1 auto;min-height:70px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;align-content:flex-start}
+#actPlay.on #playCv{flex:0 0 auto;width:min(calc(100% - 28px),calc(100vh - 560px),420px);width:min(calc(100% - 28px),calc(100dvh - 560px),420px);min-width:170px}
+@media (max-height:620px){#actPlay.on #playCv{min-width:110px}#actPlay.on #playSentence{min-height:30px;margin-top:6px}}   /* very short screens: the dino gives way */
+#actPlay.on #playAdj{flex:0 0 auto;gap:6px;padding-top:8px}   /* never squeezed: a squeezed box let its last row spill over the pictures below */
+#actPlay.on #playAdj .pchip{font-size:18px;padding:4px 6px}
+#actPlay.on #playVerbs{flex:1 1 auto;min-height:70px;overflow-y:auto;-webkit-overflow-scrolling:touch;align-content:flex-start;
+  width:calc(100% - 20px);margin:10px 10px 4px;padding:10px 8px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}   /* its own scroll box, clearly framed */
 /* short phones (iPhone SE and smaller): the big pictures give way so nothing needs scrolling */
 #sky{width:min(100%,calc(100vh - 310px));width:min(100%,calc(100dvh - 310px));margin-left:auto;margin-right:auto}
 #v-geo.flagsOn #map{min-height:150px}

@@ -236,6 +236,33 @@ the last 20 rounds, and has a ↺ reset button.
 | 7 | sound-alike words | | verb + 2 adjectives |
 | 8 | find TWO things at once | | |
 
+## Weather in the town
+
+Now and then the town gets a shower (snow in winter), a summer thunderstorm with soft thunder or, rarely, a friendly
+tornado that can be tapped away; a rainbow follows rain. The 🌦️ button next to 🌙 picks the weather by hand:
+sun → rain → snow → storm → tornado (`js/city-events.js`). Nothing in town is harmed.
+
+## Emergencies and the dino park
+
+The 🚨 button in the town (and now and then the town by itself) starts an emergency, fire and police in turn
+(`js/city-events.js`). Fire: the bakery's roof catches fire and it spreads, the baker and two children run out
+calling for help, the fire engine races out of the station (tapping the station sends it at once), raises its
+ladder, and two firefighters spray thick jets of water; every tap on a flame helps, and once it flares up again.
+Police: a robber runs out of the bank in the Wild West town with a bag of gold coins; the police car chases him
+round the block, a tap catches him, and the police drive him to the jail next door. Nobody is hurt.
+The dino valley is a park (`js/city-valley.js`): an electric fence all round, a grand gate with torches in the
+middle of the south side that opens with a welcome, the jeep trail winding through the valley, and warning lamps
+and a siren on the gate when the T. rex chases the jeep.
+
+## Updates and the loading screen
+
+Opening the app shows a loading screen with a progress ring (index.html). Once the page is in, the app asks for a
+new version: if there is one, the ring shows its download and the app switches to it before the child starts.
+Offline, or if the download takes more than 30 seconds, the app opens as it is and switches at the next safe
+moment: the start screen or the home screen, never in the middle of a game (it comes back to the home screen).
+Coming back to an app left open in the background for over a minute asks again. ⚙ still offers "Use it now".
+`BOOT_SCRIPTS` in index.html must equal the number of script files on the page (tests/update.js checks it).
+
 ## Install on a phone
 
 The repo contains a web-app manifest and a service worker. Once the game is served over https (see

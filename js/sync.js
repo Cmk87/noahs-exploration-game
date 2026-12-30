@@ -17,6 +17,7 @@ const SYNC_TEXT = {
     shorten: '✂️ Make a shorter code',
     shortenAsk: 'Make a new, shorter code for this family? The other devices switch over by themselves the next time they open the app.',
     shortened: 'New code ready. The other devices switch over by themselves.',
+    shortenFail: 'That did not work. Please try again with a good internet connection. The old code still works.',
     moved: 'This family has a new, shorter code. Switched over.',
     create: 'Create family code',
     join: 'Join',
@@ -44,6 +45,7 @@ const SYNC_TEXT = {
     shorten: '✂️ Kürzeren Code machen',
     shortenAsk: 'Einen neuen, kürzeren Code für diese Familie machen? Die anderen Geräte wechseln von selbst, wenn sie die App das nächste Mal öffnen.',
     shortened: 'Neuer Code ist fertig. Die anderen Geräte wechseln von selbst.',
+    shortenFail: 'Das hat nicht geklappt. Bitte mit guter Internetverbindung nochmal versuchen. Der alte Code gilt weiter.',
     moved: 'Diese Familie hat einen neuen, kürzeren Code. Gewechselt.',
     create: 'Familiencode erstellen',
     join: 'Beitreten',
@@ -71,6 +73,7 @@ const SYNC_TEXT = {
     shorten: '✂️ Hacer un código más corto',
     shortenAsk: '¿Hacer un código nuevo y más corto para esta familia? Los otros aparatos se cambian solos la próxima vez que abran la app.',
     shortened: 'El código nuevo está listo. Los otros aparatos se cambian solos.',
+    shortenFail: 'No ha funcionado. Vuelve a intentarlo con buena conexión a internet. El código antiguo sigue valiendo.',
     moved: 'Esta familia tiene un código nuevo y más corto. Cambiado.',
     create: 'Crear código familiar',
     join: 'Unirse',
@@ -98,6 +101,7 @@ const SYNC_TEXT = {
     shorten: '✂️ Lag en kortere kode',
     shortenAsk: 'Lage en ny, kortere kode for denne familien? De andre enhetene bytter selv neste gang de åpner appen.',
     shortened: 'Den nye koden er klar. De andre enhetene bytter selv.',
+    shortenFail: 'Det gikk ikke. Prøv igjen med god internettforbindelse. Den gamle koden virker fortsatt.',
     moved: 'Denne familien har en ny, kortere kode. Byttet.',
     create: 'Lag familiekode',
     join: 'Bli med',
@@ -185,8 +189,11 @@ async function syncHash(code) {
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 async function syncRpc(name, body) {
+  // a request on a weak connection can hang for good; after 20 s it counts as failed, so nothing waits on it forever
+  const stop = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = stop && setTimeout(() => stop.abort(), 20000);
   const res = await fetch(SYNC_URL.replace(/\/$/, '') + '/rest/v1/rpc/' + name, {
-    method: 'POST',
+    method: 'POST', signal: stop ? stop.signal : undefined,
     headers: {
       apikey: SYNC_ANON_KEY,
       Authorization: 'Bearer ' + SYNC_ANON_KEY,
@@ -194,7 +201,7 @@ async function syncRpc(name, body) {
     },
     body: JSON.stringify(body)
   });
-  const text = await res.text();
+  const text = await res.text().finally(() => clearTimeout(timer));
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
   if (!res.ok) throw new Error((data && data.message) || ('HTTP ' + res.status));
@@ -217,7 +224,11 @@ const syncShort = c => /^[A-Z]+-[A-Z2-9]{4}$/.test(c || '');
 let syncShortening = false;
 async function syncShorten() {
   const st = syncState(), T = syncT();
-  if (syncShortening || !st || !st.code || syncShort(st.code) || !confirm(T.shortenAsk)) return;
+  if (syncShortening || !st || !st.code || syncShort(st.code)) return;
+  askYes(T.shortenAsk, () => syncShortenNow(st, T));
+}
+async function syncShortenNow(st, T) {
+  if (syncShortening) return;
   syncShortening = true;
   const old = st.code, nu = SyncMerge.syncMakeCode();
   try {
@@ -246,7 +257,7 @@ async function syncShorten() {
   } catch (e) {
     syncShortening = false;
     syncSaveState(Object.assign({}, st));   // keep the old code if anything failed
-    syncMsg = T.offline; syncRender();
+    syncMsg = T.shortenFail; syncRender();
   }
 }
 /* A device still running an older version of the app does not know the forwarding note and can write the old
@@ -290,7 +301,7 @@ function syncScanFound(text) {
   const st = syncState(), T = syncT();
   if (st && st.code === code) return true;
   const ask = (st && st.code ? T.joinSwitch.replace('{o}', st.code) : T.joinAsk).replace('{c}', code);
-  if (confirm(ask)) syncJoin(code);
+  askYes(ask, () => syncJoin(code));
   return true;
 }
 async function syncScanOpen() {
@@ -419,7 +430,7 @@ function syncJoinLink() {
   const st = syncState(), T = syncT();
   if (st && st.code === code) return;
   const ask = (st && st.code ? T.joinSwitch.replace('{o}', st.code) : T.joinAsk).replace('{c}', code);
-  if (confirm(ask)) syncJoin(code);
+  askYes(ask, () => syncJoin(code));
 }
 function syncRender() {
   const box = document.getElementById('syncBody');
@@ -433,15 +444,16 @@ function syncRender() {
     return;
   }
   if (st && st.code) {
-    box.innerHTML = `<p class="syncNote">${T.active}</p><div class="syncCode">${st.code}</div><p class="syncNote">${T.scan}</p><div class="syncQr">${syncQr(st.code)}</div><p class="syncNote syncSmall">${T.iphone}</p><p class="syncNote">${syncMsg || ''}</p>${syncShort(st.code) || syncShortening ? '' : `<button type="button" class="btn" id="syncShorten">${T.shorten}</button>`}<button type="button" class="btn" id="syncStop">${T.stop}</button>`;
+    box.innerHTML = `<p class="syncNote">${T.active}</p><div class="syncCode">${st.code}</div><p class="syncNote">${T.scan}</p><div class="syncQr">${syncQr(st.code)}</div><p class="syncNote syncSmall">${T.iphone}</p><p class="syncNote">${syncMsg || ''}</p>${syncShort(st.code) ? '' : syncShortening ? `<p class="syncNote">⏳ ${T.working}</p>` : `<button type="button" class="btn" id="syncShorten">${T.shorten}</button>`}<button type="button" class="btn" id="syncStop">${T.stop}</button>`;
     const sh = document.getElementById('syncShorten');
-    if (sh) sh.onclick = () => { syncShorten(); };
+    if (sh) sh.onclick = () => { if (syncShortening) return; syncShorten(); };
     const b = document.getElementById('syncStop');
     if (b) b.onclick = () => {
-      if (!confirm(T.stopAsk)) return;
-      syncRawRemove('sl_sync');
-      syncMsg = '';
-      syncRender();
+      askYes(T.stopAsk, () => {
+        syncRawRemove('sl_sync');
+        syncMsg = '';
+        syncRender();
+      });
     };
     return;
   }

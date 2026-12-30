@@ -78,7 +78,7 @@ function renderProfiles(){
   $('profIcon').value=PROF_ICONS[p.list.length%PROF_ICONS.length];
   box.querySelectorAll('.profGo').forEach(b=>b.onclick=()=>{ac();profSwitch(b.dataset.id);});
   box.querySelectorAll('.profDel').forEach(b=>b.onclick=()=>{ac();const c=p.list.find(x=>x.id===b.dataset.id);
-    if(c&&confirm(PROF_TXT.del[L].replace('{n}',c.name||PROF_TXT.noname[L]))){profRemove(c.id);renderProfiles();}});
+    if(c)askYes(PROF_TXT.del[L].replace('{n}',c.name||PROF_TXT.noname[L]),()=>{profRemove(c.id);renderProfiles();});});
   $('profAddBtn').onclick=()=>{ac();const n=$('profName').value.trim();if(!n){$('profName').focus();return;}profAdd(n,$('profIcon').value);};
 }
 /* on the home screen, only when there is more than one child */
@@ -91,5 +91,5 @@ function homeProfiles(){
   box.querySelectorAll('.kidChip').forEach(b=>b.onclick=()=>{ac();if(b.classList.contains('on'))return;
     const c=p.list.find(x=>x.id===b.dataset.id);if(!c)return;
     // a grown-up confirms (unlock pattern, or a sum): siblings must not swap progress or dodge the time limit
-    if(typeof lockAsk==='function')lockAsk(()=>profSwitch(c.id));else if(confirm(PROF_TXT.ask[lang].replace('{n}',c.name||'?')))profSwitch(c.id);});
+    if(typeof lockAsk==='function')lockAsk(()=>profSwitch(c.id));else askYes(PROF_TXT.ask[lang].replace('{n}',c.name||'?'),()=>profSwitch(c.id));});
 }

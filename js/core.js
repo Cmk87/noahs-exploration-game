@@ -1,3 +1,17 @@
+/* askYes(text, yes): an in-page "Yes / No" question instead of the browser's confirm(). Some in-app browsers and
+   home-screen apps never show confirm() and answer "Cancel" at once, so the button seemed to do nothing. */
+function askYes(text,yes){
+  const L=(typeof lang==='string'&&lang)||'en',W={es:['Sí','No'],en:['Yes','No'],de:['Ja','Nein'],nb:['Ja','Nei']}[L]||['Yes','No'];
+  const old=document.getElementById('askYes');if(old)old.remove();
+  const box=document.createElement('div');box.id='askYes';box.setAttribute('role','dialog');
+  box.style.cssText='position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(10,14,40,.72);padding:16px';
+  box.innerHTML='<div style="background:#fff;color:#1d2340;border-radius:18px;padding:18px;max-width:360px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35);font:600 16px/1.4 inherit"><p style="margin:0 0 14px"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn" data-a="0"></button><button type="button" class="btn" data-a="1"></button></div></div>';
+  box.querySelector('p').textContent=text;
+  const [no,ok]=[box.querySelector('[data-a="0"]'),box.querySelector('[data-a="1"]')];no.textContent=W[1];ok.textContent='✓ '+W[0];
+  no.onclick=()=>box.remove();ok.onclick=()=>{box.remove();yes();};
+  box.onclick=e=>{if(e.target===box)box.remove();};
+  document.body.appendChild(box);ok.focus();
+}
 /* Tiny helpers shared by every file. All scripts are classic (non-module)
    scripts loaded in order, so top-level names are shared between them. */
 const $=id=>document.getElementById(id);

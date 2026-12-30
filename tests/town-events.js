@@ -96,6 +96,51 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   // seasons: something falls in every season but summer, and nothing breaks on any date
   const seasons = await page.evaluate(() => ['winter', 'spring', 'summer', 'autumn'].map(s => townSeason(new Date(2027, { winter: 0, spring: 3, summer: 6, autumn: 9 }[s], 5)) === s).every(Boolean));
   check(seasons, 'the town season follows the month');
+  // weather: the 🌦️ button goes sun → rain → snow → storm → tornado; it says so, draws, and the tornado can be tapped away
+  const wx = await page.evaluate(async () => {
+    showTab('city'); const b = document.getElementById('cWeather'), seen = [], said = [], keep = window.say; window.say = t => said.push(t);
+    let hit = null, away = '';
+    for (let i = 0; i < 5; i++) { b.click(); seen.push(b.textContent); await new Promise(r => setTimeout(r, 900));
+      if (i === 3) { hit = CITY.HITS().find(h => h.id === 'tornado'); const n = said.length; if (hit) CITY.trigger('tornado', hit.b, hit.b[0] + 2, hit.b[1] + 2); await new Promise(r => setTimeout(r, 300)); away = said.slice(n).join(' '); } }
+    b.click(); window.say = keep; return { seen, said, hit: !!hit, away, back: b.textContent };
+  });
+  check(wx.seen.join() === '🌧️,❄️,⛈️,🌪️,☀️', 'the weather button goes through rain, snow, storm and tornado ' + wx.seen.join());
+  check(wx.said.length >= 5 && /schneit|snowing|nevando|snør/.test(wx.said[1]), 'each weather is named out loud ' + wx.said[1]);
+  check(wx.hit && /Tornado|tornado/.test(wx.away) && wx.back === '🌧️', 'the tornado can be tapped and whirls away ' + wx.away);
+  // emergencies: the 🚨 button starts a fire at the bakery (put out by tapping the flames once the engine is there),
+  // then a robber who is caught with a tap
+  const fire = await page.evaluate(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), said = [], keep = window.say; window.say = t => said.push(t);
+    cityWeather('clear'); document.getElementById('cAlarm').click(); const kind = __MS.kind; await wait(600);
+    const flames = CITY.HITS().filter(h => h.id === 'fireflame').length;
+    CITY.trigger('fire', [0, 0, 1, 1], 0, 0);                         // tapping the fire station sends the engine at once
+    for (let i = 0; i < 40 && !__MS.arrived; i++) await wait(250);
+    for (let i = 0; i < 80 && __MS.flames.some(f => f.on); i++) { const h = CITY.HITS().find(h => h.id === 'fireflame'); if (h) CITY.trigger('fireflame', h.b, h.b[0] + 2, h.b[1] + 2, h.ref); await wait(120); }
+    const out = __MS.flames.every(f => !f.on);
+    for (let i = 0; i < 80 && __MS.kind; i++) await wait(250);
+    const over = !__MS.kind;
+    document.getElementById('cAlarm').click(); const kind2 = __MS.kind;
+    for (let i = 0; i < 40 && !CITY.HITS().some(h => h.id === 'thief'); i++) await wait(150);
+    const h = CITY.HITS().find(h => h.id === 'thief'); if (h) CITY.trigger('thief', h.b, h.b[0] + 2, h.b[1] + 2);
+    const caught = !!__MS.caught;
+    for (let i = 0; i < 80 && !__MS.jailAt; i++) await wait(250);
+    const jail = !!__MS.jailAt; window.say = keep;
+    return { kind, flames, out, over, kind2, caught, jail, said };
+  });
+  check(fire.kind === 'fire' && fire.flames >= 1 && fire.said.some(t => /größer|bigger|más grande|større/.test(t)), 'the 🚨 button sets the bakery on fire, and the fire spreads');
+  check(fire.out && fire.over, 'the fire engine comes, tapping the flames puts them out, and the engine drives home');
+  check(fire.kind2 === 'police' && fire.caught && fire.jail && fire.said.some(t => /Bank/.test(t)), 'next a bank robber, caught with a tap and driven to the jail');
+  // the dino park: the gate opens with a welcome, the electric fence buzzes
+  const park = await page.evaluate(async () => {
+    CITY.stopCam(); Object.assign(CITY.CAM, CITY.viewOf(1640, 0, 2800, 720, 1)); await new Promise(r => setTimeout(r, 600));
+    const said = [], keep = window.say; window.say = t => said.push(t);
+    const g = CITY.HITS().find(h => h.id === 'parkgate'), f = CITY.HITS().find(h => h.id === 'dinofence');
+    if (g) CITY.trigger('parkgate', g.b, g.b[0] + 2, g.b[1] + 2); await new Promise(r => setTimeout(r, 300));
+    window.say = keep; return { gate: !!g, fence: !!f, said: said.join(' ') };
+  });
+  check(park.gate && park.fence && /Dino-Park|Dino Park|Parque Dino|Dinoparken/.test(park.said), 'the dino valley has a park gate with a welcome and an electric fence ' + park.said);
+  for (const l of ['es', 'en', 'nb']) { await page.evaluate(l => setLang(l), l); }
+  await page.evaluate(() => setLang('de'));
   check(!errors.length, 'no page errors ' + errors.join(' | '));
   await browser.close();
   if (failures) { console.log(failures + ' failed'); process.exit(1); }

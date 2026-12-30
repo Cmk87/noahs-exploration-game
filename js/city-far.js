@@ -32,7 +32,7 @@ ent('weststation','🚉',['der Wildwest-Bahnhof','the Wild West station','la est
 ent('saloon','🍹',['der Saloon','the saloon','la cantina','saloonen'],['Der Saloon! Hier gibt es Limonade und Klaviermusik.','The saloon! Lemonade and piano music.','¡El salón! Limonada y música de piano.','Saloonen! Her får man limonade og pianomusikk.'],{find:1});
 ent('sheriff','⭐',['der Sheriff','the sheriff','el sheriff','sheriffen'],['Der Sheriff! Er passt auf die Stadt auf.','The sheriff! The sheriff looks after the town.','¡El sheriff! Cuida del pueblo.','Sheriffen! Han passer på byen.'],{find:1});
 ent('store','🛒',['der Laden','the store','la tienda','butikken'],['Der Laden! Hier gibt es Bohnen, Seile und Hüte.','The store! Beans, ropes and hats.','¡La tienda! Hay judías, cuerdas y sombreros.','Butikken! Her får man bønner, tau og hatter.'],{find:1});
-ent('hotel','🏨',['das Hotel','the hotel','el hotel','hotellet'],null,{find:1});
+ent('bank','🏦',['die Bank','the bank','el banco','banken'],['Die Bank! Hier liegen die Goldmünzen im Tresor.','The bank! The gold coins are kept in the safe here.','¡El banco! Aquí se guardan las monedas de oro en la caja fuerte.','Banken! Her ligger gullmyntene i safen.'],{find:1});
 ent('cowboy','🤠',['der Cowboy','the cowboy','el vaquero','cowboyen'],['Der Cowboy! Yeehaw! Er wirft sein Lasso.','The cowboy! Yeehaw! He throws his lasso.','¡El vaquero! ¡Yijaa! Lanza su lazo.','Cowboyen! Jiihaa! Han kaster lassoen sin.'],{find:1});
 ent('stagecoach','🐎',['die Postkutsche','the stagecoach','la diligencia','diligensen'],['Die Postkutsche! Hü, ihr Pferde!','The stagecoach! Giddy-up, horses!','¡La diligencia! ¡Arre, caballos!','Diligensen! Hypp, hester!'],{find:1});
 ent('watertower','💧',['der Wasserturm','the water tower','el depósito de agua','vanntårnet'],['Der Wasserturm! Hier trinkt die Dampflok.','The water tower! The steam train drinks here.','¡El depósito de agua! Aquí bebe la locomotora.','Vanntårnet! Her drikker damplokomotivet.'],{find:1});
@@ -259,9 +259,10 @@ S(994,[3260,890,3430,1000],()=>{const x=3270,w=150,base=westFront(x,w,96,'#A8B87
   win(x+10,base-64,30,22,'#7A4E33');win(x+w-40,base-64,30,22,'#7A4E33');rr(x+w/2-11,base-32,22,30,[3,3,0,0],'#6E4A33');
   [[x-2,base+10],[x+16,base+12]].forEach(([bx,by])=>{rr(bx,by-18,14,18,4,'#8A5A3B');rr(bx,by-12,14,2,0,'#5A3A2A');});rr(x+w-10,base-6,18,16,2,'#B07A4E');
   hit('store',x-6,base-104,x+w+6,base);});
-S(994,[3440,860,3640,1000],()=>{const x=3450,w=180,base=westFront(x,w,130,'#D9C29A',L3(['HOTEL','HOTEL','HOTEL','HOTELL']),'#8A3A3A');
-  for(let k=0;k<4;k++){win(x+12+k*42,base-100,24,20,'#7A4E33');win(x+12+k*42,base-68,24,20,'#7A4E33');}rr(x-4,base-80,w+8,4,1,'#8A5A3B');
-  rr(x+w/2-12,base-32,24,30,[3,3,0,0],'#6E4A33');hit('hotel',x-6,base-140,x+w+6,base);});
+S(994,[3440,860,3640,1000],()=>{const x=3450,w=180,base=westFront(x,w,130,'#D9C29A',L3(['BANK','BANK','BANCO','BANK']),'#8A3A3A');
+  for(let k=0;k<4;k++){win(x+12+k*42,base-100,24,20,'#7A4E33');win(x+12+k*42,base-68,24,20,'#7A4E33');for(let b=0;b<3;b++)rr(x+17+k*42+b*7,base-68,1.6,20,0,'#3A3A44');}rr(x-4,base-80,w+8,4,1,'#8A5A3B');
+  circ(x+w/2,base-48,9,'#FFD23F');circ(x+w/2,base-48,6,'#E8B12A');   // a gold coin over the door, bars on the windows
+  rr(x+w/2-12,base-32,24,30,[3,3,0,0],'#6E4A33');hit('bank',x-6,base-140,x+w+6,base);});
 /* sheriff on the porch, horse at the hitching post, the cowboy with a lasso */
 S(998,[3160,950,3200,1000],()=>{const T=TT();kid(3180,996,'#5A3A2A',SKIN[1],'#5A3A2A',1.4);rr(3170,966,20,4,2,'#3A2A20');rr(3174,958,12,9,3,'#3A2A20');star(3182,980,3,'#FFC928');});
 S(1030,[3070,990,3150,1032],()=>{rr(3080,1004,4,24,1,'#7A4E33');rr(3136,1004,4,24,1,'#7A4E33');rr(3078,1004,64,4,1,'#8A5A3B');
@@ -522,7 +523,7 @@ Object.assign(TAP,{
   ufo:(r)=>{if(r==='beam')act('ufo2');else act('ufo');S3.ufo();},alien:()=>{act('alien');S3.ufo();},
   spacecenter:()=>{S3.count();},
   weststation:()=>rideTrain(STOP_WEST),wildwest:()=>{S3.yeehaw();},desert:(r,x,y)=>burst(x,y,'drop',8,'#E2BE7A',0.5),
-  saloon:()=>{act('saloon');S3.piano();},sheriff:()=>{SND.whistle();},store:()=>{SND.ding();},hotel:()=>{SND.ding();},
+  saloon:()=>{act('saloon');S3.piano();},sheriff:()=>{SND.whistle();},store:()=>{SND.ding();},bank:()=>{SND.ding();},
   cowboy:r=>{if(r==='guitar'){act('guitar');[330,392,494,392,330,247,330].forEach((f,i)=>beep(f,i*0.18,0.3,'triangle',0.09));
     return L3(['Der Cowboy spielt Gitarre! Pling, pling!','The cowboy plays the guitar! Twang, twang!','¡El vaquero toca la guitarra! ¡Tlin, tlin!','Cowboyen spiller gitar! Pling, pling!']);}
     act('cowboy');S3.yeehaw();setTimeout(()=>S3.whip(),400);},stagecoach:()=>{act('stagecoach');S3.trot();},

@@ -111,6 +111,7 @@ function showTab(id, opt){
   if(id==='words'){buildChips();if(!target||wordsLang!==lang)newRound();else sayPrompt();wordsLang=lang;}
   if(id==='ear'){newEarRound();}
   if(id==='nums'){showNums();}
+  if(id==='home'&&newVersion)setTimeout(versionAtSafeMoment,700);   // a new version waiting: now is a good moment
   if(id==='act'){showAct();}
   if(id==='space'){if(typeof spaceHome==='function')spaceHome();spaceQuiz=false;selectPlanet(selected);if(typeof skyKick==='function')skyKick();}
   if(id==='geo'){showGeo(true);}
@@ -451,13 +452,13 @@ $('backupFile').onchange=e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!['the-little-explorer','noahs-exploration-game'].includes(d.app)||!d.data)throw 0;
-      if(!confirm({es:'¿Reemplazar el progreso actual con esta copia?',en:'Replace the current progress with this backup?',de:'Aktuellen Fortschritt durch diese Sicherung ersetzen?',nb:'Erstatte nåværende fremgang med denne sikkerhetskopien?'}[lang]))return;
+      askYes({es:'¿Reemplazar el progreso actual con esta copia?',en:'Replace the current progress with this backup?',de:'Aktuellen Fortschritt durch diese Sicherung ersetzen?',nb:'Erstatte nåværende fremgang med denne sikkerhetskopien?'}[lang],()=>{
       /* The unlock pattern and this device's family-sync settings stay. Clearing is not sent to family sync as
          deletions (that would wipe newer progress on the other devices); the restored values are. */
       const keep=k=>k==='sl_lock'||k.startsWith('sl_sync');
       Object.keys(localStorage).filter(k=>k.startsWith('sl_')&&!keep(k)).forEach(k=>Storage.prototype.removeItem.call(localStorage,k));
       Object.entries(d.data).forEach(([k,v])=>{if(k.startsWith('sl_')&&!keep(k))localStorage.setItem(k,v);});
-      location.reload();
+      location.reload();});
     }catch(err){$('backupMsg').textContent={es:'❌ Ese archivo no es una copia válida',en:'❌ That file is not a valid backup',de:'❌ Das ist keine gültige Sicherung',nb:'❌ Den filen er ikke en gyldig sikkerhetskopi'}[lang];}};
   r.readAsText(f);e.target.value='';
 };
@@ -510,8 +511,9 @@ function grownAsk(then=()=>showTab('parent'),hard){
 (function(){
   const g=document.getElementById('gearBtn');
   // a parent HOLDS it for four seconds (the ring fills) to open the parent section; a shorter press just shows "hold".
-  // With an unlock pattern set, the pattern comes after the hold (js/lock.js).
-  let timer=null,raf=null,t0=0;
+  // With an unlock pattern set, the pattern itself guards the section: a tap is enough and opens it (js/lock.js).
+  let timer=null,raf=null,t0=0,tapped=false;
+  const hasPattern=()=>typeof lockGet==='function'&&!!lockGet();
   const fill=()=>{const p=Math.min(100,(performance.now()-t0)/40);g.style.setProperty('--hold',p+'%');if(p<100)raf=requestAnimationFrame(fill);};
   const start=()=>{t0=performance.now();fill();timer=setTimeout(()=>{stop();ac();lockParent();},4000);};
   const stop=()=>{clearTimeout(timer);cancelAnimationFrame(raf);
@@ -519,7 +521,9 @@ function grownAsk(then=()=>showTab('parent'),hard){
       tip.textContent={es:'⚙ Mantén pulsado 4 segundos (padres)',en:'⚙ Press and hold for 4 seconds (parents)',de:'⚙ 4 Sekunden gedrückt halten (Eltern)',nb:'⚙ Hold inne i 4 sekunder (foreldre)'}[lang];
       tip.classList.add('on');clearTimeout(tip._t);tip._t=setTimeout(()=>tip.classList.remove('on'),1600);}
     g.style.setProperty('--hold','0%');};
-  g.addEventListener('pointerdown',e=>{e.preventDefault();start();});
+  g.addEventListener('pointerdown',e=>{e.preventDefault();if(hasPattern()){tapped=true;return;}start();});
+  g.addEventListener('pointerup',()=>{if(!tapped)return;tapped=false;if(activeTab!=='parent'){ac();lockAsk(()=>showTab('parent'));}});
+  g.addEventListener('pointerleave',()=>{tapped=false;});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>g.addEventListener(ev,()=>{if(timer)stop();timer=null;}));
   g.addEventListener('click',e=>{if(e.detail===0&&activeTab!=='parent')lockAsk(()=>showTab('parent'));});
 })();
@@ -816,11 +820,39 @@ mascotCv.addEventListener('pointerdown',e=>{e.preventDefault();ac();mascot('wave
             de:['Hallo! Ich bin Rexi!','Du schaffst das!','Weiter so!','Das machst du toll!'],nb:['Hei! Jeg er Rexi!','Du klarer det!','Fortsett sånn!','Så flink du er!']}[lang]));});
 
 /* ---- installable app: offline cache + auto-update (only when served over http/https) ---- */
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchVersion).catch(()=>{}));
-/* A new version is downloaded in the background. If it is ready while the start screen is still showing, the app
-   switches at once; later on, a button in the parent section offers it. */
-let newVersion=false,versionReg=null,versionOld=null;
+/* Always the newest version when the app opens. The loading screen (index.html) stays up while the app asks for
+   a new version; if there is one, it shows its download and the app switches to it before the child starts.
+   Offline, or when the download takes too long, the app opens as it is, and switches at the next safe moment:
+   the start screen or the home screen, never in the middle of a game. Coming back to an app left open in the
+   background asks again. The parent section still offers a button too. */
+let newVersion=false,versionReg=null,versionOld=null,bootUpdating=false,versionHidden=0;
+const canSW='serviceWorker' in navigator&&location.protocol.startsWith('http');
+const justUpdated=()=>{let t=0;try{t=+sessionStorage.getItem('sl_updated')||0;}catch(e){}return Date.now()-t<60000;};
+function bootDone(){bootUpdating=false;if(window.BOOT)BOOT.hide();}
+async function bootCheck(){
+  if(!canSW){bootDone();return;}
+  const first=!navigator.serviceWorker.controller;
+  if(first){bootDone();   // first visit: the app is loaded; the offline copy is made in the background, after the page
+    window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchVersion).catch(()=>{}));return;}
+  let reg;try{reg=await navigator.serviceWorker.register('sw.js');}catch(e){bootDone();return;}
+  if(justUpdated()||!navigator.onLine){watchVersion(reg);bootDone();return;}
+  if(window.BOOT)BOOT.set(null,'check');
+  const pending=()=>reg.installing||reg.waiting;
+  const found=pending()||await Promise.race([reg.update().then(pending,()=>null),new Promise(r=>setTimeout(()=>r(null),3500))]);
+  if(found&&!appStarted){bootUpdating=true;if(window.BOOT)BOOT.set(0,'update');
+    setTimeout(()=>{if(bootUpdating)bootDone();},30000);}   // too slow: open as it is, switch later
+  else bootDone();
+  watchVersion(reg);
+}
+if(canSW){
+  navigator.serviceWorker.addEventListener('message',e=>{const d=e.data;
+    if(bootUpdating&&d&&d.type==='install-progress'&&d.total)BOOT.set(d.done/d.total*0.95,'update');});
+  navigator.serviceWorker.startMessages&&navigator.serviceWorker.startMessages();
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){versionHidden=Date.now();return;}
+    if(versionHidden&&Date.now()-versionHidden>60000)lookForNewVersion();   // back after a while: anything new?
+  });
+}
 function watchVersion(reg){
   versionReg=reg;versionOld=navigator.serviceWorker.controller;if(!versionOld)return;    // the very first visit
   const watch=w=>{if(!w)return;const look=()=>{if(w.state==='installed'||w.state==='activated')versionReady();};w.addEventListener('statechange',look);look();};
@@ -829,9 +861,17 @@ function watchVersion(reg){
 }
 function versionReady(){
   if(newVersion)return;newVersion=true;
-  let just=0;try{just=+sessionStorage.getItem('sl_updated')||0;}catch(e){}
-  if(!appStarted&&gate.style.display!=='none'&&Date.now()-just>60000)useNewVersion(()=>!appStarted);
+  if(bootUpdating||(!appStarted&&gate.style.display!=='none'&&!justUpdated())){
+    if(window.BOOT&&bootUpdating)BOOT.set(1,'update');useNewVersion(()=>bootUpdating||!appStarted);}
   else if(activeTab==='parent')renderNew();
+  else versionAtSafeMoment();
+}
+/* On the home screen (now, or the next time he gets there) the app switches and comes back to the home screen */
+function versionAtSafeMoment(){
+  if(!newVersion||justUpdated())return;
+  if(activeTab!=='home'||typeof tourIdx!=='undefined'&&tourIdx>=0||document.querySelector('#lock.on'))return;
+  try{sessionStorage.setItem('sl_resume','1');}catch(e){}
+  if(window.BOOT)BOOT.set(1,'update');useNewVersion();
 }
 /* ask the new version to take over (more than once, see sw.js), then load it */
 function useNewVersion(still=()=>true){
@@ -844,6 +884,7 @@ function useNewVersion(still=()=>true){
   go();
 }
 function lookForNewVersion(){if(versionReg&&versionOld)versionReg.update().catch(()=>{});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootCheck);else bootCheck();   // once every script is in
 
 /* ---- boot ---- */
 applyLangs();          // at the end, once every section's code is loaded
