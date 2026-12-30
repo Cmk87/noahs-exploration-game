@@ -236,6 +236,15 @@ the last 20 rounds, and has a ↺ reset button.
 | 7 | sound-alike words | | verb + 2 adjectives |
 | 8 | find TWO things at once | | |
 
+## Updates and the loading screen
+
+Opening the app shows a loading screen with a progress ring (index.html). Once the page is in, the app asks for a
+new version: if there is one, the ring shows its download and the app switches to it before the child starts.
+Offline, or if the download takes more than 30 seconds, the app opens as it is and switches at the next safe
+moment: the start screen or the home screen, never in the middle of a game (it comes back to the home screen).
+Coming back to an app left open in the background for over a minute asks again. ⚙ still offers "Use it now".
+`BOOT_SCRIPTS` in index.html must equal the number of script files on the page (tests/update.js checks it).
+
 ## Install on a phone
 
 The repo contains a web-app manifest and a service worker. Once the game is served over https (see

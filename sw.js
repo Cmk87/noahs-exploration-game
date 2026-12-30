@@ -3,7 +3,7 @@
    also fetches the newest files in the background, so an update shows up at the next
    launch. A new CACHE version downloads the whole new set at once. */
 importScripts('./flags/catalog.js');
-const CACHE='explorer-v103';
+const CACHE='explorer-v104';
 const TOWN_AUDIO='explorer-town-audio-1';
 const VOICE_PACK='explorer-voice-pack-1';
 const BUNDLES='explorer-voice-bundles-1';   // many recordings in one file, from "Download everything" (js/lock.js)
@@ -44,8 +44,22 @@ async function cacheFlagPictures(cache){
     await Promise.all(FLAG_ASSETS.slice(i,i+12).map(code=>cachePicture(cache,'./flags/'+code+'.png')));
   }
 }
+/* The app's own files, six at a time, always fresh from the server (not a copy the browser kept for a few
+   minutes). The open app shows the progress on its loading screen while it waits for an update (js/app.js).
+   Any file failing stops the install, as cache.addAll() did. */
+async function cacheCore(){
+  const cache=await caches.open(CACHE),list=FILES.filter(f=>!isImg(f));let done=0;
+  const tell=()=>self.clients.matchAll({includeUncontrolled:true,type:'window'})
+    .then(cl=>cl.forEach(c=>c.postMessage({type:'install-progress',done,total:list.length}))).catch(()=>{});
+  for(let i=0;i<list.length;i+=6){
+    await Promise.all(list.slice(i,i+6).map(async f=>{
+      const res=await fetch(new Request(f,{cache:'no-cache'}));if(!res.ok)throw new Error('could not fetch '+f);
+      await cache.put(f,res);done++;}));
+    tell();
+  }
+}
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([
-  caches.open(CACHE).then(c=>c.addAll(FILES.filter(f=>!isImg(f)))),
+  cacheCore(),
   caches.open(IMG).then(async c=>{const all=FILES.filter(isImg);for(let i=0;i<all.length;i+=8)await Promise.all(all.slice(i,i+8).map(f=>cachePicture(c,f)));}),
   caches.open(IMG).then(cacheFlagPictures)
 ]));self.skipWaiting();});

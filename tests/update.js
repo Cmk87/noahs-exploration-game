@@ -12,10 +12,14 @@ function drive(MODE, V) {
   addEventListener('load', async () => {
     const n = +(sessionStorage.n || 0); sessionStorage.n = n + 1;
     await report('load ' + n + ' version ' + V);
-    if (V === 2) return report('DONE');
-    if (n === 0) { while (!navigator.serviceWorker.controller) await wait(50); await wait(300); if (newVersion) report('ERROR the first visit counts as an update'); location.reload(); return; }
+    if (V === 2) { await wait(200); if (MODE === 'home') await report('after ' + (gate.style.display === 'none' && activeTab === 'home' ? 'home' : 'gate')); return report('DONE'); }
+    if (n === 0) { while (!navigator.serviceWorker.controller) await wait(50); await wait(300); if (newVersion) report('ERROR the first visit counts as an update');
+      if (MODE === 'open') await fetch('/publish', { method: 'POST' });   // published while the app was closed
+      location.reload(); return; }
     if (n > 1) return report('ERROR restarted without the new version');
     if (MODE === 'start') return fetch('/publish', { method: 'POST' }).then(() => versionReg.update());
+    if (MODE === 'open') { for (let i = 0; i < 200; i++) { if (BOOT.mode === 'update' && !BOOT.off) return report('boot update'); await wait(25); } return report('ERROR no update on the loading screen'); }
+    if (MODE === 'home') { gate.click(); await wait(100); gateEat = 0; showTab('home'); await fetch('/publish', { method: 'POST' }); versionReg.update(); return; }
     gate.click(); await wait(100); gateEat = 0; showTab('ride'); await wait(100); showTab('words'); newRound();   // the old version is busy
     await fetch('/publish', { method: 'POST' }); showTab('parent');
     while (!newVersion) await wait(20);
@@ -84,8 +88,16 @@ const server = http.createServer((q, r) => serve(q, r, 1));
     assert.equal(seen.length, await page.evaluate(() => document.querySelectorAll('#parent .panel:not(#pNew)').length), 'a box is in no part');
 
     assert.deepEqual(errors, []);
-    const logs = await Promise.all([changeVersion('play'), changeVersion('start')]);
+    const logs = await Promise.all([changeVersion('play'), changeVersion('start'), changeVersion('open'), changeVersion('home')]);
     assert(logs[0].includes('button') && !logs[1].includes('button'));
+    assert(logs[2].includes('boot update'), 'opening the app shows the update on the loading screen: ' + logs[2].join(' | '));
+    assert(logs[3].includes('after home'), 'a new version on the home screen switches by itself and comes back home: ' + logs[3].join(' | '));
+
+    // the loading screen counts every script of the page, and is gone once the app is ready
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    assert.equal(+/BOOT_SCRIPTS=(\d+)/.exec(html)[1], (html.match(/<script src=/g) || []).length, 'BOOT_SCRIPTS in index.html must match the number of script files');
+    await page.reload(); await page.waitForTimeout(1500);
+    assert.equal(await page.evaluate(() => getComputedStyle($('boot')).display), 'none', 'the loading screen goes away');
     console.log('Update, questions ahead and sticker count passed');
   } finally { await browser.close(); }
 })().then(() => server.close(), e => { console.error(e); process.exit(1); });

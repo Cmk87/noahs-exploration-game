@@ -111,6 +111,7 @@ function showTab(id, opt){
   if(id==='words'){buildChips();if(!target||wordsLang!==lang)newRound();else sayPrompt();wordsLang=lang;}
   if(id==='ear'){newEarRound();}
   if(id==='nums'){showNums();}
+  if(id==='home'&&newVersion)setTimeout(versionAtSafeMoment,700);   // a new version waiting: now is a good moment
   if(id==='act'){showAct();}
   if(id==='space'){if(typeof spaceHome==='function')spaceHome();spaceQuiz=false;selectPlanet(selected);if(typeof skyKick==='function')skyKick();}
   if(id==='geo'){showGeo(true);}
@@ -816,11 +817,39 @@ mascotCv.addEventListener('pointerdown',e=>{e.preventDefault();ac();mascot('wave
             de:['Hallo! Ich bin Rexi!','Du schaffst das!','Weiter so!','Das machst du toll!'],nb:['Hei! Jeg er Rexi!','Du klarer det!','Fortsett sånn!','Så flink du er!']}[lang]));});
 
 /* ---- installable app: offline cache + auto-update (only when served over http/https) ---- */
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchVersion).catch(()=>{}));
-/* A new version is downloaded in the background. If it is ready while the start screen is still showing, the app
-   switches at once; later on, a button in the parent section offers it. */
-let newVersion=false,versionReg=null,versionOld=null;
+/* Always the newest version when the app opens. The loading screen (index.html) stays up while the app asks for
+   a new version; if there is one, it shows its download and the app switches to it before the child starts.
+   Offline, or when the download takes too long, the app opens as it is, and switches at the next safe moment:
+   the start screen or the home screen, never in the middle of a game. Coming back to an app left open in the
+   background asks again. The parent section still offers a button too. */
+let newVersion=false,versionReg=null,versionOld=null,bootUpdating=false,versionHidden=0;
+const canSW='serviceWorker' in navigator&&location.protocol.startsWith('http');
+const justUpdated=()=>{let t=0;try{t=+sessionStorage.getItem('sl_updated')||0;}catch(e){}return Date.now()-t<60000;};
+function bootDone(){bootUpdating=false;if(window.BOOT)BOOT.hide();}
+async function bootCheck(){
+  if(!canSW){bootDone();return;}
+  const first=!navigator.serviceWorker.controller;
+  if(first){bootDone();   // first visit: the app is loaded; the offline copy is made in the background, after the page
+    window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchVersion).catch(()=>{}));return;}
+  let reg;try{reg=await navigator.serviceWorker.register('sw.js');}catch(e){bootDone();return;}
+  if(justUpdated()||!navigator.onLine){watchVersion(reg);bootDone();return;}
+  if(window.BOOT)BOOT.set(null,'check');
+  const pending=()=>reg.installing||reg.waiting;
+  const found=pending()||await Promise.race([reg.update().then(pending,()=>null),new Promise(r=>setTimeout(()=>r(null),3500))]);
+  if(found&&!appStarted){bootUpdating=true;if(window.BOOT)BOOT.set(0,'update');
+    setTimeout(()=>{if(bootUpdating)bootDone();},30000);}   // too slow: open as it is, switch later
+  else bootDone();
+  watchVersion(reg);
+}
+if(canSW){
+  navigator.serviceWorker.addEventListener('message',e=>{const d=e.data;
+    if(bootUpdating&&d&&d.type==='install-progress'&&d.total)BOOT.set(d.done/d.total*0.95,'update');});
+  navigator.serviceWorker.startMessages&&navigator.serviceWorker.startMessages();
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){versionHidden=Date.now();return;}
+    if(versionHidden&&Date.now()-versionHidden>60000)lookForNewVersion();   // back after a while: anything new?
+  });
+}
 function watchVersion(reg){
   versionReg=reg;versionOld=navigator.serviceWorker.controller;if(!versionOld)return;    // the very first visit
   const watch=w=>{if(!w)return;const look=()=>{if(w.state==='installed'||w.state==='activated')versionReady();};w.addEventListener('statechange',look);look();};
@@ -829,9 +858,17 @@ function watchVersion(reg){
 }
 function versionReady(){
   if(newVersion)return;newVersion=true;
-  let just=0;try{just=+sessionStorage.getItem('sl_updated')||0;}catch(e){}
-  if(!appStarted&&gate.style.display!=='none'&&Date.now()-just>60000)useNewVersion(()=>!appStarted);
+  if(bootUpdating||(!appStarted&&gate.style.display!=='none'&&!justUpdated())){
+    if(window.BOOT&&bootUpdating)BOOT.set(1,'update');useNewVersion(()=>bootUpdating||!appStarted);}
   else if(activeTab==='parent')renderNew();
+  else versionAtSafeMoment();
+}
+/* On the home screen (now, or the next time he gets there) the app switches and comes back to the home screen */
+function versionAtSafeMoment(){
+  if(!newVersion||justUpdated())return;
+  if(activeTab!=='home'||typeof tourIdx!=='undefined'&&tourIdx>=0||document.querySelector('#lock.on'))return;
+  try{sessionStorage.setItem('sl_resume','1');}catch(e){}
+  if(window.BOOT)BOOT.set(1,'update');useNewVersion();
 }
 /* ask the new version to take over (more than once, see sw.js), then load it */
 function useNewVersion(still=()=>true){
@@ -844,6 +881,7 @@ function useNewVersion(still=()=>true){
   go();
 }
 function lookForNewVersion(){if(versionReg&&versionOld)versionReg.update().catch(()=>{});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootCheck);else bootCheck();   // once every script is in
 
 /* ---- boot ---- */
 applyLangs();          // at the end, once every section's code is loaded
