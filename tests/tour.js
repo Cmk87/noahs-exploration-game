@@ -19,8 +19,8 @@ const start = async page => { await page.reload(); await page.waitForTimeout(500
   await start(page);
   check(await page.evaluate(() => !!document.getElementById('tour') && activeTab === 'home'), 'a new device gets the guide after the start screen');
   const seen = [];
-  check(await page.evaluate(() => tourList.length === 8 && tourList[7].name), 'without a saved name the guide ends by asking for it');
-  for (let i = 0; i < 7; i++) {
+  check(await page.evaluate(() => tourList.length === 12 && tourList[11].name), 'without a saved name the guide ends by asking for it');
+  for (let i = 0; i < 11; i++) {
     seen.push(await page.evaluate(() => {
       const s = tourList[tourIdx], el = s.el && document.querySelector(s.el), r = el && el.getBoundingClientRect();
       return { i: tourIdx, el: s.el || null, visible: !s.el || !!(r && r.width && r.top >= 0 && r.bottom <= innerHeight) };
@@ -28,7 +28,7 @@ const start = async page => { await page.reload(); await page.waitForTimeout(500
     await page.click('#tour .tour-next'); await page.waitForTimeout(150);
   }
   check(seen.every((s, i) => s.i === i && s.visible), 'every step points at something on screen');
-  check(seen[6].el === '#gearBtn', 'the parent gear comes after the main parts');
+  check(seen[10].el === '#gearBtn', 'the parent gear comes after the main parts');
   check(await page.evaluate(() => getComputedStyle(document.querySelector('#tour .tour-name')).display !== 'none'), 'the name step has a text box');
   await page.fill('#tour .tour-name', 'Lina');
   await page.click('#tour .tour-next'); await page.waitForTimeout(300);
@@ -45,7 +45,7 @@ const start = async page => { await page.reload(); await page.waitForTimeout(500
   await page.evaluate(() => document.getElementById('tourAgain').click());
   await page.waitForTimeout(500);
   check(await page.evaluate(() => !!document.getElementById('tour') && activeTab === 'home'), 'parents can open it again from the settings');
-  check(await page.evaluate(() => tourList.length === 7), 'with a name saved, the name step is left out');
+  check(await page.evaluate(() => tourList.length === 11), 'with a name saved, the name step is left out');
   for (const l of ['es', 'en', 'nb', 'de']) {
     await page.evaluate(l => { lang = l; tourShow(0); }, l);
     check(await page.evaluate(l => document.querySelector('#tour .tour-t').textContent === TOUR_STEPS[0].t[l] && TOUR_STEPS.every(s => s.t[l] && s.b[l]) && tourList.length, l), 'texts in ' + l);

@@ -452,13 +452,13 @@ $('backupFile').onchange=e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!['the-little-explorer','noahs-exploration-game'].includes(d.app)||!d.data)throw 0;
-      if(!confirm({es:'¿Reemplazar el progreso actual con esta copia?',en:'Replace the current progress with this backup?',de:'Aktuellen Fortschritt durch diese Sicherung ersetzen?',nb:'Erstatte nåværende fremgang med denne sikkerhetskopien?'}[lang]))return;
+      askYes({es:'¿Reemplazar el progreso actual con esta copia?',en:'Replace the current progress with this backup?',de:'Aktuellen Fortschritt durch diese Sicherung ersetzen?',nb:'Erstatte nåværende fremgang med denne sikkerhetskopien?'}[lang],()=>{
       /* The unlock pattern and this device's family-sync settings stay. Clearing is not sent to family sync as
          deletions (that would wipe newer progress on the other devices); the restored values are. */
       const keep=k=>k==='sl_lock'||k.startsWith('sl_sync');
       Object.keys(localStorage).filter(k=>k.startsWith('sl_')&&!keep(k)).forEach(k=>Storage.prototype.removeItem.call(localStorage,k));
       Object.entries(d.data).forEach(([k,v])=>{if(k.startsWith('sl_')&&!keep(k))localStorage.setItem(k,v);});
-      location.reload();
+      location.reload();});
     }catch(err){$('backupMsg').textContent={es:'❌ Ese archivo no es una copia válida',en:'❌ That file is not a valid backup',de:'❌ Das ist keine gültige Sicherung',nb:'❌ Den filen er ikke en gyldig sikkerhetskopi'}[lang];}};
   r.readAsText(f);e.target.value='';
 };
@@ -511,8 +511,9 @@ function grownAsk(then=()=>showTab('parent'),hard){
 (function(){
   const g=document.getElementById('gearBtn');
   // a parent HOLDS it for four seconds (the ring fills) to open the parent section; a shorter press just shows "hold".
-  // With an unlock pattern set, the pattern comes after the hold (js/lock.js).
-  let timer=null,raf=null,t0=0;
+  // With an unlock pattern set, the pattern itself guards the section: a tap is enough and opens it (js/lock.js).
+  let timer=null,raf=null,t0=0,tapped=false;
+  const hasPattern=()=>typeof lockGet==='function'&&!!lockGet();
   const fill=()=>{const p=Math.min(100,(performance.now()-t0)/40);g.style.setProperty('--hold',p+'%');if(p<100)raf=requestAnimationFrame(fill);};
   const start=()=>{t0=performance.now();fill();timer=setTimeout(()=>{stop();ac();lockParent();},4000);};
   const stop=()=>{clearTimeout(timer);cancelAnimationFrame(raf);
@@ -520,7 +521,9 @@ function grownAsk(then=()=>showTab('parent'),hard){
       tip.textContent={es:'⚙ Mantén pulsado 4 segundos (padres)',en:'⚙ Press and hold for 4 seconds (parents)',de:'⚙ 4 Sekunden gedrückt halten (Eltern)',nb:'⚙ Hold inne i 4 sekunder (foreldre)'}[lang];
       tip.classList.add('on');clearTimeout(tip._t);tip._t=setTimeout(()=>tip.classList.remove('on'),1600);}
     g.style.setProperty('--hold','0%');};
-  g.addEventListener('pointerdown',e=>{e.preventDefault();start();});
+  g.addEventListener('pointerdown',e=>{e.preventDefault();if(hasPattern()){tapped=true;return;}start();});
+  g.addEventListener('pointerup',()=>{if(!tapped)return;tapped=false;if(activeTab!=='parent'){ac();lockAsk(()=>showTab('parent'));}});
+  g.addEventListener('pointerleave',()=>{tapped=false;});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>g.addEventListener(ev,()=>{if(timer)stop();timer=null;}));
   g.addEventListener('click',e=>{if(e.detail===0&&activeTab!=='parent')lockAsk(()=>showTab('parent'));});
 })();

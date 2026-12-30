@@ -3,6 +3,7 @@
    name in a quiz, a language switch does not leave old words behind, and hidden stickers stay secret. */
 const path = require('path');
 const { chromium } = require('playwright');
+const answerAsks = require('./ask-yes');
 const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
 let failures = 0;
 const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if (!ok) failures++; };
@@ -12,7 +13,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('dialog', d => d.dismiss());
+  await answerAsks(page, false);
   await page.route(/supabase\.co/, r => r.abort());
   await page.goto(URL);
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('sl_name', 'Noah'); });

@@ -401,8 +401,14 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await page.evaluate(() => { const h = CITY.HITS().find(h => h.id === 'icecave'); CITY.trigger('icecave', h.b, h.b[0], h.b[1]); });
   await page.waitForTimeout(1500);
   check(await page.evaluate(() => { const h = CITY.HITS().find(h => h.id === 'yeti'); if (h) CITY.trigger('yeti', h.b, h.b[0], h.b[1]); return !!h; }), 'city: the ice cave opens and the yeti comes out');
+  // the baby dinosaur hatches when the nest is tapped (and stays out for a few seconds)
+  await page.evaluate(() => { if (CITY.FOUND.has('babydino')) return; CITY.stopCam(); Object.assign(CITY.CAM, CITY.viewOf(2500, 330, 2760, 540, 1)); });
+  await page.waitForTimeout(400);
+  await page.evaluate(() => { if (CITY.FOUND.has('babydino')) return; const h = CITY.HITS().find(h => h.id === 'nest'); if (h) CITY.trigger('nest', h.b, h.b[0], h.b[1]); });
+  await page.waitForTimeout(800);
+  await page.evaluate(() => { const h = CITY.HITS().find(h => h.id === 'babydino'); if (h && !CITY.FOUND.has('babydino')) CITY.trigger('babydino', h.b, h.b[0], h.b[1]); });
   await page.evaluate(() => { if (rewardOpen) closeReward(false); });
-  check(await page.evaluate(() => CITY.FOUND.size === CITY.total() && CITY.total() >= 40), 'city: every animal and character in the whole world can be found');
+  { const miss = await page.evaluate(() => CITY.animals().filter(id => !CITY.FOUND.has(id))); check(!miss.length && (await page.evaluate(() => CITY.total())) >= 40, 'city: every animal and character in the whole world can be found ' + miss.join()); }
   await page.evaluate(() => { Object.assign(CITY.CAM, CITY.viewOf(250, 1000, 700, 1350, 1)); });
   await page.waitForTimeout(300);
   const boarded = await page.evaluate(() => { const t = CITY.TRAIN; t.c = 450; t.leg = 1; t.dwell = true; t.t = 0;
@@ -602,9 +608,12 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
      lockParent(); r.gear = open() && activeTab === 'home'; for (let i = 0; i < 4; i++) pad('345'); r.waits = performance.now() < lockUntil; pad('01258'); r.held = open() && activeTab === 'home';
      lockUntil = 0; pad('01258'); r.parent = activeTab === 'parent' && !open();
      r.local = !('sl_lock' in backupData().data) && !SyncMerge.syncIsProgress('sl_lock');
+     // with a pattern set, one tap on the gear brings the pattern straight away: no 4-second hold
+     showTab('home'); const g = $('gearBtn'); g.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); g.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+     r.tap = open() && !$('gearTip').classList.contains('on'); pad('01258'); r.tapIn = activeTab === 'parent' && !open(); showTab('home');
      localStorage.removeItem('sl_lock'); [timeLimit, LOG[today()]] = keep; logSave();
-     const F = [...CITY.FOUND], city = localStorage.getItem('sl_city'), ok = window.confirm; window.confirm = () => true;
-     CITY.FOUND.add('fox'); renderParent(); $('stkResetBtn').click(); window.confirm = ok;
+     const F = [...CITY.FOUND], city = localStorage.getItem('sl_city');
+     CITY.FOUND.add('fox'); renderParent(); $('stkResetBtn').click(); document.querySelector('#askYes [data-a="1"]').click();
      const m = SyncMerge.syncMergeDoc({ sl_city: localStorage.getItem('sl_city') }, { sl_city: 5 }, { sl_city: { t: 9, v: JSON.stringify({ found: ['fox', 'owl'], stars: 3, round: 4, done: 3 }) } }, 10);
      r.reset = CITY.FOUND.size === 0 && CITY.round() === 1 && CITY.done() === 0 && JSON.parse(m.keys.sl_city.v).found.length === 0;
      F.forEach(id => CITY.FOUND.add(id)); if (city) localStorage.setItem('sl_city', city); showTab('home');

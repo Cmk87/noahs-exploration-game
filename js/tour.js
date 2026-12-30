@@ -1,7 +1,8 @@
 /* ---- First-run quick guide ----
    The very first time the app is started on a device, a short tour points at the main parts:
-   the daily adventure, the lightning points, the town and sticker book, the flags, the house
-   button and the parent gear (hold 4 seconds). It shows once, can be skipped, and can be
+   the daily adventure, the learning games, the Dino Show, the town and sticker book, the photo books,
+   the lightning points and prizes, the flags, the house button and the parent gear (hold 4 seconds,
+   or a tap once an unlock pattern is set). It shows once, can be skipped, and can be
    opened again from the parent section.
    The "seen" flag is stored per device, under a key without the sl_ prefix, so family sync
    does not copy it. A device that already has saved progress when this file first loads
@@ -15,12 +16,24 @@ const TOUR_STEPS=[
   {ic:'🗺️',el:'#homeGrid [data-id="adv"]',
    t:{es:'La aventura',en:'The adventure',de:'Das Abenteuer',nb:'Eventyret'},
    b:{es:'Cada día una aventura nueva con tareas cortas. ¡Tócala y a jugar!',en:'A new adventure with short tasks every day. Just tap it and go!',de:'Jeden Tag ein neues Abenteuer mit kurzen Aufgaben. Einfach antippen und los!',nb:'Hver dag et nytt eventyr med korte oppgaver. Bare trykk og sett i gang!'}},
+  {ic:'✍️',el:'#homeGrid .home-learn',
+   t:{es:'Aprender y jugar',en:'Learn & play',de:'Lernen & Spielen',nb:'Lær og lek'},
+   b:{es:'Escribir letras, leer, palabras, escuchar, números y la hora: cada juego se adapta y se vuelve más difícil poco a poco.',en:'Writing letters, reading, words, listening, numbers and the clock – each game adapts and slowly gets harder.',de:'Buchstaben schreiben, lesen, Wörter, Hören, Zahlen und die Uhr – jedes Spiel passt sich an und wird langsam schwerer.',nb:'Skrive bokstaver, lese, ord, lytte, tall og klokka – hvert spill tilpasser seg og blir litt etter litt vanskeligere.'}},
+  {ic:'🦖',el:'#homeGrid [data-id="act"]',
+   t:{es:'El show del dino',en:'The Dino Show',de:'Die Dino-Show',nb:'Dinoshowet'},
+   b:{es:'Un dino representa las palabras. Hay juego libre, un loro que repite lo que dices y cuentos para escuchar.',en:'A dino acts out the words. There is free play, a parrot that repeats what you say, and stories to listen to.',de:'Ein Dino spielt die Wörter vor. Dazu gibt es freies Spielen, einen Papagei, der nachspricht, was du sagst, und Geschichten zum Zuhören.',nb:'En dino spiller ordene. Det finnes fri lek, en papegøye som gjentar det du sier, og historier å lytte til.'}},
+  {ic:'🏙️',el:'#homeGrid [data-id="city"]',
+   t:{es:'Ciudad y álbum',en:'Town & sticker book',de:'Stadt & Stickerbuch',nb:'Byen og klistremerkeboka'},
+   b:{es:'En la ciudad, toca todo: encuentra animales y personajes y colecciónalos en el álbum. De día y de noche, y a veces llueve, nieva o hay tormenta.',en:'Tap everything in the town – find animals and characters and collect them in the sticker book. Day and night, and now and then rain, snow or a storm.',de:'In der Stadt alles antippen – Tiere und Figuren finden und im Stickerbuch sammeln. Tag und Nacht, und manchmal Regen, Schnee oder Gewitter.',nb:'Trykk på alt i byen – finn dyr og figurer og samle dem i klistremerkeboka. Dag og natt, og av og til regn, snø eller tordenvær.'}},
+  {ic:'🌍',el:'#homeGrid .home-explore',
+   t:{es:'Explorar y coleccionar',en:'Explore & collect',de:'Entdecken & Sammeln',nb:'Utforsk og samle'},
+   b:{es:'El mapa del mundo con banderas, el espacio, y libros de fotos con animales, dinosaurios, vehículos, cosas, gente y el cuerpo.',en:'The world map with flags, outer space, and photo books with animals, dinosaurs, vehicles, things, people and the body.',de:'Die Weltkarte mit Flaggen, der Weltraum und Fotobücher mit Tieren, Dinosauriern, Fahrzeugen, Dingen, Menschen und dem Körper.',nb:'Verdenskartet med flagg, verdensrommet og fotobøker med dyr, dinosaurer, kjøretøy, ting, mennesker og kroppen.'}},
   {ic:'⚡',el:'#power',
    t:{es:'Puntos de rayo',en:'Lightning points',de:'Blitz-Punkte',nb:'Lynpoeng'},
    b:{es:'Cada respuesta correcta da rayos. Con suficientes, te espera una sorpresa en «Premios».',en:'Every right answer earns lightning points. Collect enough and a surprise waits under “Prizes”.',de:'Für jede richtige Antwort gibt es Blitze. Mit genug Blitzen wartet bei „Preise“ eine Überraschung.',nb:'Hvert riktige svar gir lynpoeng. Med nok poeng venter en overraskelse under «Premier».'}},
-  {ic:'🏙️',el:'#homeGrid [data-id="city"]',
-   t:{es:'Ciudad y álbum',en:'Town & sticker book',de:'Stadt & Stickerbuch',nb:'Byen og klistremerkeboka'},
-   b:{es:'En la ciudad, toca todo: encuentra animales y personajes y colecciónalos en el álbum.',en:'Tap everything in the town – find animals and characters and collect them in the sticker book.',de:'In der Stadt alles antippen – Tiere und Figuren finden und im Stickerbuch sammeln.',nb:'Trykk på alt i byen – finn dyr og figurer og samle dem i klistremerkeboka.'}},
+  {ic:'🎁',el:'#homeGrid [data-id="dig"]',
+   t:{es:'Premios',en:'Prizes',de:'Preise',nb:'Premier'},
+   b:{es:'Aquí se cambian los rayos: excava dinosaurios para tu propio museo.',en:'This is where the lightning points are spent: dig up dinosaurs for your very own museum.',de:'Hier werden die Blitze eingelöst: Grab Dinosaurier für dein eigenes Museum aus.',nb:'Her brukes lynpoengene: grav fram dinosaurer til ditt eget museum.'}},
   {ic:'🌍',el:'header .lang',
    t:{es:'Idioma',en:'Language',de:'Sprache',nb:'Språk'},
    b:{es:'Toca una bandera para cambiar de idioma. Los padres eligen qué idiomas aparecen.',en:'Tap a flag to switch language. Parents choose which languages show up.',de:'Mit den Flaggen wechselst du die Sprache. Welche Sprachen erscheinen, stellen die Eltern ein.',nb:'Trykk på et flagg for å bytte språk. Foreldrene velger hvilke språk som vises.'}},
@@ -29,7 +42,7 @@ const TOUR_STEPS=[
    b:{es:'La casita te lleva siempre a la pantalla de inicio.',en:'The house always takes you back to the start screen.',de:'Das Haus bringt dich jederzeit zurück zum Startbildschirm.',nb:'Huset tar deg alltid tilbake til startskjermen.'}},
   {ic:'⚙️',el:'#gearBtn',hold:1,
    t:{es:'Solo para padres',en:'Parents only',de:'Nur für Eltern',nb:'Bare for foreldre'},
-   b:{es:'Mantén pulsada la rueda 4 segundos hasta que el anillo se llene. Dentro: nombre, idiomas, límite de tiempo, bloqueo, sincronización… y esta guía otra vez.',en:'Press and hold the gear for 4 seconds until the ring is full. Inside: name, languages, time limit, lock, device sync – and this tour again.',de:'Das Zahnrad 4 Sekunden gedrückt halten, bis der Ring voll ist. Dort: Name, Sprachen, Zeitlimit, Sperre, Geräte-Sync – und diese Tour noch einmal.',nb:'Hold inne tannhjulet i 4 sekunder til ringen er full. Der finner du navn, språk, tidsgrense, lås, synkronisering – og denne omvisningen igjen.'}},
+   b:{es:'Mantén pulsada la rueda 4 segundos hasta que el anillo se llene. Dentro: nombre, idiomas, límite de tiempo, bloqueo, sincronización… y esta guía otra vez. Con un patrón de desbloqueo, basta con tocarla.',en:'Press and hold the gear for 4 seconds until the ring is full. Inside: name, languages, time limit, lock, device sync – and this tour again. With an unlock pattern set, a tap is enough.',de:'Das Zahnrad 4 Sekunden gedrückt halten, bis der Ring voll ist. Dort: Name, Sprachen, Zeitlimit, Sperre, Geräte-Sync – und diese Tour noch einmal. Mit einem Entsperrmuster reicht ein Tippen.',nb:'Hold inne tannhjulet i 4 sekunder til ringen er full. Der finner du navn, språk, tidsgrense, lås, synkronisering – og denne omvisningen igjen. Med et opplåsingsmønster holder det med et trykk.'}},
   // only when no name is saved yet: the app greets the child by name and offers it for tracing
   {ic:'✏️',name:1,
    t:{es:'¿Cómo se llama tu peque?',en:'What is your child’s name?',de:'Wie heißt dein Kind?',nb:'Hva heter barnet ditt?'},

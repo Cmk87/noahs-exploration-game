@@ -284,7 +284,7 @@ function cycad(x,y,s){if(ST.zoom<0.75){rr(x-3*s,y-26*s,6*s,26*s,2,'#8A6A3A');ell
 function fern(x,y,s){if(ST.zoom<0.75){ell(x,y-6*s,13*s,7*s,'#4C9E3E');return;}ell(x,y+1,14*s,4*s,'rgba(20,60,20,.2)');for(let k=0;k<5;k++){const a=-Math.PI*0.85+k/4*Math.PI*0.7;g.save();g.translate(x,y);g.rotate(a);ell(12*s,0,13*s,3.5*s,k%2?'#5DB04A':'#4C9E3E');g.restore();}}
 const CLEAR=[[1885,262,60],[2590,236,110],[2440,500,62],[2300,260,40],[1890,100,135]];
 JUNGLE.filter(([x,y])=>!near(x,y,CLEAR,0)&&!(y>515&&x>1775)).forEach(([x,y,s,k])=>S(y,[x-30,y-60,x+30,y+5],()=>k?cycad(x,y,s):fern(x,y,s)));
-S(560,[1700,520,1770,565],()=>{rr(1733,532,4,30,1,'#7A4E33');sign(1735,532,62,16,SIGN2.dino[li()],'#8A5A3B','#FFE9C2');hit('dinovalley',1700,520,1770,565);});
+/* the entrance sign became the park gate (js/city-valley.js) */
 /* Brachiosaurus eating from a tall tree */
 S(332,[1900,110,2150,340],()=>{const T=TT(),t=fx('brachio'),x=2010,y=330,c='#86A9D6',cd=shade(c,-0.15);
   // tall tree

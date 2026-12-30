@@ -236,6 +236,21 @@ the last 20 rounds, and has a ↺ reset button.
 | 7 | sound-alike words | | verb + 2 adjectives |
 | 8 | find TWO things at once | | |
 
+## Weather in the town
+
+Now and then the town gets a shower (snow in winter), a summer thunderstorm with soft thunder or, rarely, a friendly
+tornado that can be tapped away; a rainbow follows rain. The 🌦️ button next to 🌙 picks the weather by hand:
+sun → rain → snow → storm → tornado (`js/city-events.js`). Nothing in town is harmed.
+
+## Emergencies and the dino park
+
+The 🚨 button in the town (and now and then the town by itself) starts an emergency, fire and police in turn
+(`js/city-events.js`). Fire: the bakery's roof burns; the fire engine races out (tapping the fire station sends it
+at once), parks next to the bakery, and every tap on a flame puts one out. Police: a robber runs off from the post
+office with a parcel; the police car chases him round the block, and a tap on the robber catches him. Nobody is hurt.
+The dino valley is a park (`js/city-valley.js`): a wooden gate with torches that opens with a welcome, an electric
+fence along the track, warning lamps and a siren when the T. rex chases the jeep, and the fence it crashes through.
+
 ## Updates and the loading screen
 
 Opening the app shows a loading screen with a progress ring (index.html). Once the page is in, the app asks for a

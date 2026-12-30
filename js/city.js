@@ -1338,7 +1338,7 @@ function render(now){
   drawFish();drawParts();drawZaps();for(const f of K.TOP)f();drawClouds();drawHint();
   // night
   const zap=fx('power')<7?Math.min(1,fx('power')/1.2)*(fx('power')>5.5?(7-fx('power'))/1.5:1):0,lit=Math.max(NIGHT,zap);
-  if(NIGHT>0.01){g.fillStyle=`rgba(10,16,58,${0.64*NIGHT})`;g.fillRect(vx0-100,vy0-100,vx1-vx0+200,vy1-vy0+200);}
+  if(NIGHT>0.01){g.fillStyle=`rgba(10,16,58,${0.42*NIGHT})`;g.fillRect(vx0-100,vy0-100,vx1-vx0+200,vy1-vy0+200);}   // night: dark enough for the lamps to glow, light enough to see the town
   if(lit>0.01){g.fillStyle=`rgba(255,214,110,${0.92*lit})`;for(let i=0;i<LIT.length;i+=4)g.fillRect(LIT[i],LIT[i+1],LIT[i+2],LIT[i+3]);}
   if(NIGHT>0.05||zap>0){g.globalCompositeOperation='lighter';
     for(let i=0;i<LIGHTS.length;i+=4){const x=LIGHTS[i],y=LIGHTS[i+1],r=LIGHTS[i+2],c=LIGHTS[i+3];
@@ -1359,7 +1359,7 @@ function frame(now){cityRaf=0;if(document.hidden||activeTab!=='city'){last=now;r
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)cityKick();});
 const K={rr,circ,ell,poly,ln,star,shade,FONT,sign,win,gableB,flatB,kid,SKIN,HAIR,ent,ENT,ANIMALS,S,hit,fx,act,later,puff,burst,textP,PARTS,LIT,LIGHTS,
   SND,swp,tree,TCOL,sr,sm,li,ST,TAP,VIEW,TAU,wheel,shakeTree,g,rideTrain,TRAIN,STOP_WEST,flyTo,viewOf,
-  GROUND0:[],GROUND1:[],UPDATE:[],DYN:[],TOP:[],ZONES:[],shake:0,FIND:()=>FIND,FOUND:()=>FOUND,setDY:v=>{HDY=v;},LIT};
+  vehicle,VKIND,GROUND0:[],GROUND1:[],UPDATE:[],DYN:[],TOP:[],ZONES:[],shake:0,FIND:()=>FIND,FOUND:()=>FOUND,setDY:v=>{HDY=v;},LIT};
 if(typeof cityWild==='function')cityWild(K);
 if(typeof cityValley==='function')cityValley(K);
 if(typeof cityJungle==='function')cityJungle(K);

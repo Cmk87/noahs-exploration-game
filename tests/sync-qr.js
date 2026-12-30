@@ -2,6 +2,7 @@
    the app with #join=, and opening such a link asks once and then joins. */
 const path = require('path');
 const { chromium } = require('playwright');
+const answerAsks = require('./ask-yes');
 const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
 let failures = 0;
 const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if (!ok) failures++; };
@@ -30,7 +31,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await other.route(/supabase\.co/, r => r.abort());
   other.on('pageerror', e => errors.push(e.message));
   let asked = '';
-  other.on('dialog', d => { asked = d.message(); d.accept(); });
+  await answerAsks(other, true, t => { asked = t; });
   await other.goto(URL); await other.evaluate(() => localStorage.clear());
   await other.goto(URL + '#join=' + r.code.toLowerCase()); await other.waitForTimeout(500);
   check(asked.includes(r.code), 'opening the link asks before joining: ' + asked);
@@ -73,7 +74,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     const OLD = 'TIGER-4821-K7QM9P2X';
     const dev = async (power) => {
       const p = await b2.newPage({ viewport: { width: 390, height: 844 } });
-      p.on('pageerror', e => errors.push(e.message)); p.on('dialog', d => d.accept());
+      p.on('pageerror', e => errors.push(e.message)); await answerAsks(p, true);
       await p.route(/supabase\.co/, server);
       await p.goto(URL); await p.evaluate(([c, pw]) => { localStorage.clear(); localStorage.setItem('sl_power', pw); localStorage.setItem('sl_sync', JSON.stringify({ code: c, rev: 0 })); }, [OLD, String(power)]);
       await p.reload(); await p.waitForTimeout(1500);
@@ -84,7 +85,8 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     await A.waitForTimeout(2500);   // pushed a moment later
     await A.evaluate(() => { showTab('parent'); parentPart = 'data'; renderParts(); syncRender(); });
     check(await A.evaluate(() => !!document.getElementById('syncShorten')), 'a family on an old long code is offered a shorter one');
-    await A.evaluate(() => syncShorten());
+    await A.evaluate(() => syncShorten());   // asks first in the page (askYes); the helper answers yes
+    await A.waitForFunction(() => !document.getElementById('askYes') && !syncShortening && syncShort(syncState().code), null, { timeout: 8000 }).catch(() => {});
     const a = await A.evaluate(() => ({ code: syncState().code, msg: syncMsg, btn: !!document.getElementById('syncShorten') }));
     check(/^[A-Z]+-[A-Z2-9]{4}$/.test(a.code) && !a.btn, 'this device now uses a short code: ' + a.code);
     const newRow = Object.values(rows).find(r => r.doc.sl_city && !r.doc.nx_moved), oldRow = Object.values(rows).find(r => r.doc.nx_moved);
@@ -123,7 +125,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
       { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--use-file-for-fake-video-capture=' + file] }));
     const p = await b3.newPage({ viewport: { width: 390, height: 844 } });
     p.on('pageerror', e => errors.push(e.message));
-    let asked = ''; p.on('dialog', d => { asked = d.message(); d.accept(); });
+    let asked = ''; await answerAsks(p, true, t => { asked = t; });
     await p.route(/supabase\.co/, r => r.abort());
     await p.goto(URL); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(400);
     check(await p.evaluate(() => syncCodeFromText('https://x.org/a/#join=lynx-y77l') === 'LYNX-Y77L' && syncCodeFromText('lynx y77l') === 'LYNX-Y77L' && syncCodeFromText('hello') === null),

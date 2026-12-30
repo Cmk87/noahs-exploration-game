@@ -7,7 +7,8 @@ let failures = 0;
 const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if (!ok) failures++; };
 
 check(!syncIsProgress('sl_name') && !syncIsProgress('sl_pgame') && !syncIsProgress('sl_sync') && !syncIsProgress('sl_synctime') && !syncIsProgress('sl_syncurl'), 'name, the prize marker and sync bookkeeping stay on the device');
-check(syncIsProgress('sl_points') && !syncIsProgress('sl_power') && syncIsProgress('sl_write') && syncIsProgress('sl_voice_de'), 'points, weak words and voice choices are progress');
+check(syncIsProgress('sl_points') && !syncIsProgress('sl_power') && syncIsProgress('sl_write') && syncIsProgress('sl_langs'), 'points, weak words and the family’s languages are progress');
+check(!syncIsProgress('sl_current_lang') && !syncIsProgress('sl_voice_de'), 'the language on screen and the chosen voice stay on each device');
 
 {
   const r = syncMergeDoc(

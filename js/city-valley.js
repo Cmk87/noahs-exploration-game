@@ -139,8 +139,48 @@ K.DYN.push(L=>{const s=trexState();if(!inV(s.x-90,s.y-110,s.x+90,s.y+10))return;
   L.push({y:s.y,f:()=>{const T=ST.T,step=s.roarO>0.2?0:Math.sin(T*(s.run?13:3));
     drawTrex(s.x,s.y,s.f,s.roarO,step,SCARE()>0&&!TR.mode);
     if(s.run&&Math.random()<0.25)puff(s.x-s.f*20,s.y-2,{c:'#C9B48A',r:5,max:0.8,vy:-8});
+    if(s.run&&TR.mode==='jeep'&&Math.random()<0.06)K.shake=Math.max(K.shake||0,1.8);   // BOOM, BOOM: the ground shakes
     if(fx('trex')<1.6&&Math.random()<0.15)textP(s.x+s.f*50,s.y-110,'ROAR!','#FFFFFF',16);
     hit('trex',s.x-40,s.y-96,s.x+44,s.y,{small:1});}});});
+
+/* ---------- the park: a big wooden gate with torches, an electric fence along the track, an alarm when the T. rex
+   chases the jeep, and the fence it crashes through (it is mended again in a few seconds) ---------- */
+ent('parkgate','🚪',['das Tor zum Dino-Park','the Dino Park gate','la puerta del Parque Dino','porten til dinoparken'],null);
+ent('dinofence','⚡',['der Elektrozaun','the electric fence','la valla eléctrica','strømgjerdet'],['Der Elektrozaun! Bssst! Er hält die großen Dinos im Tal.','The electric fence! Bzzzt! It keeps the big dinosaurs in the valley.','¡La valla eléctrica! ¡Bzzz! Mantiene a los dinosaurios grandes en el valle.','Strømgjerdet! Bzzzt! Det holder de store dinosaurene i dalen.']);
+const PARK={open:-99,broken:-99,bx:0,alarm:0,zap:-99,zx:0};
+const PGX=1745,PGY=560,FY=546,FX0=1810,FX1=2770;
+const PSIGN=['DINO-PARK','DINO PARK','PARQUE DINO','DINOPARKEN'];
+TAP.parkgate=()=>{PARK.open=ST.T;[0,0.32,0.64,1.1].forEach(t=>swp(130,48,0.3,'sine',0.25,t));burst(PGX-43,PGY-104,'star',8,'#FFB13B');burst(PGX+43,PGY-104,'star',8,'#FFB13B');
+  return L3(['Willkommen im Dino-Park! Bleib im Jeep, hier leben echte Dinosaurier!','Welcome to Dino Park! Stay in the jeep, real dinosaurs live here!','¡Bienvenidos al Parque Dino! Quédate en el jeep: aquí viven dinosaurios de verdad.','Velkommen til Dinoparken! Bli i jeepen, her bor ekte dinosaurer!']);};
+TAP.dinofence=(ref,x,y)=>{PARK.zap=ST.T;PARK.zx=x;swp(2400,300,0.35,'sawtooth',0.06);burst(x,FY-16,'star',10,'#FFF27A',0.7);};
+K.UPDATE.push(()=>{const T=ST.T,chase=TR.mode==='jeep';
+  if(chase&&!PARK.alarm){PARK.alarm=1;SND.wail&&SND.wail();}
+  if(!TR.mode)PARK.alarm=0;
+  if(chase&&T-PARK.broken>12){const s=trexState();if(s.y>FY-14&&s.y<FY+20){PARK.broken=T;PARK.bx=s.x;swp(200,40,0.6,'sawtooth',0.12);K.shake=Math.max(K.shake||0,5);
+    burst(s.x,FY-14,'star',22,'#FFF27A',1.2);textP(s.x,FY-70,L3(['KRACH!','CRASH!','¡CRAC!','KRASJ!']),'#FFE14D',20);}}});
+K.DYN.push(L=>{
+  if(inV(FX0-20,FY-40,FX1+20,FY+10))L.push({y:FY,f:()=>{const T=ST.T,down=T-PARK.broken<9;
+    for(let x=FX0;x<=FX1;x+=64){const hit0=down&&Math.abs(x-PARK.bx)<70,tilt=hit0?(x<PARK.bx?-0.9:0.9):0;
+      g.save();g.translate(x,FY);g.rotate(tilt);rr(-2.5,-34,5,34,1.5,'#6B5A44');rr(-3.5,-36,7,4,1,'#4A3E30');
+      if((x-FX0)/64%4===2){rr(-9,-28,18,13,2,'#FFD23F');g.fillStyle='#2B2233';g.font='bold 10px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('⚡',0,-21);}
+      g.restore();
+      if(x+64<=FX1&&!(down&&Math.abs(x+32-PARK.bx)<80)){for(let k=0;k<3;k++){const yy=FY-10-k*9;ln('rgba(150,160,175,.95)',1.2,x,yy,x+64,yy+Math.sin(T*3+x)*0.6);}}}
+    if(Math.random()<0.04){const sx=FX0+Math.random()*(FX1-FX0);if(!(down&&Math.abs(sx-PARK.bx)<80)){circ(sx,FY-10-9*(Math.random()*3|0),2.4,'#FFF27A');LIGHTS.push(sx,FY-18,20,'#FFF27A');}}
+    if(T-PARK.zap<0.5){g.strokeStyle='#FFF27A';g.lineWidth=2;g.beginPath();g.moveTo(PARK.zx-20,FY-19);for(let k=1;k<6;k++)g.lineTo(PARK.zx-20+k*8,FY-19+(k%2?-6:6));g.stroke();LIGHTS.push(PARK.zx,FY-19,40,'#FFF27A');}
+    for(let x=FX0;x<FX1;x+=64)hit('dinofence',x,FY-30,x+64,FY+4,{small:1});}});
+  if(inV(PGX-70,PGY-130,PGX+70,PGY+10))L.push({y:PGY,f:()=>{const T=ST.T,o=ease(Math.min(1,(T-PARK.open)/0.8))*(T-PARK.open<9?1:Math.max(0,1-(T-PARK.open-9)/0.8)),alarm=TR.mode==='jeep'||TR.mode==='trike';
+    // doors (they swing open), then the two log towers, the beam with the sign, torches and warning lamps
+    [-1,1].forEach(sd=>{const w=34*(1-o*0.82),x0=sd<0?PGX-36:PGX+36-w;rr(x0,PGY-56,w,56,2,'#8A5A3B');for(let k=1;k<4;k++)rr(x0,PGY-56+k*14,w,2,0,'#6E4630');rr(x0+(sd<0?w-5:2),PGY-36,3,10,1,'#3A2A1E');});
+    [-1,1].forEach(sd=>{const x=PGX+sd*43;rr(x-9,PGY-96,18,96,3,'#7A4E33');for(let k=0;k<6;k++)rr(x-9,PGY-90+k*16,18,2,0,'#5E3B26');
+      rr(x-12,PGY-102,24,8,2,'#5E3B26');
+      const fl=1+Math.sin(T*15+sd)*0.15,big=T-PARK.open<1.5?1.6:1;   // torch
+      rr(x-2,PGY-116,4,14,1,'#4A3E30');[['#FF5A1F',8],['#FFA41F',5.5],['#FFE45A',3]].forEach(([c,r])=>{g.fillStyle=c;g.beginPath();g.moveTo(x-r,PGY-116);g.quadraticCurveTo(x-r,PGY-116-r*1.5*fl*big,x,PGY-116-r*2.6*fl*big);g.quadraticCurveTo(x+r,PGY-116-r*1.5*fl*big,x+r,PGY-116);g.fill();});
+      LIGHTS.push(x,PGY-124,70,'#FF9A3A');
+      const on=alarm&&Math.sin(T*10+sd*1.6)>0;circ(x,PGY-78,4.5,on?'#FF3B30':'#7A2A2A');if(on)LIGHTS.push(x,PGY-78,46,'#FF3B30');});
+    rr(PGX-58,PGY-92,116,24,4,'#5E3B26');rr(PGX-54,PGY-89,108,18,3,'#E8C27A');
+    g.fillStyle='#4A2A16';g.font='bold 11px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(PSIGN[li()],PGX+6,PGY-80);
+    [[-46,-84],[-41,-78],[-47,-76]].forEach(([dx,dy])=>circ(PGX+dx,PGY+dy,1.8,'#4A2A16'));ell(PGX-44,PGY-80,3.4,4.2,'#4A2A16');   // a footprint
+    hit('parkgate',PGX-56,PGY-120,PGX+56,PGY);}});});
 
 /* the Triceratops: lowers its horns when the T. rex comes, and runs from lava */
 K.DYN.push(L=>{const T=ST.T,y=422;if(!inV(1640,360,1920,440))return;
