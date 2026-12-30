@@ -174,83 +174,137 @@ K.TOP.push(()=>{const T=ST.T,x0=VIEW[0],y0=VIEW[1],w=VIEW[2]-VIEW[0],h=VIEW[3]-V
   g.restore();});
 
 /* ---- emergencies: the 🚨 button (and now and then the town by itself) starts one, fire and police in turn.
-   FIRE: the bakery's oven got too hot. Flames on the roof, smoke; the fire engine races out (tap the fire station to
-   send it at once), parks next to the bakery, a firefighter sprays, and every tap on a flame puts it out.
-   POLICE: a robber runs off from the post office with a parcel, round the block; the police car chases him.
-   Tap the robber and the police have him (or they catch him by themselves after a while). Nobody gets hurt. ---- */
-const MT={fireStart:['Oh nein! In der Bäckerei brennt es! Ruft die Feuerwehr!','Oh no! The bakery is on fire! Call the fire engine!','¡Oh, no! ¡Hay fuego en la panadería! ¡Llamad a los bomberos!','Å nei! Det brenner i bakeriet! Ring brannvesenet!'],
+   FIRE: the bakery's oven got too hot. The fire spreads over the roof, the baker and the children run out calling
+   for help, the fire engine races out of the station (tap the station to send it at once), parks next to the
+   bakery, raises its ladder, and two firefighters spray lots of water. Every tap on a flame helps; once it flares up
+   again. Then steam, cheering, and the engine drives home.
+   POLICE: a robber runs out of the bank in the Wild West town with a bag of gold coins. The police car comes along
+   the big road and chases him round the block; tap him (or the police catch him after a while), on go the
+   handcuffs, and the police car drives him to the jail next door. The coins go back to the bank. Nobody is hurt. ---- */
+const MT={fireStart:['Feuer! Feuer! Die Bäckerei brennt! Schnell, ruft die Feuerwehr!','Fire! Fire! The bakery is burning! Quick, call the fire brigade!','¡Fuego! ¡Fuego! ¡La panadería está ardiendo! ¡Rápido, llamad a los bomberos!','Brann! Brann! Bakeriet brenner! Fort, ring brannvesenet!'],
   fireGo:['Tatütata! Die Feuerwehr kommt!','Nee-naw! The fire engine is coming!','¡Ninooo! ¡Ya vienen los bomberos!','Bæbu! Brannbilen kommer!'],
-  fireHelp:['Hilf mit! Tippe auf die Flammen, dann spritzt das Wasser!','Help them! Tap the flames to spray the water!','¡Ayuda! ¡Toca las llamas para echar agua!','Hjelp til! Trykk på flammene, så spruter vannet!'],
+  fireSpread:['Oh nein, das Feuer wird größer!','Oh no, the fire is getting bigger!','¡Oh, no, el fuego se hace más grande!','Å nei, brannen blir større!'],
+  fireLadder:['Die Leiter fährt hoch! Wasser marsch! Tippe auf die Flammen und hilf mit!','Up goes the ladder! Water on! Tap the flames to help!','¡Sube la escalera! ¡Agua! ¡Toca las llamas para ayudar!','Stigen går opp! Vann på! Trykk på flammene og hjelp til!'],
   fireWait:['Heiß! Das Feuerwehrauto ist unterwegs.','Hot! The fire engine is on its way.','¡Quema! El camión de bomberos ya viene.','Varmt! Brannbilen er på vei.'],
+  fireFlare:['Achtung, es flammt wieder auf! Mehr Wasser!','Look out, it is flaring up again! More water!','¡Cuidado, vuelve a arder! ¡Más agua!','Pass på, det blusser opp igjen! Mer vann!'],
   fireOut:['Das Feuer ist aus! Danke, Feuerwehr! Und danke für deine Hilfe!','The fire is out! Thank you, firefighters, and thank you for helping!','¡El fuego se apagó! ¡Gracias, bomberos, y gracias por ayudar!','Brannen er slukket! Takk, brannfolk, og takk for hjelpen!'],
-  polStart:['Haltet den Räuber! Er hat ein Paket von der Post geklaut!','Stop that robber! He stole a parcel from the post office!','¡Detened al ladrón! ¡Ha robado un paquete de correos!','Stopp tyven! Han har stjålet en pakke fra postkontoret!'],
+  help:['Hilfe!','Help!','¡Socorro!','Hjelp!'],
+  polStart:['Alarm in der Bank! Ein Räuber hat einen Sack Goldmünzen geklaut! Ruft die Polizei!','Alarm at the bank! A robber has stolen a bag of gold coins! Call the police!','¡Alarma en el banco! ¡Un ladrón ha robado un saco de monedas de oro! ¡Llamad a la policía!','Alarm i banken! En raner har stjålet en sekk med gullmynter! Ring politiet!'],
   polGo:['Tatütata! Die Polizei kommt!','Nee-naw! Here come the police!','¡Ninooo! ¡Ya viene la policía!','Bæbu! Politiet kommer!'],
-  polHelp:['Schnell, tippe auf den Räuber, dann hat die Polizei ihn!','Quick, tap the robber and the police will catch him!','¡Rápido, toca al ladrón y la policía lo atrapa!','Fort, trykk på tyven, så tar politiet ham!'],
-  polCaught:['Geschnappt! Das Paket kommt zurück zur Post. Danke, Polizei!','Got him! The parcel goes back to the post office. Thank you, police!','¡Atrapado! El paquete vuelve a correos. ¡Gracias, policía!','Tatt! Pakken går tilbake til postkontoret. Takk, politiet!']};
+  polHelp:['Schnell, tippe auf den Räuber, dann hat die Polizei ihn!','Quick, tap the robber and the police will catch him!','¡Rápido, toca al ladrón y la policía lo atrapa!','Fort, trykk på raneren, så tar politiet ham!'],
+  polCaught:['Geschnappt! Klick, die Handschellen! Und jetzt ab ins Gefängnis!','Got him! Click go the handcuffs! And now off to jail!','¡Atrapado! ¡Clic, las esposas! ¡Y ahora, a la cárcel!','Tatt! Klikk, håndjernene! Og nå rett i fengsel!'],
+  polJail:['Der Räuber muss ins Gefängnis. Die Goldmünzen kommen zurück in die Bank. Danke, Polizei!','The robber goes to jail. The gold coins go back to the bank. Thank you, police!','El ladrón va a la cárcel. Las monedas de oro vuelven al banco. ¡Gracias, policía!','Raneren må i fengsel. Gullmyntene kommer tilbake til banken. Takk, politiet!']};
 ent('fireflame','🔥',['das Feuer','the fire','el fuego','brannen'],null);
-ent('thief','🦹',['der Räuber','the robber','el ladrón','tyven'],null);
-const {vehicle,VKIND,kid,SKIN,HAIR,puff,LIGHTS,flyTo,viewOf,rr,circ}=K;
-const MS={kind:null,ph:'',t0:0,next:0,last:'police',flames:[],truck:0,sent:0,arrived:0,u:0,lag:0,caught:0};
+ent('thief','🦹',['der Bankräuber','the bank robber','el ladrón de bancos','bankraneren'],null);
+const {vehicle,VKIND,kid,SKIN,HAIR,puff,LIGHTS,PARTS,flyTo,viewOf,rr,circ,act}=K;
+const MS={kind:null,ph:'',t0:0,next:0,last:'police',flames:[],truck:0,sent:0,arrived:0,auto:0,flared:0,water:[],caught:0,rs:0,cs:0,cin:0,jail:null,jd:0,jailAt:0};
+window.cityMission=(k,h)=>missionStart(k,h);window.__MS=MS;   // tests
 const tsay=k=>{if(typeof say==='function')say(MT[k][li()]);};
-const lerpPath=(P,d)=>{for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],l=Math.hypot(bx-ax,by-ay);if(d<=l){const u=d/l;return {x:ax+(bx-ax)*u,y:ay+(by-ay)*u,dir:Math.abs(bx-ax)>Math.abs(by-ay)?(bx>ax?'E':'W'):(by>ay?'S':'N')};}d-=l;}
-  const [x,y]=P[P.length-1],[px,py]=P[P.length-2];return {x,y,dir:Math.abs(x-px)>Math.abs(y-py)?(x>px?'E':'W'):(y>py?'S':'N'),end:1};};
+const lerpPath=(P,d)=>{d=Math.max(0,d);for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],l=Math.hypot(bx-ax,by-ay);if(d<=l||i===P.length-1){const u=l?Math.min(1,d/l):1;return {x:ax+(bx-ax)*u,y:ay+(by-ay)*u,dir:Math.abs(bx-ax)>Math.abs(by-ay)?(bx>ax?'E':'W'):(by>ay?'S':'N'),seg:i-1,end:d>=l&&i===P.length-1};}d-=l;}};
 const plen=P=>P.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-P[i][0],q[1]-P[i][1]),0);
-const TRUCK_PATH=[[650,789],[531,789],[531,470]];          // out of the fire station, west, then north to the bakery
-const ROB_LOOP=[[498,402],[498,778],[272,778],[272,402],[498,402]],CAR_LOOP=[[509,391],[509,789],[261,789],[261,391],[509,391]];
-const RL=plen(ROB_LOOP),CL=plen(CAR_LOOP);
+/* fire */
+const TRUCK_PATH=[[650,789],[531,789],[531,470]];   // out of the station, west, then north to the bakery's side
+const TP=plen(TRUCK_PATH),FLAME_AT=[[392,410],[344,418],[440,418],[318,436],[466,436]];
+const PEOPLE=[['#FFFFFF',0,-40],['#FF5A5F',1,0],['#3CC8F5',2,40]];   // the baker and two children: shirt, skin, where they wait
+function fireSend(){if(MS.sent)return;MS.sent=ST.T;act('fire');SND.siren();tsay('fireGo');}
+const LADDER=up=>({bx:0,by:-44,a:-0.25-up*0.45,L:40+up*95});   // from the truck roof up and out over the bakery
+const nozzles=()=>{const p=lerpPath(TRUCK_PATH,MS.truck),l=LADDER(ladderUp());return [[p.x+l.bx-Math.cos(l.a)*l.L,p.y+l.by+Math.sin(l.a)*l.L],[p.x-30,p.y-14]];};
+const ladderUp=()=>MS.arrived?Math.min(1,(ST.T-MS.arrived)/2)*(MS.ph==='leave'?0:1):0;
+/* police */
+const LOOP=[[2990,838],[3720,838],[3720,1018],[2990,1018],[2990,838]],LP=plen(LOOP),BANK_S=730+180+180;   // round the Wild West block
+const CAR_IN=[[2560,838],[2990,838]];
 function missionStart(kind,byHand){if(MS.kind)return false;const T=ST.T;
-  kind=kind||(MS.last==='fire'?'police':'fire');MS.last=kind;Object.assign(MS,{kind,ph:'start',t0:T,sent:0,arrived:0,truck:0,caught:0,auto:0});
-  if(kind==='fire'){MS.flames=[[340,404],[392,394],[444,404]].map(([x,y])=>({x,y,on:1,s:0.2}));if(byHand)flyTo(viewOf(230,330,700,840,1),900);tsay('fireStart');
-    SND.bell&&SND.bell();later(5,()=>{if(MS.kind==='fire'&&!MS.sent)fireSend();});}
-  else{MS.u=0.08;MS.lag=0.42;if(byHand)flyTo(viewOf(220,360,560,820,1),900);tsay('polStart');
-    later(3.5,()=>{if(MS.kind==='police'&&!MS.sent){MS.sent=ST.T;SND.wail();tsay('polGo');later(3.2,()=>{if(MS.kind==='police'&&!MS.caught)tsay('polHelp');});}});}
+  kind=kind||(MS.last==='fire'?'police':'fire');MS.last=kind;
+  Object.assign(MS,{kind,byHand:!!byHand,ph:'start',t0:T,sent:0,arrived:0,truck:0,auto:0,flared:0,water:[],caught:0,cin:0,jail:null,jd:0,jailAt:0});
+  if(kind==='fire'){MS.flames=FLAME_AT.map(([x,y],i)=>({x,y,hp:i?0:1,on:i?0:1,s:0.3}));if(byHand)flyTo(viewOf(250,300,680,700,1),900);tsay('fireStart');
+    SND.bell&&SND.bell();later(7,()=>{if(MS.kind==='fire'&&!MS.sent)fireSend();});}
+  else{MS.rs=BANK_S;MS.cs=-plen(CAR_IN);if(byHand)flyTo(viewOf(2900,720,3800,1100,1),900);tsay('polStart');SND.bell&&SND.bell();
+    later(3,()=>{if(MS.kind==='police'&&!MS.sent){MS.sent=ST.T;SND.wail();tsay('polGo');later(4,()=>{if(MS.kind==='police'&&!MS.caught)tsay('polHelp');});}});}
   MS.next=T+300+Math.random()*240;return true;}
-window.cityMission=missionStart;window.__MS=MS;   // tests
-function fireSend(){if(MS.sent)return;MS.sent=ST.T;SND.siren();tsay('fireGo');}
-function missionEnd(){MS.kind=null;MS.ph='';}
+function missionEnd(){MS.kind=null;MS.ph='';MS.water=[];}
 const mb=document.getElementById('cAlarm');
 if(mb)mb.onclick=()=>{if(typeof ac==='function')ac();missionStart(null,true);};
 const oldFire=TAP.fire,oldPolice=TAP.police;
-TAP.fire=(...a)=>{if(MS.kind==='fire'){if(!MS.sent){fireSend();}return true;}return oldFire?oldFire(...a):undefined;};
+TAP.fire=(...a)=>{if(MS.kind==='fire'){fireSend();return true;}return oldFire?oldFire(...a):undefined;};
 TAP.police=(...a)=>{if(MS.kind==='police')return true;return oldPolice?oldPolice(...a):undefined;};
-TAP.fireflame=(ref)=>{const f=MS.flames[ref];if(!f||!f.on)return true;
+TAP.fireflame=ref=>{const f=MS.flames[ref];if(!f||!f.on)return true;
   if(!MS.arrived)return MT.fireWait[li()];
-  f.on=0;SND.whoosh&&SND.whoosh();burst(f.x,f.y-10,'drop',14,'#7FD3FF',0.8);for(let i=0;i<4;i++)puff(f.x+(i-1.5)*6,f.y-14,{c:'#E8EEF5'});
-  if(MS.flames.every(q=>!q.on))fireDone();return true;};
+  f.hp-=0.55;SND.whoosh&&SND.whoosh();burst(f.x,f.y-14,'drop',18,'#7FD3FF',0.9);puff(f.x,f.y-20,{c:'#EEF3F8',r:7});flameCheck(f);return true;};
+function flameCheck(f){if(f.hp>0)return;f.on=0;f.hp=0;for(let i=0;i<6;i++)puff(f.x+(i-2.5)*5,f.y-16,{c:'#EEF3F8',r:6,vy:-26});
+  if(!MS.flared&&MS.flames.filter(q=>q.on).length<=2){const o=MS.flames.find(q=>!q.on&&q!==f);if(o){MS.flared=1;o.on=1;o.hp=0.8;o.s=0.5;tsay('fireFlare');burst(o.x,o.y-20,'star',10,'#FFA41F');return;}}
+  if(MS.flames.every(q=>!q.on))fireDone();}
+function fireDone(){if(MS.ph==='done')return;MS.ph='done';MS.t0=ST.T;MS.water=[];burst(392,380,'star',24,'#FFD23F');SND.yay&&SND.yay();
+  for(let i=0;i<14;i++)puff(300+Math.random()*190,420,{c:'#F2F5F9',r:10,vy:-30,max:3});
+  later(0.6,()=>tsay('fireOut'));later(7,()=>{if(MS.kind==='fire')MS.ph='leave';});}
 TAP.thief=()=>{if(MS.kind!=='police'||MS.caught)return true;polCatch();return true;};
-function fireDone(){if(MS.ph==='done')return;MS.ph='done';MS.t0=ST.T;burst(392,380,'star',20,'#FFD23F');SND.yay&&SND.yay();
-  later(0.6,()=>tsay('fireOut'));later(6,()=>{if(MS.kind==='fire')MS.ph='leave';});}
-function polCatch(){MS.caught=ST.T;const p=lerpPath(ROB_LOOP,MS.u*RL);burst(p.x,p.y-20,'star',18,'#FFD23F');SND.yay&&SND.yay();tsay('polCaught');}
+function polCatch(){if(MS.caught)return;MS.caught=ST.T;const p=lerpPath(LOOP,MS.rs);burst(p.x,p.y-20,'star',18,'#FFD23F');SND.yay&&SND.yay();tsay('polCaught');
+  beep&&beep(1800,0.2,0.05,'square',0.08);beep&&beep(1800,0.32,0.05,'square',0.08);
+}
+function jailPath(){const c=lerpPath(LOOP,MS.cs),P=[[c.x,c.y]];
+  if(c.seg===1||c.seg===2){P.push([3770,c.y],[3770,838]);}else if(c.seg===3)P.push([2990,838]);
+  P.push([4200,838],[4200,912]);return P;}
 K.UPDATE.push(dt=>{dt=dt||0.016;const T=ST.T;if(!MS.next)MS.next=T+200+Math.random()*200;
   if(!MS.kind){if(T>MS.next)missionStart();return;}
   if(MS.kind==='fire'){
-    MS.flames.forEach(f=>{if(f.on){f.s=Math.min(1,f.s+dt*0.25);if(Math.random()<dt*5)puff(f.x+(Math.random()-0.5)*16,f.y-26*f.s,{c:'#6A6A72',vy:-22,max:3});}});
-    if(MS.sent&&!MS.arrived){MS.truck=(T-MS.sent)*120;if(MS.truck>=plen(TRUCK_PATH)){MS.arrived=T;tsay('fireHelp');}}
-    if(MS.arrived&&MS.ph!=='done'&&MS.ph!=='leave'){const lit=MS.flames.filter(f=>f.on);   // the firefighters manage on their own, slowly
-      if(!MS.auto)MS.auto=MS.arrived+14;if(lit.length&&T>MS.auto){MS.auto=T+5;TAP.fireflame(MS.flames.indexOf(lit[0]));}}
-    if(MS.ph==='leave'){MS.truck-=dt*130;if(MS.truck<=0)missionEnd();}}
+    if(MS.ph==='start'){const age=T-MS.t0;MS.flames.forEach((f,i)=>{if(!f.on&&!MS.arrived&&age>1.6*i&&i>0&&!f.was){f.on=1;f.was=1;f.hp=1;if(i===2)tsay('fireSpread');}});}
+    MS.flames.forEach(f=>{if(f.on){f.s=Math.min(1,f.s+dt*0.3);if(Math.random()<dt*7)puff(f.x+(Math.random()-0.5)*18,f.y-30*f.s,{c:'#4E4E58',vy:-26,max:3.2,r:6});
+      if(Math.random()<dt*3)PARTS.push({x:f.x+(Math.random()-0.5)*20,y:f.y-20,vx:(Math.random()-0.5)*20,vy:-40,life:0,max:1.2,k:'drop',r:3.4,c:'#FFB13B'});}});
+    if(MS.sent&&!MS.arrived){MS.truck=Math.min(TP,(T-MS.sent)*150);if(MS.truck>=TP){MS.arrived=T;later(1.6,()=>{if(MS.kind==='fire')tsay('fireLadder');});}}
+    if(MS.arrived&&MS.ph==='start'&&T-MS.arrived>2){   // the water: lots of drops in an arc from both hoses
+      const lit=MS.flames.filter(f=>f.on);
+      nozzles().forEach(([sx,sy],n)=>{const tg=lit[(Math.floor(T/2.2)+n)%Math.max(1,lit.length)];if(!tg)return;
+        for(let k=0;k<5;k++){const tt=0.75,tx=tg.x+(Math.random()-0.5)*22,ty=tg.y-10+(Math.random()-0.5)*12;
+          MS.water.push({x:sx,y:sy,vx:(tx-sx)/tt,vy:(ty-sy)/tt-0.5*320*tt,life:0,max:tt,tg});}});
+      if(!MS.auto)MS.auto=1;}
+    for(let i=MS.water.length-1;i>=0;i--){const w=MS.water[i];if(!w)continue;w.life+=dt;w.vy+=320*dt;w.x+=w.vx*dt;w.y+=w.vy*dt;
+      if(w.life>=w.max){MS.water.splice(i,1);const f=w.tg;if(f&&f.on){f.hp-=0.0016;if(Math.random()<0.08)puff(w.x,w.y-6,{c:'#EEF3F8',r:5,vy:-20,max:1.4});flameCheck(f);}}}
+    if(MS.ph==='leave'){MS.truck-=dt*150;if(MS.truck<=0)missionEnd();}}
   else{
-    if(!MS.caught){MS.u=(MS.u+dt*62/RL)%1;if(MS.sent){MS.lag=Math.max(0,MS.lag-dt*0.009);if(MS.lag<0.03)polCatch();}}
-    else if(T-MS.caught>4){MS.lag-=dt*0.12;if(T-MS.caught>9)missionEnd();}}});
+    if(!MS.caught){MS.rs=(MS.rs+dt*78)%LP;
+      if(MS.sent){MS.cs+=dt*150;const gap=((MS.rs-MS.cs)%LP+LP)%LP;if(MS.cs>0&&gap<46)polCatch();}}
+    else if(!MS.jail){if(T-MS.caught>2.2){MS.cin=1;MS.jail=jailPath();MS.jd=0;if(MS.byHand)flyTo(viewOf(3650,640,4450,1120,1),2600);}}
+    else if(!MS.jailAt){MS.jd+=dt*170;if(MS.jd>=plen(MS.jail)){MS.jailAt=T;tsay('polJail');burst(4200,930,'star',22,'#FFD23F');SND.yay&&SND.yay();}}
+    else if(T-MS.jailAt>3.2){MS.jd-=dt*200;if(T-MS.jailAt>8)missionEnd();}}});
+function bigTruck(p,dir){const s=1.35,up=ladderUp(),on=Math.sin(ST.T*16)>0;
+  g.save();g.translate(p.x,p.y);g.scale(s,s);vehicle(0,0,dir,VKIND.firetruck);g.restore();
+  // blue lights on the roof, and the ladder: it rises and points over the roof of the bakery
+  circ(p.x-10,p.y-40,4,on?'#3B7BFF':'#1E3A7A');circ(p.x+10,p.y-40,4,on?'#1E3A7A':'#3B7BFF');LIGHTS.push(p.x,p.y-40,56,'#4B8BFF');
+  if(MS.arrived&&MS.ph!=='leave'||up>0){const l=LADDER(up);g.save();g.translate(p.x+l.bx,p.y+l.by);g.rotate(-l.a);
+    rr(-l.L,-4,l.L,8,2,'#D5DAE2');for(let k=6;k<l.L;k+=9)rr(-k,-4,2.2,8,0,'#8A929E');g.restore();
+    if(up>0.95){const [nx,ny]=nozzles()[0];kid(nx+8,ny+14,'#2B2233',SKIN[1],HAIR[0],1.4);rr(nx+2,ny-12,12,5,3,'#FFC928');}}}
 K.DYN.push(L=>{if(!MS.kind)return;const T=ST.T;
-  if(MS.kind==='fire'&&MS.sent){const p=lerpPath(TRUCK_PATH,Math.max(0,MS.truck)),dir=MS.ph==='leave'?({N:'S',S:'N',E:'W',W:'E'})[p.dir]:p.dir;
-    L.push({y:p.y,f:()=>{vehicle(p.x,p.y,dir,VKIND.firetruck,null,1);
-      if(MS.arrived&&MS.ph!=='leave'){const fx0=p.x-24,fy0=p.y;kid(fx0,fy0,'#2B2233',SKIN[1],HAIR[0],1.3);rr(fx0-6,fy0-23,12,5,3,'#FFC928');
-        const lit=MS.flames.filter(f=>f.on),tg=lit.length?lit[Math.floor(T/2)%lit.length]:null;
-        if(tg){g.save();g.strokeStyle='rgba(127,211,255,.85)';g.lineWidth=3;g.setLineDash([6,4]);g.lineDashOffset=-T*60;g.beginPath();g.moveTo(fx0-4,fy0-12);
-          g.quadraticCurveTo((fx0+tg.x)/2,Math.min(fy0,tg.y)-50,tg.x,tg.y-8);g.stroke();g.restore();}}}});}
-  if(MS.kind==='police'){const r=lerpPath(ROB_LOOP,MS.u*RL);
-    if(!(MS.caught&&T-MS.caught>4))L.push({y:r.y,f:()=>{const hop=MS.caught?0:Math.abs(Math.sin(T*12))*4;kid(r.x,r.y-hop,'#2B2233',SKIN[0],HAIR[1],1.5);
-      g.fillStyle='#FFFFFF';for(let i=0;i<3;i++)g.fillRect(r.x-6,r.y-hop-14+i*4.5,12,1.6);   // striped shirt
-      rr(r.x-7,r.y-hop-25,14,3.4,1.5,'#111');                                                   // mask
-      if(MS.caught){g.strokeStyle='#2B2233';g.lineWidth=2.4;g.beginPath();g.moveTo(r.x-5,r.y-15);g.lineTo(r.x-9,r.y-30);g.moveTo(r.x+5,r.y-15);g.lineTo(r.x+9,r.y-30);g.stroke();}
-      else rr(r.x+5,r.y-hop-22,12,10,2,'#C9955A');                                               // the parcel
-      hit('thief',r.x-14,r.y-36,r.x+14,r.y+4,{moving:1});}});
-    if(MS.sent){const c=lerpPath(CAR_LOOP,(((MS.u-MS.lag)%1+1)%1)*CL);L.push({y:c.y,f:()=>vehicle(c.x,c.y,c.dir,VKIND.police,null,1)});}}});
+  if(MS.kind==='fire'){
+    // the people who ran out of the bakery: first they call for help, at the end they cheer
+    const run=Math.min(1,(T-MS.t0)/2.2),cheer=MS.ph==='done'||MS.ph==='leave';
+    PEOPLE.forEach(([shirt,k,dx],i)=>{const x=390+dx*run,y=520+70*run,hop=cheer?Math.abs(Math.sin(T*8+i))*8:0;
+      L.push({y,f:()=>{kid(x,y-hop,shirt,SKIN[k],HAIR[k],1.5);if(i===0)rr(x-5,y-hop-33,10,6,3,'#FFFFFF');
+        if(!cheer&&Math.sin(T*3+i*2)>0.6&&Math.random()<0.03)textP(x,y-40,MT.help[li()],'#FFFFFF',13);}});});
+    if(MS.sent){const p=lerpPath(TRUCK_PATH,MS.truck),dir=MS.ph==='leave'?({N:'S',S:'N',E:'W',W:'E'})[p.dir]:p.dir;
+      L.push({y:p.y,f:()=>{bigTruck(p,dir);
+        if(MS.arrived&&MS.ph!=='leave'){const [gx,gy]=nozzles()[1];kid(gx-6,gy+2,'#2B2233',SKIN[2],HAIR[1],1.5);rr(gx-12,gy-27,12,5,3,'#FFC928');
+          g.strokeStyle='#C0392B';g.lineWidth=3;g.beginPath();g.moveTo(p.x+20,p.y);g.quadraticCurveTo(p.x+30,gy+14,gx,gy);g.stroke();}}});}}
+  if(MS.kind==='police'){
+    const r=MS.jail?(MS.jailAt?{x:4200,y:912+Math.min(1,(T-MS.jailAt)/1.6)*50}:null):lerpPath(LOOP,MS.rs);
+    if(r&&!(MS.cin&&!MS.jailAt)&&!(MS.jailAt&&T-MS.jailAt>1.8))L.push({y:r.y,f:()=>{const free=!MS.caught,hop=free?Math.abs(Math.sin(T*12))*4:0;
+      kid(r.x,r.y-hop,'#2B2233',SKIN[0],HAIR[1],1.6);g.fillStyle='#FFFFFF';for(let i=0;i<3;i++)g.fillRect(r.x-6.4,r.y-hop-15+i*4.8,12.8,1.7);
+      rr(r.x-7.5,r.y-hop-27,15,3.6,1.5,'#111');
+      if(free){circ(r.x+11,r.y-hop-20,7,'#C9955A');circ(r.x+11,r.y-hop-20,3,'#FFD23F');rr(r.x+8,r.y-hop-29,6,3,1,'#8A6A3A');}   // the bag of gold coins
+      else{g.strokeStyle='#2B2233';g.lineWidth=2.4;g.beginPath();g.moveTo(r.x-5,r.y-15);g.lineTo(r.x-9,r.y-31);g.moveTo(r.x+5,r.y-15);g.lineTo(r.x+9,r.y-31);g.stroke();
+        circ(r.x,r.y-12,2.2,'#AAB2BE');}                                                                                     // handcuffs
+      if(free)hit('thief',r.x-16,r.y-38,r.x+18,r.y+4,{moving:1});}});
+    if(MS.sent){let c;
+      if(MS.jail)c=lerpPath(MS.jail,MS.jd);else if(MS.cs<0)c=lerpPath(CAR_IN,MS.cs+plen(CAR_IN));else c=lerpPath(LOOP,((MS.cs%LP)+LP)%LP);
+      const dir=MS.jailAt&&T-MS.jailAt>3.2?({N:'S',S:'N',E:'W',W:'E'})[c.dir]:c.dir;
+      L.push({y:c.y,f:()=>vehicle(c.x,c.y,dir,VKIND.police,null,1)});}}});
 K.TOP.push(()=>{if(MS.kind!=='fire')return;const T=ST.T;
-  MS.flames.forEach((f,i)=>{if(!f.on)return;const s=0.5+f.s*0.7,fl=1+Math.sin(T*13+i*2)*0.12;
-    [['#FF5A1F',22],['#FFA41F',15],['#FFE45A',8]].forEach(([c,r])=>{g.fillStyle=c;g.beginPath();g.moveTo(f.x-r*s,f.y);g.quadraticCurveTo(f.x-r*s,f.y-r*1.4*s*fl,f.x,f.y-r*2.4*s*fl);g.quadraticCurveTo(f.x+r*s,f.y-r*1.4*s*fl,f.x+r*s,f.y);g.closePath();g.fill();});
-    LIGHTS.push(f.x,f.y-14,60,'#FF8A2A');hit('fireflame',f.x-22,f.y-48,f.x+22,f.y+6,{ref:i});});});
+  if(MS.arrived&&MS.ph==='start'&&T-MS.arrived>2){const lit=MS.flames.filter(f=>f.on);   // the jets: thick and wobbly
+    nozzles().forEach(([sx,sy],n)=>{const tg=lit[(Math.floor(T/2.2)+n)%Math.max(1,lit.length)];if(!tg)return;const mx=(sx+tg.x)/2,my=Math.min(sy,tg.y)-55+Math.sin(T*9+n)*4;
+      g.save();g.lineCap='round';[[9,'rgba(120,200,255,.45)'],[4,'rgba(230,246,255,.9)']].forEach(([lw,c])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(mx,my,tg.x,tg.y-10);g.stroke();});g.restore();
+      for(let k=0;k<3;k++)circ(tg.x+(Math.random()-0.5)*30,tg.y-8+(Math.random()-0.5)*16,3+Math.random()*3,'rgba(235,248,255,.85)');});}
+  if(MS.water.length){g.fillStyle='rgba(140,210,255,.9)';for(const w of MS.water){g.beginPath();g.arc(w.x,w.y,3.2,0,TAU);g.fill();}}
+  MS.flames.forEach((f,i)=>{if(!f.on)return;const s=(0.45+f.s*0.75)*(0.55+0.45*Math.max(0.2,f.hp)),fl=1+Math.sin(T*13+i*2)*0.14;
+    [['#FF4A1F',22],['#FF9A1F',15],['#FFE45A',8]].forEach(([c,r])=>{g.fillStyle=c;g.beginPath();g.moveTo(f.x-r*s,f.y);g.quadraticCurveTo(f.x-r*s,f.y-r*1.4*s*fl,f.x,f.y-r*2.5*s*fl);g.quadraticCurveTo(f.x+r*s,f.y-r*1.4*s*fl,f.x+r*s,f.y);g.closePath();g.fill();});
+    LIGHTS.push(f.x,f.y-14,70,'#FF8A2A');hit('fireflame',f.x-24,f.y-52,f.x+24,f.y+6,{ref:i});});});
 
 /* ---- birthday: a bunch of balloons at the fountain ---- */
 K.DYN.push(L=>{if(!PARTY)return;const T=ST.T;

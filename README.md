@@ -245,11 +245,14 @@ sun → rain → snow → storm → tornado (`js/city-events.js`). Nothing in to
 ## Emergencies and the dino park
 
 The 🚨 button in the town (and now and then the town by itself) starts an emergency, fire and police in turn
-(`js/city-events.js`). Fire: the bakery's roof burns; the fire engine races out (tapping the fire station sends it
-at once), parks next to the bakery, and every tap on a flame puts one out. Police: a robber runs off from the post
-office with a parcel; the police car chases him round the block, and a tap on the robber catches him. Nobody is hurt.
-The dino valley is a park (`js/city-valley.js`): a wooden gate with torches that opens with a welcome, an electric
-fence along the track, warning lamps and a siren when the T. rex chases the jeep, and the fence it crashes through.
+(`js/city-events.js`). Fire: the bakery's roof catches fire and it spreads, the baker and two children run out
+calling for help, the fire engine races out of the station (tapping the station sends it at once), raises its
+ladder, and two firefighters spray thick jets of water; every tap on a flame helps, and once it flares up again.
+Police: a robber runs out of the bank in the Wild West town with a bag of gold coins; the police car chases him
+round the block, a tap catches him, and the police drive him to the jail next door. Nobody is hurt.
+The dino valley is a park (`js/city-valley.js`): an electric fence all round, a grand gate with torches in the
+middle of the south side that opens with a welcome, the jeep trail winding through the valley, and warning lamps
+and a siren on the gate when the T. rex chases the jeep.
 
 ## Updates and the loading screen
 

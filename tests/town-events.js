@@ -115,19 +115,21 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     const flames = CITY.HITS().filter(h => h.id === 'fireflame').length;
     CITY.trigger('fire', [0, 0, 1, 1], 0, 0);                         // tapping the fire station sends the engine at once
     for (let i = 0; i < 40 && !__MS.arrived; i++) await wait(250);
-    for (let i = 0; i < 3; i++) { const h = CITY.HITS().find(h => h.id === 'fireflame'); if (h) CITY.trigger('fireflame', h.b, h.b[0] + 2, h.b[1] + 2, h.ref); await wait(150); }
+    for (let i = 0; i < 80 && __MS.flames.some(f => f.on); i++) { const h = CITY.HITS().find(h => h.id === 'fireflame'); if (h) CITY.trigger('fireflame', h.b, h.b[0] + 2, h.b[1] + 2, h.ref); await wait(120); }
     const out = __MS.flames.every(f => !f.on);
-    for (let i = 0; i < 60 && __MS.kind; i++) await wait(250);
+    for (let i = 0; i < 80 && __MS.kind; i++) await wait(250);
     const over = !__MS.kind;
     document.getElementById('cAlarm').click(); const kind2 = __MS.kind;
     for (let i = 0; i < 40 && !CITY.HITS().some(h => h.id === 'thief'); i++) await wait(150);
     const h = CITY.HITS().find(h => h.id === 'thief'); if (h) CITY.trigger('thief', h.b, h.b[0] + 2, h.b[1] + 2);
-    const caught = !!__MS.caught; window.say = keep;
-    return { kind, flames, out, over, kind2, caught, said };
+    const caught = !!__MS.caught;
+    for (let i = 0; i < 80 && !__MS.jailAt; i++) await wait(250);
+    const jail = !!__MS.jailAt; window.say = keep;
+    return { kind, flames, out, over, kind2, caught, jail, said };
   });
-  check(fire.kind === 'fire' && fire.flames === 3, 'the 🚨 button sets the bakery on fire, with three flames');
+  check(fire.kind === 'fire' && fire.flames >= 1 && fire.said.some(t => /größer|bigger|más grande|større/.test(t)), 'the 🚨 button sets the bakery on fire, and the fire spreads');
   check(fire.out && fire.over, 'the fire engine comes, tapping the flames puts them out, and the engine drives home');
-  check(fire.kind2 === 'police' && fire.caught && fire.said.some(t => /Räuber|robber|ladrón|tyven/.test(t)), 'next comes a robber, who is caught with a tap');
+  check(fire.kind2 === 'police' && fire.caught && fire.jail && fire.said.some(t => /Bank/.test(t)), 'next a bank robber, caught with a tap and driven to the jail');
   // the dino park: the gate opens with a welcome, the electric fence buzzes
   const park = await page.evaluate(async () => {
     CITY.stopCam(); Object.assign(CITY.CAM, CITY.viewOf(1640, 0, 2800, 720, 1)); await new Promise(r => setTimeout(r, 600));
