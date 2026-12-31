@@ -215,8 +215,8 @@ const MT={fireStart:['Feuer! Feuer! Die Bäckerei brennt! Schnell, ruft die Feue
 ent('fireflame','🔥',['das Feuer','the fire','el fuego','brannen'],null);
 ent('thief','🦹',['der Bankräuber','the bank robber','el ladrón de bancos','bankraneren'],null);
 const {vehicle,VKIND,kid,SKIN,HAIR,puff,LIGHTS,PARTS,flyTo,viewOf,rr,circ,act,FOLLOW}=K;
-const MS={kind:null,ph:'',t0:0,next:0,last:'police',flames:[],truck:0,sent:0,arrived:0,auto:0,flared:0,water:[],caught:0,rs:0,cs:0,cin:0,jail:null,jd:0,jailAt:0};
-window.cityMission=(k,h)=>missionStart(k,h);window.__MS=MS;   // tests
+const MS={kind:null,ph:'',t0:0,next:0,last:'train',flames:[],truck:0,sent:0,arrived:0,auto:0,flared:0,water:[],caught:0,rs:0,cs:0,cin:0,jail:null,jd:0,jailAt:0};
+window.cityMission=(k,h)=>missionStart(k,h);window.cityMissionEnd=()=>missionEnd();window.__MS=MS;   // tests
 const tsay=k=>{if(typeof say==='function')say(MT[k][li()]);};
 const lerpPath=(P,d)=>{d=Math.max(0,d);for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],l=Math.hypot(bx-ax,by-ay);if(d<=l||i===P.length-1){const u=l?Math.min(1,d/l):1;return {x:ax+(bx-ax)*u,y:ay+(by-ay)*u,dir:Math.abs(bx-ax)>Math.abs(by-ay)?(bx>ax?'E':'W'):(by>ay?'S':'N'),seg:i-1,end:d>=l&&i===P.length-1};}d-=l;}};
 const plen=P=>P.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-P[i][0],q[1]-P[i][1]),0);
@@ -231,8 +231,19 @@ const ladderUp=()=>MS.arrived?Math.min(1,(ST.T-MS.arrived)/2)*(MS.ph==='leave'?0
 /* police */
 const LOOP=[[2990,838],[3720,838],[3720,1018],[2990,1018],[2990,838]],LP=plen(LOOP),BANK_S=730+180+180;   // round the Wild West block
 const CAR_IN=[[2560,838],[2990,838]];
+/* More emergencies live in js/city-act-*.js. Each pushes a function onto window.CITY_ACTS; js/city.js calls it with K,
+   and it registers K.ACTIONS[name]={view:[x0,y0,x1,y1],start(d,byHand),update(dt,d,T),cam(d,T)}: view is where the
+   camera flies first, cam() what it follows ({x,y,w}, or null to let go), d the action's own state. The action ends
+   itself with K.missionEnd(). The 🚨 button (and now and then the town by itself) goes round ORDER. */
+const ACTS={},ORDER=['fire','police','ship','avalanche','volcano','army','rocket','dino','train'];
+const actOK=k=>k==='fire'||k==='police'||!!ACTS[k];
+function nextKind(){const i=ORDER.indexOf(MS.last);for(let n=1;n<=ORDER.length;n++){const k=ORDER[(i+n)%ORDER.length];if(actOK(k))return k;}return 'fire';}
 function missionStart(kind,byHand){if(MS.kind)return false;const T=ST.T;
-  kind=kind||(MS.last==='fire'?'police':'fire');MS.last=kind;
+  kind=kind||nextKind();if(!actOK(kind))return false;MS.last=kind;
+  if(ACTS[kind]){const A=ACTS[kind];Object.assign(MS,{kind,byHand:!!byHand,ph:'start',t0:T,d:{}});
+    if(A.view)flyTo(viewOf(...A.view,1),1500);
+    if(FOLLOW)FOLLOW.fn=()=>MS.kind===kind&&A.cam?A.cam(MS.d,ST.T):null;
+    A.start(MS.d,!!byHand);MS.next=T+300+Math.random()*240;return true;}
   Object.assign(MS,{kind,byHand:!!byHand,ph:'start',t0:T,sent:0,arrived:0,truck:0,auto:0,flared:0,water:[],caught:0,cin:0,jail:null,jd:0,jailAt:0,trail:[],coinT:0});
   if(FOLLOW)FOLLOW.fn=kind==='fire'?fireCam:polCam;   // the camera goes there and follows the action (a drag on the map takes it back)
   if(kind==='fire'){MS.flames=FLAME_AT.map(([x,y],i)=>({x,y,hp:i?0:1,on:i?0:1,s:0.3}));flyTo(viewOf(250,300,680,700,1),1400);tsay('fireStart');
@@ -240,7 +251,8 @@ function missionStart(kind,byHand){if(MS.kind)return false;const T=ST.T;
   else{MS.rs=BANK_S;MS.cs=-plen(CAR_IN);{const b=lerpPath(LOOP,BANK_S);flyTo(viewOf(b.x-300,b.y-300,b.x+300,b.y+300,1),1600);}tsay('polStart');SND.bell&&SND.bell();
     later(3,()=>{if(MS.kind==='police'&&!MS.sent){MS.sent=ST.T;SND.wail();tsay('polGo');later(4,()=>{if(MS.kind==='police'&&!MS.caught)tsay('polHelp');});}});}
   MS.next=T+300+Math.random()*240;return true;}
-function missionEnd(){MS.kind=null;MS.ph='';MS.water=[];}
+function missionEnd(){MS.kind=null;MS.ph='';MS.water=[];MS.d=null;}
+window.__ACTS=ACTS;K.ACTIONS=ACTS;K.MS=MS;K.missionEnd=missionEnd;K.missionKind=()=>MS.kind;
 /* what the camera follows: the robber, then robber and police car together, then the car on its way to jail */
 function polCam(){if(MS.kind!=='police'||(MS.jailAt&&ST.T-MS.jailAt>3))return null;
   const car=()=>MS.jail?lerpPath(MS.jail,MS.jd):MS.cs<0?lerpPath(CAR_IN,MS.cs+plen(CAR_IN)):lerpPath(LOOP,((MS.cs%LP)+LP)%LP);
@@ -274,6 +286,7 @@ function jailPath(){const c=lerpPath(LOOP,MS.cs),P=[[c.x,c.y]];
   P.push([4200,838],[4200,912]);return P;}
 K.UPDATE.push(dt=>{dt=dt||0.016;const T=ST.T;if(!MS.next)MS.next=T+200+Math.random()*200;
   if(!MS.kind){if(T>MS.next)missionStart();return;}
+  if(ACTS[MS.kind]){ACTS[MS.kind].update(dt,MS.d,T);if(MS.kind&&T-MS.t0>120)missionEnd();return;}   // a safety net: no action runs longer than two minutes
   if(MS.kind==='fire'){
     if(MS.ph==='start'){const age=T-MS.t0;MS.flames.forEach((f,i)=>{if(!f.on&&!MS.arrived&&age>1.6*i&&i>0&&!f.was){f.on=1;f.was=1;f.hp=1;if(i===2)tsay('fireSpread');}});}
     MS.flames.forEach(f=>{if(f.on){f.s=Math.min(1,f.s+dt*0.3);if(Math.random()<dt*7)puff(f.x+(Math.random()-0.5)*18,f.y-30*f.s,{c:'#4E4E58',vy:-26,max:3.2,r:6});

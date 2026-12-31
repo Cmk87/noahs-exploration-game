@@ -193,7 +193,7 @@ const PADS3={shuttle:{x:3460,base:404,col:'#C0473A'},rocket:{x:3830,base:404,col
 ['shuttle','rocket'].forEach(id=>{K.ENT[id].away=()=>{const t=fx(id);return t>=3.6&&t<25;};});   // up in the sky: not a find-game question
 function rise(id){const t=fx(id);if(t>=40)return 0;if(t<3.6)return 0;const tt=t-3.6;return 22*tt*tt;}
 function flying(id){const t=fx(id);return t>=3.6&&t<16;}
-function gone(id){const t=fx(id);return t>=16&&t<22;}
+function gone(id){const t=fx(id);return t>=16&&t<22||K.padAway===id;}   // K.padAway: js/city-act-launch.js flies its own countdown rocket meanwhile
 function gantry(P,id){const t=fx(id),arm=t<40&&t>2?Math.min(1,(t-2)/1.2):0,x=P.x+52,top=P.base-230;
   g.strokeStyle=P.col;g.lineWidth=2;ln(P.col,3,x,P.base,x,top);ln(P.col,3,x+22,P.base,x+22,top);g.beginPath();
   for(let y=P.base;y>top;y-=18){g.moveTo(x,y);g.lineTo(x+22,y-18);g.moveTo(x+22,y);g.lineTo(x,y-18);}g.stroke();

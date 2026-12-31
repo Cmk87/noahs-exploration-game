@@ -302,7 +302,7 @@ S(332,[1900,110,2150,340],()=>{const T=TT(),t=fx('brachio'),x=2010,y=330,c='#86A
   if(Math.random()<0.02)PARTS.push({x:hx+22,y:hy,vx:rnd(-8,8),vy:rnd(-5,5),life:0,max:1.6,k:'leaf',r:3,c:'#4CAF50',gr:40});
   hit('brachio',x-90,hy-14,hx+28,y,{small:1});});
 /* Stegosaurus */
-S(472,[2000,420,2470,480],()=>{const T=TT(),t=fx('stego'),x=2200+K.SCARE()*170,y=472,c='#9A86D6',cd=shade(c,-0.18),sw=t<2?Math.sin(t*10)*0.5:Math.sin(T)*0.1;
+S(505,[1990,450,2240,515],()=>{const T=TT(),t=fx('stego'),x=2050+K.SCARE()*120,y=505,c='#9A86D6',cd=shade(c,-0.18),sw=t<2?Math.sin(t*10)*0.5:Math.sin(T)*0.1;
   ell(x,y+1,40,5,'rgba(20,60,20,.2)');
   flip(x,y,-1,()=>{g.save();g.translate(-28,-22);g.rotate(sw);poly(c,0,-6,-40,2,0,6);poly('#F2E6C9',-30,-1,-38,-12,-33,0);poly('#F2E6C9',-34,1,-44,-6,-37,2);poly('#F2E6C9',-30,3,-36,12,-33,3);g.restore();
     [-18,-8,12,22].forEach((lx,i)=>rr(lx-4,-16,9,16,3,i%2?c:cd));

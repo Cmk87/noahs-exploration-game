@@ -52,7 +52,7 @@
    (BOOT_SCRIPTS = the number of script files below; tests/update.js checks it). js/app.js then checks for a
    new version and, if there is one, shows its download here before switching to it. */
 (function(){
-  var BOOT_SCRIPTS=42,n=0,L='de';
+  var BOOT_SCRIPTS=46,n=0,L='de';
   try{L=localStorage.getItem('sl_current_lang')||(navigator.language||'de').slice(0,2);}catch(e){}
   if(['de','en','es','nb','no','nn'].indexOf(L)<0)L='en';if(L==='no'||L==='nn')L='nb';
   var T={load:{de:'Wird geladen…',en:'Loading…',es:'Cargando…',nb:'Laster…'},
@@ -529,6 +529,10 @@
 <script src="js/city-army.js"></script>
 <script src="js/city-edge.js"></script>
 <script src="js/city-events.js"></script>
+<script src="js/city-act-rescue.js"></script>
+<script src="js/city-act-mountain.js"></script>
+<script src="js/city-act-launch.js"></script>
+<script src="js/city-act-dino.js"></script>
 <script src="js/city.js"></script>
 <script src="js/stickers.js"></script>
 <script src="js/photo-pack.js"></script>

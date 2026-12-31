@@ -1377,6 +1377,7 @@ if(typeof cityIndustry==='function')cityIndustry(K);
 if(typeof cityArmy==='function')cityArmy(K);
 if(typeof cityEdge==='function')cityEdge(K);
 if(typeof cityEvents==='function')cityEvents(K);
+(window.CITY_ACTS||[]).forEach(f=>{try{f(K);}catch(e){console.error(e);}});   // more 🚨 emergencies (js/city-act-*.js)
 /* people and characters are stickers too, not only animals */
 ['robber','guard','general','soldier','pilot','santa','elf','vampire','witch','ghost','skeleton','sheriff','cowboy','pharaoh','mummy','astronaut','knight','yeti','castaway']
   .forEach(id=>{const e=ENT[id];if(e&&!e.animal){e.animal=1;ANIMALS.push([id,e.ic,e.n,e.l]);}});
