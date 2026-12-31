@@ -69,24 +69,42 @@ VISITOR_LIST.forEach(v=>ent(v.id,v.ic,v.n,v.l,{visitor:1}));
 const FOUND_SAY=['Ein neuer Besucher-Sticker!','A new visitor sticker!','¡Una pegatina de visitante nueva!','Et nytt besøksklistremerke!'];
 const BYE=['Schon gesammelt!','Already in your book!','¡Ya la tienes!','Allerede i boka!'];
 let TODAY=visitorsToday(),dayKey=new Date().toDateString(),pop={},PARTY=birthdayToday(),partyAt=0;
-/* a visitor floats in a lazy loop around the town square; the second one on the other side */
+window.cityVisitors=ids=>{if(ids)TODAY=ids;return TODAY;};   // for tests: who is in town
+/* Each visitor moves the way it would: the kangaroo and the bunny hop round the town square, the peacock, the unicorn
+   and the penguin walk (the penguin waddles), the dragon and the pumpkin ghost fly, the flamingo stands in the river,
+   the sloth hangs from a branch in the jungle, and the cake stays on the square. The second visitor of a day uses the
+   other side of the square. */
 const SPOTS=[[385,560,120,46],[560,760,100,40]];
-const vpos=(i,T)=>{const [cx,cy,rx,ry]=SPOTS[i%SPOTS.length],a=T*0.25+i*Math.PI;return {x:cx+Math.cos(a)*rx,y:cy+Math.sin(a)*ry,bob:Math.sin(T*2.2+i)*5};};
+const MOVE={v_sloth:'hang',v_flamingo:'wade',v_kangaroo:'hop',v_bunny:'hop',v_peacock:'walk',v_unicorn:'walk',v_penguin:'waddle',v_dragon:'fly',v_pumpkin:'fly',v_cake:'stand'};
+const SLOTH_AT=[2598,604],FLAMINGO_AT=[817,600];   // a branch of the jungle tree over the stream; the river east of the post office
+function vpos(i,T,id){const m=MOVE[id]||'walk';
+  if(m==='hang')return {x:SLOTH_AT[0],y:SLOTH_AT[1]+40,bob:0,rot:Math.sin(T*0.6)*0.18,m};
+  if(m==='wade')return {x:FLAMINGO_AT[0],y:FLAMINGO_AT[1],bob:Math.sin(T*0.8)>0.92?-3:0,rot:0,m};
+  const [cx,cy,rx,ry]=SPOTS[i%SPOTS.length],sp=m==='waddle'?0.12:m==='hop'?0.3:0.18;
+  if(m==='stand')return {x:cx,y:cy,bob:0,rot:0,m};
+  const a=T*sp+i*Math.PI,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,flip=-Math.sin(a)>0?-1:1;   // facing the way it goes
+  const bob=m==='fly'?-26+Math.sin(T*2.2+i)*7:m==='hop'?-Math.abs(Math.sin(T*5+i))*(id==='v_bunny'?9:16):0;
+  return {x,y,bob,rot:m==='waddle'?Math.sin(T*6)*0.14:m==='walk'?Math.sin(T*7)*0.04:0,flip,m};}
 K.UPDATE.push(()=>{const k=new Date().toDateString();if(k!==dayKey){dayKey=k;TODAY=visitorsToday();}
   if(ST.T-partyAt>2){partyAt=ST.T;const p=birthdayToday();if(p!==PARTY){PARTY=p;TODAY=visitorsToday();}}});   // the birthday may be set while the town is open
-K.DYN.push(L=>{TODAY.forEach((id,i)=>{const T=ST.T,p=vpos(i,T),got=VISITORS_FOUND.has(id),e=K.ENT[id];
+K.DYN.push(L=>{TODAY.forEach((id,i)=>{const T=ST.T,p=vpos(i,T,id),got=VISITORS_FOUND.has(id),e=K.ENT[id];
   L.push({y:p.y+30,f:()=>{const s=pop[id]&&T-pop[id]<0.6?1+Math.sin((T-pop[id])/0.6*Math.PI)*0.4:1,x=p.x,y=p.y+p.bob;
     g.save();
     // a soft glow that tells "something special"
     const gl=g.createRadialGradient(x,y-18,4,x,y-18,40);gl.addColorStop(0,got?'rgba(255,255,255,.35)':'rgba(255,230,120,.75)');gl.addColorStop(1,'rgba(255,230,120,0)');
     g.fillStyle=gl;g.beginPath();g.arc(x,y-18,40,0,TAU);g.fill();
-    g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(p.x,p.y+12,16,5,0,0,TAU);g.fill();
+    if(p.m==='hang'){const [bx,by]=SLOTH_AT;g.strokeStyle='#6E4A2E';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(bx-48,by+4);g.quadraticCurveTo(bx,by-6,bx+30,by+2);g.stroke();
+      g.fillStyle='#3E9A45';[[bx+30,by],[bx+20,by-6],[bx-10,by-8]].forEach(([lx,ly])=>{g.beginPath();g.ellipse(lx,ly,8,4,0.4,0,TAU);g.fill();});g.lineCap='butt';}
+    else if(p.m==='wade'){g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.6;for(let k=0;k<2;k++){const r=10+((T*8+k*9)%18);g.globalAlpha=1-r/28;g.beginPath();g.ellipse(p.x,p.y+12,r,r*0.3,0,0,TAU);g.stroke();}g.globalAlpha=1;}
+    else{g.fillStyle='rgba(0,0,0,.18)';const sh=p.m==='fly'?0.6:1+p.bob/40;g.beginPath();g.ellipse(p.x,p.y+12,16*sh,5*sh,0,0,TAU);g.fill();}
     g.font=`${Math.round(36*s)}px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.textAlign='center';g.textBaseline='middle';
-    g.fillStyle='#000';g.globalAlpha=1;g.fillText(e.ic,x,y-18);   // colour emoji take the alpha of fillStyle
+    g.fillStyle='#000';g.globalAlpha=1;
+    if(p.m==='hang'){g.save();g.translate(SLOTH_AT[0],SLOTH_AT[1]);g.rotate(p.rot);g.fillText(e.ic,0,22);g.restore();}   // swings from the branch
+    else{g.save();g.translate(x,y-18);if(p.flip)g.scale(p.flip,1);g.rotate(p.rot||0);g.fillText(e.ic,0,0);g.restore();}   // colour emoji take the alpha of fillStyle
     if(!got){for(let k=0;k<3;k++){const a=T*2+k*TAU/3,r=26;g.fillStyle='#FFF6B0';g.globalAlpha=0.5+0.5*Math.sin(T*5+k);
       g.font='12px system-ui,sans-serif';g.fillText('✦',x+Math.cos(a)*r,y-18+Math.sin(a)*r);}g.globalAlpha=1;}
     g.restore();
-    hit(id,x-24,y-42,x+24,y+6,{moving:1,small:1});}});});});
+    if(p.m==='hang')hit(id,SLOTH_AT[0]-24,SLOTH_AT[1],SLOTH_AT[0]+24,SLOTH_AT[1]+44,{small:1});else hit(id,x-24,y-42,x+24,y+6,{moving:1,small:1});}});});});
 VISITOR_LIST.forEach(v=>{TAP[v.id]=(ref,x,y)=>{
   pop[v.id]=ST.T;const L=li(),e=K.ENT[v.id];
   if(VISITORS_FOUND.has(v.id))return e.l[L]+' '+BYE[L];
@@ -197,8 +215,8 @@ const MT={fireStart:['Feuer! Feuer! Die Bäckerei brennt! Schnell, ruft die Feue
 ent('fireflame','🔥',['das Feuer','the fire','el fuego','brannen'],null);
 ent('thief','🦹',['der Bankräuber','the bank robber','el ladrón de bancos','bankraneren'],null);
 const {vehicle,VKIND,kid,SKIN,HAIR,puff,LIGHTS,PARTS,flyTo,viewOf,rr,circ,act,FOLLOW}=K;
-const MS={kind:null,ph:'',t0:0,next:0,last:'police',flames:[],truck:0,sent:0,arrived:0,auto:0,flared:0,water:[],caught:0,rs:0,cs:0,cin:0,jail:null,jd:0,jailAt:0};
-window.cityMission=(k,h)=>missionStart(k,h);window.__MS=MS;   // tests
+const MS={kind:null,ph:'',t0:0,next:0,last:'train',flames:[],truck:0,sent:0,arrived:0,auto:0,flared:0,water:[],caught:0,rs:0,cs:0,cin:0,jail:null,jd:0,jailAt:0};
+window.cityMission=(k,h)=>missionStart(k,h);window.cityMissionEnd=()=>missionEnd();window.__MS=MS;   // tests
 const tsay=k=>{if(typeof say==='function')say(MT[k][li()]);};
 const lerpPath=(P,d)=>{d=Math.max(0,d);for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],l=Math.hypot(bx-ax,by-ay);if(d<=l||i===P.length-1){const u=l?Math.min(1,d/l):1;return {x:ax+(bx-ax)*u,y:ay+(by-ay)*u,dir:Math.abs(bx-ax)>Math.abs(by-ay)?(bx>ax?'E':'W'):(by>ay?'S':'N'),seg:i-1,end:d>=l&&i===P.length-1};}d-=l;}};
 const plen=P=>P.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-P[i][0],q[1]-P[i][1]),0);
@@ -213,8 +231,19 @@ const ladderUp=()=>MS.arrived?Math.min(1,(ST.T-MS.arrived)/2)*(MS.ph==='leave'?0
 /* police */
 const LOOP=[[2990,838],[3720,838],[3720,1018],[2990,1018],[2990,838]],LP=plen(LOOP),BANK_S=730+180+180;   // round the Wild West block
 const CAR_IN=[[2560,838],[2990,838]];
+/* More emergencies live in js/city-act-*.js. Each pushes a function onto window.CITY_ACTS; js/city.js calls it with K,
+   and it registers K.ACTIONS[name]={view:[x0,y0,x1,y1],start(d,byHand),update(dt,d,T),cam(d,T)}: view is where the
+   camera flies first, cam() what it follows ({x,y,w}, or null to let go), d the action's own state. The action ends
+   itself with K.missionEnd(). The 🚨 button (and now and then the town by itself) goes round ORDER. */
+const ACTS={},ORDER=['fire','police','ship','avalanche','volcano','army','rocket','dino','train'];
+const actOK=k=>k==='fire'||k==='police'||!!ACTS[k];
+function nextKind(){const i=ORDER.indexOf(MS.last);for(let n=1;n<=ORDER.length;n++){const k=ORDER[(i+n)%ORDER.length];if(actOK(k))return k;}return 'fire';}
 function missionStart(kind,byHand){if(MS.kind)return false;const T=ST.T;
-  kind=kind||(MS.last==='fire'?'police':'fire');MS.last=kind;
+  kind=kind||nextKind();if(!actOK(kind))return false;MS.last=kind;
+  if(ACTS[kind]){const A=ACTS[kind];Object.assign(MS,{kind,byHand:!!byHand,ph:'start',t0:T,d:{}});
+    if(A.view)flyTo(viewOf(...A.view,1),1500);
+    if(FOLLOW)FOLLOW.fn=()=>MS.kind===kind&&A.cam?A.cam(MS.d,ST.T):null;
+    A.start(MS.d,!!byHand);MS.next=T+300+Math.random()*240;return true;}
   Object.assign(MS,{kind,byHand:!!byHand,ph:'start',t0:T,sent:0,arrived:0,truck:0,auto:0,flared:0,water:[],caught:0,cin:0,jail:null,jd:0,jailAt:0,trail:[],coinT:0});
   if(FOLLOW)FOLLOW.fn=kind==='fire'?fireCam:polCam;   // the camera goes there and follows the action (a drag on the map takes it back)
   if(kind==='fire'){MS.flames=FLAME_AT.map(([x,y],i)=>({x,y,hp:i?0:1,on:i?0:1,s:0.3}));flyTo(viewOf(250,300,680,700,1),1400);tsay('fireStart');
@@ -222,7 +251,8 @@ function missionStart(kind,byHand){if(MS.kind)return false;const T=ST.T;
   else{MS.rs=BANK_S;MS.cs=-plen(CAR_IN);{const b=lerpPath(LOOP,BANK_S);flyTo(viewOf(b.x-300,b.y-300,b.x+300,b.y+300,1),1600);}tsay('polStart');SND.bell&&SND.bell();
     later(3,()=>{if(MS.kind==='police'&&!MS.sent){MS.sent=ST.T;SND.wail();tsay('polGo');later(4,()=>{if(MS.kind==='police'&&!MS.caught)tsay('polHelp');});}});}
   MS.next=T+300+Math.random()*240;return true;}
-function missionEnd(){MS.kind=null;MS.ph='';MS.water=[];}
+function missionEnd(){MS.kind=null;MS.ph='';MS.water=[];MS.d=null;}
+window.__ACTS=ACTS;K.ACTIONS=ACTS;K.MS=MS;K.missionEnd=missionEnd;K.missionKind=()=>MS.kind;
 /* what the camera follows: the robber, then robber and police car together, then the car on its way to jail */
 function polCam(){if(MS.kind!=='police'||(MS.jailAt&&ST.T-MS.jailAt>3))return null;
   const car=()=>MS.jail?lerpPath(MS.jail,MS.jd):MS.cs<0?lerpPath(CAR_IN,MS.cs+plen(CAR_IN)):lerpPath(LOOP,((MS.cs%LP)+LP)%LP);
@@ -256,6 +286,7 @@ function jailPath(){const c=lerpPath(LOOP,MS.cs),P=[[c.x,c.y]];
   P.push([4200,838],[4200,912]);return P;}
 K.UPDATE.push(dt=>{dt=dt||0.016;const T=ST.T;if(!MS.next)MS.next=T+200+Math.random()*200;
   if(!MS.kind){if(T>MS.next)missionStart();return;}
+  if(ACTS[MS.kind]){ACTS[MS.kind].update(dt,MS.d,T);if(MS.kind&&T-MS.t0>120)missionEnd();return;}   // a safety net: no action runs longer than two minutes
   if(MS.kind==='fire'){
     if(MS.ph==='start'){const age=T-MS.t0;MS.flames.forEach((f,i)=>{if(!f.on&&!MS.arrived&&age>1.6*i&&i>0&&!f.was){f.on=1;f.was=1;f.hp=1;if(i===2)tsay('fireSpread');}});}
     MS.flames.forEach(f=>{if(f.on){f.s=Math.min(1,f.s+dt*0.3);if(Math.random()<dt*7)puff(f.x+(Math.random()-0.5)*18,f.y-30*f.s,{c:'#4E4E58',vy:-26,max:3.2,r:6});

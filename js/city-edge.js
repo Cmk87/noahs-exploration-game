@@ -49,7 +49,7 @@ K.GROUND0.push(()=>{const T=TT(),x0=VIEW[0],x1=VIEW[2];
     gr.addColorStop(0,'#BFE3FA');gr.addColorStop(0.25,'#7AA8E6');gr.addColorStop(0.5,'#2E3F8F');gr.addColorStop(0.75,'#0E1440');gr.addColorStop(1,'#05060F');
     g.fillStyle=gr;g.fillRect(x0,VIEW[1],x1-x0,y1-VIEW[1]+2);
     // stars, more and brighter the higher you go
-    const C=150;for(let cy=Math.floor(Math.max(VIEW[1],-9000)/C);cy*C<Math.min(SPACE0+300,VIEW[3]);cy++)for(let cx=Math.floor(x0/C);cx*C<x1;cx++){
+    const C=ST.zoom<0.4?450:150;for(let cy=Math.floor(Math.max(VIEW[1],-9000)/C);cy*C<Math.min(SPACE0+300,VIEW[3]);cy++)for(let cx=Math.floor(x0/C);cx*C<x1;cx++){
       const h=hash(cx,cy),sx=cx*C+h*C,sy=cy*C+hash(cy,cx)*C;if(sy>SPACE0+300)continue;const a=Math.min(1,(SPACE0+300-sy)/1100);
       g.globalAlpha=a*(0.55+0.45*Math.sin(T*2+h*40));circ(sx,sy,1.2+h*2.4,h>0.85?'#FFE9A0':'#FFFFFF');}
     g.globalAlpha=1;}

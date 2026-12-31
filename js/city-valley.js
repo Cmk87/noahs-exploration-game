@@ -21,6 +21,7 @@ const flip=(x,y,f,fn)=>{g.save();g.translate(x,y);g.scale(f,1);fn();g.restore();
 const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
 const lerp=(a,b,u)=>a+(b-a)*u;
 const SCARE=()=>K.SCARE?K.SCARE():0;
+const OUT=()=>!!(K.missionKind&&K.missionKind()==='dino');   // the 🚨 dino action (js/city-act-dino.js) walks the T. rex itself: the valley's own T. rex and the jeep ride wait
 
 /* ---------- words ---------- */
 ANI('anky','🦕',['der Ankylosaurus','the Ankylosaurus','el anquilosaurio','ankylosauren'],['Der Ankylosaurus! Er hat einen Panzer und schwingt die Keule an seinem Schwanz. Bonk!','The Ankylosaurus! It has armour and swings the club on its tail. Bonk!','¡El anquilosaurio! Tiene coraza y mueve la maza de su cola. ¡Bonk!','Ankylosauren! Den har panser og svinger køllen på halen. Bonk!']);
@@ -144,7 +145,7 @@ function drawTrex(x,y,f,roarO,step,scared){const T=ST.T,c='#5DAE5A',cd=shade(c,-
     g.save();g.translate(22,-70);rr(0,-14,40,22,9,c);rr(28,-12,10,6,3,shade(c,0.1));circ(14,-6,3.2,'#FFF');circ(scared?13:15,-6,1.8,'#222');ln(cd,2,10,scared?-14:-12,18,scared?-13:-11);
     g.save();g.translate(4,6);g.rotate(roarO*0.6);rr(0,-2,34,9,5,c);for(let k=0;k<4;k++)poly('#FFFFFF',8+k*6,-2,11+k*6,-2,9.5+k*6,2);g.restore();
     for(let k=0;k<4;k++)poly('#FFFFFF',12+k*6,8,15+k*6,8,13.5+k*6,4);if(roarO>0.3)ell(30,10,8,6*roarO,'#8A2A2A');g.restore();});}
-K.DYN.push(L=>{const s=trexState();if(!inV(s.x-90,s.y-110,s.x+90,s.y+10))return;
+K.DYN.push(L=>{if(OUT())return;const s=trexState();if(!inV(s.x-90,s.y-110,s.x+90,s.y+10))return;
   L.push({y:s.y,f:()=>{const T=ST.T,step=s.roarO>0.2?0:Math.sin(T*(s.run?13:3));
     drawTrex(s.x,s.y,s.f,s.roarO,step,SCARE()>0&&!TR.mode);
     if(s.run&&Math.random()<0.25)puff(s.x-s.f*20,s.y-2,{c:'#C9B48A',r:5,max:0.8,vy:-8});
@@ -180,7 +181,7 @@ K.DYN.push(L=>{const T=ST.T;
       if(!(side===1&&Math.abs(sx-PGX)<GAP)){circ(sx,sy-10-9*(Math.random()*3|0),2.4,'#FFF27A');LIGHTS.push(sx,sy-18,20,'#FFF27A');}}
     if(T-PARK.zap<0.5){g.strokeStyle='#FFF27A';g.lineWidth=2;g.beginPath();g.moveTo(PARK.zx-20,PARK.zy);for(let k=1;k<6;k++)g.lineTo(PARK.zx-20+k*8,PARK.zy+(k%2?-6:6));g.stroke();LIGHTS.push(PARK.zx,PARK.zy,40,'#FFF27A');}}});}
   if(inV(PGX-120,PGY-190,PGX+120,PGY+10))L.push({y:PGY+2,f:()=>{const ju=K.jeepRide?K.jeepRide():99,jo=ju<3.4?ease(Math.min(1,ju/0.7))*(ju<2.6?1:1-(ju-2.6)/0.8):ju>RIDE.outEnd-1.6&&ju<RIDE.outEnd+0.35?ease(Math.min(1,(ju-RIDE.outEnd+1.6)/0.5))*(ju<RIDE.outEnd+0.1?1:1-(ju-RIDE.outEnd-0.1)/0.25):0,
-      o=Math.max(jo,ease(Math.min(1,(T-PARK.open)/0.8))*(T-PARK.open<9?1:Math.max(0,1-(T-PARK.open-9)/0.8))),alarm=TR.mode==='jeep'||TR.mode==='trike';
+      o=Math.max(jo,ease(Math.min(1,(T-PARK.open)/0.8))*(T-PARK.open<9?1:Math.max(0,1-(T-PARK.open-9)/0.8))),alarm=TR.mode==='jeep'||TR.mode==='trike'||(PARK.alarmOn&&OUT());
     // the grand gate: big doors that swing open, two tall log towers with roofs, four torches, warning lamps, the sign
     [-1,1].forEach(sd=>{const w=56*(1-o*0.85),x0=sd<0?PGX-58:PGX+58-w;rr(x0,PGY-80,w,80,3,'#8A5A3B');for(let k=1;k<5;k++)rr(x0,PGY-80+k*16,w,2.4,0,'#6E4630');
       if(w>20){ln('#5E3B26',3,x0+4,PGY-76,x0+w-4,PGY-4);ln('#5E3B26',3,x0+w-4,PGY-76,x0+4,PGY-4);}});
@@ -227,6 +228,7 @@ K.UPDATE.push(()=>{const t=fx('volcano');if(t>0.8&&t<1.0&&!K._scaredSaid){K._sca
 function jeepState(){const u=ST.T-(TR.jt0||-99);if(u>RIDE.outEnd+2)return {...trailAt(0),f:1,go:0,u:99};
   const p=trailAt(jeepD(u)),back=u>=RIDE.wait;return {x:p.x,y:p.y,f:back?-1:1,go:(u>1&&u<RIDE.inEnd)||(u>RIDE.wait&&u<RIDE.outEnd)?1:0,u};}
 K.jeepRide=()=>{const u=ST.T-(TR.jt0||-99);return u<RIDE.outEnd+2?u:99;};   // for the gate
+K.VALLEY={drawTrex,trexHome,PARK,calm:()=>{TR.mode=null;TR.jt0=-99;}};   // export for the 🚨 dino action (js/city-act-dino.js)
 function drawJeep(x,y,f,go,flash){const T=ST.T,b=go?Math.sin(T*20)*1:0;
   ell(x,y+1,40,5,'rgba(20,50,20,.25)');
   flip(x,y+b,f,()=>{circ(-41,-20,7,'#2B2D3A');circ(-41,-20,3,'#8C93A3');
@@ -239,7 +241,7 @@ function drawJeep(x,y,f,go,flash){const T=ST.T,b=go?Math.sin(T*20)*1:0;
     if(go)cam(-30,-42,1,0);});
   wheel(x-22*f,y-6,8,T*(go?12:0));wheel(x+24*f,y-6,8,T*(go?12:0));
   if(flash>0){const fx2=x+30*f;g.globalAlpha=flash;circ(fx2,y-46,20*flash+5,'#FFFFFF');g.globalAlpha=1;LIGHTS.push(fx2,y-46,140*flash,'#FFFFFF');}}
-K.DYN.push(L=>{const s=jeepState();JEEP.x=s.x;JEEP.y=s.y;if(!inV(s.x-60,JEEP.y-60,s.x+60,JEEP.y+10))return;
+K.DYN.push(L=>{if(OUT())return;const s=jeepState();JEEP.x=s.x;JEEP.y=s.y;if(!inV(s.x-60,JEEP.y-60,s.x+60,JEEP.y+10))return;
   L.push({y:JEEP.y,f:()=>{const u=s.u,ph=u>RIDE.inEnd-0.5&&u<RIDE.wait+3?((u-RIDE.inEnd)%0.9+0.9)%0.9:9,fl=ph<0.25?1-ph/0.25:0;
     drawJeep(s.x,JEEP.y,s.f,s.go,fl);
     if(ph<0.02&&Math.random()<0.8){textP(s.x+30,JEEP.y-62,L3(SAY.click),'#FFFFFF',13);beep(3200,0,0.03,'square',0.06);}
@@ -500,7 +502,7 @@ Object.assign(TAP,{
   trex:()=>{act('trex');S3.roar();if(!TR.mode&&SCARE()===0){TR.mode='trike';TR.t0=ST.T;TR.x0=trexHome(ST.T);later(3.6,()=>{textP(1840,350,L3(SAY.chaseTrike),'#FFD23F',15);S3.thump();});
     later(4.2,()=>textP(1980,300,L3(SAY.ouch),'#FFFFFF',15));return CHASE[li()];}},
   dinovalley:()=>{act('trex');S3.roar();},
-  dinojeep:()=>{if(jeepState().u<99)return true;TR.jt0=ST.T;S3.engine();later(RIDE.wait,()=>{if(!TR.mode||TR.mode==='jeep'){TR.mode='jeep';TR.t0=ST.T;TR.x0=trexHome(ST.T);act('trex');S3.roar();}});},
+  dinojeep:()=>{if(OUT()||jeepState().u<99)return true;TR.jt0=ST.T;S3.engine();later(RIDE.wait,()=>{if(!TR.mode||TR.mode==='jeep'){TR.mode='jeep';TR.t0=ST.T;TR.x0=trexHome(ST.T);act('trex');S3.roar();}});},
   explorer:()=>{act('explorer');S3.flash();textP(EXX+10,EXY-60,L3(SAY.click),'#FFFFFF',14);},
   para:()=>{act('para');S3.toot();textP(PAX-30,PAY-100,L3(SAY.toot),'#FFFFFF',15);},
   spino:()=>{act('spino');SND.splash();later(1.2,()=>{SND.splash();textP(SPX-60,SPY-70,L3(SAY.fish),'#FFFFFF',14);});},

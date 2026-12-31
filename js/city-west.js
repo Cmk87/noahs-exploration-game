@@ -393,7 +393,8 @@ const BOATS=[
   {id:'boat',x0:1350,x1:3000,y:2100,v:13,L:44,c:'#3CC8F5'},{id:'boat',x0:-900,x1:700,y:2290,v:12,L:44,c:'#B78CFF'},{id:'speedboat',x0:-1300,x1:3900,y:2230,v:70,L:40},
   {id:'cruise',x0:2500,x1:3900,y:2060,v:9,L:230},{id:'submarine',x0:-1100,x1:300,y:2120,v:12,L:80,red:1}];
 BOATS.forEach((b,i)=>{b.u=sr();b.d=1;b.i=i;});
-K.UPDATE.push(dt=>{BOATS.forEach(b=>{const boost=fx('boat#'+b.i)<4?3:1;b.u+=b.d*b.v*boost*dt/(b.x1-b.x0);if(b.u>1){b.u=1;b.d=-1;}if(b.u<0){b.u=0;b.d=1;}});});
+K.CRUISE=BOATS.find(b=>b.id==='cruise');   // the 🚨 ship rescue (js/city-act-rescue.js) sets .hide while it draws its own ship there
+K.UPDATE.push(dt=>{BOATS.forEach(b=>{if(b.hide)return;const boost=fx('boat#'+b.i)<4?3:1;b.u+=b.d*b.v*boost*dt/(b.x1-b.x0);if(b.u>1){b.u=1;b.d=-1;}if(b.u<0){b.u=0;b.d=1;}});});
 function wake(x,y,f,L){const T=TT();g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;g.beginPath();g.moveTo(x-f*L*0.45,y+1);g.lineTo(x-f*(L*0.45+40),y-8+Math.sin(T*3)*2);
   g.moveTo(x-f*L*0.45,y+3);g.lineTo(x-f*(L*0.45+40),y+12+Math.sin(T*3)*2);g.stroke();}
 function drawBoatK(b){const T=TT(),x=b.x0+(b.x1-b.x0)*b.u,y=b.y+Math.sin(T*1.4+b.i)*1.5,f=b.d,L=b.L;
@@ -418,7 +419,7 @@ function drawBoatK(b){const T=TT(),x=b.x0+(b.x1-b.x0)*b.u,y=b.y+Math.sin(T*1.4+b
     ln('rgba(255,255,255,.7)',1.5,-34,1,34,1);}
   g.restore();
   hit(b.id==='boat'?'boat':b.id,x-L/2-6,y-(b.id==='cruise'?76:b.id==='cargo'?66:50),x+L/2+6,y+6,{moving:1,ref:'#'+b.i});}
-K.DYN.push(L=>{for(const b of BOATS){const x=b.x0+(b.x1-b.x0)*b.u;if(inV(x-130,b.y-90,x+130,b.y+20))L.push({y:b.y,f:()=>drawBoatK(b)});}});
+K.DYN.push(L=>{for(const b of BOATS){if(b.hide)continue;const x=b.x0+(b.x1-b.x0)*b.u;if(inV(x-130,b.y-90,x+130,b.y+20))L.push({y:b.y,f:()=>drawBoatK(b)});}});
 const boatTap=snd=>(r)=>{if(typeof r==='string'&&r[0]==='#')act('boat'+r);snd();};
 const oldBoat=TAP.boat,oldSub=TAP.submarine;
 

@@ -193,7 +193,7 @@ const PADS3={shuttle:{x:3460,base:404,col:'#C0473A'},rocket:{x:3830,base:404,col
 ['shuttle','rocket'].forEach(id=>{K.ENT[id].away=()=>{const t=fx(id);return t>=3.6&&t<25;};});   // up in the sky: not a find-game question
 function rise(id){const t=fx(id);if(t>=40)return 0;if(t<3.6)return 0;const tt=t-3.6;return 22*tt*tt;}
 function flying(id){const t=fx(id);return t>=3.6&&t<16;}
-function gone(id){const t=fx(id);return t>=16&&t<22;}
+function gone(id){const t=fx(id);return t>=16&&t<22||K.padAway===id;}   // K.padAway: js/city-act-launch.js flies its own countdown rocket meanwhile
 function gantry(P,id){const t=fx(id),arm=t<40&&t>2?Math.min(1,(t-2)/1.2):0,x=P.x+52,top=P.base-230;
   g.strokeStyle=P.col;g.lineWidth=2;ln(P.col,3,x,P.base,x,top);ln(P.col,3,x+22,P.base,x+22,top);g.beginPath();
   for(let y=P.base;y>top;y-=18){g.moveTo(x,y);g.lineTo(x+22,y-18);g.moveTo(x+22,y);g.lineTo(x,y-18);}g.stroke();
@@ -370,8 +370,8 @@ function pyramid(x0,x1,base,h,ref){const xm=(x0+x1)/2,w=x1-x0;
   ell(xm+12,base+2,w*0.55,8,'rgba(120,80,30,.18)');
   poly('#E8C987',x0,base,xm,base-h,x1,base);poly('#C9A15E',xm,base-h,x1,base,xm+(x1-xm)*0.3,base);
   g.save();g.beginPath();g.moveTo(x0,base);g.lineTo(xm,base-h);g.lineTo(x1,base);g.closePath();g.clip();
-  g.strokeStyle='rgba(140,100,50,.35)';g.lineWidth=1.4;for(let k=1;k<9;k++){const y=base-k*h/9;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();}
-  for(let k=0;k<9;k++){const y0=base-k*h/9,y1=y0-h/9;for(let c=0;c<16;c++){const bx=x0+((c+(k%2)*0.5)/16)*w;g.beginPath();g.moveTo(bx,y0);g.lineTo(bx,y1);g.stroke();}}
+  if(ST.zoom>=0.4){g.strokeStyle='rgba(140,100,50,.35)';g.lineWidth=1.4;for(let k=1;k<9;k++){const y=base-k*h/9;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();}
+  for(let k=0;k<9;k++){const y0=base-k*h/9,y1=y0-h/9;for(let c=0;c<16;c++){const bx=x0+((c+(k%2)*0.5)/16)*w;g.beginPath();g.moveTo(bx,y0);g.lineTo(bx,y1);g.stroke();}}}   // the bricks only close up
   g.restore();poly('#FFD23F',xm,base-h,xm-w*0.05,base-h+h*0.1,xm+w*0.05,base-h+h*0.1);
   hit('pyramid',x0+w*0.15,base-h,x1-w*0.15,base,{ref});}
 function mummy(x,y,s,T,walk){g.save();g.translate(x,y);g.scale(s,s);const st=walk?Math.sin(T*5)*2:0,wob=Math.sin(T*3)*0.08;
