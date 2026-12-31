@@ -58,11 +58,17 @@ function hourWords(h,L){
   return 'klokka '+(h===1?'ett':NUM_W.nb[h]);
 }
 const TODAY_TXT={es:'Hoy es {d}. Mañana es {m}.',en:'Today is {d}. Tomorrow is {m}.',de:'Heute ist {d}. Morgen ist {m}.',nb:'I dag er det {d}. I morgen er det {m}.'};
+const TOMORROW_Q={es:'Hoy es {d}. ¿Qué día es mañana?',en:'Today is {d}. Which day is tomorrow?',de:'Heute ist {d}. Welcher Tag ist morgen?',nb:'I dag er det {d}. Hvilken dag er det i morgen?'};
 const NLOC={es:'es-ES',en:'en-GB',de:'de-DE',nb:'nb-NO'};
 const dayName=(d,L,len)=>d.toLocaleDateString(NLOC[L],{weekday:len||'long'});
 
 let numMode='count',NR=null,numT=0,numWeekSaid='';
 const numSay=t=>say(t);
+/* run fn once the voice has finished (and at least minMs have passed), so nothing gets cut off mid-sentence.
+   Gives up waiting after 14 s in case a browser never reports the end. */
+function numAfterVoice(fn,minMs){const t0=Date.now();
+  const tick=()=>{const el=Date.now()-t0;if(el<(minMs||0)||(el<14000&&typeof voiceBusy==='function'&&voiceBusy())){numT=setTimeout(tick,200);return;}fn();};
+  clearTimeout(numT);numT=setTimeout(tick,450);}
 const numFill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const numWord=n=>NUM_W[lang][n];
 
@@ -141,22 +147,28 @@ function numFindRound(L){
   numDigits(numOptions(n,10,6),n,null,String(n));
   numAsk(numFill(NUM_TXT.find[lang],{n:numWord(n)}));
 }
+/* the sum written big above the objects: "5 − 2 = ?", and the answer fills in when it is right */
+function numSum(a,op,b){const d=document.createElement('div');d.className='numSum';d.innerHTML=`<b>${a}</b><i>${op}</i><b class="numSumB">${b}</b><i>=</i><b class="numSumQ">?</b>`;return d;}
+function numSumDone(n){const q=document.querySelector('#numStage .numSumQ');if(q){q.textContent=n;q.classList.add('ok');}}
 function numPlusRound(L){
   const total=2+Math.floor(Math.random()*(L>=5?9:4)),a=1+Math.floor(Math.random()*(total-1)),b=total-a,thing=pick(NUM_THINGS);
   NR={kind:'plus',n:total,miss:0,done:false,key:a+'+'+b};
-  const st=$('numStage');st.appendChild(numPile(a,thing));st.insertAdjacentHTML('beforeend','<span class="numSign">+</span>');st.appendChild(numPile(b,thing));
-  numDigits(numOptions(total,10,L>=5?4:3),total,()=>countAloud(total),a+' + '+b);
+  const st=$('numStage');st.appendChild(numSum(a,'+',b));st.appendChild(numPile(a,thing));st.insertAdjacentHTML('beforeend','<span class="numSign">+</span>');st.appendChild(numPile(b,thing));
+  numDigits(numOptions(total,10,L>=5?4:3),total,()=>{numSumDone(total);return countAloud(total);},a+' + '+b);
   numAsk(numFill(NUM_TXT.plus[lang],{a:numWord(a),b:numWord(b)}));
 }
 function numMinusRound(L){
   const a=3+Math.floor(Math.random()*7),b=1+Math.floor(Math.random()*Math.min(4,a-1)),left=a-b,thing=pick(NUM_THINGS);
   NR={kind:'minus',n:left,miss:0,done:false,key:a+'-'+b};
-  $('numStage').appendChild(numPile(a,thing));
-  numDigits(numOptions(left,10,4),left,()=>countAloud(left),a+' − '+b);
+  const st=$('numStage');st.appendChild(numSum(a,'−',b));st.appendChild(numPile(a,thing,'minus'));
+  numDigits(numOptions(left,10,4),left,()=>{numSumDone(left);return countAloud(left);},a+' − '+b);
   numAsk(numFill(NUM_TXT[b===1?'minus1':'minus'][lang],{a:numWord(a),b:numWord(b)}));
-  // the ones that go away fly off while the question is said, so the rest can be counted
-  const objs=[...document.querySelectorAll('#numStage .numObj')];
-  setTimeout(()=>objs.slice(a-b).forEach(o=>o.classList.add('gone')),1800);
+  /* the ones that go away get a red cross and slide off, one by one, while "… go away" is said;
+     a faint ghost stays behind so it is clear where they were, and only the bright ones are counted */
+  const objs=[...document.querySelectorAll('#numStage .numObj')].slice(a-b);
+  objs.forEach(o=>{o.innerHTML=`<span class="e">${o.textContent}</span>`;o.classList.add('leaving');});
+  setTimeout(()=>{const bb=document.querySelector('#numStage .numSumB');if(bb)bb.classList.add('hot');},1100);
+  objs.forEach((o,k)=>setTimeout(()=>{if(NR&&NR.kind==='minus')o.classList.add('gone');},1700+k*450));
 }
 function numPick(ok,el,onRight,label){
   ac();if(!NR||NR.done)return;
@@ -167,12 +179,12 @@ function numPick(ok,el,onRight,label){
     levelFx($('numLevel'),adapt(mode,SKILL_MAX[mode],NR.miss===0));
     let wait=1800;
     if(onRight)wait=Math.max(wait,onRight()||0);else say(NUM_TXT.right[lang]);
-    numT=setTimeout(()=>{if(activeTab==='nums')numRound();},wait+600);
+    numAfterVoice(()=>{numT=setTimeout(()=>{if(activeTab==='nums')numRound();},700);},wait);
   }else{
     NR.miss++;nope();el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),450);
     if(NR.kind==='count'||NR.kind==='plus'||NR.kind==='minus'){if(NR.miss>=2)countHint();}
     setTimeout(()=>{if(activeTab==='nums'&&NR&&!NR.done)numSay(NR.q);},500);
-    if(NR.miss>=3)[...document.querySelectorAll('#numGrid button')].forEach(b=>{if(b.dataset.ok==='1')b.classList.add('hint');});
+    if(NR.miss>=3)[...document.querySelectorAll('#numGrid button,.numWeek .numDay')].forEach(b=>{if(b.dataset.ok==='1')b.classList.add('hint');});
   }
 }
 /* a gentle hint: the objects light up one by one, silently, so they can be counted */
@@ -187,7 +199,8 @@ function weekStrip(){
   const strip=document.createElement('div');strip.className='numWeek';
   for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const b=document.createElement('button');b.type='button';
     b.className='numDay d'+i+(d.toDateString()===now.toDateString()?' today':'');b.textContent=dayName(d,lang,'short');
-    b.onclick=()=>{ac();say(dayName(d,lang));};strip.appendChild(b);}
+    b.dataset.i=i;b.onclick=()=>{ac();if(NR&&NR.kind==='tomorrow'&&!NR.done){numPick(b.dataset.ok==='1',b,()=>{say(NR.line);return 2600;},dayName(d,lang));return;}
+      say(dayName(d,lang));if(NR&&NR.kind==='week')numWeekNext();};strip.appendChild(b);}
   return strip;
 }
 function numTimeRound(){
@@ -197,14 +210,23 @@ function numTimeRound(){
   const todayLine=numFill(TODAY_TXT[lang],{d:dayName(now,lang),m:dayName(tm,lang)});
   const tag=today()+lang;
   if(numWeekSaid!==tag){numWeekSaid=tag;$('numStage').appendChild(weekStrip());   // the week only goes with "today is …", not with the clock or season questions
-    say(todayLine);NR={kind:'week',done:true};
-    $('numQ').textContent=todayLine;
-    numT=setTimeout(()=>{if(activeTab==='nums'&&numMode==='time')numRound();},4200);return;}
+    NR={kind:'week',done:true,q:todayLine};$('numQ').textContent=todayLine;numT=setTimeout(()=>{if(activeTab==='nums'){say(todayLine);numWeekNext();}},350);return;}
   const r=Math.random();
+  if(r<0.15)return numTomorrowRound();
   if(L>=2&&r<0.35)return numClockRound();
   if(r<0.6||L===1&&r<0.7)return numPickRound(DAYPARTS,'daypart');
   if(L>=2&&r<0.72)return numSeasonNowRound();
   numPickRound(SEASONS,'season');
+}
+/* after "today is …": move on only once the voice is quiet and the days have not been tapped for a while */
+function numWeekNext(){numAfterVoice(()=>{numT=setTimeout(()=>{if(activeTab==='nums'&&numMode==='time'&&NR&&NR.kind==='week')numRound();},2500);},1500);}
+/* which day is tomorrow? today is marked with a star, he taps the next day */
+function numTomorrowRound(){
+  const now=new Date(),tm=new Date(now);tm.setDate(now.getDate()+1);
+  const strip=weekStrip(),ti=(tm.getDay()+6)%7;strip.classList.add('big');$('numStage').appendChild(strip);
+  strip.querySelectorAll('.numDay').forEach(b=>{b.dataset.ok=+b.dataset.i===ti?'1':'';if(b.classList.contains('today'))b.insertAdjacentHTML('afterbegin','<span class="numStar">⭐</span>');});
+  NR={kind:'tomorrow',miss:0,done:false,key:'tomorrow',line:numFill(TODAY_TXT[lang],{d:dayName(now,lang),m:dayName(tm,lang)})};
+  numAsk(numFill(TOMORROW_Q[lang],{d:dayName(now,lang)}));
 }
 function picCards(list,answerK,onLabel){
   const g=$('numGrid');g.className='numPics';
