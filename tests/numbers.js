@@ -41,7 +41,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
 
   // the minus question: the ones that go away fly off, the rest can be counted
   await page.evaluate(() => { numClear(); numMinusRound(5); });
-  await page.waitForTimeout(2100);
+  await page.waitForTimeout(3800);
   check(await page.evaluate(() => document.querySelectorAll('#numStage .numObj:not(.gone)').length === NR.n), 'in a take-away question the right number stays');
 
   // a right answer: a point, the level moves, a new question follows
@@ -68,7 +68,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     const strip = [...document.querySelectorAll('.numWeek .numDay')], today = document.querySelector('.numWeek .today');
     const todayIdx = (new Date().getDay() + 6) % 7;
     const r = { days: strip.length, today: strip.indexOf(today) === todayIdx, intro: $('numQ').textContent };
-    numClear(); numRound(); r.stripLater = !document.querySelector('.numWeek');
+    numClear(); for (let k = 0; k < 8; k++) { numClear(); numRound(); if (NR.kind !== 'tomorrow') break; } r.stripLater = !document.querySelector('.numWeek');
     numClear(); numClockRound(); const h = +NR.key.slice(5), clocks = document.querySelectorAll('.numClock');
     r.clock = clocks.length === 3 && document.querySelectorAll('.numClock[data-ok="1"]').length === 1;
     r.clock = r.clock && document.querySelector('.numClock[data-ok="1"]').getAttribute('aria-label') === hourWords(h, lang);

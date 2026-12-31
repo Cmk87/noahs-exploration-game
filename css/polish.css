@@ -929,3 +929,21 @@ header .lang .flag-image{width:1.28em;height:.96em;vertical-align:middle}
 #homeKids:empty{display:none}
 #numStage:has(.numWeek){flex-grow:0;align-content:flex-start;min-height:0}
 #numStage:has(.numWeek)+#numGrid{margin:auto 0}
+/* sums written big: "5 − 2 = ?" */
+.numSum{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;font:800 min(11vw,52px)/1 'Baloo 2',system-ui,sans-serif;color:#fff;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill}
+.numSum i{font-style:normal;color:#FFD23F}
+.numSum b{min-width:.9em;text-align:center;transition:transform .3s,color .3s}
+.numSum .numSumB.hot{color:#FF6B6B;transform:scale(1.25)}
+.numSum .numSumQ{color:#9AD7F5}.numSum .numSumQ.ok{color:#7CE07C;transform:scale(1.3)}
+/* take-away: the leaving ones get a red ring, then a cross, and slide off leaving a faint ghost */
+.numPile.minus .numObj{position:relative}
+.numPile.minus .numObj.leaving{border-radius:50%;box-shadow:0 0 0 3px #FF6B6B}
+.numPile.minus .numObj.gone{transform:translateX(18px) scale(.85);box-shadow:none;opacity:1}
+.numPile.minus .numObj .e{transition:opacity .5s,filter .5s}.numPile.minus .numObj.gone .e{opacity:.22;filter:grayscale(1)}
+.numPile.minus .numObj.gone::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#E8445A;font-weight:900;font-size:1.1em;-webkit-text-stroke:2px #fff;paint-order:stroke fill}
+.numDay.hint{animation:pulse 1s infinite}
+button{touch-action:manipulation}
+.numWeek.big{flex-wrap:wrap;gap:8px;padding-top:14px}
+.numWeek.big .numDay{flex:0 0 calc(25% - 8px);max-width:none;padding:16px 0;font-size:20px;position:relative}
+.numWeek.big .numDay.today{transform:scale(1.08)}
+.numStar{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:20px}

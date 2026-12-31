@@ -136,6 +136,7 @@ function extras(language, add) {
   for (let i = 0; i < 7; i++) {
     const day = dayName(new Date(2026, 0, 5 + i), language), next = dayName(new Date(2026, 0, 6 + i), language);
     add(day, numFill(TODAY_TXT[language], {d: day, m: next}));
+    said(numFill(TOMORROW_Q[language], {d: day}).replace(/^./, c => c.toUpperCase()));
   }
   for (const part of [...DAYPARTS, ...SEASONS]) add(part.n[language] + '!', ...part.q.map(q => q[language]));
   add(SEASON_NOW[language]);
