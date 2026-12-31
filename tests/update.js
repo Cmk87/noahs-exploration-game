@@ -9,16 +9,18 @@ const asked = [];
 function drive(MODE, V) {
   const report = t => fetch('/report', { method: 'POST', body: t }), wait = ms => new Promise(r => setTimeout(r, ms));
   addEventListener('error', e => report('ERROR ' + e.message));
+  // watch for the update screen from the very start: on a fast machine the update can be over before 'load'
+  const watch = setInterval(() => { if (typeof BOOT !== 'undefined' && BOOT.mode === 'update' && !BOOT.off) { sessionStorage.sawUpdate = 1; clearInterval(watch); } }, 10);
   addEventListener('load', async () => {
     const n = +(sessionStorage.n || 0); sessionStorage.n = n + 1;
     await report('load ' + n + ' version ' + V);
-    if (V === 2) { await wait(200); if (MODE === 'home') await report('after ' + (gate.style.display === 'none' && activeTab === 'home' ? 'home' : 'gate')); return report('DONE'); }
+    if (V === 2) { await wait(200); if (MODE === 'open' && sessionStorage.sawUpdate) await report('boot update'); if (MODE === 'home') await report('after ' + (gate.style.display === 'none' && activeTab === 'home' ? 'home' : 'gate')); return report('DONE'); }
     if (n === 0) { while (!navigator.serviceWorker.controller) await wait(50); await wait(300); if (newVersion) report('ERROR the first visit counts as an update');
       if (MODE === 'open') await fetch('/publish', { method: 'POST' });   // published while the app was closed
       location.reload(); return; }
     if (n > 1) return report('ERROR restarted without the new version');
     if (MODE === 'start') return fetch('/publish', { method: 'POST' }).then(() => versionReg.update());
-    if (MODE === 'open') { for (let i = 0; i < 200; i++) { if (BOOT.mode === 'update' && !BOOT.off) return report('boot update'); await wait(25); } return report('ERROR no update on the loading screen'); }
+    if (MODE === 'open') { for (let i = 0; i < 200; i++) { if (sessionStorage.sawUpdate || BOOT.mode === 'update' && !BOOT.off) return; await wait(25); } return report('ERROR no update on the loading screen'); }
     if (MODE === 'home') { gate.click(); await wait(100); gateEat = 0; showTab('home'); await fetch('/publish', { method: 'POST' }); versionReg.update(); return; }
     gate.click(); await wait(100); gateEat = 0; showTab('ride'); await wait(100); showTab('words'); newRound();   // the old version is busy
     await fetch('/publish', { method: 'POST' }); showTab('parent');
