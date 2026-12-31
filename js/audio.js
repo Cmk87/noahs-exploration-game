@@ -19,6 +19,16 @@ function voiceBusy(){
   if(localVoice||townVoice||recordedVoice)return true;
   try{return speechSynthesis.speaking||speechSynthesis.pending;}catch(e){return false;}
 }
+/* Run fn once the voice has finished talking: at least minMs from now, at most maxMs (some browsers never
+   report the end). Quiet must hold for two checks in a row, so the short pause between two chained lines
+   (sayBridge, sayWordBridge) does not count as the end. Returns a handle: h.cancel() stops it. */
+function afterVoice(fn,minMs=0,maxMs=14000){
+  const t0=Date.now();let id=0,off=false,quiet=0;
+  const tick=()=>{if(off)return;quiet=voiceBusy()?0:quiet+1;
+    if(quiet>=2||Date.now()-t0>=maxMs){off=true;fn();}else id=setTimeout(tick,200);};
+  id=setTimeout(tick,Math.max(minMs,450));
+  return {cancel(){off=true;clearTimeout(id);}};
+}
 function stopVoice(){
   if(localVoice){
     const current=localVoice;localVoice=null;current.request.abort();

@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
       for(let i=0;i<COUNTRY_COURSE[0].length;i++){
         introductory.push(GEO.target);
         answerCountry(C_BY[GEO.target]);
-        clearTimeout(geoT);geoAsk();
+        geoT?.cancel();geoAsk();
       }
       const next=GEO.target,tier=countryTier('geoK');
       setGeoMode('flags');
@@ -28,7 +28,7 @@ const { chromium } = require('playwright');
       const missTarget=GEO.target;
       answerCountry(null);
       answerCountry(C_BY[missTarget]);
-      clearTimeout(geoT);
+      geoT?.cancel();
 
       const all=countryPool(5),outside=[];
       for(const id of all){

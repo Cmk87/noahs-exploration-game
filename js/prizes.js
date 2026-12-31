@@ -45,7 +45,7 @@ function addPower(n=1){
   flyBolt(n);
   setTimeout(()=>{renderPower(true);beep(1320,0,0.08,'triangle',0.12);},800);
   // crossing a multiple of 40 = a new prize: wait for the win overlay to finish first
-  if(Math.floor(before/DIG_COST)<Math.floor(power/DIG_COST)) setTimeout(showReward,2800);
+  if(Math.floor(before/DIG_COST)<Math.floor(power/DIG_COST)) afterVoice(showReward,2800);   // the pop-up stops the voice: let the praise finish
   if(activeTab==='dig'&&pane==='digLock') showDigLock();
 }
 /* Points must not reward guessing: a right answer on the first try is
@@ -63,7 +63,7 @@ function award(misses,base){
   return base;
 }
 function addPowerQuiet(n){const before=power;power+=n;savePower();setTimeout(()=>renderPower(true),800);
-  if(Math.floor(before/DIG_COST)<Math.floor(power/DIG_COST))setTimeout(showReward,2800);}
+  if(Math.floor(before/DIG_COST)<Math.floor(power/DIG_COST))afterVoice(showReward,2800);}
 function spendPower(n){power=Math.max(0,power-n);savePower();renderPower(true);}
 
 /* ---------- emoji rain (DOM, so it works over any tab) ---------- */
@@ -969,7 +969,7 @@ function memFlip(d,it){
   const a=MEM.first;MEM.first=null;
   if(a.it.e===it.e){
     setTimeout(()=>{a.d.classList.add('ok');d.classList.add('ok');chime();say(it[lang].join(' '));},350);
-    if(--MEM.left===0){const m=MEM;setTimeout(()=>{if(MEM===m)memWin();},1500);}
+    if(--MEM.left===0){const m=MEM;afterVoice(()=>{if(MEM===m)memWin();},1500);}
   }else{
     MEM.lock=true;
     setTimeout(()=>{a.d.classList.remove('flip');d.classList.remove('flip');if(MEM)MEM.lock=false;beep(300,0,0.08,'triangle',0.08);},1100);
@@ -1064,7 +1064,7 @@ function balPop(b,i){
   if(b.gold){BAL.pops+=3;chime();say({es:'¡Estrella de oro!',en:'Gold star!',de:'Goldstern!',nb:'Gullstjerne!'}[lang]);}
   else{BAL.pops++;balSay(b.it[lang][1]);BAL.fx.push({x:b.dx,y:b.y-b.r*1.1,word:b.it[lang][1],t:now,vy:-45});}   // the word also shows, in case the voice skips it
   if(!BAL.done&&BAL.pops>=BAL.goal){BAL.done=true;pgClear();BAL.pops=BAL.goal;
-    const bl=BAL;setTimeout(()=>{if(BAL!==bl||pane!=='balPlay'||activeTab!=='dig')return;BAL.queue=[];bigWin();rainEmoji(['🎈','🎉','⭐'],28);
+    const bl=BAL;afterVoice(()=>{if(BAL!==bl||pane!=='balPlay'||activeTab!=='dig')return;BAL.queue=[];bigWin();rainEmoji(['🎈','🎉','⭐'],28);
       say({es:'¡Genial! ¡Todos los globos!',en:'Great! All the balloons!',de:'Super! Alle Ballons!',nb:'Supert! Alle ballongene!'}[lang]);},1600);}
   balText();
 }
@@ -1101,7 +1101,7 @@ function fwGranted(){
   const p=FWP[FW.wish];FW.wish=null;FW.wishes++;fwMarks();fwText();chime();
   say({de:`Ja! ${p.n.de}! Super!`,en:`Yes! ${fwCap(p.n.en)}! Great!`,es:`¡Sí! ¡${fwCap(p.n.es)}! ¡Genial!`,nb:`Ja! ${fwCap(p.n.nb)}! Supert!`}[lang]);
   if(FW.wishes>=FW.goal){FW.done=true;pgClear();FW.nextFin=performance.now()+1400;FW.col=null;fwMarks();
-    setTimeout(()=>{if(!FW||pane!=='fwPlay')return;rainEmoji(['🎆','✨','⭐','🎇'],26);bigWin();
+    afterVoice(()=>{if(!FW||pane!=='fwPlay')return;rainEmoji(['🎆','✨','⭐','🎇'],26);bigWin();
       say({es:'¡Qué bonito!',en:'So pretty!',de:'Wie schön!',nb:'Så fint!'}[lang]);},4600);}
   else FW.wishAt=performance.now()+3500;
 }
@@ -1206,7 +1206,7 @@ function bagCheck(now){const {W,H,soil}=BAG,d=soil.dpr;
   for(const it of BAG.items){if(it.found)continue;const cx=it.x*W,cy=it.y*H,r=W*0.04;let open=0;
     for(const [ox,oy] of [[0,0],[-r,0],[r,0],[0,-r],[0,r]]){const a=soil.g.getImageData(Math.round((cx+ox)*d),Math.round((cy+oy)*d),1,1).data[3];if(a<150)open++;}
     if(open>=3){it.found=true;it.t=now;BAG.lastFind=now;chime();say(it.it[lang]);for(let k=0;k<14;k++)BAG.fx.push({x:cx,y:cy,vx:rnd(-120,120),vy:rnd(-200,-60),t:now,c:pick(['#FFD400','#FFFFFF','#FF8A00'])});
-      bagText();if(BAG.items.every(i=>i.found)){const bg=BAG;setTimeout(()=>{if(BAG===bg)bagWin();},1400);}}}}
+      bagText();if(BAG.items.every(i=>i.found)){const bg=BAG;afterVoice(()=>{if(BAG===bg)bagWin();},1400);}}}}
 function bagWin(){if(!BAG||pane!=='bagPlay'||BAG.done)return;BAG.done=true;pgClear();bigWin();rainEmoji(BAG.items.map(i=>i.it.ic).concat(['⭐','🎉']),28);bagText();
   say({es:'¡Lo encontraste todo! ¡Eres un gran excavador!',en:'You found everything! You are a great digger!',de:'Du hast alles gefunden! Du bist ein toller Baggerfahrer!',nb:'Du fant alt! Du er en kjempeflink graver!'}[lang]);}
 function bagArm(W,H){const G=H*BG_G,bx=BAG.ex*W;return {P0:[bx+W*0.05,G-H*0.1],L1:H*0.36,L2:H*0.34};}
@@ -1289,7 +1289,7 @@ function startAq(){
 }
 function aqText(){$('aqPrompt').textContent=AQ.done?'🏆 '+{es:'¡Todos!',en:'All of them!',de:'Alle!',nb:'Alle sammen!'}[lang]:'🐠 '+AQ.pops+' / '+AQ.goal;}
 function aqWin(){if(!AQ||AQ.done||pane!=='aqPlay')return;AQ.done=true;pgClear();aqText();
-  setTimeout(()=>{if(!AQ||pane!=='aqPlay')return;bigWin();rainEmoji(['🐟','🫧','⭐','🐬','🐙'],32);
+  afterVoice(()=>{if(!AQ||pane!=='aqPlay')return;bigWin();rainEmoji(['🐟','🫧','⭐','🐬','🐙'],32);
     say({es:'¡Todos los animalitos!',en:'All the animals!',de:'Alle Tiere!',nb:'Alle dyrene!'}[lang]);},500);}
 function aqLoop(now){
   if(!AQ||pane!=='aqPlay'||activeTab!=='dig')return;
@@ -1383,7 +1383,7 @@ const fedOK=e=>typeof emojiOK!=='function'||emojiOK(e);
 let FED=null;
 function startFed(){
   const pool=FED_ANI.filter(a=>fedOK(a.e)&&fedOK(FED_FOOD[a.fav].e));
-  FED={n:0,goal:8,done:false,lock:false,queue:shuffle(pool.slice()),pool,beasts:[],fedList:[],timer:0};
+  FED={n:0,goal:8,done:false,lock:false,queue:shuffle(pool.slice()),pool,beasts:[],fedList:[],timer:null};
   showPane('fedPlay');fedRound();
 }
 function fedTake(ok){   // next animal from the shuffled queue that fits ok()
@@ -1391,7 +1391,7 @@ function fedTake(ok){   // next animal from the shuffled queue that fits ok()
   const i=FED.queue.findIndex(ok);if(i<0)return null;return FED.queue.splice(i,1)[0];
 }
 function fedRound(){
-  if(!FED||FED.done)return;FED.lock=false;clearTimeout(FED.timer);
+  if(!FED||FED.done)return;FED.lock=false;FED.timer?.cancel();
   const left=FED.goal-FED.n,two=FED.n>=4&&left>=2;
   const a=fedTake(()=>true);let list=[a];
   if(two){   // two at once: neither may like the other's food, or one food would please both
@@ -1423,10 +1423,10 @@ function fedGive(k,dish,B){
     dish.classList.remove('back');void dish.offsetWidth;dish.classList.add('back');
     say(FED_SAY.no(f));
     if(B.miss>=2){const r=[...$('fedTray').children].find(d=>d.dataset.k===B.a.fav);if(r)r.classList.add('hint');}
-    clearTimeout(FED.timer);FED.timer=setTimeout(()=>{if(FED&&!FED.done&&!B.full)say(FED_SAY.hungry(B.a));},1900);
+    FED.timer?.cancel();FED.timer=afterVoice(()=>{if(FED&&!FED.done&&!B.full)say(FED_SAY.hungry(B.a));},1900);
     return;}
   // eaten: the food flies into the animal, it munches, hearts
-  FED.lock=true;clearTimeout(FED.timer);
+  FED.lock=true;FED.timer?.cancel();
   const r1=dish.getBoundingClientRect(),r2=B.el.getBoundingClientRect();
   dish.classList.remove('hint');dish.style.transition='transform .45s ease-in,opacity .45s ease-in';
   dish.style.transform=`translate(${r2.left+r2.width/2-(r1.left+r1.width/2)}px,${r2.top+r2.height*0.55-(r1.top+r1.height/2)}px) scale(.3)`;dish.style.opacity='0';
@@ -1434,9 +1434,9 @@ function fedGive(k,dish,B){
   setTimeout(()=>{if(!FED)return;B.full=true;FED.n++;FED.fedList.push(B.a);B.el.classList.add('chomp','full');B.el.querySelector('.fedAsk').textContent='💕';
     chime();say(FED_SAY.yum(B.a,f));rainEmoji(['💖','✨'],6);fedText();
     const rest=FED.beasts.filter(x=>!x.full);
-    if(FED.n>=FED.goal){FED.done=true;pgClear();setTimeout(fedWin,1800);return;}
-    if(rest.length){FED.lock=false;FED.timer=setTimeout(()=>{if(FED&&!FED.done&&!rest[0].full)say(FED_SAY.hungry(rest[0].a));},2600);return;}
-    setTimeout(()=>{if(FED&&!FED.done&&pane==='fedPlay'){$('fedStage').classList.add('bye');setTimeout(()=>{if(FED&&!FED.done){$('fedStage').classList.remove('bye');fedRound();}},450);}},2300);},470);
+    if(FED.n>=FED.goal){FED.done=true;pgClear();afterVoice(fedWin,1800);return;}
+    if(rest.length){FED.lock=false;FED.timer=afterVoice(()=>{if(FED&&!FED.done&&!rest[0].full)say(FED_SAY.hungry(rest[0].a));},2600);return;}
+    afterVoice(()=>{if(FED&&!FED.done&&pane==='fedPlay'){$('fedStage').classList.add('bye');setTimeout(()=>{if(FED&&!FED.done){$('fedStage').classList.remove('bye');fedRound();}},450);}},2300);},470);
 }
 function fedWin(){
   if(!FED||pane!=='fedPlay')return;
@@ -1715,7 +1715,7 @@ function slingWin(){
   if(!SLING||SLING.done)return;
   SLING.done=true;SLING.cheered=true;slingText();
   setTimeout(()=>{if(!SLING||pane!=='supPlay')return;bigWin();rainEmoji(['🦸','⭐','✨','💥'],22);},450);
-  setTimeout(()=>{if(!SLING||pane!=='supPlay')return;say({es:'¡Lo lograste!',en:'You did it!',de:'Geschafft!',nb:'Du klarte det!'}[lang]);},1200);
+  afterVoice(()=>{if(!SLING||pane!=='supPlay')return;say({es:'¡Lo lograste!',en:'You did it!',de:'Geschafft!',nb:'Du klarte det!'}[lang]);},1200);
 }
 function slingTick(dt){
   if(!SLING)return;

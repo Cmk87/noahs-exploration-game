@@ -720,7 +720,7 @@ function pickVerbs(n,pool){
 function stOf(v,adjs,seed){const s={verb:v?v.k:'stand',seed,toff:seed*0.37};adjs.forEach(a=>Object.assign(s,a.st));return s;}
 let actNextT=null;
 function newActRound(){
-  clearTimeout(actNextT);tprBusy=false;
+  actNextT?.cancel();tprBusy=false;
   actMiss=0;actDone=false;actAnim=[];actRound++;
   const grid=$('actGrid'),tpr=$('tprBox');grid.innerHTML='';grid.className='';$('actSentence').innerHTML='';
   const L=level('act',ACT_MAX);$('actLevel').textContent='🎯 '+L;
@@ -867,7 +867,7 @@ function actChoose(correct,el){
     const ch=adapt('act',ACT_MAX,actMiss===0);levelFx($('actLevel'),ch);
     const html=actAnswerHTML();$('actSentence').innerHTML=html;
     const plain=stripTags(html);say(plain);
-    clearTimeout(actNextT);actNextT=setTimeout(()=>{if(activeTab==='act'&&actMode==='quiz')newActRound();},Math.max(2800,700+plain.length*85));
+    actNextT?.cancel();actNextT=afterVoice(()=>{if(activeTab==='act'&&actMode==='quiz')newActRound();},2800);   // the whole sentence is heard first
   }else{
     actMiss++;nope();el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');
     const T=actTarget;
@@ -886,7 +886,7 @@ function actChoose(correct,el){
 }
 let tprBusy=false;
 $('tprDone').onclick=()=>{ac();if(tprBusy)return;tprBusy=true;bigWin();addPower();advTick('act');
-  clearTimeout(actNextT);actNextT=setTimeout(()=>{tprBusy=false;if(activeTab==='act'&&actMode==='quiz')newActRound();},900);};   // a new round (Skip, language) cancels it
+  actNextT?.cancel();actNextT=afterVoice(()=>{tprBusy=false;if(activeTab==='act'&&actMode==='quiz')newActRound();},900);};   // a new round (Skip, language) cancels it
 $('actAgain').onclick=()=>{ac();if(actMode==='play')playSay();else actAsk();};
 $('actSkip').onclick=()=>{ac();if(actMode==='quiz')newActRound();};
 
@@ -972,7 +972,7 @@ function storyPick(i,el){
   if(i===S.q){S.phase=S.asked.length>=2?'done':'between';el.classList.add('right');
     [...el.parentElement.children].forEach(c=>{if(c!==el)c.classList.add('dim');});
     bigWin();award(S.miss);const html=storyLine(i,x=>`<b>${x}</b>`);$('storyText').innerHTML=html;say(stripTags(html));
-    setTimeout(()=>{if(STORY!==S||actMode!=='story')return;
+    afterVoice(()=>{if(STORY!==S||actMode!=='story')return;
       if(activeTab!=='act'){STORY=null;return;}           // left mid-story: a fresh one next time
       if(S.phase==='between')storyQuiz();else{$('storyNext').textContent='📖';
         say({es:'¡Fin! ¿Otra historia?',en:'The end! Another story?',de:'Ende! Noch eine Geschichte?',nb:'Slutt! En historie til?'}[lang]);}},3200);

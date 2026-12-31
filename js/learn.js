@@ -46,13 +46,16 @@ const SKILL_START={words:{es:4,en:2,de:2,nb:2},ear:{es:2,en:1,de:1,nb:1},act:{es
 const SKILL_MAX={words:8,ear:6,act:6,space:4,geo:3,geoC:2,geoK:5,geoF:5,geoO:2};
 SKILL_START.art={es:1,en:1,de:1,nb:1};SKILL_START.plural={es:1,en:1,de:1,nb:1};SKILL_START.find={es:2,en:2,de:2,nb:2};
 SKILL_MAX.art=3;SKILL_MAX.plural=3;SKILL_MAX.find=3;
+/* modes in SKILL_SLOW climb a third of a level per first-try answer from the very start (no quick climb in the
+   first rounds), for small steps a child is only just starting on (js/numbers.js) */
+const SKILL_SLOW={};
 let SKILL={};try{SKILL=JSON.parse(localStorage.getItem('sl_skill')||'{}');}catch(e){}
 function skillRec(mode,lg){const k=mode+'|'+(lg||lang);
   return SKILL[k]||(SKILL[k]={s:SKILL_START[mode][lg||lang],n:0,h:[]});}
-function level(mode,max,lg){return Math.max(1,Math.min(max,Math.floor(skillRec(mode,lg).s)));}
+function level(mode,max,lg){return Math.max(1,Math.min(max,Math.floor(skillRec(mode,lg).s+1e-9)));}
 function adapt(mode,max,ok,score){
   const r=skillRec(mode),before=level(mode,max);
-  r.s=score??(r.s+(ok?(r.n<6?1:1/3):-1));
+  r.s=score??(r.s+(ok?(r.n<6&&!SKILL_SLOW[mode]?1:1/3):-1));
   r.s=Math.max(1,Math.min(max+0.99,r.s));r.n++;
   r.h.push(ok?1:0);if(r.h.length>20)r.h.shift();
   try{localStorage.setItem('sl_skill',JSON.stringify(SKILL));}catch(e){}
@@ -206,13 +209,13 @@ function promptText(html){
 }
 function sayPrompt(){if(plMode){say(plQuestion());return;}if(!target)return;say(artMode?`Der, die oder das… ${target.de[1]}?`:promptText());}
 let roundT=null;
-function nextRound(ms){clearTimeout(roundT);roundT=setTimeout(()=>{if(activeTab==='words')newRound();else target=null;},ms);}
+function nextRound(ms){roundT?.cancel();roundT=afterVoice(()=>{if(activeTab==='words')newRound();else target=null;},ms);}   // the praise is spoken to the end first
 /* four pictures: 2×2 upright, one row of four on a wide landscape screen */
 const wideScreen=()=>innerWidth>innerHeight&&innerWidth>=700;
 function gridCols(g,n){const four=n===4&&wideScreen();g.classList.toggle('four',four);g.style.gridTemplateColumns=n===4?(four?'repeat(4,1fr)':'repeat(2,1fr)'):'repeat(3,1fr)';}
 addEventListener('resize',()=>['grid','earGrid'].forEach(id=>{const g=$(id);if(g&&g.children.length===4&&!g.querySelector('.artBtn'))gridCols(g,4);}));
 function newRound(){
-  clearTimeout(roundT);
+  roundT?.cancel();
   misses=0;roundDone=false;gotT=[];artMode=false;plMode=null;
   const L=level('words',8),cfg=WLVL[L],SET=catPool();
   if(activeCat==='*'&&L>=4&&Math.random()<0.15){pluralRound(L);return;}
@@ -453,7 +456,7 @@ function earSay(rate){
 }
 let earT=null;
 function newEarRound(){
-  clearTimeout(earT);
+  earT?.cancel();
   earMiss=0;earDone=false;earFirst=null;$('earLetter').classList.remove('on');
   const L=level('ear',6),cfg=ELVL[L];
   if(L>=3&&Math.random()<0.25&&firstRound(L))return;
@@ -491,7 +494,7 @@ function earPick(o,el){
     if(earFirst){const w=earTarget[lang][1],Lt=earFirst.toUpperCase(),ph=lang==='es'?`${letterSpokenAny(earFirst)} de ${w}`:lang==='de'?`${Lt} wie ${w}`:lang==='nb'?`${letterSpokenAny(earFirst)} som i ${w}`:`${Lt} for ${w}`;
       showWin(earTarget.e,`<b>${w[0]}</b>${w.slice(1)}`,ph,true);}
     else showWin(earTarget.e,nounHTML(earTarget),earTarget[lang].join(' ')+'!',true);   // "der Fuchs!" once more
-    earT=setTimeout(()=>{if(activeTab==='ear')newEarRound();},2800);
+    earT=afterVoice(()=>{if(activeTab==='ear')newEarRound();},2800);
   }else{
     earMiss++;noteMiss(earTarget);nope();
     el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),450);

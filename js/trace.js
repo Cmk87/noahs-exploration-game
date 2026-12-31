@@ -207,7 +207,7 @@ function finishItem(){
      clipped "i griega de yate" or left three seconds of dead air after "a".
      ~170ms per character at rate 0.72, plus engine start-up, clamped. */
   const hold=Math.max(2400,Math.min(3600,300+(spokenPhrase||'').length*190));
-  clearTimeout(holdT);holdT=setTimeout(()=>{document.getElementById('praise').style.display='none';advance();},hold);
+  holdT?.cancel();holdT=afterVoice(()=>{document.getElementById('praise').style.display='none';advance();},hold);   // and never before the phrase has been said to the end
   /* A finished word offers the same hold-to-launch as Play, tucked under the
      picture. Letters and numbers stay as they were: the party, then the next one. */
   if(mode==='words'&&typeof wordLaunchOffer==='function') wordLaunchOffer();
@@ -243,7 +243,7 @@ function sayCurrent(){
 
 function resetTrace(){strokeIdx=0;cpIdx=0;trail=[];tracing=false;}
 let holdT=null;              // the praise pause; a letter picked during it wins over the automatic next one
-function loadItem(k,speak){clearTimeout(holdT);document.getElementById('praise').style.display='none';if(typeof wordLaunchHide==='function')wordLaunchHide();cur=k;resetTrace();buildBar();traceKick();if(speak)sayCurrent();}
+function loadItem(k,speak){holdT?.cancel();document.getElementById('praise').style.display='none';if(typeof wordLaunchHide==='function')wordLaunchHide();cur=k;resetTrace();buildBar();traceKick();if(speak)sayCurrent();}
 const sayHere=()=>{if(activeTab==='trace'&&traceScreen==='play')sayCurrent();};
 function advance(){
   if(mode==='words'){
@@ -278,7 +278,7 @@ function buildBar(){
   if(mode==='words')renderWordHead();
 }
 function setMode(m){
-  clearTimeout(holdT);document.getElementById('praise').style.display='none';
+  holdT?.cancel();document.getElementById('praise').style.display='none';
   if(m!=='abc'&&m!=='ABC'&&m!=='123'&&m!=='words') m='abc';
   mode=m;nameIdx=0;
   if(m==='ABC') playlist=CAPS[lang];
@@ -338,7 +338,7 @@ function renderTraceMenu(){
   });
 }
 function showTrace(speak){
-  clearTimeout(holdT);
+  holdT?.cancel();
   const p=document.getElementById('praise');if(p)p.style.display='none';
   if(typeof wordLaunchHide==='function') wordLaunchHide();
   tracing=false;trail=[];

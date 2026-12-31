@@ -52,13 +52,13 @@ const rlist=k=>RWORDS[lang][k].filter(w=>typeof emojiOK!=='function'||emojiOK(w[
 const RCOL=['#2F6FE0','#E8445A'];
 /* say several pieces one after another, then the whole thing */
 function readSaySlow(parts,whole,onPiece,done){
-  clearTimeout(readSayT);const rd=RD;let k=0;const step=()=>{if(!readLive(rd))return;
-    if(k<parts.length){onPiece&&onPiece(k);sayAt(parts[k].say,0.6);k++;readSayT=setTimeout(step,850);}
-    else{onPiece&&onPiece(-1);if(whole)sayAt(whole,0.75);if(done)readSayT=setTimeout(()=>{if(readLive(rd))done();},whole?1100:0);}};
+  readSayT?.cancel();const rd=RD;let k=0;const step=()=>{if(!readLive(rd))return;
+    if(k<parts.length){onPiece&&onPiece(k);sayAt(parts[k].say,0.6);k++;readSayT=afterVoice(step,850);}   // each piece is heard to the end
+    else{onPiece&&onPiece(-1);if(whole)sayAt(whole,0.75);if(done)readSayT=afterVoice(()=>{if(readLive(rd))done();},whole?1100:0);}};
   step();}
 
 function readRound(){
-  [readSayT,readNextT,readBuiltT].forEach(clearTimeout);if(RD)clearTimeout(RD.hintT);const L=level('read',4),de_es=lang!=='en',r=Math.random();let kind;
+  readSayT?.cancel();readNextT?.cancel();clearTimeout(readBuiltT);if(RD)clearTimeout(RD.hintT);const L=level('read',4),de_es=lang!=='en',r=Math.random();let kind;
   if(L===1)kind=de_es?(r<0.55?'buildSyl':'hearSyl'):'build';
   else if(L===2)kind=de_es?(r<0.6?'build':'hearSyl'):(r<0.5?'build':'hearWord');
   else kind=r<0.4?'build':'read';
@@ -174,7 +174,7 @@ function readBuilt(){
   const whole=w.syl?w.text:w.parts.map(p=>p.t).join(''),rd=RD;
   readBuiltT=setTimeout(()=>{if(!readLive(rd))return;readSaySlow(w.syl?[{say:w.text}]:w.parts,whole,k=>{T.forEach((t,i)=>t.el.classList.toggle('lit',i===k||(w.syl&&k===0)));},()=>{
     T.forEach(t=>t.el.classList.remove('lit'));$('readPic').classList.add('show');bigWin();
-    readNextT=setTimeout(()=>{if(readLive(rd))readRound();},2200);});},350);
+    readNextT=afterVoice(()=>{if(readLive(rd))readRound();},2200);});},350);
 }
 /* a ghost hand that shows the sliding until the child has tried */
 function readHint(on){const h=$('readHand');if(!h)return;if(!on){h.classList.remove('on');clearTimeout(RD&&RD.hintT);return;}
@@ -187,9 +187,9 @@ function readPick(ok,el,o){
   if(ok){RD.done=true;el.classList.add('right');bigWin();award(RD.miss);levelFx($('readPrompt'),adapt('read',4,RD.miss===0));
     practice('read',RD.word.text,RD.word.text,RD.miss===0);
     const w=RD.word;
-    if(RD.kind==='read')readSaySlow(w.parts,w.text,k=>$('readWord').querySelectorAll('span').forEach((s,i)=>s.classList.toggle('lit',i===k)));
-    else sayAt(w.text,0.7);
-    const rd=RD;readNextT=setTimeout(()=>{if(readLive(rd))readRound();},RD.kind==='read'?3600:2200);}
+    const rd=RD,next=()=>{if(readLive(rd))readRound();};
+    if(RD.kind==='read')readSaySlow(w.parts,w.text,k=>$('readWord').querySelectorAll('span').forEach((s,i)=>s.classList.toggle('lit',i===k)),()=>{readNextT=afterVoice(next,800);});
+    else{sayAt(w.text,0.7);readNextT=afterVoice(next,2200);}}
   else{RD.miss++;nope();el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');
     const w=RD.word;
     if(RD.kind==='read'){if(RD.miss>=2)readSaySlow(w.parts,null,k=>$('readWord').querySelectorAll('span').forEach((s,i)=>s.classList.toggle('lit',i===k)));
