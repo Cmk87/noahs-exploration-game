@@ -8,7 +8,7 @@ const TABS=[
   {id:'read',  icon:'📚', es:'Leer',    en:'Reading', de:'Lesen',nb:"Lese"},
   {id:'words', icon:'🖼️', es:'Palabras',en:'Words',   de:'Wörter',nb:"Ord"},
   {id:'ear',   icon:'👂', es:'Escucha', en:'Listen',  de:'Hören',nb:"Lytte"},
-  {id:'nums',  icon:'🔢', es:'Números', en:'Numbers', de:'Zahlen',nb:"Tall"},
+  {id:'nums',  icon:'🔢', es:'Números y tiempo', en:'Numbers & time', de:'Zahlen & Zeit',nb:"Tall og tid"},
   {id:'act',   icon:'🦖', es:'Dino Show',en:'Dino Show',de:'Dino-Show',nb:"Dinoshow"},
   {id:'jobs',  icon:'👷', es:'Oficios', en:'Jobs',    de:'Berufe',nb:"Jobber"},
   {id:'space', icon:'🪐', es:'Espacio', en:'Space',   de:'Weltall',nb:"Verdensrommet"},
@@ -130,7 +130,7 @@ function showTab(id, opt){
 }
 function setLang(code,btn){
   bridgeStop();stopVoice();
-  if(typeof holdT!=='undefined'&&holdT){clearTimeout(holdT);holdT=null;const pr=$('praise');if(pr)pr.style.display='none';}   // praise pause of the old language
+  if(typeof holdT!=='undefined'&&holdT){holdT?.cancel();holdT=null;const pr=$('praise');if(pr)pr.style.display='none';}   // praise pause of the old language
   lang=code;
   document.documentElement.lang=code;
   try{localStorage.setItem('sl_current_lang',code);}catch(e){}
@@ -201,7 +201,7 @@ function applyLangs(){
 }
 
 /* the weekly note: plain words for a parent, from the practice journal (learn.js) and the day log */
-const PJ_ICON={nums:'🔢',time:'🕐',words:'🖼️',ear:'👂',art:'der/die/das',read:'📚',geoK:'🌍',geoF:'🏳️',geoC:'🗺️',geoO:'🌊',space:'🪐','jobs:need':'👷','jobs:thing':'👷','find:a':'🦁','find:p':'👥','find:v':'🚗','find:t':'🧰','find:d':'🦕','find:y':'🧒'};
+const PJ_ICON={count:'🔢',clock:'🕐',week:'📅',year:'🗓️',words:'🖼️',ear:'👂',art:'der/die/das',read:'📚',geoK:'🌍',geoF:'🏳️',geoC:'🗺️',geoO:'🌊',space:'🪐','jobs:need':'👷','jobs:thing':'👷','find:a':'🦁','find:p':'👥','find:v':'🚗','find:t':'🧰','find:d':'🦕','find:y':'🧒'};
 function renderNote(recs){
   let box=$('repNote');if(!box){box=document.createElement('div');box.id='repNote';$('repWords').after(box);}
   const T={es:{title:'📝 Nota de la semana',none:'Todavía nada: la nota se llena mientras juega.',tricky:'🔁 Todavía le cuesta',trickyI:'falladas estos 7 días y aún no acertadas dos veces seguidas; vuelven a salir enseguida',
@@ -724,7 +724,7 @@ function advTick(tab){
   st.got++;advSave();renderAdvBar();
   if(st.got<ADV_GOAL[tab])return;
   ADV.idx++;if(ADV.idx>=ADV.plan.length)ADV.done=true;advSave();
-  setTimeout(()=>advArrive(tab),2700);       // let the answer's own celebration finish first
+  afterVoice(()=>advArrive(tab),2700);       // let the answer's own celebration finish first, spoken to the end
 }
 function advArrive(tab){
   if(activeTab!==tab){if(ADV.done){if(!ADV.bonus){ADV.bonus=true;advSave();addPowerQuiet(10);}logDay().adv++;logSave();}return;}   // he has moved on: no yanking him back

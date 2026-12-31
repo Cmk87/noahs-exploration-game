@@ -391,7 +391,7 @@ function buildGeoModes(){
     b.onclick=()=>{ac();setGeoMode(m);};box.appendChild(b);});
 }
 function setGeoMode(m){
-  $('v-geo').classList.toggle('flagsOn',m==='flags');clearTimeout(geoT);GEO.hint=null;GEO.mode=m;GEO.target=null;GEO.sel=null;GEO.glow=null;GEO.selCont=null;buildGeoModes();$('geoFlags').innerHTML='';$('geoFlags').classList.remove('on');
+  $('v-geo').classList.toggle('flagsOn',m==='flags');geoT?.cancel();GEO.hint=null;GEO.mode=m;GEO.target=null;GEO.sel=null;GEO.glow=null;GEO.selCont=null;buildGeoModes();$('geoFlags').innerHTML='';$('geoFlags').classList.remove('on');
   $('geoLevel').style.visibility=m==='explore'?'hidden':'visible';
   if(m==='explore'){$('geoQ').textContent='';$('geoQ').classList.remove('on');flyTo(worldView());geoInfo(null);
     say({es:'¡Explora el mundo!',en:'Explore the world!',de:'Entdecke die Welt!',nb:"Utforsk verden!"}[lang]);return;}
@@ -462,7 +462,7 @@ function geoRight(){const key=GEO_KEY[GEO.mode]||'geoK',m=GEO.mode,ok=GEO.miss==
   const tier=course?countryTier(key):null;
   const change=adapt(key,SKILL_MAX[key],ok,tier);
   levelFx($('geoLevel'),course?tier-previous:change);
-  clearTimeout(geoT);geoT=setTimeout(()=>{if(activeTab==='geo'&&GEO.mode===m&&m!=='explore')geoAsk();},2600);}
+  geoT?.cancel();geoT=afterVoice(()=>{if(activeTab==='geo'&&GEO.mode===m&&m!=='explore')geoAsk();},2600);}
 function geoWrong(what,pl){GEO.miss++;nope();if(what)say(isNow(lang,pl)+what+'. '+GEO.q);else if(GEO.miss>=2)say(GEO.q);
   if(GEO.miss>=2&&(GEO.mode==='continents'||GEO.mode==='oceans')){GEO.hint=GEO.target;redraw();}}
 function answerCountry(c){
@@ -499,7 +499,7 @@ function answerFlag(a,b){
     say(isNow(lang,wn.pl)+wn.np+'. '+GEO.q);}
 }
 $('geoSay').onclick=()=>{ac();if(GEO.mode!=='explore'&&GEO.q)say(GEO.q);else{const t=$('geoName').textContent+'. '+$('geoText').textContent;say(t);}};
-function showGeo(quiz){clearTimeout(geoT);
+function showGeo(quiz){geoT?.cancel();
   buildGeoModes();fitMap();
   if(quiz){setGeoMode('countries');return;}
   if(GEO.mode==='explore'){geoInfo(GEO.sel&&C_BY[GEO.sel]?{country:C_BY[GEO.sel]}:null);$('geoLevel').style.visibility='hidden';}

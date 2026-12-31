@@ -51,7 +51,7 @@ The tabs are big icons that all fit on one row; tapping one also says its name.
 | ✍️ Write | A menu of short words (cat, Hund, sol…), lowercase, capitals or digits, then trace them with stroke order and arrows |
 | 🖼️ Words | "Where is the …?" picture quiz, 15 categories, ~370 words, 8 difficulty levels |
 | 👂 Listen | Hear a word, tap the picture, 6 levels up to sound-alike distractors |
-| 🔢 Numbers | 🔢 Count: how many, which side has more/fewer, tap the number, add and take away (5 levels, up to 10); 🕐 Time: the week with today marked, times of day, seasons, full hours on a clock (3 levels); ✍️ opens number tracing. Answers are pictures, numbers or clocks, so no reading is needed. Can be a stop in the daily adventure (`js/numbers.js`) |
+| 🔢 Numbers & time | Five tabs, each with its own slow ladder (a step up only after about three first-try right answers in a row, a step back after a miss; the newest kind of question comes most often, older kinds stay mixed in). 🔢 Numbers (8 steps): count to 5, to 7 and more/fewer, to 10 and tap the number, plus up to 3, plus up to 5, take away from 5, plus up to 10, take away from 9. 🕐 Clock (4): times of day, the clock at 12/3/6/9, every full hour, half past. 📅 Week (4): once a day “today is …, tomorrow is …”, then find the day, which day is today, tomorrow/yesterday, the day after/before. 🗓️ Year (4): once a day the month and the year, then seasons, find the month and which month it is, the month after and the season of a month, the month before and which year it is / comes next. ✍️ opens number tracing. The next question always waits until the voice has finished.
 | 🦖 Dino Show | Verbs and adjectives acted out by an animated dino (43 verbs, 22 adjectives); "how many dinos…?" (plural verbs) and "who is NOT…?" (negation) rounds; answers echoed as full sentences; 🎮 free-play sentence builder; act-it-out breaks |
 | 🪐 Space | Orrery of the solar system, plus a planets grid and famous space pictures, with a quiz |
 | 🌍 World | Starts with familiar countries and frames the country and its neighbors. The map can still be zoomed and explored, and the continent, flag, and ocean quizzes have their own buttons. Antarctica is a tappable ice cap |
@@ -249,7 +249,10 @@ The 🚨 button in the town (and now and then the town by itself) starts an emer
 calling for help, the fire engine races out of the station (tapping the station sends it at once), raises its
 ladder, and two firefighters spray thick jets of water; every tap on a flame helps, and once it flares up again.
 Police: a robber runs out of the bank in the Wild West town with a bag of gold coins; the police car chases him
-round the block, a tap catches him, and the police drive him to the jail next door. Nobody is hurt.
+round the block, a tap catches him, and the police drive him to the jail next door. His big sack has a $ on it
+and gold coins peeking out; coins fall out as he runs and leave a trail on the street. Whenever an emergency
+starts, the camera flies there and follows the action (robber and car, then the car to the jail; `FOLLOW` in
+`js/city.js`); dragging or pinching the map takes the camera back. Nobody is hurt.
 The dino valley is a park (`js/city-valley.js`): an electric fence all round, a grand gate with torches in the
 middle of the south side that opens with a welcome, the jeep trail winding through the valley, and warning lamps
 and a siren on the gate when the T. rex chases the jeep.

@@ -379,8 +379,8 @@ function wordLaunchHide(){
   const box=document.getElementById('wordLaunch');if(box)box.classList.remove('on');
 }
 function wordLaunchArm(){
-  clearTimeout(holdT);
-  holdT=setTimeout(()=>{
+  holdT?.cancel();
+  holdT=afterVoice(()=>{
     const p=document.getElementById('praise');if(p)p.style.display='none';
     wordLaunchHide();
     if(typeof advance==='function')advance();
@@ -396,17 +396,17 @@ function wlFrame(){
   }
 }
 function wlGo(){
-  clearTimeout(holdT);
+  holdT?.cancel();
   WL.celebrated=true;
   bigWin();beep(880,0,0.12,'square',0.12);
   rainEmoji(['🚀','⭐'],10);
   say(WL_YAY[lang]);
   const btn=document.getElementById('wlBtn');if(btn)btn.classList.add('fly');
-  setTimeout(()=>{
+  afterVoice(()=>{
     if(btn)btn.classList.remove('fly');
     wordLaunchHide();
     const p=document.getElementById('praise');if(p)p.style.display='none';
-    clearTimeout(holdT);
+    holdT?.cancel();
     if(activeTab==='trace'&&typeof advance==='function')advance();
   },900);
 }
@@ -415,7 +415,7 @@ wlBtn.addEventListener('pointerdown',e=>{
   if(!WL.on||WL.phase==='fly')return;
   e.preventDefault();e.stopPropagation();
   try{wlBtn.setPointerCapture(e.pointerId);}catch(err){}
-  ac();clearTimeout(holdT);pumpDown(WL);wlFrame();playKick();
+  ac();holdT?.cancel();pumpDown(WL);wlFrame();playKick();
 });
 function wlUp(){
   if(!WL.holding)return;

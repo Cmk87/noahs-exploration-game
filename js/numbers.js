@@ -5,8 +5,18 @@
    Everything is answered by tapping a picture, a number or a clock, so it
    works before he can read. Levels adapt like the other games (sl_skill).
 ============================================================= */
-SKILL_START.nums={es:1,en:1,de:1,nb:1};SKILL_MAX.nums=5;
+SKILL_START.nums={es:1,en:1,de:1,nb:1};SKILL_MAX.nums=5;   // old levels, kept so old saves still read
 SKILL_START.time={es:1,en:1,de:1,nb:1};SKILL_MAX.time=3;
+/* Four small ladders that climb slowly (see SKILL_SLOW in js/learn.js): a new step only after a few right answers
+   in a row, and one step back after a miss. Each step brings one new kind of question; the older kinds stay mixed in.
+   🔢 count  1 count to 5 · 2 to 7, more/fewer · 3 to 10, find the number · 4 plus up to 3 (1 + 1 = 2) · 5 plus up to 5
+            6 take away from 5 or less · 7 plus up to 10 · 8 take away from up to 9
+   🕐 clock  1 morning/midday/evening/night · 2 the clock at 12, 3, 6 and 9 · 3 every full hour · 4 half past
+   📅 week   (every day starts with "today is …, tomorrow is …") 1 find the day · 2 which day is today · 3 tomorrow, yesterday
+            4 the day after / before any day
+   🗓️ year   (every day starts with the month and the year) 1 seasons · 2 find the month, which month is now
+            3 the month after, the season of a month · 4 the month before, which year is now / next */
+for(const [k,m] of [['count',8],['clock',4],['week',4],['year',4]]){SKILL_START[k]={es:1,en:1,de:1,nb:1};SKILL_MAX[k]=m;SKILL_SLOW[k]=1;}
 const NUM_W={es:['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce'],
   en:['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'],
   de:['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'],
@@ -23,7 +33,8 @@ const NUM_TXT={
   right:{es:'¡Muy bien!',en:'Well done!',de:'Super!',nb:'Kjempebra!'},
   isMore:{es:'{a} es más que {b}.',en:'{a} is more than {b}.',de:'{a} ist mehr als {b}.',nb:'{a} er mer enn {b}.'},
   isLess:{es:'{b} es menos que {a}.',en:'{b} is less than {a}.',de:'{b} ist weniger als {a}.',nb:'{b} er mindre enn {a}.'},
-  modes:{count:{es:'Contar',en:'Count',de:'Zählen',nb:'Telle'},time:{es:'Hora',en:'Time',de:'Zeit',nb:'Tid'},write:{es:'Escribir',en:'Write',de:'Schreiben',nb:'Skrive'}}
+  modes:{count:{es:'Números',en:'Numbers',de:'Zahlen',nb:'Tall'},clock:{es:'Reloj',en:'Clock',de:'Uhr',nb:'Klokka'},week:{es:'Semana',en:'Week',de:'Woche',nb:'Uke'},
+    year:{es:'Año',en:'Year',de:'Jahr',nb:'År'},write:{es:'Escribir',en:'Write',de:'Schreiben',nb:'Skrive'}}
 };
 /* ---- time of day, seasons, clock ---- */
 const DAYPARTS=[
@@ -58,11 +69,37 @@ function hourWords(h,L){
   return 'klokka '+(h===1?'ett':NUM_W.nb[h]);
 }
 const TODAY_TXT={es:'Hoy es {d}. Mañana es {m}.',en:'Today is {d}. Tomorrow is {m}.',de:'Heute ist {d}. Morgen ist {m}.',nb:'I dag er det {d}. I morgen er det {m}.'};
-const TOMORROW_Q={es:'Hoy es {d}. ¿Qué día es mañana?',en:'Today is {d}. Which day is tomorrow?',de:'Heute ist {d}. Welcher Tag ist morgen?',nb:'I dag er det {d}. Hvilken dag er det i morgen?'};
+/* half past: the hour hand between {h} and the next hour */
+function halfWords(h,L){const nx=h%12+1;
+  if(L==='es')return (h===1?'la una':'las '+NUM_W.es[h])+' y media';
+  if(L==='en')return 'half past '+NUM_W.en[h];
+  if(L==='de')return 'halb '+NUM_W.de[nx];
+  return 'klokka halv '+(nx===1?'ett':NUM_W.nb[nx]);
+}
+const timeWords=(h,half,L)=>half?halfWords(h,L):hourWords(h,L);
+const WK={find:{es:'Toca el {d}.',en:'Tap {d}.',de:'Tippe auf {d}.',nb:'Trykk på {d}.'},
+  today:{es:'¿Qué día es hoy?',en:'Which day is it today?',de:'Welcher Tag ist heute?',nb:'Hvilken dag er det i dag?'},
+  isToday:{es:'Hoy es {d}.',en:'Today is {d}.',de:'Heute ist {d}.',nb:'I dag er det {d}.'},
+  tomorrow:{es:'¿Qué día es mañana?',en:'Which day is tomorrow?',de:'Welcher Tag ist morgen?',nb:'Hvilken dag er det i morgen?'},
+  yesterday:{es:'¿Qué día fue ayer?',en:'Which day was yesterday?',de:'Welcher Tag war gestern?',nb:'Hvilken dag var det i går?'},
+  after:{es:'¿Qué día va después del {d}?',en:'Which day comes after {d}?',de:'Welcher Tag kommt nach {d}?',nb:'Hvilken dag kommer etter {d}?'},
+  before:{es:'¿Qué día va antes del {d}?',en:'Which day comes before {d}?',de:'Welcher Tag kommt vor {d}?',nb:'Hvilken dag kommer før {d}?'}};
+const YR={nowM:{es:'Ahora es {m}.',en:'It is {m} now.',de:'Jetzt ist {m}.',nb:'Nå er det {m}.'},
+  nowY:{es:'Estamos en el año {y}.',en:'The year is {y}.',de:'Wir haben das Jahr {y}.',nb:'Vi er i år {y}.'},
+  find:{es:'Toca {m}.',en:'Tap {m}.',de:'Tippe auf {m}.',nb:'Trykk på {m}.'},
+  month:{es:'¿En qué mes estamos?',en:'Which month is it now?',de:'Welcher Monat ist jetzt?',nb:'Hvilken måned er det nå?'},
+  after:{es:'¿Qué mes va después de {m}?',en:'Which month comes after {m}?',de:'Welcher Monat kommt nach {m}?',nb:'Hvilken måned kommer etter {m}?'},
+  before:{es:'¿Qué mes va antes de {m}?',en:'Which month comes before {m}?',de:'Welcher Monat kommt vor {m}?',nb:'Hvilken måned kommer før {m}?'},
+  season:{es:'¿En qué estación está {m}?',en:'Which season is {m} in?',de:'In welcher Jahreszeit ist {m}?',nb:'Hvilken årstid er {m} i?'},
+  year:{es:'¿En qué año estamos?',en:'Which year is it?',de:'Welches Jahr haben wir?',nb:'Hvilket år er det nå?'},
+  next:{es:'¿Qué año viene después?',en:'Which year comes next?',de:'Welches Jahr kommt als Nächstes?',nb:'Hvilket år kommer etterpå?'}};
+const MONTH_IC=['⛄','❄️','🌱','🌷','🌸','🍓','☀️','🏖️','🍎','🎃','🍂','🎄'];
+const monthName=(m,L)=>new Date(2026,m,15).toLocaleDateString(NLOC[L],{month:'long'});
+const seasonOfMonth=m=>seasonNow(new Date(2026,m,15));
 const NLOC={es:'es-ES',en:'en-GB',de:'de-DE',nb:'nb-NO'};
 const dayName=(d,L,len)=>d.toLocaleDateString(NLOC[L],{weekday:len||'long'});
 
-let numMode='count',NR=null,numT=0,numWeekSaid='';
+let numMode='count',NR=null,numT=0,numWeekSaid='',numYearSaid='';
 const numSay=t=>say(t);
 /* run fn once the voice has finished (and at least minMs have passed), so nothing gets cut off mid-sentence.
    Gives up waiting after 14 s in case a browser never reports the end. */
@@ -74,7 +111,7 @@ const numWord=n=>NUM_W[lang][n];
 
 function buildNumModes(){
   const box=$('numModes');box.innerHTML='';
-  [['count','🔢'],['time','🕐'],['write','✍️']].forEach(([k,ic])=>{
+  [['count','🔢'],['clock','🕐'],['week','📅'],['year','🗓️'],['write','✍️']].forEach(([k,ic])=>{
     const b=document.createElement('button');b.type='button';b.className='seg'+(numMode===k?' on':'');
     b.textContent=ic+' '+NUM_TXT.modes[k][lang];
     b.onclick=()=>{ac();if(k==='write'){showTab('trace',{traceMode:'123'});return;}numMode=k;buildNumModes();numRound();};
@@ -88,13 +125,16 @@ function showNums(){
 function numClear(){clearTimeout(numT);$('numStage').innerHTML='';$('numGrid').innerHTML='';$('numGrid').className='';}
 function numRound(){
   numClear();
-  if(numMode==='time')return numTimeRound();
-  const L=level('nums',5);$('numLevel').textContent='🔢 '+L;
+  if(numMode==='clock')return clockRound();
+  if(numMode==='week')return weekRound();
+  if(numMode==='year')return yearRound();
+  const L=level('count',8);$('numLevel').textContent='🔢 '+L;
+  /* the newest kind of question comes most often, the older ones stay mixed in */
   const r=Math.random();
-  if(L>=5&&r<0.3)return numMinusRound(L);
-  if(L>=4&&r<0.35)return numPlusRound(L);
-  if(L>=3&&r<0.25)return numFindRound(L);
-  if(L>=2&&r<0.3)return numCompareRound(L);
+  if(L>=6&&r<0.3)return numMinusRound(L);
+  if(L>=4&&r<(L>=6?0.55:0.45))return numPlusRound(L);
+  if(L>=3&&r<(L>=4?0.62:0.35))return numFindRound(L);
+  if(L>=2&&r<(L>=3?0.78:0.4))return numCompareRound(L);
   numCountRound(L);
 }
 /* objects in rows of five, so a group can be seen at a glance */
@@ -131,8 +171,8 @@ function countAloud(n){
   return n*520+900;
 }
 function numCompareRound(L){
-  const big=L>=4?2+Math.floor(Math.random()*7):3+Math.floor(Math.random()*5),gap=L>=4?1+Math.floor(Math.random()*2):2+Math.floor(Math.random()*2);
-  const small=Math.max(1,big-gap),askMore=L<4||Math.random()<0.6,leftBig=Math.random()<0.5,thing=pick(NUM_THINGS);
+  const big=L>=6?2+Math.floor(Math.random()*7):3+Math.floor(Math.random()*5),gap=L>=6?1+Math.floor(Math.random()*2):2+Math.floor(Math.random()*2);
+  const small=Math.max(1,big-gap),askMore=L<5||Math.random()<0.6,leftBig=Math.random()<0.5,thing=pick(NUM_THINGS);
   NR={kind:'compare',miss:0,done:false,key:askMore?'more':'less'};
   const g=$('numGrid');g.className='numSides';
   [leftBig?big:small,leftBig?small:big].forEach(n=>{const b=document.createElement('button');b.type='button';b.className='numSide';b.appendChild(numPile(n,thing));
@@ -151,17 +191,17 @@ function numFindRound(L){
 function numSum(a,op,b){const d=document.createElement('div');d.className='numSum';d.innerHTML=`<b>${a}</b><i>${op}</i><b class="numSumB">${b}</b><i>=</i><b class="numSumQ">?</b>`;return d;}
 function numSumDone(n){const q=document.querySelector('#numStage .numSumQ');if(q){q.textContent=n;q.classList.add('ok');}}
 function numPlusRound(L){
-  const total=2+Math.floor(Math.random()*(L>=5?9:4)),a=1+Math.floor(Math.random()*(total-1)),b=total-a,thing=pick(NUM_THINGS);
+  const mx=L>=7?10:L>=5?5:3,total=2+Math.floor(Math.random()*(mx-1)),a=1+Math.floor(Math.random()*(total-1)),b=total-a,thing=pick(NUM_THINGS);
   NR={kind:'plus',n:total,miss:0,done:false,key:a+'+'+b};
   const st=$('numStage');st.appendChild(numSum(a,'+',b));st.appendChild(numPile(a,thing));st.insertAdjacentHTML('beforeend','<span class="numSign">+</span>');st.appendChild(numPile(b,thing));
-  numDigits(numOptions(total,10,L>=5?4:3),total,()=>{numSumDone(total);return countAloud(total);},a+' + '+b);
+  numDigits(numOptions(total,mx+1,L>=7?4:3),total,()=>{numSumDone(total);return countAloud(total);},a+' + '+b);
   numAsk(numFill(NUM_TXT.plus[lang],{a:numWord(a),b:numWord(b)}));
 }
 function numMinusRound(L){
-  const a=3+Math.floor(Math.random()*7),b=1+Math.floor(Math.random()*Math.min(4,a-1)),left=a-b,thing=pick(NUM_THINGS);
+  const top=L>=8?9:5,a=3+Math.floor(Math.random()*(top-2)),b=1+Math.floor(Math.random()*Math.min(L>=8?4:2,a-1)),left=a-b,thing=pick(NUM_THINGS);
   NR={kind:'minus',n:left,miss:0,done:false,key:a+'-'+b};
   const st=$('numStage');st.appendChild(numSum(a,'−',b));st.appendChild(numPile(a,thing,'minus'));
-  numDigits(numOptions(left,10,4),left,()=>{numSumDone(left);return countAloud(left);},a+' − '+b);
+  numDigits(numOptions(left,top,L>=8?4:3),left,()=>{numSumDone(left);return countAloud(left);},a+' − '+b);
   numAsk(numFill(NUM_TXT[b===1?'minus1':'minus'][lang],{a:numWord(a),b:numWord(b)}));
   /* the ones that go away get a red cross and slide off, one by one, while "… go away" is said;
      a faint ghost stays behind so it is clear where they were, and only the bright ones are counted */
@@ -174,7 +214,7 @@ function numPick(ok,el,onRight,label){
   ac();if(!NR||NR.done)return;
   if(ok){
     NR.done=true;el.classList.add('right');bigWin();
-    const mode=numMode==='time'?'time':'nums';
+    const mode=numMode==='write'?'count':numMode;
     award(NR.miss);practice(mode,NR.key,label,NR.miss===0);
     levelFx($('numLevel'),adapt(mode,SKILL_MAX[mode],NR.miss===0));
     let wait=1800;
@@ -184,7 +224,7 @@ function numPick(ok,el,onRight,label){
     NR.miss++;nope();el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),450);
     if(NR.kind==='count'||NR.kind==='plus'||NR.kind==='minus'){if(NR.miss>=2)countHint();}
     setTimeout(()=>{if(activeTab==='nums'&&NR&&!NR.done)numSay(NR.q);},500);
-    if(NR.miss>=3)[...document.querySelectorAll('#numGrid button,.numWeek .numDay')].forEach(b=>{if(b.dataset.ok==='1')b.classList.add('hint');});
+    if(NR.miss>=3)[...document.querySelectorAll('#numGrid button,.numWeek .numDay,.numMonth')].forEach(b=>{if(b.dataset.ok==='1')b.classList.add('hint');});
   }
 }
 /* a gentle hint: the objects light up one by one, silently, so they can be counted */
@@ -193,40 +233,94 @@ function countHint(){
   objs.forEach((o,i)=>setTimeout(()=>{o.classList.add('lit');setTimeout(()=>o.classList.remove('lit'),500);},i*380));
 }
 
-/* ---------------- 🕐 time ---------------- */
+/* ---------------- 📅 the week ---------------- */
+const weekDate=i=>{const now=new Date(),d=new Date(now);d.setDate(now.getDate()-((now.getDay()+6)%7)+i);return d;};   // this week, 0 = Monday
+const todayIdx=()=>(new Date().getDay()+6)%7;
 function weekStrip(){
-  const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
   const strip=document.createElement('div');strip.className='numWeek';
-  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const b=document.createElement('button');b.type='button';
-    b.className='numDay d'+i+(d.toDateString()===now.toDateString()?' today':'');b.textContent=dayName(d,lang,'short');
-    b.dataset.i=i;b.onclick=()=>{ac();if(NR&&NR.kind==='tomorrow'&&!NR.done){numPick(b.dataset.ok==='1',b,()=>{say(NR.line);return 2600;},dayName(d,lang));return;}
+  for(let i=0;i<7;i++){const d=weekDate(i),b=document.createElement('button');b.type='button';
+    b.className='numDay d'+i+(i===todayIdx()?' today':'');b.textContent=dayName(d,lang,'short');b.dataset.i=i;
+    b.onclick=()=>{ac();if(NR&&NR.pick&&!NR.done){numPick(b.dataset.ok==='1',b,()=>{say(NR.line);return 1500;},NR.line);return;}
       say(dayName(d,lang));if(NR&&NR.kind==='week')numWeekNext();};strip.appendChild(b);}
   return strip;
 }
-function numTimeRound(){
-  const L=level('time',3);$('numLevel').textContent='🕐 '+L;
-  /* once a day per language: what day it is today and tomorrow */
-  const now=new Date(),tm=new Date(now);tm.setDate(now.getDate()+1);
-  const todayLine=numFill(TODAY_TXT[lang],{d:dayName(now,lang),m:dayName(tm,lang)});
-  const tag=today()+lang;
-  if(numWeekSaid!==tag){numWeekSaid=tag;$('numStage').appendChild(weekStrip());   // the week only goes with "today is …", not with the clock or season questions
-    NR={kind:'week',done:true,q:todayLine};$('numQ').textContent=todayLine;numT=setTimeout(()=>{if(activeTab==='nums'){say(todayLine);numWeekNext();}},350);return;}
-  const r=Math.random();
-  if(r<0.15)return numTomorrowRound();
-  if(L>=2&&r<0.35)return numClockRound();
-  if(r<0.6||L===1&&r<0.7)return numPickRound(DAYPARTS,'daypart');
-  if(L>=2&&r<0.72)return numSeasonNowRound();
-  numPickRound(SEASONS,'season');
+/* once a day per language: what day it is today and tomorrow; it stays until the voice is done and the days are left alone */
+function weekIntro(){
+  const todayLine=numFill(TODAY_TXT[lang],{d:dayName(weekDate(todayIdx()),lang),m:dayName(new Date(Date.now()+864e5),lang)});
+  const st=weekStrip();st.classList.add('big');$('numStage').appendChild(st);
+  NR={kind:'week',done:true,q:todayLine};$('numQ').textContent=todayLine;numT=setTimeout(()=>{if(activeTab==='nums'){say(todayLine);numWeekNext();}},350);
 }
-/* after "today is …": move on only once the voice is quiet and the days have not been tapped for a while */
-function numWeekNext(){numAfterVoice(()=>{numT=setTimeout(()=>{if(activeTab==='nums'&&numMode==='time'&&NR&&NR.kind==='week')numRound();},2500);},1500);}
-/* which day is tomorrow? today is marked with a star, he taps the next day */
-function numTomorrowRound(){
-  const now=new Date(),tm=new Date(now);tm.setDate(now.getDate()+1);
-  const strip=weekStrip(),ti=(tm.getDay()+6)%7;strip.classList.add('big');$('numStage').appendChild(strip);
-  strip.querySelectorAll('.numDay').forEach(b=>{b.dataset.ok=+b.dataset.i===ti?'1':'';if(b.classList.contains('today'))b.insertAdjacentHTML('afterbegin','<span class="numStar">⭐</span>');});
-  NR={kind:'tomorrow',miss:0,done:false,key:'tomorrow',line:numFill(TODAY_TXT[lang],{d:dayName(now,lang),m:dayName(tm,lang)})};
-  numAsk(numFill(TOMORROW_Q[lang],{d:dayName(now,lang)}));
+function numWeekNext(){numAfterVoice(()=>{numT=setTimeout(()=>{if(activeTab==='nums'&&NR&&(NR.kind==='week'||NR.kind==='year'))numRound();},2500);},1500);}
+/* a question answered by tapping a day: big buttons; today has a star when the question is about tomorrow or yesterday */
+function weekAsk(ans,q,{star,plain}={}){
+  const strip=weekStrip();strip.classList.add('big');$('numStage').appendChild(strip);
+  strip.querySelectorAll('.numDay').forEach(b=>{b.dataset.ok=+b.dataset.i===ans?'1':'';
+    if(b.classList.contains('today')){if(plain)b.classList.remove('today');else if(star)b.insertAdjacentHTML('afterbegin','<span class="numStar">⭐</span>');}});
+  NR.pick=1;NR.line=dayName(weekDate(ans),lang);NR.line=NR.line.charAt(0).toUpperCase()+NR.line.slice(1)+'!';
+  numAsk(q);
+}
+function weekRound(){
+  const L=level('week',4);$('numLevel').textContent='📅 '+L;
+  const tag=today()+lang;if(numWeekSaid!==tag){numWeekSaid=tag;return weekIntro();}
+  const t=todayIdx(),dn=i=>dayName(weekDate(i),lang),r=Math.random(),isT=numFill(WK.isToday[lang],{d:dn(t)});
+  let kind=L>=4&&r<0.55?(Math.random()<0.5?'after':'before'):L>=3&&r<0.7?(Math.random()<0.55?'tomorrow':'yesterday'):L>=2&&r<0.8?'today':'find';
+  NR={kind:'wk-'+kind,miss:0,done:false,key:'week:'+kind};
+  if(kind==='find'){const i=Math.floor(Math.random()*7);NR.key+=i;return weekAsk(i,numFill(WK.find[lang],{d:dn(i)}));}
+  if(kind==='today')return weekAsk(t,WK.today[lang],{plain:1});
+  if(kind==='tomorrow')return weekAsk((t+1)%7,isT+' '+WK.tomorrow[lang],{star:1});
+  if(kind==='yesterday')return weekAsk((t+6)%7,isT+' '+WK.yesterday[lang],{star:1});
+  const i=Math.floor(Math.random()*7),ans=kind==='after'?(i+1)%7:(i+6)%7;
+  weekAsk(ans,numFill(WK[kind][lang],{d:dn(i)}),{plain:1});
+}
+
+/* ---------------- 🗓️ the year: months, seasons, the year ---------------- */
+function monthGrid(mark){
+  const g=document.createElement('div');g.className='numMonths';
+  for(let m=0;m<12;m++){const b=document.createElement('button');b.type='button';b.className='numMonth s-'+seasonOfMonth(m)+(mark&&m===new Date().getMonth()?' now':'');
+    b.innerHTML=`<span>${MONTH_IC[m]}</span><b>${monthName(m,lang)}</b>`;b.dataset.m=m;
+    b.onclick=()=>{ac();if(NR&&NR.pick&&!NR.done){numPick(b.dataset.ok==='1',b,()=>{say(NR.line);return 1500;},NR.line);return;}
+      say(monthName(m,lang));if(NR&&NR.kind==='year')numWeekNext();};g.appendChild(b);}
+  return g;
+}
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function yearIntro(){
+  const now=new Date(),line=numFill(YR.nowM[lang],{m:monthName(now.getMonth(),lang)})+' '+numFill(YR.nowY[lang],{y:now.getFullYear()});
+  $('numStage').appendChild(monthGrid(true));
+  NR={kind:'year',done:true,q:line};$('numQ').textContent=line;numT=setTimeout(()=>{if(activeTab==='nums'){say(line);numWeekNext();}},350);
+}
+function monthAsk(ans,q){
+  const g=monthGrid(false);$('numStage').appendChild(g);
+  g.querySelectorAll('.numMonth').forEach(b=>b.dataset.ok=+b.dataset.m===ans?'1':'');
+  NR.pick=1;NR.line=cap(monthName(ans,lang))+'!';numAsk(q);
+}
+function yearDigits(y){
+  const g=$('numGrid');g.className='numDigits n3 wide';
+  shuffle([y-1,y,y+1]).forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='numDigit';b.textContent=n;b.style.animationDelay=(i*0.05)+'s';
+    b.dataset.ok=n===y?'1':'';b.onclick=()=>numPick(n===y,b,()=>{say(n+'!');return 1400;},String(n));g.appendChild(b);});
+}
+function yearRound(){
+  const L=level('year',4);$('numLevel').textContent='🗓️ '+L;
+  const tag=today()+lang;if(numYearSaid!==tag){numYearSaid=tag;return yearIntro();}
+  const now=new Date(),cm=now.getMonth(),r=Math.random(),mn=m=>monthName(m,lang);
+  let kind=L>=4&&r<0.4?pick(['before','year','next']):L>=3&&r<0.6?pick(['after','season']):L>=2&&r<0.65?(Math.random()<0.7?'find':'month'):Math.random()<0.75?'seasons':'seasonNow';
+  NR={kind:'yr-'+kind,miss:0,done:false,key:'year:'+kind};
+  if(kind==='seasons')return numPickRound(SEASONS,'season');
+  if(kind==='seasonNow')return numSeasonNowRound();
+  if(kind==='find'){const m=Math.floor(Math.random()*12);NR.key+=m;return monthAsk(m,numFill(YR.find[lang],{m:mn(m)}));}
+  if(kind==='month')return monthAsk(cm,YR.month[lang]);
+  if(kind==='after'||kind==='before'){const m=Math.floor(Math.random()*12);return monthAsk(kind==='after'?(m+1)%12:(m+11)%12,numFill(YR[kind][lang],{m:mn(m)}));}
+  if(kind==='season'){const m=Math.floor(Math.random()*12);NR.key+=m;picCards(SEASONS,seasonOfMonth(m));return numAsk(numFill(YR.season[lang],{m:mn(m)}));}
+  const y=now.getFullYear();
+  if(kind==='year'){yearDigits(y);return numAsk(YR.year[lang]);}
+  yearDigits(y+1);$('numStage').insertAdjacentHTML('beforeend',`<div class="numBigQ numYear">${y} ➜ ?</div>`);numAsk(YR.next[lang]);
+}
+
+/* ---------------- 🕐 the clock ---------------- */
+function clockRound(){
+  const L=level('clock',4);$('numLevel').textContent='🕐 '+L;
+  const r=Math.random();
+  if(L===1||(L===2&&r<0.3)||(L===3&&r<0.2)||(L===4&&r<0.12))return numPickRound(DAYPARTS,'daypart');
+  numClockRound(L);
 }
 function picCards(list,answerK,onLabel){
   const g=$('numGrid');g.className='numPics';
@@ -244,22 +338,24 @@ function numSeasonNowRound(){
   const k=seasonNow();NR={kind:'season',miss:0,done:false,key:'season:now'};
   picCards(SEASONS,k);numAsk(SEASON_NOW[lang]);
 }
-function clockSVG(h){
-  const a=h%12*30*Math.PI/180,hx=50+Math.sin(a)*22,hy=50-Math.cos(a)*22;
+function clockSVG(h,half){
+  const a=(h%12+(half?0.5:0))*30*Math.PI/180,hx=50+Math.sin(a)*22,hy=50-Math.cos(a)*22,my=half?86:14;
   let ticks='';for(let i=0;i<12;i++){const t=i*30*Math.PI/180;ticks+=`<line x1="${50+Math.sin(t)*38}" y1="${50-Math.cos(t)*38}" x2="${50+Math.sin(t)*43}" y2="${50-Math.cos(t)*43}" stroke="#05060F" stroke-width="${i%3?2:4}" stroke-linecap="round"/>`;}
   let nums='';[12,3,6,9].forEach(n=>{const t=n%12*30*Math.PI/180;nums+=`<text x="${50+Math.sin(t)*30}" y="${50-Math.cos(t)*30+5}" font-size="13" font-weight="800" text-anchor="middle" fill="#05060F">${n}</text>`;});
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#05060F" stroke-width="5"/>${ticks}${nums}
-    <line x1="50" y1="50" x2="50" y2="14" stroke="#2F7FE0" stroke-width="4" stroke-linecap="round"/>
+    <line x1="50" y1="50" x2="50" y2="${my}" stroke="#2F7FE0" stroke-width="4" stroke-linecap="round"/>
     <line x1="50" y1="50" x2="${hx}" y2="${hy}" stroke="#E8445A" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="4.5" fill="#05060F"/></svg>`;
 }
-function numClockRound(){
-  const h=1+Math.floor(Math.random()*12),opts=new Set([h]);
-  while(opts.size<3)opts.add(1+Math.floor(Math.random()*12));
-  NR={kind:'clock',miss:0,done:false,key:'clock'+h};
-  const g=$('numGrid');g.className='numClocks';
-  shuffle([...opts]).forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='numClock';b.style.animationDelay=(i*0.05)+'s';
-    b.innerHTML=clockSVG(x);b.dataset.ok=x===h?'1':'';b.setAttribute('aria-label',hourWords(x,lang));
-    b.onclick=()=>numPick(x===h,b,()=>{say(hourWords(h,lang)+'!');return 1400;},hourWords(h,lang));g.appendChild(b);});
-  numAsk(numFill(CLOCK_Q[lang],{h:hourWords(h,lang)}));
+function numClockRound(L){
+  L=L||level('clock',4);
+  const hours=L<=2?[12,3,6,9]:[1,2,3,4,5,6,7,8,9,10,11,12],half=L>=4&&Math.random()<0.55,h=pick(hours),key=t=>t.h+(t.half?'.5':'');
+  const ans={h,half},opts=[ans],seen=new Set([key(ans)]);
+  for(let g=0;opts.length<3&&g<99;g++){const t={h:pick(hours),half:L>=4&&Math.random()<0.5};if(!seen.has(key(t))){seen.add(key(t));opts.push(t);}}
+  NR={kind:'clock',miss:0,done:false,key:'clock'+key(ans)};
+  const g=$('numGrid'),words=timeWords(h,half,lang);g.className='numClocks';
+  shuffle(opts).forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='numClock';b.style.animationDelay=(i*0.05)+'s';
+    const ok=key(x)===key(ans);b.innerHTML=clockSVG(x.h,x.half);b.dataset.ok=ok?'1':'';b.setAttribute('aria-label',timeWords(x.h,x.half,lang));
+    b.onclick=()=>numPick(ok,b,()=>{say(words+'!');return 1400;},words);g.appendChild(b);});
+  numAsk(numFill(CLOCK_Q[lang],{h:words}));
 }
-$('numAgain').onclick=()=>{ac();if(NR&&NR.q)numSay(NR.q);else if(numMode==='time')numRound();};
+$('numAgain').onclick=()=>{ac();if(NR&&NR.q)numSay(NR.q);else numRound();};

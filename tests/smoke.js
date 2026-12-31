@@ -874,7 +874,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
        newRound(); if (!target || artMode || plMode) { i--; continue; }
        const t = target; order.push(t.e);
        if (i === 1) { missed = t.e; cards().find(c => !c.textContent.includes(t.e)).click(); }
-       cards().find(c => c.textContent.includes(t.e)).click(); clearTimeout(roundT);
+       cards().find(c => c.textContent.includes(t.e)).click(); roundT?.cancel();
      }
      const back = order.indexOf(missed, 2);
      showTab('parent'); const note = document.getElementById('repNote').textContent; showTab('home');
@@ -970,7 +970,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
       for (let i = 0; i < steps; i++) finishItem();
       const praised = document.getElementById('wordText').textContent;
       const face = document.getElementById('face').textContent;
-      clearTimeout(holdT);
+      holdT?.cancel();
       document.getElementById('praise').style.display = 'none';
       showTab('home');
       setLang('de', document.getElementById('de'));

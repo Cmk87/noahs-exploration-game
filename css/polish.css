@@ -947,3 +947,18 @@ button{touch-action:manipulation}
 .numWeek.big .numDay{flex:0 0 calc(25% - 8px);max-width:none;padding:16px 0;font-size:20px;position:relative}
 .numWeek.big .numDay.today{transform:scale(1.08)}
 .numStar{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:20px}
+/* numbers & time: five small tabs fit on a phone */
+#numModes{flex-wrap:wrap;justify-content:center}
+#numModes .seg{padding:6px 9px;font-size:14px}
+/* the months: twelve chips, coloured by season; this month glows */
+.numMonths{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;max-width:460px}
+.numMonth{display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid var(--ink);border-radius:12px;padding:6px 2px;cursor:pointer;color:var(--ink);
+  font:800 13px/1.1 'Baloo 2',system-ui,sans-serif;text-transform:capitalize;animation:cardIn .35s both}
+.numMonth span{font-size:22px}
+.numMonth.s-winter{background:#BFE3FF}.numMonth.s-spring{background:#C9F2B8}.numMonth.s-summer{background:#FFE58A}.numMonth.s-autumn{background:#FFC48A}
+.numMonth.now{transform:scale(1.1);box-shadow:0 0 0 4px #fff,4px 4px 0 var(--ink);z-index:1}
+.numMonth.hint{animation:pulse 1s infinite}
+.numMonth.right{background:#7CE07C}.numMonth.wrong{animation:shake .4s}
+#numGrid.wide .numDigit{aspect-ratio:auto;padding:18px 0;font-size:min(9vw,40px)}
+.numYear{font:800 min(11vw,50px)/1 'Baloo 2',system-ui,sans-serif;color:#fff;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill}
+.numDay.right{background:#7CE07C!important}

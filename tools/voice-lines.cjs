@@ -136,8 +136,21 @@ function extras(language, add) {
   for (let i = 0; i < 7; i++) {
     const day = dayName(new Date(2026, 0, 5 + i), language), next = dayName(new Date(2026, 0, 6 + i), language);
     add(day, numFill(TODAY_TXT[language], {d: day, m: next}));
-    said(numFill(TOMORROW_Q[language], {d: day}).replace(/^./, c => c.toUpperCase()));
+    for (const k of ['find', 'isToday', 'after', 'before']) said(numFill(WK[k][language], {d: day}));
   }
+  for (const k of ['today', 'tomorrow', 'yesterday']) add(WK[k][language]);
+  for (let h = 1; h <= 12; h++) {
+    add(halfWords(h, language) + '!');
+    said(numFill(CLOCK_Q[language], {h: halfWords(h, language)}));
+  }
+  // the year: months, the year now and next
+  for (let m = 0; m < 12; m++) {
+    const month = monthName(m, language);
+    add(month);
+    for (const k of ['find', 'nowM', 'after', 'before', 'season']) said(numFill(YR[k][language], {m: month}));
+  }
+  for (let y = 2025; y <= 2032; y++) add(String(y), numFill(YR.nowY[language], {y}));
+  for (const k of ['month', 'year', 'next']) add(YR[k][language]);
   for (const part of [...DAYPARTS, ...SEASONS]) add(part.n[language] + '!', ...part.q.map(q => q[language]));
   add(SEASON_NOW[language]);
   // free play with the dino, three to six words at once ("the happy small" + "young" + "wet dino" + "is singing"):

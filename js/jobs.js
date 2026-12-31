@@ -145,7 +145,7 @@ function buildJobModes(){const box=$('jobModes');box.innerHTML='';
     b.innerHTML=`<span class="jm-vis" aria-hidden="true">${JOB_MODE_ICONS[m]}</span><span class="jm-lbl">${JT.modes[m][lang]}</span>`;
     b.onclick=()=>{ac();JM=m;jobRound();};box.appendChild(b);});}
 function jobRound(){
-  clearTimeout(jobT);buildJobModes();const st=$('jobStage');st.innerHTML='';st.className='';$('jobPlay').style.display='none';
+  jobT?.cancel();buildJobModes();const st=$('jobStage');st.innerHTML='';st.className='';$('jobPlay').style.display='none';
   if(JM==='play'){jobPicker();return;}
   const L=level('jobs',3),n=L>=2?4:3,pool=shuffle(JOBS),cb=comeBack('jobs:'+JM,k=>JOBS.some(x=>x.k===k));   // a job he missed comes back soon
   if(cb){const i=pool.findIndex(x=>x.k===cb);pool.unshift(pool.splice(i,1)[0]);}
@@ -167,8 +167,8 @@ function jobPick(o,el){
     el.querySelector('.jLab').textContent=jcap(jName(o.j,o.fem));
     if(r.kind==='need'){const top=$('jobStage').querySelector('.jTop');top.textContent=r.j.fixed;top.classList.add('fixed');}
     const line=jSay(r.kind==='need'?r.j.help:r.j.use,r.j,o.fem);$('jobPrompt').textContent=line;say(line);
-    const pb=$('jobPlay');pb.textContent='🎮 '+JT.play[lang];pb.style.display='';pb.onclick=()=>{ac();clearTimeout(jobT);jobTask(r.j,o.fem,o.skin);};
-    jobT=setTimeout(()=>{if(jLive(r))jobRound();},6500);}
+    const pb=$('jobPlay');pb.textContent='🎮 '+JT.play[lang];pb.style.display='';pb.onclick=()=>{ac();jobT?.cancel();jobTask(r.j,o.fem,o.skin);};
+    jobT=afterVoice(()=>{if(jLive(r))jobRound();},6500);}
   else{r.miss++;nope();el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');
     el.querySelector('.jLab').textContent=jcap(jName(o.j,o.fem));
     say((o.fem?JT.isAf:JT.isA)[lang].replace('{P}',jName(o.j,o.fem))+' '+(r.kind==='need'?r.j.need[lang]:JT.thingQ[lang]));
@@ -234,7 +234,7 @@ const TASKS={
     done:{de:'Wir sind gelandet! Gute Reise!',en:'We have landed! Have a good trip!',nb:'Vi har landet! God tur!',es:'¡Hemos aterrizado! ¡Disfrutad de las vacaciones!'}}};
 const ANIMAL_SAYS={de:['Muh!','Oink!','Mäh!','Gack!'],nb:['Mø!','Nøff!','Bæ!','Klukk!'],en:['Moo!','Oink!','Baa!','Cluck!'],es:['¡Muu!','¡Oinc!','¡Bee!','¡Coc!']};
 function jobTask(j,fem,skin){
-  clearTimeout(jobT);const T=TASKS[j.k],r={kind:'task',j,fem,skin,n:0};JR=r;
+  jobT?.cancel();const T=TASKS[j.k],r={kind:'task',j,fem,skin,n:0};JR=r;
   $('jobPlay').style.display='none';const st=$('jobStage');st.innerHTML='';
   const sc=document.createElement('div');sc.className='jScene';sc.style.background=T.bg;st.appendChild(sc);
   const me=document.createElement('canvas');me.className='jMe';sc.appendChild(me);requestAnimationFrame(()=>drawWorker(me,j,fem,skin));
@@ -248,12 +248,12 @@ function jobTask(j,fem,skin){
     const board=document.createElement('div');board.className='jBoard';sc.appendChild(board);
     const ask=()=>{if(!jLive(r))return;[...sc.querySelectorAll('.jT')].forEach(b=>b.remove());if(round>=3){finish();return;}
       const pick3=shuffle(words).slice(0,3),[L,w]=pick3[0];board.textContent=lang==='de'?L.toUpperCase():L;
-      r.lock=false;shuffle(pick3).forEach(([l2,w2],i)=>tgt(w2[0],22+i*28,70,b=>{if(r.lock)return;if(l2===L){r.lock=true;b.classList.add('ok');beep(880,0,0.12,'triangle',0.16);sayAt(w2[1],0.75);round++;setTimeout(ask,1300);}
+      r.lock=false;shuffle(pick3).forEach(([l2,w2],i)=>tgt(w2[0],22+i*28,70,b=>{if(r.lock)return;if(l2===L){r.lock=true;b.classList.add('ok');beep(880,0,0.12,'triangle',0.16);sayAt(w2[1],0.75);round++;afterVoice(ask,1300);}
         else{nope();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');sayAt(w2[1],0.75);}}));
       const showL=lang==='de'?L.toUpperCase():L;$('jobPrompt').textContent=T.go[lang]+' '+showL;say(T.go[lang]+' '+letterSpoken(L));};
     ask();return;}
   if(T.houses){    // the mail carrier: bring each letter to the house with the right number
-    const houses=[];for(let i=1;i<=T.houses;i++){const h=tgt('🏠',10+(i-1)*20,62,b=>{if(r.lock)return;if(r.want===i){r.lock=true;b.classList.add('ok');beep(880,0,0.12,'triangle',0.16);sayAt(jNum(i),0.8);r.n++;setTimeout(next,1200);}
+    const houses=[];for(let i=1;i<=T.houses;i++){const h=tgt('🏠',10+(i-1)*20,62,b=>{if(r.lock)return;if(r.want===i){r.lock=true;b.classList.add('ok');beep(880,0,0.12,'triangle',0.16);sayAt(jNum(i),0.8);r.n++;afterVoice(next,1200);}
         else{nope();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');sayAt(jNum(i),0.8);}});
       const num=document.createElement('span');num.className='jNum';num.textContent=i;h.appendChild(num);houses.push(h);}
     const letter=document.createElement('div');letter.className='jDeco jLetter';letter.textContent='✉️';sc.appendChild(letter);
@@ -270,6 +270,6 @@ function jobTask(j,fem,skin){
       else{b.textContent=T.to;b.classList.add('pop');}
       beep(660+r.n*90,0,0.12,'triangle',0.16);
       if(T.sounds)sayAt(ANIMAL_SAYS[lang][i],0.8);else if(T.count)sayAt(jNum(r.n),0.8);
-      if(r.n>=total)setTimeout(finish,900);});});
+      if(r.n>=total)afterVoice(finish,900);});});
   $('jobPrompt').textContent=T.go[lang];say(T.go[lang]);
 }

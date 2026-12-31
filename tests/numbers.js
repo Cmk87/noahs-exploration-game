@@ -20,7 +20,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   check(await page.evaluate(() => !!document.querySelector('#homeGrid [data-id="nums"]')), 'Numbers has a card on the home screen');
   await page.evaluate(() => { gateEat = 0; document.querySelector('#homeGrid [data-id="nums"]').click(); });
   await page.waitForTimeout(500);
-  check(await page.evaluate(() => activeTab === 'nums' && document.querySelectorAll('#numModes .seg').length === 3), 'it opens with Count, Time and Write');
+  check(await page.evaluate(() => activeTab === 'nums' && document.querySelectorAll('#numModes .seg').length === 5), 'it opens with Numbers, Clock, Week, Year and Write');
 
   // every kind of counting question: the right number is among the choices, exactly once
   const kinds = await page.evaluate(() => {
@@ -46,10 +46,10 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
 
   // a right answer: a point, the level moves, a new question follows
   const right = await page.evaluate(async () => {
-    numClear(); numCountRound(1); const p0 = power, s0 = skillRec('nums').s, q0 = NR;
+    numClear(); numCountRound(1); const p0 = power, s0 = skillRec('count').s, q0 = NR;
     document.querySelector('#numGrid [data-ok="1"]').click();
     await new Promise(r => setTimeout(r, 900));
-    return { point: power === p0 + 1, level: skillRec('nums').s > s0, done: q0.done, lit: document.querySelectorAll('#numStage .numObj.lit').length > 0 };
+    return { point: power === p0 + 1, level: skillRec('count').s > s0, done: q0.done, lit: document.querySelectorAll('#numStage .numObj.lit').length > 0 };
   });
   check(right.point && right.level && right.done, 'a right answer gives ⚡ and raises the level');
   check(right.lit, 'after a right answer the objects are counted out loud one by one');
@@ -62,29 +62,67 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   });
   check(wrong.miss === 3 && wrong.hint && !wrong.done, 'after three misses the right number glows');
 
-  // time: today is marked, and the questions have the right answer
-  const time = await page.evaluate(() => {
-    numMode = 'time'; buildNumModes(); numClear(); numRound();
+  // the ladders: small steps, newest kind mixed with the older ones
+  const ladder = await page.evaluate(() => {
+    const kinds = L => { skillRec('count').s = L; const k = {}; for (let i = 0; i < 120; i++) { numClear(); numRound(); k[NR.kind] = Math.max(k[NR.kind] || 0, NR.kind === 'plus' ? NR.n : NR.kind === 'minus' ? +NR.key.split('-')[0] : 1); } return k; };
+    const r = { l3: kinds(3), l4: kinds(4), l6: kinds(6), l8: kinds(8) };
+    // a fresh ladder climbs slowly: two right answers are not yet a new step, three are
+    delete SKILL['week|' + lang]; adapt('week', 4, true); adapt('week', 4, true); r.after2 = level('week', 4); adapt('week', 4, true); r.after3 = level('week', 4);
+    return r;
+  });
+  check(!ladder.l3.plus && !ladder.l3.minus, 'up to step 3 there is no adding or taking away ' + JSON.stringify(ladder.l3));
+  check(ladder.l4.plus && ladder.l4.plus <= 3 && !ladder.l4.minus && ladder.l4.count, 'step 4 adds up to 3 only, with counting still mixed in ' + JSON.stringify(ladder.l4));
+  check(ladder.l6.minus && ladder.l6.minus <= 5 && ladder.l6.plus <= 5, 'step 6 takes away from 5 or less ' + JSON.stringify(ladder.l6));
+  check(ladder.l8.minus >= 6 && ladder.l8.plus >= 6, 'step 8 goes up to ten ' + JSON.stringify(ladder.l8));
+  check(ladder.after2 === 1 && ladder.after3 === 2, 'a new ladder climbs one step only after three right answers');
+
+  // the week: "today is …" first, then questions whose right day is right
+  const week = await page.evaluate(() => {
+    numMode = 'week'; numWeekSaid = ''; buildNumModes(); numClear(); numRound();
     const strip = [...document.querySelectorAll('.numWeek .numDay')], today = document.querySelector('.numWeek .today');
-    const todayIdx = (new Date().getDay() + 6) % 7;
-    const r = { days: strip.length, today: strip.indexOf(today) === todayIdx, intro: $('numQ').textContent };
-    numClear(); for (let k = 0; k < 8; k++) { numClear(); numRound(); if (NR.kind !== 'tomorrow') break; } r.stripLater = !document.querySelector('.numWeek');
-    numClear(); numClockRound(); const h = +NR.key.slice(5), clocks = document.querySelectorAll('.numClock');
-    r.clock = clocks.length === 3 && document.querySelectorAll('.numClock[data-ok="1"]').length === 1;
-    r.clock = r.clock && document.querySelector('.numClock[data-ok="1"]').getAttribute('aria-label') === hourWords(h, lang);
+    const t = (new Date().getDay() + 6) % 7, r = { days: strip.length, today: strip.indexOf(today) === t, intro: $('numQ').textContent, ok: true };
+    skillRec('week').s = 4;
+    for (let i = 0; i < 80; i++) { numClear(); numRound(); const ok = [...document.querySelectorAll('.numDay[data-ok="1"]')];
+      if (ok.length !== 1) { r.ok = false; break; } const i2 = +ok[0].dataset.i, q = NR.q;
+      if (NR.kind === 'wk-tomorrow' && i2 !== (t + 1) % 7 || NR.kind === 'wk-yesterday' && i2 !== (t + 6) % 7 || NR.kind === 'wk-today' && i2 !== t) { r.ok = false; r.bad = q; break; }
+      if (NR.kind === 'wk-after') { const d = [...Array(7).keys()].find(k => q.includes(dayName(weekDate(k), lang))); if ((d + 1) % 7 !== i2) { r.ok = false; r.bad = q; break; } } }
+    return r;
+  });
+  check(week.days === 7 && week.today, 'the week strip has seven days and marks today');
+  check(/Heute ist .+\. Morgen ist .+\./.test(week.intro), 'the first time it says which day it is: ' + week.intro);
+  check(week.ok, 'every week question has exactly one right day, and it is the right one ' + (week.bad || ''));
+
+  // the year: month and year first, then months, seasons and years
+  const year = await page.evaluate(() => {
+    numMode = 'year'; numYearSaid = ''; buildNumModes(); numClear(); numRound();
+    const r = { intro: $('numQ').textContent, months: document.querySelectorAll('.numMonth').length, now: document.querySelector('.numMonth.now')?.dataset.m == new Date().getMonth(), ok: true, kinds: {} };
+    skillRec('year').s = 4;
+    for (let i = 0; i < 80; i++) { numClear(); numRound(); r.kinds[NR.kind] = 1; const ok = document.querySelectorAll('#numStage [data-ok="1"], #numGrid [data-ok="1"]');
+      if (ok.length !== 1) { r.ok = false; r.bad = NR.kind; break; }
+      if (NR.kind === 'yr-year' && +ok[0].textContent !== new Date().getFullYear()) { r.ok = false; r.bad = 'year'; break; } }
+    return r;
+  });
+  check(new RegExp('Jetzt ist .+\\. Wir haben das Jahr ' + new Date().getFullYear() + '\\.').test(year.intro) && year.months === 12 && year.now, 'the year starts with the month and the year: ' + year.intro);
+  check(year.ok && year.kinds['yr-year'] && year.kinds['yr-before'], 'every year question has exactly one right answer ' + JSON.stringify(year));
+
+  // the clock: one right clock, and half past at the top step
+  const clock = await page.evaluate(() => {
+    const r = { ok: true, half: false };
+    for (let i = 0; i < 40; i++) { numClear(); numClockRound(4); const ok = document.querySelectorAll('.numClock[data-ok="1"]');
+      if (document.querySelectorAll('.numClock').length !== 3 || ok.length !== 1 || !NR.q.includes(ok[0].getAttribute('aria-label'))) { r.ok = false; break; }
+      if (NR.key.endsWith('.5')) r.half = true; }
+    numClear(); numClockRound(2); r.easy = [12, 3, 6, 9].includes(+NR.key.slice(5));
     numClear(); numSeasonNowRound(); r.season = document.querySelector('.numPic[data-ok="1"] .numPicN').textContent === SEASONS.find(s => s.k === seasonNow()).n[lang];
     numClear(); numPickRound(DAYPARTS, 'daypart'); r.daypart = document.querySelectorAll('.numPic').length === 4 && document.querySelectorAll('.numPic[data-ok="1"]').length === 1;
     return r;
   });
-  check(time.days === 7 && time.today, 'the week strip has seven days and marks today');
-  check(time.stripLater, 'the week only shows with “today is …”, not with the next questions');
-  check(/Heute ist .+\. Morgen ist .+\./.test(time.intro), 'the first time it says which day it is: ' + time.intro);
-  check(time.clock && time.season && time.daypart, 'clock, season and time-of-day questions have exactly one right answer');
+  check(clock.ok && clock.half && clock.easy && clock.season && clock.daypart, 'clock, season and time-of-day questions have exactly one right answer ' + JSON.stringify(clock));
   check(await page.evaluate(() => hourWords(1, 'de') === 'ein Uhr' && hourWords(1, 'es') === 'la una' && hourWords(3, 'es') === 'las tres' && hourWords(12, 'nb') === 'klokka tolv' && hourWords(1, 'nb') === 'klokka ett'), 'the hours are said the right way (ein Uhr, la una, klokka ett)');
+  check(await page.evaluate(() => halfWords(2, 'de') === 'halb drei' && halfWords(12, 'de') === 'halb eins' && halfWords(2, 'en') === 'half past two' && halfWords(1, 'es') === 'la una y media' && halfWords(2, 'nb') === 'klokka halv tre'), 'half past is said the right way (halb drei, half past two, klokka halv tre)');
   check(await page.evaluate(() => seasonNow(new Date(2027, 0, 5)) === 'winter' && seasonNow(new Date(2027, 3, 5)) === 'spring' && seasonNow(new Date(2027, 6, 5)) === 'summer' && seasonNow(new Date(2027, 9, 5)) === 'autumn'), 'the season follows the month');
 
   // write: opens number tracing
-  await page.evaluate(() => [...document.querySelectorAll('#numModes .seg')][2].click());
+  await page.evaluate(() => [...document.querySelectorAll('#numModes .seg')][4].click());
   await page.waitForTimeout(300);
   check(await page.evaluate(() => activeTab === 'trace' && mode === '123'), 'Write opens number tracing');
 
@@ -101,8 +139,8 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   for (const l of ['es', 'en', 'nb', 'de']) {
     const r = await page.evaluate(l => {
       lang = l; numMode = 'count'; numClear(); numPlusRound(5); const q1 = $('numQ').textContent;
-      numMode = 'time'; numClear(); numClockRound(); const q2 = $('numQ').textContent;
-      const all = [NUM_TXT.count, NUM_TXT.more, NUM_TXT.less, NUM_TXT.find, NUM_TXT.plus, NUM_TXT.minus, NUM_TXT.minus1, CLOCK_Q, SEASON_NOW, TODAY_TXT,
+      numMode = 'clock'; numClear(); numClockRound(); const q2 = $('numQ').textContent;
+      const all = [NUM_TXT.count, NUM_TXT.more, NUM_TXT.less, NUM_TXT.find, NUM_TXT.plus, NUM_TXT.minus, NUM_TXT.minus1, CLOCK_Q, SEASON_NOW, TODAY_TXT, ...Object.values(WK), ...Object.values(YR), ...Object.values(NUM_TXT.modes),
         ...DAYPARTS.flatMap(d => [d.n, ...d.q]), ...SEASONS.flatMap(d => [d.n, ...d.q])].every(t => t[l] && t[l].length > 1);
       return { all, q1, q2, words: NUM_W[l].length === 13 };
     }, l);
@@ -112,7 +150,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   // switching language on this screen asks again in the new language
   const relang = await page.evaluate(() => { showTab('nums'); numMode = 'count'; buildNumModes(); numClear(); numCountRound(1);
     $('en').click(); const q = $('numQ').textContent, seg = document.querySelector('#numModes .seg').textContent; $('de').click(); return { q, seg }; });
-  check(/How many/.test(relang.q) && /Count/.test(relang.seg), 'a language switch here asks again in the new language');
+  check(/How many/.test(relang.q) && /Numbers/.test(relang.seg), 'a language switch here asks again in the new language');
   check(!errors.length, 'no page errors ' + errors.join(' | '));
   await browser.close();
   if (failures) { console.log(failures + ' failed'); process.exit(1); }
