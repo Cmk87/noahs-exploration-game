@@ -189,14 +189,14 @@ const MT={fireStart:['Feuer! Feuer! Die Bäckerei brennt! Schnell, ruft die Feue
   fireFlare:['Achtung, es flammt wieder auf! Mehr Wasser!','Look out, it is flaring up again! More water!','¡Cuidado, vuelve a arder! ¡Más agua!','Pass på, det blusser opp igjen! Mer vann!'],
   fireOut:['Das Feuer ist aus! Danke, Feuerwehr! Und danke für deine Hilfe!','The fire is out! Thank you, firefighters, and thank you for helping!','¡El fuego se apagó! ¡Gracias, bomberos, y gracias por ayudar!','Brannen er slukket! Takk, brannfolk, og takk for hjelpen!'],
   help:['Hilfe!','Help!','¡Socorro!','Hjelp!'],
-  polStart:['Alarm in der Bank! Ein Räuber hat einen Sack Goldmünzen geklaut! Ruft die Polizei!','Alarm at the bank! A robber has stolen a bag of gold coins! Call the police!','¡Alarma en el banco! ¡Un ladrón ha robado un saco de monedas de oro! ¡Llamad a la policía!','Alarm i banken! En raner har stjålet en sekk med gullmynter! Ring politiet!'],
+  polStart:['Alarm in der Bank im Wilden Westen! Ein Räuber hat einen Sack Goldmünzen geklaut! Ruft die Polizei!','Alarm at the Wild West bank! A robber has stolen a bag of gold coins! Call the police!','¡Alarma en el banco del Lejano Oeste! ¡Un ladrón ha robado un saco de monedas de oro! ¡Llamad a la policía!','Alarm i banken i Det ville vesten! En raner har stjålet en sekk med gullmynter! Ring politiet!'],
   polGo:['Tatütata! Die Polizei kommt!','Nee-naw! Here come the police!','¡Ninooo! ¡Ya viene la policía!','Bæbu! Politiet kommer!'],
   polHelp:['Schnell, tippe auf den Räuber, dann hat die Polizei ihn!','Quick, tap the robber and the police will catch him!','¡Rápido, toca al ladrón y la policía lo atrapa!','Fort, trykk på raneren, så tar politiet ham!'],
   polCaught:['Geschnappt! Klick, die Handschellen! Und jetzt ab ins Gefängnis!','Got him! Click go the handcuffs! And now off to jail!','¡Atrapado! ¡Clic, las esposas! ¡Y ahora, a la cárcel!','Tatt! Klikk, håndjernene! Og nå rett i fengsel!'],
   polJail:['Der Räuber muss ins Gefängnis. Die Goldmünzen kommen zurück in die Bank. Danke, Polizei!','The robber goes to jail. The gold coins go back to the bank. Thank you, police!','El ladrón va a la cárcel. Las monedas de oro vuelven al banco. ¡Gracias, policía!','Raneren må i fengsel. Gullmyntene kommer tilbake til banken. Takk, politiet!']};
 ent('fireflame','🔥',['das Feuer','the fire','el fuego','brannen'],null);
 ent('thief','🦹',['der Bankräuber','the bank robber','el ladrón de bancos','bankraneren'],null);
-const {vehicle,VKIND,kid,SKIN,HAIR,puff,LIGHTS,PARTS,flyTo,viewOf,rr,circ,act}=K;
+const {vehicle,VKIND,kid,SKIN,HAIR,puff,LIGHTS,PARTS,flyTo,viewOf,rr,circ,act,FOLLOW}=K;
 const MS={kind:null,ph:'',t0:0,next:0,last:'police',flames:[],truck:0,sent:0,arrived:0,auto:0,flared:0,water:[],caught:0,rs:0,cs:0,cin:0,jail:null,jd:0,jailAt:0};
 window.cityMission=(k,h)=>missionStart(k,h);window.__MS=MS;   // tests
 const tsay=k=>{if(typeof say==='function')say(MT[k][li()]);};
@@ -215,13 +215,24 @@ const LOOP=[[2990,838],[3720,838],[3720,1018],[2990,1018],[2990,838]],LP=plen(LO
 const CAR_IN=[[2560,838],[2990,838]];
 function missionStart(kind,byHand){if(MS.kind)return false;const T=ST.T;
   kind=kind||(MS.last==='fire'?'police':'fire');MS.last=kind;
-  Object.assign(MS,{kind,byHand:!!byHand,ph:'start',t0:T,sent:0,arrived:0,truck:0,auto:0,flared:0,water:[],caught:0,cin:0,jail:null,jd:0,jailAt:0});
-  if(kind==='fire'){MS.flames=FLAME_AT.map(([x,y],i)=>({x,y,hp:i?0:1,on:i?0:1,s:0.3}));if(byHand)flyTo(viewOf(250,300,680,700,1),900);tsay('fireStart');
+  Object.assign(MS,{kind,byHand:!!byHand,ph:'start',t0:T,sent:0,arrived:0,truck:0,auto:0,flared:0,water:[],caught:0,cin:0,jail:null,jd:0,jailAt:0,trail:[],coinT:0});
+  if(FOLLOW)FOLLOW.fn=kind==='fire'?fireCam:polCam;   // the camera goes there and follows the action (a drag on the map takes it back)
+  if(kind==='fire'){MS.flames=FLAME_AT.map(([x,y],i)=>({x,y,hp:i?0:1,on:i?0:1,s:0.3}));flyTo(viewOf(250,300,680,700,1),1400);tsay('fireStart');
     SND.bell&&SND.bell();later(7,()=>{if(MS.kind==='fire'&&!MS.sent)fireSend();});}
-  else{MS.rs=BANK_S;MS.cs=-plen(CAR_IN);if(byHand)flyTo(viewOf(2900,720,3800,1100,1),900);tsay('polStart');SND.bell&&SND.bell();
+  else{MS.rs=BANK_S;MS.cs=-plen(CAR_IN);{const b=lerpPath(LOOP,BANK_S);flyTo(viewOf(b.x-300,b.y-300,b.x+300,b.y+300,1),1600);}tsay('polStart');SND.bell&&SND.bell();
     later(3,()=>{if(MS.kind==='police'&&!MS.sent){MS.sent=ST.T;SND.wail();tsay('polGo');later(4,()=>{if(MS.kind==='police'&&!MS.caught)tsay('polHelp');});}});}
   MS.next=T+300+Math.random()*240;return true;}
 function missionEnd(){MS.kind=null;MS.ph='';MS.water=[];}
+/* what the camera follows: the robber, then robber and police car together, then the car on its way to jail */
+function polCam(){if(MS.kind!=='police'||(MS.jailAt&&ST.T-MS.jailAt>3))return null;
+  const car=()=>MS.jail?lerpPath(MS.jail,MS.jd):MS.cs<0?lerpPath(CAR_IN,MS.cs+plen(CAR_IN)):lerpPath(LOOP,((MS.cs%LP)+LP)%LP);
+  if(MS.jail){const c=car();return {x:c.x,y:c.y-20,w:560};}
+  const r=lerpPath(LOOP,MS.rs);if(!MS.sent||MS.caught)return {x:r.x,y:r.y-20,w:460};
+  const c=car(),d=Math.hypot(c.x-r.x,c.y-r.y);if(d>620)return {x:r.x,y:r.y-20,w:500};
+  return {x:(c.x+r.x)/2,y:(c.y+r.y)/2-20,w:Math.max(460,d+260)};}
+function fireCam(){if(MS.kind!=='fire'||MS.ph==='leave')return null;
+  if(MS.sent&&!MS.arrived){const p=lerpPath(TRUCK_PATH,MS.truck);return {x:(p.x+400)/2,y:(p.y+440)/2,w:560};}
+  return {x:400,y:470,w:500};}
 const mb=document.getElementById('cAlarm');
 if(mb)mb.onclick=()=>{if(typeof ac==='function')ac();missionStart(null,true);};
 const oldFire=TAP.fire,oldPolice=TAP.police;
@@ -261,8 +272,11 @@ K.UPDATE.push(dt=>{dt=dt||0.016;const T=ST.T;if(!MS.next)MS.next=T+200+Math.rand
     if(MS.ph==='leave'){MS.truck-=dt*150;if(MS.truck<=0)missionEnd();}}
   else{
     if(!MS.caught){MS.rs=(MS.rs+dt*78)%LP;
-      if(MS.sent){MS.cs+=dt*150;const gap=((MS.rs-MS.cs)%LP+LP)%LP;if(MS.cs>0&&gap<46)polCatch();}}
-    else if(!MS.jail){if(T-MS.caught>2.2){MS.cin=1;MS.jail=jailPath();MS.jd=0;if(MS.byHand)flyTo(viewOf(3650,640,4450,1120,1),2600);}}
+      if(T>MS.coinT){MS.coinT=T+0.35+Math.random()*0.3;const r=lerpPath(LOOP,MS.rs);
+        PARTS.push({x:r.x+14,y:r.y-34,vx:(Math.random()-0.5)*50,vy:-130,gr:560,life:0,max:0.5,k:'emoji',t:'🪙',r:15});
+        MS.trail.push({x:r.x+14+(Math.random()-0.5)*12,y:r.y+2+(Math.random()-0.5)*6,t:T+0.5});if(MS.trail.length>40)MS.trail.shift();}
+      if(MS.sent){MS.cs+=dt*230;const gap=((MS.rs-MS.cs)%LP+LP)%LP;if(MS.cs>0&&gap<46)polCatch();}}
+    else if(!MS.jail){if(T-MS.caught>2.2){MS.cin=1;MS.jail=jailPath();MS.jd=0;}}
     else if(!MS.jailAt){MS.jd+=dt*170;if(MS.jd>=plen(MS.jail)){MS.jailAt=T;tsay('polJail');burst(4200,930,'star',22,'#FFD23F');SND.yay&&SND.yay();}}
     else if(T-MS.jailAt>3.2){MS.jd-=dt*200;if(T-MS.jailAt>8)missionEnd();}}});
 function bigTruck(p,dir){const s=1.35,up=ladderUp(),on=Math.sin(ST.T*16)>0;
@@ -285,13 +299,18 @@ K.DYN.push(L=>{if(!MS.kind)return;const T=ST.T;
           g.strokeStyle='#C0392B';g.lineWidth=3;g.beginPath();g.moveTo(p.x+20,p.y);g.quadraticCurveTo(p.x+30,gy+14,gx,gy);g.stroke();}}});}}
   if(MS.kind==='police'){
     const r=MS.jail?(MS.jailAt?{x:4200,y:912+Math.min(1,(T-MS.jailAt)/1.6)*50}:null):lerpPath(LOOP,MS.rs);
+    for(const c of MS.trail||[])if(T>c.t&&T-c.t<9)L.push({y:c.y-1,f:()=>{g.globalAlpha=Math.min(1,(9-(T-c.t))/2);g.save();g.translate(c.x,c.y);g.scale(1,0.55);circ(0,0,6,'#E0A800');circ(0,0,4.4,'#FFD23F');g.restore();g.globalAlpha=1;}});
     if(r&&!(MS.cin&&!MS.jailAt)&&!(MS.jailAt&&T-MS.jailAt>1.8))L.push({y:r.y,f:()=>{const free=!MS.caught,hop=free?Math.abs(Math.sin(T*12))*4:0;
+      g.save();g.translate(r.x,r.y);g.scale(1.3,1.3);g.translate(-r.x,-r.y);
       kid(r.x,r.y-hop,'#2B2233',SKIN[0],HAIR[1],1.6);g.fillStyle='#FFFFFF';for(let i=0;i<3;i++)g.fillRect(r.x-6.4,r.y-hop-15+i*4.8,12.8,1.7);
       rr(r.x-7.5,r.y-hop-27,15,3.6,1.5,'#111');
-      if(free){circ(r.x+11,r.y-hop-20,7,'#C9955A');circ(r.x+11,r.y-hop-20,3,'#FFD23F');rr(r.x+8,r.y-hop-29,6,3,1,'#8A6A3A');}   // the bag of gold coins
+      if(free){const bx=r.x+13,by=r.y-hop-24;   // the big sack of gold over his shoulder, coins peeking out of the top
+        circ(bx,by+2,11,'#B5803F');circ(bx,by+1,10,'#C9955A');rr(bx-4,by-12,8,4,2,'#8A6A3A');
+        [[-4,-12],[1,-14],[5,-11]].forEach(([dx,dy])=>{circ(bx+dx,by+dy,3.4,'#E0A800');circ(bx+dx,by+dy,2.4,'#FFD23F');});
+        g.fillStyle='#7A5222';g.font='bold 11px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('$',bx,by+3);}
       else{g.strokeStyle='#2B2233';g.lineWidth=2.4;g.beginPath();g.moveTo(r.x-5,r.y-15);g.lineTo(r.x-9,r.y-31);g.moveTo(r.x+5,r.y-15);g.lineTo(r.x+9,r.y-31);g.stroke();
         circ(r.x,r.y-12,2.2,'#AAB2BE');}                                                                                     // handcuffs
-      if(free)hit('thief',r.x-16,r.y-38,r.x+18,r.y+4,{moving:1});}});
+      g.restore();if(free)hit('thief',r.x-24,r.y-58,r.x+34,r.y+6,{moving:1});}});
     if(MS.sent){let c;
       if(MS.jail)c=lerpPath(MS.jail,MS.jd);else if(MS.cs<0)c=lerpPath(CAR_IN,MS.cs+plen(CAR_IN));else c=lerpPath(LOOP,((MS.cs%LP)+LP)%LP);
       const dir=MS.jailAt&&T-MS.jailAt>3.2?({N:'S',S:'N',E:'W',W:'E'})[c.dir]:c.dir;

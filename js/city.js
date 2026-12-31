@@ -1047,6 +1047,9 @@ function drawGround(){
    CAMERA + TOUCH
 ============================================================= */
 let VW=360,VH=600,CAM={x:0,y:0,k:0.3},camAnim=null;
+/* FOLLOW.fn: while set, the camera glides after what it returns ({x,y,w}: the middle and how wide a piece of town to show);
+   a finger on the map takes the camera back */
+const FOLLOW={fn:null};
 const kFit=()=>Math.min(VW/CW,VH/CH),kMin=()=>Math.min(VW/(WX1-WX0),VH/(WY1-WY0));
 function viewOf(x0,y0,x1,y1,pad){const k=Math.min(VW/(x1-x0),VH/(y1-y0))*(pad||0.92);return {x:(x0+x1)/2-VW/2/k,y:(y0+y1)/2-VH/2/k,k};}
 const homeView=()=>viewOf(0,0,CW,CH,1),worldView=()=>viewOf(WX0,WY0,WX1,WY1,1);
@@ -1065,13 +1068,13 @@ const pxy=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clie
 cv.addEventListener('pointerdown',e=>{e.preventDefault();touched=performance.now();ac();try{cv.setPointerCapture(e.pointerId);}catch(_){}
   ptr.set(e.pointerId,pxy(e));camAnim=null;
   if(ptr.size===1)gs={t:performance.now(),p:pxy(e),moved:false,cam:{...CAM}};
-  if(ptr.size===2){const [a,b]=[...ptr.values()];TRAIN.ride=false;gs={pinch:true,d:Math.hypot(a[0]-b[0],a[1]-b[1]),mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],cam:{...CAM},moved:true};}});
+  if(ptr.size===2){const [a,b]=[...ptr.values()];TRAIN.ride=false;FOLLOW.fn=null;gs={pinch:true,d:Math.hypot(a[0]-b[0],a[1]-b[1]),mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],cam:{...CAM},moved:true};}});
 cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId)||!gs)return;e.preventDefault();ptr.set(e.pointerId,pxy(e));
   touched=performance.now();
   if(ptr.size>=2&&gs.pinch){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],C0=gs.cam;
     const wx=C0.x+gs.mid[0]/C0.k,wy=C0.y+gs.mid[1]/C0.k;CAM.k=C0.k*d/gs.d;CAM.x=wx-mid[0]/CAM.k;CAM.y=wy-mid[1]/CAM.k;clampCam(CAM);return;}
   if(ptr.size===1&&!gs.pinch){const p=pxy(e),dx=p[0]-gs.p[0],dy=p[1]-gs.p[1];if(Math.hypot(dx,dy)>8)gs.moved=true;
-    if(gs.moved){TRAIN.ride=false;CAM.x=gs.cam.x-dx/CAM.k;CAM.y=gs.cam.y-dy/CAM.k;clampCam(CAM);}}});
+    if(gs.moved){TRAIN.ride=false;FOLLOW.fn=null;CAM.x=gs.cam.x-dx/CAM.k;CAM.y=gs.cam.y-dy/CAM.k;clampCam(CAM);}}});
 const pend=e=>{if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId);ptr.delete(e.pointerId);
   if(gs&&gs.pinch){if(ptr.size===1){gs={t:0,p:[...ptr.values()][0],moved:true,cam:{...CAM}};}else if(!ptr.size)gs=null;return;}
   if(gs&&!gs.moved&&performance.now()-gs.t<600){const now=performance.now();
@@ -1079,10 +1082,10 @@ const pend=e=>{if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId);ptr.
     else{lastTap=now;lastXY=p;tapAt(p[0],p[1]);}}
   if(!ptr.size)gs=null;};
 ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,pend));
-cv.addEventListener('wheel',e=>{e.preventDefault();const p=pxy(e);camAnim=null;TRAIN.ride=false;zoomAt(p[0],p[1],e.deltaY<0?1.2:1/1.2);},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();const p=pxy(e);camAnim=null;FOLLOW.fn=null;TRAIN.ride=false;zoomAt(p[0],p[1],e.deltaY<0?1.2:1/1.2);},{passive:false});
 $('cZin').onclick=()=>{ac();camAnim=null;flyTo({k:CAM.k*1.6,x:CAM.x+VW/2/CAM.k-VW/2/(CAM.k*1.6),y:CAM.y+VH/2/CAM.k-VH/2/(CAM.k*1.6)},250);};
 $('cZout').onclick=()=>{ac();camAnim=null;flyTo({k:CAM.k/1.6,x:CAM.x+VW/2/CAM.k-VW/2*1.6/CAM.k,y:CAM.y+VH/2/CAM.k-VH/2*1.6/CAM.k},250);};
-$('cHome').onclick=()=>{ac();TRAIN.ride=false;flyTo(CAM.k>kMin()*1.3?worldView():homeView(),900);};
+$('cHome').onclick=()=>{ac();TRAIN.ride=false;FOLLOW.fn=null;flyTo(CAM.k>kMin()*1.3?worldView():homeView(),900);};
 
 /* =============================================================
    WHAT A TAP DOES
@@ -1186,7 +1189,7 @@ function placeBubble(){const el=$('cityBub');if(!BUB)return;if(T-BUB.t>BUB.life)
 ============================================================= */
 let FIND=null,findHist=[];
 function findNext(){
-  TRAIN.ride=false;if(!primed)primeAt();
+  TRAIN.ride=false;FOLLOW.fn=null;if(!primed)primeAt();
   const pool=Object.values(ENT).filter(e=>(e.find||(e.animal&&FOUND.has(e.id)))&&e.at&&!e.nofind&&!(e.away&&e.away())&&!findHist.includes(e.id));   // never ask for something that is not there right now
   const e=pool[Math.random()*pool.length|0];findHist.push(e.id);if(findHist.length>8)findHist.shift();
   /* the world is big: fly to the neighbourhood of the answer (not exactly onto it, so there is still something to find) */
@@ -1269,7 +1272,7 @@ $('cNight').onclick=()=>{ac();nightOn=!nightOn;setNightBtn();
 function onLang(){if(FIND){showQ();if(!FIND.done)say(FIND.stk?W.hidden[li()]:W.where(ENT[FIND.id].n[li()]));}else if(BUB)bubble(BUB.e,BUB.b,BUB.label);}   // a hidden sticker stays a secret
 let pendingFocus=null;
 function show(){fit();paws();cityKick();
-  if(pendingFocus){const {id,c,ids}=pendingFocus;pendingFocus=null;TRAIN.ride=false;if(!primed)primeAt();
+  if(pendingFocus){const {id,c,ids}=pendingFocus;pendingFocus=null;TRAIN.ride=false;FOLLOW.fn=null;if(!primed)primeAt();
     const e=ENT[id],known=FOUND.has(id)&&e.at;let b=known,R=260;
     const near=REVEAL[id]?revBox(id):e&&e.at;
     if(!known&&near){   // not found yet: the neighbourhood of the sticker (or of what hides it), a little off centre
@@ -1310,6 +1313,8 @@ function update(dt){
   if(NIGHT>0.5&&Math.random()<dt*3)PARTS.push({x:rnd(890,1190),y:rnd(320,760),vx:rnd(-6,6),vy:rnd(-6,6),life:0,max:3,k:'firefly',r:3,c:'#FFF27A'});
 }
 function render(now){
+  if(FOLLOW.fn&&!camAnim&&!TRAIN.ride){const f=FOLLOW.fn();if(!f)FOLLOW.fn=null;else{const h=f.w*0.55,v=viewOf(f.x-f.w/2,f.y-h/2,f.x+f.w/2,f.y+h/2,1);
+    CAM.x+=(v.x-CAM.x)*0.06;CAM.y+=(v.y-CAM.y)*0.06;CAM.k+=(v.k-CAM.k)*0.06;clampCam(CAM);}}
   if(TRAIN.ride&&!camAnim){const k=Math.max(kFit()*1.3,Math.min(CAM.k,kFit()*2.2)),tx=TRAIN.c-VW/2/k,ty=1190-VH/2/k;
     CAM.x+=(tx-CAM.x)*0.08;CAM.y+=(ty-CAM.y)*0.08;CAM.k+=(k-CAM.k)*0.08;clampCam(CAM);}
   if(camAnim){const t=Math.max(0,Math.min(1,(now-camAnim.t0)/camAnim.d)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,A=camAnim.from,B=camAnim.to;
@@ -1357,7 +1362,7 @@ function frame(now){cityRaf=0;if(document.hidden||activeTab!=='city'){last=now;r
   if(drawSkip(now)){cityRaf=requestAnimationFrame(frame);return;}
   drawn=now;const dt=Math.min(0.05,(now-last)/1000);last=now;T+=dt;update(dt);render(now);cityRaf=requestAnimationFrame(frame);}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)cityKick();});
-const K={rr,circ,ell,poly,ln,star,shade,FONT,sign,win,gableB,flatB,kid,SKIN,HAIR,ent,ENT,ANIMALS,S,hit,fx,act,later,puff,burst,textP,PARTS,LIT,LIGHTS,
+const K={FOLLOW,rr,circ,ell,poly,ln,star,shade,FONT,sign,win,gableB,flatB,kid,SKIN,HAIR,ent,ENT,ANIMALS,S,hit,fx,act,later,puff,burst,textP,PARTS,LIT,LIGHTS,
   SND,swp,tree,TCOL,sr,sm,li,ST,TAP,VIEW,TAU,wheel,shakeTree,g,rideTrain,TRAIN,STOP_WEST,flyTo,viewOf,
   vehicle,VKIND,GROUND0:[],GROUND1:[],UPDATE:[],DYN:[],TOP:[],ZONES:[],shake:0,FIND:()=>FIND,FOUND:()=>FOUND,setDY:v=>{HDY=v;},LIT};
 if(typeof cityWild==='function')cityWild(K);
@@ -1374,7 +1379,7 @@ if(typeof cityEvents==='function')cityEvents(K);
   .forEach(id=>{const e=ENT[id];if(e&&!e.animal){e.animal=1;ANIMALS.push([id,e.ic,e.n,e.l]);}});
 paws();
 if(document.fonts)document.fonts.load(FONT(20)).catch(()=>{});
-window.CITY={STATIC:()=>STATIC,findState:()=>FIND,startSearch,newRound,resetBook,round:bookRound,done:bookDone,total:()=>ANIMALS.length,foundN,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;},viewOf,CAM,TRAIN,VEH,
+window.CITY={STATIC:()=>STATIC,findState:()=>FIND,startSearch,newRound,resetBook,round:bookRound,done:bookDone,total:()=>ANIMALS.length,foundN,animals:()=>ANIMALS.map(a=>a[0]),showAt,worldView,homeView,show,onLang,ENT,FOUND,HITS:()=>HITS,trigger,tapAt,toScreen:(x,y)=>[(x-CAM.x)*CAM.k,(y-CAM.y)*CAM.k],flyTo,stopCam:()=>{camAnim=null;FOLLOW.fn=null;},viewOf,CAM,TRAIN,VEH,
   setNight:v=>{nightOn=v;NIGHT=v?1:0;},act,FIND:()=>FIND,findNext,callTrain,
   revealTip:id=>REVEAL_SAY[id]?REVEAL_SAY[id][li()]:'',visitFocus:()=>later(0.4,()=>flyTo(viewOf(385-320,600-320,385+320,600+320,1),900))};
 })();

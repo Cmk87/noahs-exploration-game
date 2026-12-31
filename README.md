@@ -249,7 +249,10 @@ The 🚨 button in the town (and now and then the town by itself) starts an emer
 calling for help, the fire engine races out of the station (tapping the station sends it at once), raises its
 ladder, and two firefighters spray thick jets of water; every tap on a flame helps, and once it flares up again.
 Police: a robber runs out of the bank in the Wild West town with a bag of gold coins; the police car chases him
-round the block, a tap catches him, and the police drive him to the jail next door. Nobody is hurt.
+round the block, a tap catches him, and the police drive him to the jail next door. His big sack has a $ on it
+and gold coins peeking out; coins fall out as he runs and leave a trail on the street. Whenever an emergency
+starts, the camera flies there and follows the action (robber and car, then the car to the jail; `FOLLOW` in
+`js/city.js`); dragging or pinching the map takes the camera back. Nobody is hurt.
 The dino valley is a park (`js/city-valley.js`): an electric fence all round, a grand gate with torches in the
 middle of the south side that opens with a welcome, the jeep trail winding through the valley, and warning lamps
 and a siren on the gate when the T. rex chases the jeep.
