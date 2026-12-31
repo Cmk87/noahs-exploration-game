@@ -62,7 +62,7 @@ function flatB(x,y,w,d,h,wall,top,trim){
 function kid(x,y,shirt,skin,hair,s){s=s||1;
   rr(x-4*s,y-11*s,8*s,10*s,3*s,shirt);circ(x,y-15*s,4.6*s,skin);
   g.fillStyle=hair;g.beginPath();g.arc(x,y-16*s,4.8*s,Math.PI,TAU);g.fill();
-  circ(x-1.6*s,y-15*s,0.8*s,'#2B2233');circ(x+1.6*s,y-15*s,0.8*s,'#2B2233');}
+  if(ST.zoom>=0.4){circ(x-1.6*s,y-15*s,0.8*s,'#2B2233');circ(x+1.6*s,y-15*s,0.8*s,'#2B2233');}}
 const SKIN=['#F6D2B4','#D9A27E','#9C6B4E','#F1C7A0'],HAIR=['#5A3A22','#2B2233','#E0B04A','#A0502C'];
 /* a cut-away window into a building: frame, back wall, and what is inside */
 function room(x,y,w,h,wall,fn){rr(x-2,y-2,w+4,h+4,4,'#FFFFFF');rr(x,y,w,h,3,wall);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();fn();g.restore();
@@ -1037,7 +1037,7 @@ function drawGround(){
   rr(766,826,108,8,2,'rgba(0,40,80,.22)');
   // railway
   const RX=3790;              // the railway ends just past the Wild West station
-  rr(-40,1243,RX+40,24,0,'#BDB1A0');g.fillStyle='#7B5B45';for(let x=Math.max(-40,VIEW[0]-20);x<Math.min(RX,VIEW[2]+20);x+=13)g.fillRect(x,1245,5,20);
+  rr(-40,1243,RX+40,24,0,'#BDB1A0');g.fillStyle='#7B5B45';if(ST.zoom<0.4){g.globalAlpha=0.45;g.fillRect(Math.max(-40,VIEW[0]),1245,Math.min(RX,VIEW[2])-Math.max(-40,VIEW[0]),20);g.globalAlpha=1;}else for(let x=Math.max(-40,VIEW[0]-20);x<Math.min(RX,VIEW[2]+20);x+=13)g.fillRect(x,1245,5,20);
   ln('#8F96A3',3,-40,1249,RX,1249);ln('#8F96A3',3,-40,1261,RX,1261);ln('#DDE2EA',1,-40,1248,RX,1248);ln('#DDE2EA',1,-40,1260,RX,1260);
   for(const f of K.GROUND1)f();
   rr(762,1238,116,5,2,'#C0473A');
@@ -1328,7 +1328,10 @@ function render(now){
   const vx0=CAM.x-60,vy0=CAM.y-60,vx1=CAM.x+VW/CAM.k+60,vy1=CAM.y+VH/CAM.k+200;VIEW[0]=vx0;VIEW[1]=vy0;VIEW[2]=vx1;VIEW[3]=vy1;
   drawGround();drawPads();
   const L=[];
-  for(const s of STATIC)if(s.b[2]>vx0&&s.b[0]<vx1&&s.b[3]>vy0&&s.b[1]<vy1)L.push(s);
+  /* far out, things smaller than a few pixels are skipped: nobody can see or tap them, and drawing them all made the
+     zoomed-out town slow. Close up, everything is drawn. */
+  const tiny=3.2/CAM.k;
+  for(const s of STATIC)if(s.b[2]>vx0&&s.b[0]<vx1&&s.b[3]>vy0&&s.b[1]<vy1&&(s.b[2]-s.b[0]>tiny||s.b[3]-s.b[1]>tiny))L.push(s);
   for(const v of VEH){const p=vehPos(v);L.push({y:p.y,f:()=>{if(v.age>v.life)g.globalAlpha=Math.max(0,1-(v.age-v.life));
     vehicle(p.x,p.y,p.dir,VKIND[v.kind],v.col,v.flash,v.spin);g.globalAlpha=1;const o=VKIND[v.kind];
     hit(ENT_OF[v.kind],p.x-o.L/2,p.y-o.H-4,p.x+o.L/2,p.y+2,{moving:1,small:1});

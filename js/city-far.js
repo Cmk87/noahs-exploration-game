@@ -370,8 +370,8 @@ function pyramid(x0,x1,base,h,ref){const xm=(x0+x1)/2,w=x1-x0;
   ell(xm+12,base+2,w*0.55,8,'rgba(120,80,30,.18)');
   poly('#E8C987',x0,base,xm,base-h,x1,base);poly('#C9A15E',xm,base-h,x1,base,xm+(x1-xm)*0.3,base);
   g.save();g.beginPath();g.moveTo(x0,base);g.lineTo(xm,base-h);g.lineTo(x1,base);g.closePath();g.clip();
-  g.strokeStyle='rgba(140,100,50,.35)';g.lineWidth=1.4;for(let k=1;k<9;k++){const y=base-k*h/9;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();}
-  for(let k=0;k<9;k++){const y0=base-k*h/9,y1=y0-h/9;for(let c=0;c<16;c++){const bx=x0+((c+(k%2)*0.5)/16)*w;g.beginPath();g.moveTo(bx,y0);g.lineTo(bx,y1);g.stroke();}}
+  if(ST.zoom>=0.4){g.strokeStyle='rgba(140,100,50,.35)';g.lineWidth=1.4;for(let k=1;k<9;k++){const y=base-k*h/9;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();}
+  for(let k=0;k<9;k++){const y0=base-k*h/9,y1=y0-h/9;for(let c=0;c<16;c++){const bx=x0+((c+(k%2)*0.5)/16)*w;g.beginPath();g.moveTo(bx,y0);g.lineTo(bx,y1);g.stroke();}}}   // the bricks only close up
   g.restore();poly('#FFD23F',xm,base-h,xm-w*0.05,base-h+h*0.1,xm+w*0.05,base-h+h*0.1);
   hit('pyramid',x0+w*0.15,base-h,x1-w*0.15,base,{ref});}
 function mummy(x,y,s,T,walk){g.save();g.translate(x,y);g.scale(s,s);const st=walk?Math.sin(T*5)*2:0,wob=Math.sin(T*3)*0.08;
