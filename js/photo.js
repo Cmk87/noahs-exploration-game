@@ -50,8 +50,19 @@ function photoFact(item){
   const k=PH.kind+':'+item.id;
   const i=(factN[k]||0)%n;factN[k]=(i+1)%n;return item.facts[i];
 }
+/* The baby animals live among the animals: each right after its grown-up (a baby's card says its name and a growing-up fact) */
+let BABY_ITEMS=null;
+function babyItems(){
+  if(!BABY_ITEMS)BABY_ITEMS=(PHOTO_PACK.pairs||[]).map(p=>{const a=PHOTO_PACK.animals.find(x=>x.id===p.id);
+    return a&&{id:'baby-'+p.id,habitat:a.habitat,image:p.baby.image,names:p.baby.names,facts:p.facts,pair:p};}).filter(Boolean);
+  return BABY_ITEMS;
+}
+function animalsWithBabies(hab){
+  const out=[];PHOTO_PACK.animals.filter(a=>a.habitat===hab).forEach(a=>{out.push(a);const b=babyItems().find(x=>x.pair.id===a.id);if(b)out.push(b);});
+  return out;
+}
 function photoList(){
-  if(PH.kind==='a')return PHOTO_PACK.animals.filter(a=>a.habitat===PH.hab);
+  if(PH.kind==='a')return animalsWithBabies(PH.hab);
   if(PH.kind==='v')return PHOTO_PACK.vehicles.filter(x=>x.group===PH.grp);
   if(PH.kind==='t')return (PHOTO_PACK.things||[]).filter(x=>x.group===PH.grp);
   if(PH.kind==='d')return PHOTO_PACK.dinos||[];
@@ -255,7 +266,7 @@ function photoBack(){
   if(PH.kind==='b'&&PH.screen==='pick'){showTab('king');return;}
   if(PH.kind==='d'&&PH.screen==='list'){showTab('home');return;}
   const from=PH.screen,root=photoRoot();
-  if((PH.kind==='a'||PH.kind==='t'||PH.kind==='v')&&(from==='hide'||from==='cheer')){PUZ=null;showTab('home');return;}
+  if((PH.kind==='a'||PH.kind==='t'||PH.kind==='v')&&(from==='hide'||from==='cheer'||from==='grow')){PUZ=null;showTab('home');return;}
   if((PH.kind==='a'||PH.kind==='t'||PH.kind==='v')&&from==='pick'){startHide();return;}
   PUZ=null;
   if(PH.kind==='d'){PH.screen='list';PH.playId=null;renderPhoto();return;}
@@ -315,13 +326,7 @@ function toolsHTML(){
   const touch=PH.kind==='y'?'<button type="button" class="phTool phTouch" data-act="touch" aria-label="touch">👆</button>':'';
   return `<div class="phTools">${hide}${grow}${touch}${animalFamilyLink()}</div>`;
 }
-function animalFamilyLink(){
-  if(PH.kind!=='a'&&PH.kind!=='b')return '';
-  const babies=PH.kind==='a';
-  const label=babies?{de:'Tierbabys',en:'Baby animals',es:'Crías',nb:'Dyreunger'}[lang]:
-    {de:'Tiere',en:'Animals',es:'Animales',nb:'Dyr'}[lang];
-  return `<button type="button" class="animal-family-link" data-act="${babies?'babies':'animals'}"><span aria-hidden="true">${babies?'🐣':'←'}</span>${label}</button>`;
-}
+function animalFamilyLink(){return '';}   // the babies are among the animals now: no separate section to switch to
 function barHTML(emoji){
   return `<div class="phBar"><button type="button" class="phBack" data-act="back" aria-label="back">⬅️</button><span class="phTitle">${emoji||''}</span></div>`;
 }
@@ -408,7 +413,7 @@ function playItem(id){
     b.setAttribute('aria-pressed',on?'true':'false');
   });
   fillNow(item);
-  if(PH.kind!=='d')photoStamp(PH.kind,item.id);
+  if(PH.kind!=='d'){if(item.pair)photoStamp('b',item.pair.id);else photoStamp(PH.kind,item.id);}
   photoSpeak(item);
 }
 const BV={k:1,x:0,y:0,fit:1,mode:'',moved:false,suppress:false,pts:new Map(),hot:null,hold:0,ro:null};
@@ -647,6 +652,9 @@ function shuffleIds(list){
   return o;
 }
 function findRound(){
+  // now and then in the animal quiz: a baby is showing, which grown-up is its mum or dad?
+  if(PH.kind==='a'&&PUZ.got>0&&!PUZ.baby&&(PHOTO_PACK.pairs||[]).length>2&&Math.random()<0.25){PUZ.baby=true;growRound();return;}
+  PUZ.baby=false;
   const all=findPool(),mode='find:'+PH.kind;
   const cats=findCats();
   let item;
@@ -714,7 +722,7 @@ function findAnswer(id,btn){
 
 /* ---- Baby and grown-up: the baby is showing, tap its grown-up photo. ---- */
 function startGrow(){
-  if(PH.kind!=='b')return;
+  if(PH.kind!=='b'&&PH.kind!=='a')return;
   photoStop();PH.screen='grow';
   PUZ={got:0,miss:0,locked:false,pair:null,opts:[]};
   growRound();
@@ -751,7 +759,8 @@ function growAnswer(ok,btn){
   photoSeq([pair.adult.names[lang].full,photoYay()],lang,()=>{
     if(!PUZ)return;
     PUZ.got=got+1;
-    if(PUZ.got>=4)photoCheer('🐣');
+    if(PH.kind==='a'){if(PUZ.got>=5)photoCheer('🙈');else findRound();}   // a baby round in the animal quiz
+    else if(PUZ.got>=4)photoCheer('🐣');
     else growRound();
   });
 }

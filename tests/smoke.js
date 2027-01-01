@@ -674,7 +674,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
        stamped: pass.a && pass.a.includes('cow') && pass.a.includes('eagle') && pass.p && pass.p.length === 1 };
    });
    check(photo.quizFirst && photo.habs === 10 && photo.lazy, 'animals open on the guessing quiz, and the gallery still has 10 habitats');
-   check(photo.farmN === 10 && photo.opened && photo.held, 'a habitat stays on its picture grid, and a tap highlights that animal without scrolling away');
+   check(photo.farmN === 16 && photo.opened && photo.held, 'a habitat stays on its picture grid (10 animals and 6 babies), and a tap highlights that animal without scrolling away');
    check(photo.saidName && photo.saidFact && photo.saidOther && photo.noNoise, 'the animal says the name, then one fact, the other fact on the next tap, and no animal noise'
      + (photo.saidName && photo.saidFact && photo.saidOther ? '' : ' ' + JSON.stringify({ n: photo.saidName, f: photo.saidFact, o: photo.saidOther, lang: photo.lang, reward: photo.reward, said: photo.firstSaid })));
    check(photo.eagleName === 'el águila', 'the card uses the Spanish article from the photo pack (el águila)');
@@ -792,6 +792,19 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
    check(more.wrapped && more.stillCard, 'tapping another animal switches the explanation and leaves the grid where it was');
    check(more.gChoices === 3 && more.babyShown && more.gHeld && more.gUp, 'matching a baby to its grown-up: a wrong tap keeps the point');
    check(more.stamped, 'the first vehicle and the first baby earn a passport stamp');
+  }
+  // the baby animals are among the animals (each after its grown-up), and the animal quiz sometimes asks for a baby's mum or dad
+  {
+    const kids = await page.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)); showTab('king'); await w(200);
+      const link = document.querySelectorAll('#v-king [data-act="babies"]').length;
+      PH.screen = 'list'; PH.hab = 'farm'; renderPhoto(); await w(100);
+      const ids = [...document.querySelectorAll('#v-king .phAn')].map(b => b.dataset.id), next = ids[ids.indexOf('cow') + 1];
+      startHide(); await w(100); PUZ.got = 1; const rnd = Math.random; Math.random = () => 0.1; findRound(); Math.random = rnd; await w(100);
+      const grow = PH.screen === 'grow' && document.querySelectorAll('#v-king .phChoice').length === 3;
+      photoStop(); return { link, next, all: babyItems().length, grow };
+    });
+    check(kids.link === 0 && kids.next === 'baby-cow' && kids.all === 16 && kids.grow, 'baby animals sit next to their grown-ups, and the animal quiz has baby rounds');
   }
 
   {const body = await page.evaluate(async () => {
