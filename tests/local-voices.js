@@ -64,7 +64,7 @@ const { chromium, webkit } = require('playwright');
     assert.equal(await page.locator('#homeGrid .home-icon').count(),18);
     assert.equal(await page.locator('#homeGrid .home-icon img').count(),18);
     await page.locator('#homeGrid [data-id="ride"]').tap();
-    await page.locator('#v-ride [data-act="gallery"]').tap();
+    await page.evaluate(()=>{PH.screen='pick';renderPhoto();});   // no overview button for vehicles any more
     await page.locator('#v-ride [data-id="road"]').tap();
     await checkSpeech('de',/^das Auto\. Es bringt uns ans Ziel\.$/,
       () => page.locator('#v-ride .phAn[data-id="car"]').tap());

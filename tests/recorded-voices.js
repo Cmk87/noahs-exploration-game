@@ -78,7 +78,7 @@ const server = http.createServer(async (req, res) => {
     await play(()=>page.locator('#homeGrid [data-id="city"]').tap(), 'de', 'Willkommen in der Stadt! Tippe auf alles.');
     await page.locator('#homeBtn').tap();
     await page.locator('#homeGrid [data-id="ride"]').tap();
-    await page.locator('#v-ride [data-act="gallery"]').tap();
+    await page.evaluate(()=>{PH.screen='pick';renderPhoto();});   // no overview button for vehicles any more
     await page.locator('#v-ride [data-id="road"]').tap();
     await play(()=>page.locator('#v-ride .phAn[data-id="car"]').tap(), 'de', 'das Auto. Es bringt uns ans Ziel.');
     await page.locator('#homeBtn').tap();

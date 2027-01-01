@@ -639,6 +639,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
      const lazy = [...document.querySelectorAll('#v-king .phHab img')].every(img => img.getAttribute('loading') === 'lazy');
      document.querySelector('#v-king .phHab[data-id="farm"]').click();
      const farmN = document.querySelectorAll('#v-king .phAn').length;
+     for (const k in factN) delete factN[k];   // the quiz before may have picked the cow and moved it on to its next fact
      document.querySelector('#v-king .phAn[data-id="cow"]').click();
      const cow = PHOTO_PACK.animals.find(a => a.id === 'cow');
      const root = document.getElementById('v-king');
@@ -710,10 +711,10 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
      BRIDGE = ['de'];
      window.PHOTO_SAID = [];
      showTab('ride');
-     const quizFirst = PH.screen === 'hide' && PUZ && PUZ.item && /^Wo ist /.test(findQ(PUZ.item)) && !!document.querySelector('#v-ride [data-act="gallery"]');
+     const quizFirst = PH.screen === 'hide' && PUZ && PUZ.item && /^Wo ist /.test(findQ(PUZ.item)) && !document.querySelector('#v-ride [data-act="gallery"]') && !document.querySelector('.phFindDots');   // vehicles: only the quiz, no overview, no dots
      const vehGroups = [];
      for (let i = 0; i < vehicleGroups().length; i++) { vehGroups.push(PUZ.item.group); if (i < vehicleGroups().length - 1) findRound(); }
-     document.querySelector('#v-ride [data-act="gallery"]').click();
+     PH.screen = 'pick'; renderPhoto();   // the overview is no longer offered for vehicles; its cards still work
      const ids = [...document.querySelectorAll('#v-ride .phHab')].map(b => b.dataset.id);
      const lazy = [...document.querySelectorAll('#v-ride .phHab img')].every(img => img.getAttribute('loading') === 'lazy');
      document.querySelector('#v-ride .phHab[data-id="helpers"]').click();
