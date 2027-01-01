@@ -188,7 +188,17 @@ async function syncHash(code) {
   const buf = await crypto.subtle.digest('SHA-256', data);
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
+/* The server takes at most 400 000 bytes per family (supabase/migrations). A busy child's practice journal can grow past that,
+   and then nothing synced at all. So the biggest nice-to-have keys stay on the device when the whole would not fit. */
+const SYNC_MAX = 380000, SYNC_SHED = ['sl_journal', 'sl_log', 'sl_stats', 'sl_write'];
+function syncFit(keys) {
+  if (JSON.stringify(keys).length <= SYNC_MAX) return keys;
+  const out = Object.assign({}, keys);
+  for (const k of SYNC_SHED) { delete out[k]; if (JSON.stringify(out).length <= SYNC_MAX) break; }
+  return out;
+}
 async function syncRpc(name, body) {
+  if (name === 'sync_push' && body && body.p_keys) body = Object.assign({}, body, { p_keys: syncFit(body.p_keys) });
   // a request on a weak connection can hang for good; after 20 s it counts as failed, so nothing waits on it forever
   const stop = typeof AbortController === 'function' ? new AbortController() : null;
   const timer = stop && setTimeout(() => stop.abort(), 20000);

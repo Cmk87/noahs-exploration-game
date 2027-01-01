@@ -135,6 +135,19 @@ function renderResets(){
 
 /* ---- every recording on the device: after this nothing is fetched while playing ----
    The app itself and all pictures are stored at installation (sw.js); only the voices come one by one. */
+/* By default every voice is kept on the device and new ones are fetched by themselves at start; a parent can switch
+   that off (nx_stream, per device) so voices only come while playing and the stored ones are deleted. */
+const OFF_M={
+  es:{auto:'Todo se guarda solo en este aparato, también las voces nuevas.',stream:'Ahora las voces se cargan solo al jugar (hace falta internet).',
+      toStream:'🌐 Cargar solo al jugar (ahorra espacio)',toAuto:'📥 Guardar todo otra vez',ask:mb=>`¿Borrar las voces guardadas (unos ${mb} MB) y cargarlas solo al jugar? Entonces hace falta internet.`},
+  en:{auto:'Everything is stored on this device by itself, new voices too.',stream:'Voices now only load while playing (needs internet).',
+      toStream:'🌐 Only load while playing (saves space)',toAuto:'📥 Store everything again',ask:mb=>`Delete the stored voices (about ${mb} MB) and only load them while playing? Then it needs internet.`},
+  de:{auto:'Alles wird von selbst auf diesem Gerät gespeichert, auch neue Stimmen.',stream:'Die Stimmen werden jetzt nur beim Spielen geladen (braucht Internet).',
+      toStream:'🌐 Nur beim Spielen laden (spart Platz)',toAuto:'📥 Wieder alles speichern',ask:mb=>`Die gespeicherten Stimmen (etwa ${mb} MB) löschen und nur noch beim Spielen laden? Dann braucht es Internet.`},
+  nb:{auto:'Alt lagres av seg selv på denne enheten, også nye stemmer.',stream:'Stemmene lastes nå bare mens man spiller (trenger internett).',
+      toStream:'🌐 Last bare mens man spiller (sparer plass)',toAuto:'📥 Lagre alt igjen',ask:mb=>`Slette de lagrede stemmene (omtrent ${mb} MB) og bare laste dem mens man spiller? Da trengs internett.`}
+};
+const offStreamOn=()=>{try{return localStorage.getItem('nx_stream')==='1';}catch(e){return false;}};
 const OFF_T={
   es:{t:'📥 Descargar todo',need:(mb,l)=>`La app y las imágenes ya están en el aparato. Las voces (${l}) se descargan al jugar. Aquí se guardan todas de una vez: faltan unos ${mb} MB. Mejor con wifi.`,all:l=>`✅ Todas las voces (${l}) están en este aparato. Funciona sin internet.`,go:'Descargar',stop:'Pausar',run:(a,b)=>`${a} de ${b} MB.`,close:'Puedes cerrar la app o bloquear el móvil: la descarga sigue.',open:'Deja la app abierta; si la cierras, sigue después donde estaba.',bad:'No se pudo descargar todo (sin internet o sin espacio). Se puede continuar más tarde.',none:'La voz de este idioma viene del propio aparato: no hay nada que descargar.'},
   en:{t:'📥 Download everything',need:(mb,l)=>`The app and its pictures are already on this device. The voices (${l}) are fetched while playing. This stores all of them at once: about ${mb} MB to go. Best on Wi-Fi.`,all:l=>`✅ All voices (${l}) are on this device. It works without internet.`,go:'Download',stop:'Pause',run:(a,b)=>`${a} of ${b} MB.`,close:'You can close the app or lock the phone: the download goes on.',open:'Keep the app open; if you close it, it continues later where it stopped.',bad:'Not everything could be downloaded (no internet or no space). You can continue later.',none:'This language uses the voice of the device: there is nothing to download.'},
@@ -145,7 +158,7 @@ const OFF_T={
    a clip in either. Android Chrome downloads in the background, also with the app closed or the phone locked. Elsewhere
    (iPhone) the app has to stay open: the screen is kept on, and what has arrived is never fetched again. */
 const OFF_CACHE='explorer-voice-bundles-1',OFF_LOOSE='explorer-voice-pack-1',OFF_TOWN='explorer-town-audio-1';   // the same names as in sw.js
-let offRun=null;
+let offRun=null,OFF_STALL=45;   // seconds without progress before the phone's own downloader is given up on
 const offUrl=f=>new URL(f,location.href).href;
 const offLangs=()=>[...new Set([...LANGS_ON,...BRIDGE])].filter(l=>voicePack[l]);
 /* What is still needed: [url, bytes, cache] */
@@ -183,18 +196,44 @@ async function renderOffline(ended){
   if(offRun)return;
   box.textContent=need.length?T.need(offMB(need),names):T.all(names);
   go.style.display=need.length?'':'none';go.textContent='⬇ '+T.go;go.onclick=()=>{ac();offStart();};
+  offModeRow();
 }
+function offModeRow(){
+  const M=OFF_M[lang]||OFF_M.en,st=offStreamOn(),b=$('offStream');
+  $('offMode').textContent=st?M.stream:M.auto;b.textContent=st?M.toAuto:M.toStream;
+  b.onclick=()=>{ac();
+    if(st){try{localStorage.removeItem('nx_stream');}catch(e){}renderOffline();offStart();return;}
+    caches.open(OFF_CACHE).then(c=>c.keys()).then(k=>{const mb=Math.max(1,Math.round(k.length*3));   // the big files are about 3 MB each
+      askYes(M.ask(mb),async()=>{try{localStorage.setItem('nx_stream','1');}catch(e){}
+        if(offRun){offRun.stop=true;if(offRun.f)try{offRun.stopped=true;await offRun.f.abort();}catch(e){}}
+        await caches.delete(OFF_CACHE);offRun=null;renderOffline(true);});}).catch(()=>{});};
+}
+/* At start (and when the internet comes back), whatever is missing is fetched by itself: all voices of the languages
+   that are on, and new recordings after an update. Quietly: no screen kept on, fewer at a time. */
+async function offAuto(byTest){
+  if(offRun||offStreamOn()||!navigator.onLine||(navigator.webdriver&&!byTest))return;   // under test it runs only when a test asks
+  if(!(/^https?:$/.test(location.protocol)&&'caches' in window&&navigator.serviceWorker&&navigator.serviceWorker.controller))return;
+  try{if(!offLangs().length||await offBackground())return;const need=await offMissing();if(need.length&&!offRun)offStart(false,true);}catch(e){}
+}
+window.addEventListener('load',()=>setTimeout(offAuto,8000));
+window.addEventListener('online',()=>setTimeout(offAuto,3000));
 function offShow(done,total,note){
   $('offBar').style.display='block';$('offBar').firstElementChild.style.width=Math.min(100,done/total*100)+'%';
   $('offInfo').textContent=(OFF_T[lang]||OFF_T.en).run(Math.round(done/1e6),Math.round(total/1e6))+' '+note;
 }
 function offButtonStop(stop){const go=$('offGo');go.style.display='';go.textContent='⏸ '+(OFF_T[lang]||OFF_T.en).stop;go.onclick=()=>{ac();stop();};}
-function offFollow(f){   // the browser does the work; this only shows how far it is
-  const run=offRun={f};offButtonStop(()=>f.abort());
-  const note=()=>(OFF_T[lang]||OFF_T.en).close,show=()=>offShow(f.downloaded,f.downloadTotal||1,note());show();
+function offFollow(f,total){   // the browser does the work; this only shows how far it is
+  const run=offRun={f,quiet:offFollow.quiet};offFollow.quiet=false;offButtonStop(()=>{run.stopped=true;f.abort();});
+  const note=()=>(OFF_T[lang]||OFF_T.en).close,show=()=>offShow(f.downloaded,total||(f.downloadTotal>2e6?(f.downloadTotal-2e6)/1.3:f.downloadTotal||1),note());show();
   f.addEventListener('progress',show);
+  let seen=f.downloaded,still=0;
   const timer=setInterval(async()=>{
-    if(f.result==='')return show();
+    if(f.result===''){show();
+      if(f.downloaded>seen){seen=f.downloaded;still=0;}
+      else if(++still>=OFF_STALL&&!run.stopped){   // the phone's own downloader has not moved for 45 s (paused, or left over from an earlier try):
+        run.stopped=true;clearInterval(timer);try{await f.abort();}catch(e){}   // then fetch with the app open instead, where progress is visible
+        offRun=null;offStart(true,run.quiet);}
+      return;}
     clearInterval(timer);const bad=f.result!=='success'&&f.failureReason!=='aborted';
     $('offGo').style.display='none';
     if(!run.stored)await new Promise(done=>{run.done=done;setTimeout(done,120000);});   // sw.js is storing the files now and says when it is ready
@@ -219,7 +258,7 @@ async function offTidy(){   // drop big files of an older version, and single cl
     await caches.delete(name);const fresh=await caches.open(name);for(const [u,r] of kept)await fresh.put(u,r);
   }
 }
-async function offStart(){
+async function offStart(noBg,quiet){
   if(offRun)return;const run=offRun={stop:false},T=()=>OFF_T[lang]||OFF_T.en;
   let failed=false,wake=null;
   try{
@@ -228,19 +267,19 @@ async function offStart(){
     if(!need.length){offRun=null;return renderOffline();}
     try{
       const reg=navigator.serviceWorker.controller&&await navigator.serviceWorker.ready;
-      if(reg&&reg.backgroundFetch){
-        const f=await reg.backgroundFetch.fetch('voices-'+Date.now(),need.map(x=>x[0]),{title:T().t.replace('📥 ','')+' · The Little Explorer',icons:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png'}],downloadTotal:Math.round(total*1.02)});
-        return offFollow(f);
+      if(reg&&reg.backgroundFetch&&!noBg){
+        const f=await reg.backgroundFetch.fetch('voices-'+Date.now(),need.map(x=>x[0]),{title:T().t.replace('📥 ','')+' · The Little Explorer',icons:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png'}],downloadTotal:Math.round(total*1.3)+2e6});
+        offFollow.quiet=quiet;return offFollow(f,total);
       }
     }catch(e){}   // not allowed or not possible here: then with the app open
     let done=0,next=0,errors=0;const note=T().open;
     const lockScreen=()=>{if(navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen').then(w=>{wake=w;if(offRun!==run)w.release();},()=>{});};
-    lockScreen();document.addEventListener('visibilitychange',run.wake=lockScreen);
+    if(!quiet){lockScreen();document.addEventListener('visibilitychange',run.wake=lockScreen);}
     offButtonStop(()=>{run.stop=true;});offShow(0,total,note);
     const worker=async()=>{while(next<need.length&&!run.stop&&errors<8){const [url,bytes,cache]=need[next++];
       try{const r=await fetch(url);if(!r.ok)throw 0;await (await caches.open(cache)).put(url,r);done+=bytes;offShow(done,total,T().open);}
       catch(e){errors++;}}};
-    await Promise.all(Array.from({length:5},worker));
+    await Promise.all(Array.from({length:quiet?2:5},worker));
     failed=errors>0;
   }catch(e){failed=true;}
   document.removeEventListener('visibilitychange',run.wake);if(wake)wake.release().catch(()=>{});

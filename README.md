@@ -187,8 +187,10 @@ needs a multiplication. Once set, the pattern is also asked after holding the ge
 30 seconds, and a forgotten pattern can be replaced after a longer sum. The pattern (`sl_lock`) stays on
 the device: it is neither synced nor part of the backup.
 
-"Download everything" in the parent section stores all recordings of the chosen languages at once (about 90 MB per
-language), so nothing is fetched while playing. They come as about a hundred big files
+By default every device stores all recordings of the chosen languages (about 90 MB per language) by itself, a few
+seconds after start, and fetches new recordings after an update the same way (`offAuto` in `js/lock.js`), so nothing is
+fetched while playing. In the parent section (Languages) a parent can switch a device to "only load while playing"
+(`nx_stream`, per device), which deletes the stored big files; "Download everything" there still fetches at once. They come as about a hundred big files
 (`tools/build-voice-bundles.py`, `voice-pack/all/`), and `sw.js` takes single clips out of them. In Chrome on Android the
 download goes on with the app closed or the phone locked; on an iPhone the app has to stay open, and a stopped
 download continues where it was. The big files are a snapshot: up to 500 newer lines per language stay single files.

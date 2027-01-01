@@ -106,31 +106,35 @@ function smallDog(x,y,f,s){flip(x,y,f,()=>{const T=ST.T,w=Math.sin(T*18)*0.5;ell
    DINO VALLEY
 ============================================================= */
 /* the T. rex: at home it paces; it can chase the Triceratops or the jeep, and it flees from lava */
-const TR={mode:null,t0:0,x0:0,y0:382};
-const trexHome=T=>2420+Math.sin(T*0.25)*60;
-const JEEP={x:2240,y:612,f:1};
+/* The park is a little more compact than it used to be (its south fence moved up from y 580 to 450), so that the
+   jungle below it has room; TRY is the line the T. rex paces on, TKY the Triceratops' */
+const TRY=300,TKY=346;
+const TR={mode:null,t0:0,x0:0,y0:TRY};
+const trexHome=T=>2410+Math.sin(T*0.25)*55;
+const JEEP={x:2240,y:482,f:1};
 /* the jeep trail runs from the gate in the south up through the valley to the north end, past the T. rex */
-const TRAIL=[[2240,612],[2240,556],[2276,478],[2300,400],[2282,320],[2232,240],[2206,160],[2206,92]];
+const TRAIL=[[2240,482],[2240,426],[2276,348],[2300,270],[2284,206],[2242,146],[2208,90]];
 const TRL=TRAIL.slice(1).reduce((a,q,i)=>a+Math.hypot(q[0]-TRAIL[i][0],q[1]-TRAIL[i][1]),0);
 function trailAt(d){d=Math.max(0,Math.min(TRL,d));for(let i=1;i<TRAIL.length;i++){const [ax,ay]=TRAIL[i-1],[bx,by]=TRAIL[i],l=Math.hypot(bx-ax,by-ay);if(d<=l||i===TRAIL.length-1){const u=Math.min(1,d/l);return {x:ax+(bx-ax)*u,y:ay+(by-ay)*u,dx:bx-ax};}d-=l;}}
 /* The jeep ride (tap the jeep at the gate): the gate opens and the jeep drives in and up to the north end (photos!).
    Then the T. rex roars and chases it all the way back; the jeep shoots out through the gate, the gate slams shut,
    and the T. rex roars at the gate before it stomps home. u: seconds since the tap. */
 const RIDE={inEnd:7,wait:8.5,outEnd:14};
+const GATE_D=125;   // how far up the trail the T. rex stops to roar at the closed gate
 function jeepD(u){if(u<1)return 0;if(u<RIDE.inEnd)return TRL*ease((u-1)/(RIDE.inEnd-1));if(u<RIDE.wait)return TRL;if(u<RIDE.outEnd)return TRL*(1-ease((u-RIDE.wait)/(RIDE.outEnd-RIDE.wait)));return 0;}
-function trexState(){const T=ST.T,sc=SCARE();let x=trexHome(T),y=382,f=Math.cos(T*0.25)>0?1:-1,run=0,roarO=0;
+function trexState(){const T=ST.T,sc=SCARE();let x=trexHome(T),y=TRY,f=Math.cos(T*0.25)>0?1:-1,run=0,roarO=0;
   const tr=fx('trex');roarO=tr<2.5?Math.min(1,tr*4)*(tr>2?(2.5-tr)*2:1):0;
   if(TR.mode==='trike'){const u=T-TR.t0;
     if(u<1.2){x=TR.x0;f=-1;roarO=Math.min(1,u*4);}
-    else if(u<3.4){const e=ease((u-1.2)/2.2);x=lerp(TR.x0,1945,e);y=lerp(382,414,e);f=-1;run=1;}
-    else if(u<4.6){x=1945+(u>4.1?ease((u-4.1)/0.5)*30:0);y=414;f=-1;}
-    else if(u<8){const e=ease((u-4.6)/3.4);x=lerp(1975,trexHome(T),e);y=lerp(414,382,e);f=1;run=1;}
+    else if(u<3.4){const e=ease((u-1.2)/2.2);x=lerp(TR.x0,1945,e);y=lerp(TRY,TKY-8,e);f=-1;run=1;}
+    else if(u<4.6){x=1945+(u>4.1?ease((u-4.1)/0.5)*30:0);y=TKY-8;f=-1;}
+    else if(u<8){const e=ease((u-4.6)/3.4);x=lerp(1975,trexHome(T),e);y=lerp(TKY-8,TRY,e);f=1;run=1;}
     else TR.mode=null;}
-  else if(TR.mode==='jeep'){const v=T-TR.t0,ju=T-(TR.jt0||-99),gate=trailAt(175);   // v = 0 at the roar, when the jeep turns back
+  else if(TR.mode==='jeep'){const v=T-TR.t0,ju=T-(TR.jt0||-99),gate=trailAt(GATE_D);   // v = 0 at the roar, when the jeep turns back
     if(v<1){x=TR.x0;roarO=Math.min(1,v*4);f=-1;}
-    else if(v<5.5){const p=trailAt(Math.max(175,jeepD(ju)+120)),e=ease((v-1)/1.4);x=lerp(TR.x0,p.x,e);y=lerp(382,p.y,e);f=p.x<x?-1:1;run=1;}
+    else if(v<5.5){const p=trailAt(Math.max(GATE_D,jeepD(ju)+120)),e=ease((v-1)/1.4);x=lerp(TR.x0,p.x,e);y=lerp(TRY,p.y,e);f=p.x<x?-1:1;run=1;}
     else if(v<7.6){x=gate.x;y=gate.y;f=-1;roarO=v>5.8?Math.min(1,(v-5.8)*4)*(v>7.2?(7.6-v)*2.5:1):0;}   // ROAR at the closed gate
-    else if(v<11.6){const e=ease((v-7.6)/4);x=lerp(gate.x,trexHome(T),e);y=lerp(gate.y,382,e);f=1;run=1;}
+    else if(v<11.6){const e=ease((v-7.6)/4);x=lerp(gate.x,trexHome(T),e);y=lerp(gate.y,TRY,e);f=1;run=1;}
     else TR.mode=null;}
   else if(sc>0){x+=sc*230;f=1;run=sc<1?1:0;}
   return {x,y,f,run,roarO};}
@@ -158,7 +162,7 @@ K.DYN.push(L=>{if(OUT())return;const s=trexState();if(!inV(s.x-90,s.y-110,s.x+90
 ent('parkgate','🚪',['das Tor zum Dino-Park','the Dino Park gate','la puerta del Parque Dino','porten til dinoparken'],null);
 ent('dinofence','⚡',['der Elektrozaun','the electric fence','la valla eléctrica','strømgjerdet'],['Der Elektrozaun! Bssst! Er hält die großen Dinos im Tal.','The electric fence! Bzzzt! It keeps the big dinosaurs in the valley.','¡La valla eléctrica! ¡Bzzz! Mantiene a los dinosaurios grandes en el valle.','Strømgjerdet! Bzzzt! Det holder de store dinosaurene i dalen.']);
 const PARK={open:-99,alarm:0,zap:-99,zx:0,zy:0};
-const PGX=2240,PGY=580,FN=40,FS=580,FW=1715,FE=2785,GAP=86;   // the fence all round the valley, the gate in the middle of the south side
+const PGX=2240,PGY=450,FN=40,FS=450,FW=1715,FE=2785,GAP=86;   // the fence all round the valley, the gate in the middle of the south side
 const PSIGN=['DINO-PARK','DINO PARK','PARQUE DINO','DINOPARKEN'];
 TAP.parkgate=()=>{PARK.open=ST.T;[0,0.32,0.64,1.1].forEach(t=>swp(130,48,0.3,'sine',0.25,t));[-1,1].forEach(sd=>burst(PGX+sd*72,PGY-150,'star',8,'#FFB13B'));
   return L3(['Willkommen im Dino-Park! Bleib im Jeep, hier leben echte Dinosaurier!','Welcome to Dino Park! Stay in the jeep, real dinosaurs live here!','¡Bienvenidos al Parque Dino! Quédate en el jeep: aquí viven dinosaurios de verdad.','Velkommen til Dinoparken! Bli i jeepen, her bor ekte dinosaurer!']);};
@@ -196,7 +200,7 @@ K.DYN.push(L=>{const T=ST.T;
     [[-70,-120],[-64,-112],[-71,-109]].forEach(([dx,dy])=>circ(PGX+dx,PGY+dy,2.4,'#4A2A16'));ell(PGX-67,PGY-114,4.6,5.6,'#4A2A16');   // a footprint
     hit('parkgate',PGX-92,PGY-172,PGX+92,PGY);}});});
 /* the Triceratops: lowers its horns when the T. rex comes, and runs from lava */
-K.DYN.push(L=>{const T=ST.T,y=422;if(!inV(1640,360,1920,440))return;
+K.DYN.push(L=>{const T=ST.T,y=TKY;if(!inV(1640,y-62,1920,y+18))return;
   L.push({y,f:()=>{const t=fx('trike'),sc=SCARE(),u=TR.mode==='trike'?T-TR.t0:99;
     let dx=t<2?Math.sin(t/2*Math.PI)*36:0,tilt=0;
     if(u<5.2&&u>2.4){tilt=ease((u-2.4)/0.6)*(u>4.6?(5.2-u)/0.6:1)*0.22;if(u>3.7&&u<4.4)dx+=Math.sin((u-3.7)/0.7*Math.PI)*34;}
@@ -213,7 +217,7 @@ K.DYN.push(L=>{const T=ST.T,y=422;if(!inV(1640,360,1920,440))return;
 
 /* the volcano now throws lava bombs into the valley: craters smoke and the dinosaurs flee */
 const VB=[],SCORCH=[],VX=2360,VTOP=-600,GV=420;
-function valleyBombs(){for(let i=0;i<14;i++)later(0.3+i*0.22,()=>{const tx=1800+Math.random()*900,ty=60+Math.random()*500,ft=2+Math.random()*0.9,x=VX+rnd(-30,30);
+function valleyBombs(){for(let i=0;i<14;i++)later(0.3+i*0.22,()=>{const tx=1800+Math.random()*900,ty=60+Math.random()*(FS-80),ft=2+Math.random()*0.9,x=VX+rnd(-30,30);
   VB.push({x,y:VTOP,vx:(tx-x)/ft,vy:(ty-VTOP-0.5*GV*ft*ft)/ft,ty,life:0,r:rnd(6,10)});});}
 K.UPDATE.push(dt=>{for(let i=VB.length-1;i>=0;i--){const b=VB[i];b.vy+=GV*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.life+=dt;
   if(b.vy>0&&b.y>=b.ty){VB.splice(i,1);SCORCH.push({x:b.x,y:b.ty,t0:ST.T});if(SCORCH.length>24)SCORCH.shift();K.shake=Math.max(K.shake||0,3);
@@ -228,7 +232,7 @@ K.UPDATE.push(()=>{const t=fx('volcano');if(t>0.8&&t<1.0&&!K._scaredSaid){K._sca
 function jeepState(){const u=ST.T-(TR.jt0||-99);if(u>RIDE.outEnd+2)return {...trailAt(0),f:1,go:0,u:99};
   const p=trailAt(jeepD(u)),back=u>=RIDE.wait;return {x:p.x,y:p.y,f:back?-1:1,go:(u>1&&u<RIDE.inEnd)||(u>RIDE.wait&&u<RIDE.outEnd)?1:0,u};}
 K.jeepRide=()=>{const u=ST.T-(TR.jt0||-99);return u<RIDE.outEnd+2?u:99;};   // for the gate
-K.VALLEY={drawTrex,trexHome,PARK,calm:()=>{TR.mode=null;TR.jt0=-99;}};   // export for the 🚨 dino action (js/city-act-dino.js)
+K.VALLEY={drawTrex,trexHome,PARK,PGX,PGY,TRY,TRAIL,calm:()=>{TR.mode=null;TR.jt0=-99;}};   // export for the 🚨 dino action (js/city-act-dino.js)
 function drawJeep(x,y,f,go,flash){const T=ST.T,b=go?Math.sin(T*20)*1:0;
   ell(x,y+1,40,5,'rgba(20,50,20,.25)');
   flip(x,y+b,f,()=>{circ(-41,-20,7,'#2B2D3A');circ(-41,-20,3,'#8C93A3');
@@ -250,7 +254,7 @@ K.DYN.push(L=>{if(OUT())return;const s=jeepState();JEEP.x=s.x;JEEP.y=s.y;if(!inV
     hit('dinojeep',s.x-44,JEEP.y-50,s.x+44,JEEP.y,{small:1});}});});
 
 /* the explorer with her camera: tap and the flash goes off */
-const EXX=2300,EXY=262;
+const EXX=2302,EXY=212;
 S(EXY,[EXX-30,EXY-70,EXX+30,EXY+4],()=>{const t=fx('explorer'),T=ST.T,auto=(T%11)<0.25,shoot=t<1.2||auto,fl=t<0.35?1-t/0.35:auto?1-(T%11)/0.25:0;
   ell(EXX,EXY+1,12,3,'rgba(20,60,20,.22)');
   rr(EXX-4,EXY-12,3.4,12,1,'#8A7A4A');rr(EXX+0.6,EXY-12,3.4,12,1,'#8A7A4A');rr(EXX-5,EXY-3,5,3,1,'#5A3A2A');rr(EXX+0.6,EXY-3,5,3,1,'#5A3A2A');
@@ -264,7 +268,7 @@ S(EXY,[EXX-30,EXY-70,EXX+30,EXY+4],()=>{const t=fx('explorer'),T=ST.T,auto=(T%11
   hit('explorer',EXX-14,EXY-42,EXX+14,EXY,{small:1});});
 
 /* Parasaurolophus: honks through its long crest */
-const PAX=1885,PAY=262;
+const PAX=1872,PAY=236;
 S(PAY,[PAX-80,PAY-110,PAX+70,PAY+4],()=>{const T=ST.T,t=fx('para'),sc=SCARE(),x=PAX-sc*120,y=PAY,c='#5BB5A8',cd=shade(c,-0.18),honk=t<2.4,run=sc>0&&sc<1?Math.sin(T*14):0;
   ell(x,y+1,30,5,'rgba(20,60,20,.2)');
   flip(x,y,sc>0.02&&sc<1&&fx('volcano')<3?-1:1,()=>{const lift=honk?Math.min(1,t*4)*(t>2?(2.4-t)*2.5:1):0;
@@ -282,7 +286,7 @@ S(PAY,[PAX-80,PAY-110,PAX+70,PAY+4],()=>{const T=ST.T,t=fx('para'),sc=SCARE(),x=
   hit('para',x-60,y-90,x+44,y,{small:1});});
 
 /* Spinosaurus fishing in the swamp */
-const SPX=2590,SPY=238;
+const SPX=2590,SPY=196;
 S(SPY,[SPX-110,SPY-110,SPX+100,SPY+10],()=>{const T=ST.T,t=fx('spino'),sc=SCARE(),x=SPX,y=SPY,c='#C77A55',cd=shade(c,-0.18),sink=sc*34+Math.sin(T*1.3)*1.5;
   const dip=t<1.2?ease(t/0.8)*0.9:t<3.4?0.9-ease((t-1.2)/0.5)*1.1:t<4?-0.2+ease((t-3.4)/0.6)*0.2:0,hasFish=t>1.2&&t<3.4;
   g.save();g.beginPath();g.rect(x-130,y-160,260,152);g.clip();g.translate(0,sink);
@@ -303,7 +307,7 @@ S(SPY,[SPX-110,SPY-110,SPX+100,SPY+10],()=>{const T=ST.T,t=fx('spino'),sc=SCARE(
   hit('spino',x-80,y-90+sink,x+90,y-4,{small:1});hit('swamp',x-92,y-26,x+92,y+30);});
 
 /* Ankylosaurus: swings its club tail; in a lava shower it just hides under its armour */
-const AKX=2440,AKY=500;
+const AKX=2452,AKY=398;
 S(AKY,[AKX-100,AKY-50,AKX+60,AKY+4],()=>{const T=ST.T,t=fx('anky'),sc=SCARE(),x=AKX,y=AKY,c='#A88A5A',cd=shade(c,-0.2),tuck=sc*6;
   const sw=t<2.2?Math.sin(t*9)*0.9*(1-t/2.2):Math.sin(T*1.2)*0.08;
   ell(x,y+1,40,5,'rgba(20,60,20,.2)');
@@ -334,10 +338,10 @@ FP.forEach(([x,y,k])=>S(y,[x-20,y-40,x+20,y+10],()=>{const t=fx('fp'+k),up=t<9?M
 
 /* ground: track for the jeep, swamp, scorched lava craters */
 K.GROUND0.push(()=>{if(!inV(1700,-20,2800,600))return;const T=ST.T;
-  if(inV(2140,60,2360,630)){g.save();g.lineCap='round';g.lineJoin='round';   // the trail: from the gate in the south up to the north end
+  if(inV(2140,60,2360,FS+50)){g.save();g.lineCap='round';g.lineJoin='round';   // the trail: from the gate in the south up to the north end
     [[30,'#B8925A'],[24,'#C9A56A']].forEach(([lw,c])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();TRAIL.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.stroke();});
     g.fillStyle='rgba(120,90,50,.35)';for(let d=14;d<TRL;d+=24){const p=trailAt(d);g.fillRect(p.x-7,p.y,3,9);g.fillRect(p.x+5,p.y+6,3,9);}g.restore();}
-  if(inV(2490,190,2690,280)){ell(SPX,SPY,96,32,'#4E8F6E');ell(SPX,SPY-2,90,27,'#5FA7A8');ell(SPX-20,SPY-8,40,8,'rgba(255,255,255,.18)');
+  if(inV(SPX-100,SPY-48,SPX+100,SPY+42)){ell(SPX,SPY,96,32,'#4E8F6E');ell(SPX,SPY-2,90,27,'#5FA7A8');ell(SPX-20,SPY-8,40,8,'rgba(255,255,255,.18)');
     for(let k=0;k<9;k++){const rx=SPX-92+k*23,ry=SPY+(k%2?20:-22)+Math.sin(k)*6;ln('#3E7A3E',2,rx,ry,rx+Math.sin(T+k)*2,ry-14);ell(rx+Math.sin(T+k)*2,ry-15,2,4,'#8A5A3B');}
     [[SPX+40,SPY+12],[SPX-55,SPY+6]].forEach(([lx,ly])=>{ell(lx,ly,8,3,'#4CAF50');});}
   for(const s of SCORCH){const a=ST.T-s.t0;if(a>14||!inV(s.x-20,s.y-10,s.x+20,s.y+10))continue;const o=a<10?1:(14-a)/4;g.globalAlpha=o;

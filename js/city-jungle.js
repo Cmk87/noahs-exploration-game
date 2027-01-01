@@ -6,7 +6,8 @@
    an adventurer with hat and whip, a giant snake on a branch, a
    gorilla, a monkey swinging on vines, a black panther whose eyes
    glow in the bushes, a toucan, a chameleon, a giant stinking
-   flower, and a rope bridge over a jungle stream.
+   flower, and a rope bridge over a jungle stream that starts at a
+   waterfall under the rocks, with blue butterflies over the pool.
 ============================================================= */
 function cityJungle(K){
 const {rr,circ,ell,poly,ln,shade,ent,ANIMALS,S,hit,fx,act,later,puff,burst,textP,PARTS,LIGHTS,SND,swp,li,ST,TAP,VIEW,TAU,g}=K;
@@ -16,7 +17,7 @@ const inV=(x0,y0,x1,y1)=>x1>VIEW[0]&&x0<VIEW[2]&&y1>VIEW[1]&&y0<VIEW[3];
 const flip=(x,y,f,fn)=>{g.save();g.translate(x,y);g.scale(f,1);fn();g.restore();};
 const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
 const lerp=(a,b,u)=>a+(b-a)*u;
-const JX0=1712,JX1=2775,JY0=590,JY1=766;
+const JX0=1712,JX1=2775,JY0=460,JY1=766;   // JY0: just below the dino park's south fence (js/city-valley.js, y 450)
 
 /* ---------- words ---------- */
 ent('jungle','🌴',['der Dschungel','the jungle','la selva','jungelen'],['Der Dschungel! Hier ist es warm und feucht, und überall raschelt es. Pssst!','The jungle! It is warm and damp here, and something is rustling everywhere. Shh!','¡La selva! Aquí hace calor y humedad, y todo cruje. ¡Chis!','Jungelen! Her er det varmt og fuktig, og det rasler overalt. Hysj!'],{find:1});
@@ -50,44 +51,105 @@ const S7={
   drums:()=>{[0,0.3,0.45,0.75,1.05,1.2].forEach((t,i)=>swp(i%3?140:90,60,0.15,'sine',0.18,t));},
   fanfare:()=>{[523,659,784,1047].forEach((f,i)=>beep(f,i*0.12,0.3,'triangle',0.1));}};
 
-/* ---------- ground: dark jungle floor, a muddy path and a stream ---------- */
-const STX=2610;   // the stream runs from the dino valley down to the road; the path crosses it on the rope bridge
+/* ---------- ground: dark jungle floor, the trail from the park gate, a muddy path, a waterfall and its stream ---------- */
+const STX=2610;   // the stream falls from the rocks below the dino park into a pool and runs down to the road; the path crosses it on the rope bridge
 const GTX=2240;   // the dino park gate (js/city-valley.js) and its trail
-const PATCH=[];for(let i=0;i<26;i++)PATCH.push([JX0+20+((i*137)%1020),JY0+14+((i*71)%150),18+(i*13)%30]);
-K.GROUND0.push(()=>{if(!inV(JX0,JY0,JX1,JY1))return;const T=ST.T;
-  rr(JX0,JY0,JX1-JX0,JY1-JY0,16,'#3D8A43');for(const [x,y,r] of PATCH)ell(x,y,r*1.6,r*0.6,'#357A3B');
+const FALL={x:STX,top:JY0+6,pool:JY0+104};   // the waterfall: from the rocks at the top into the pool
+let seed=7;const rn=()=>(seed=(seed*16807)%2147483647)/2147483647;   // the jungle's own seeds, so the rest of the town keeps its own
+const PATCH=[];for(let i=0;i<40;i++)PATCH.push([JX0+20+rn()*(JX1-JX0-40),JY0+20+rn()*(JY1-JY0-40),18+rn()*30]);
+/* the trail winds down from the park gate, round the east side of the temple, to the jungle path at the bottom;
+   K.JTRAIL (points along it) is where the T. rex walks in the 🚨 dino action (js/city-act-dino.js) */
+const JTR=[[GTX,JY0-16],[GTX,JY0+30],[GTX+26,JY0+72],[GTX+80,JY0+106],[GTX+114,JY0+156],[GTX+120,JY0+216],[GTX+100,752]];
+const JTRAIL=(()=>{const out=[JTR[0]],mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let p=JTR[0];
+  const seg=(a,c,b)=>{for(let k=1;k<=8;k++){const u=k/8,v=1-u;out.push([v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]]);}};
+  const m0=mid(JTR[0],JTR[1]);out.push(m0);p=m0;
+  for(let i=1;i<JTR.length-1;i++){const m=i<JTR.length-2?mid(JTR[i],JTR[i+1]):JTR[i+1];seg(p,JTR[i],m);p=m;}
+  return out;})();
+K.JTRAIL=JTRAIL;
+const onTrail=(x,y,d)=>JTRAIL.some(p=>Math.hypot(p[0]-x,p[1]-y)<d);
+K.GROUND0.push(()=>{if(!inV(JX0,JY0-30,JX1,JY1))return;const T=ST.T;
+  rr(JX0,JY0,JX1-JX0,JY1-JY0,16,'#3D8A43');for(const [x,y,r] of PATCH)if(inV(x-r*1.6,y-r,x+r*1.6,y+r))ell(x,y,r*1.6,r*0.6,'#357A3B');
   {const gr=g.createLinearGradient(0,JY0-26,0,JY0+18);gr.addColorStop(0,'rgba(61,138,67,0)');gr.addColorStop(1,'#3D8A43');g.fillStyle=gr;g.fillRect(JX0+8,JY0-26,JX1-JX0-16,44);}   // the valley grass fades into the jungle
-  // the jeep trail goes on from the dino park gate south through the jungle to the jungle path
-  g.save();g.lineCap='round';[[30,'#9A7A4A'],[24,'#B8925A']].forEach(([lw,c])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(GTX,JY0-10);g.bezierCurveTo(GTX+10,JY0+40,GTX+100,JY0+50,GTX+100,JY0+100);g.quadraticCurveTo(GTX+100,JY0+140,GTX+90,752);g.stroke();});   // round the east side of the temple
-  g.fillStyle='rgba(90,60,30,.3)';for(let y=JY0+70;y<748;y+=22){const x=GTX+98-(y-JY0-70)*0.08;g.fillRect(x-8,y,3,9);g.fillRect(x+5,y+8,3,9);}g.restore();
+  // the jeep trail goes on from the dino park gate down through the jungle to the jungle path
+  g.save();g.lineCap='round';g.lineJoin='round';[[30,'#9A7A4A'],[24,'#B8925A']].forEach(([lw,c])=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();JTRAIL.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.stroke();});
+  g.fillStyle='rgba(90,60,30,.3)';for(let k=4;k<JTRAIL.length-1;k+=2){const [x,y]=JTRAIL[k];g.fillRect(x-8,y,3,9);g.fillRect(x+5,y+8,3,9);}g.restore();
   g.strokeStyle='#8A6A45';g.lineWidth=14;g.lineCap='round';g.beginPath();g.moveTo(JX0+30,752);g.quadraticCurveTo(2000,740,2180,754);g.lineTo(2760,754);g.stroke();g.lineCap='butt';
-  rr(STX-20,JY0,40,JY1-JY0,8,'#4A9CC0');g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.5;
-  for(let k=0;k<6;k++){const y=JY0+((T*40+k*30)%(JY1-JY0));g.beginPath();g.moveTo(STX-8,y);g.lineTo(STX-2,y+8);g.stroke();}});
+  // the stream: from the pool under the waterfall, winding a little, down to the road
+  if(inV(STX-70,FALL.pool-30,STX+70,JY1)){g.save();g.lineCap='round';g.strokeStyle='#4A9CC0';g.lineWidth=36;g.beginPath();g.moveTo(STX,FALL.pool);g.bezierCurveTo(STX-26,FALL.pool+60,STX+22,FALL.pool+110,STX,JY1);g.stroke();
+    g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.5;for(let k=0;k<7;k++){const u=((T*0.18+k/7)%1),v=1-u,y=FALL.pool+u*(JY1-FALL.pool),x=v*v*v*STX+3*v*v*u*(STX-26)+3*v*u*u*(STX+22)+u*u*u*STX;g.beginPath();g.moveTo(x-8,y);g.lineTo(x-2,y+8);g.stroke();}g.restore();
+    ell(STX,FALL.pool,52,17,'#3F8FB4');ell(STX,FALL.pool-1,46,13,'#5BB0D2');
+    g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.4;for(let k=0;k<3;k++){const r=((T*14+k*10)%30);g.globalAlpha=1-r/30;g.beginPath();g.ellipse(STX,FALL.pool-2,8+r,3+r*0.3,0,0,TAU);g.stroke();}g.globalAlpha=1;
+    [[STX-34,FALL.pool+4],[STX+30,FALL.pool-6]].forEach(([lx,ly])=>{ell(lx,ly,8,3,'#4CAF50');circ(lx+3,ly-1,1.6,'#FF8FB1');});}});
 
-/* ---------- jungle trees, palms, ferns and hanging vines ---------- */
+/* ---------- jungle trees, palms, ferns, banana plants, big leaves, flowers and hanging vines ---------- */
 function jtree(x,y,s,c){ell(x+4,y+1,18*s,5*s,'rgba(0,30,0,.25)');rr(x-5*s,y-70*s,10*s,70*s,4,'#6E4A2E');ln('#5A3A22',2,x-3*s,y-50*s,x+2*s,y-30*s);
   circ(x,y-82*s,26*s,c);circ(x-20*s,y-70*s,18*s,shade(c,0.08));circ(x+20*s,y-72*s,18*s,shade(c,-0.06));circ(x+4*s,y-96*s,14*s,shade(c,0.12));}
 function jpalm(x,y,s){const sw=Math.sin(ST.T*0.9+x)*0.05;g.strokeStyle='#8A6A3A';g.lineWidth=5*s;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+8*s,y-30*s,x+2*s,y-60*s);g.stroke();
   for(let k=0;k<6;k++){g.save();g.translate(x+2*s,y-60*s);g.rotate(-Math.PI+k/5*Math.PI+sw);ell(16*s,0,18*s,4.5*s,k%2?'#2E8B3E':'#3FA34F');g.restore();}}
 function fernJ(x,y,s){for(let k=0;k<5;k++){g.save();g.translate(x,y);g.rotate(-Math.PI*0.85+k/4*Math.PI*0.7);ell(11*s,0,12*s,3*s,k%2?'#2F7F37':'#3E9A45');g.restore();}}
-const BACK=[[1760,640,0.85,'#2F7A38'],[2030,630,0.8,'#2E7535'],[2420,636,0.85,'#2F7A38'],[2470,628,0.8,'#2E7535'],[2560,640,0.75,'#327E3A']];
+/* a banana plant: long paddle leaves and a bunch of bananas */
+function jbanana(x,y,s){const sw=Math.sin(ST.T*0.8+x)*0.05;ell(x+3,y+1,16*s,4*s,'rgba(0,30,0,.22)');rr(x-3.5*s,y-38*s,7*s,38*s,3,'#7E9A42');
+  [[-2.5,30],[-1.9,34],[-1.2,32],[-0.5,28],[0.2,24]].forEach(([a,l],k)=>{g.save();g.translate(x,y-38*s);g.rotate(a+sw*(k%2?1:-1));ell(l*s*0.55,0,l*s*0.6,6*s,k%2?'#4CA84A':'#5DBB52');ln('#3E8A3C',1,2*s,0,l*s*1.05,0);g.restore();});
+  ln('#6E8A36',1.6,x+2*s,y-34*s,x+7*s,y-24*s);for(let k=0;k<5;k++)ell(x+5*s+(k%2)*4*s,y-24*s+k*3*s,3.2*s,1.6*s,'#F2D23A');}
+/* elephant-ear leaves: big heart-shaped leaves on long stalks */
+function jleaves(x,y,s){ell(x,y+1,16*s,4*s,'rgba(0,30,0,.22)');
+  [[-1.1,24,'#3E9A45'],[-0.45,30,'#4CAF50'],[0.35,27,'#45A24A'],[1.0,22,'#3A9042']].forEach(([a,l,c])=>{const lx=x+Math.sin(a)*l*s,ly=y-Math.cos(a)*l*s;ln('#3A7A32',1.6,x,y,lx,ly);
+    g.save();g.translate(lx,ly);g.rotate(a);g.fillStyle=c;g.beginPath();g.moveTo(0,4*s);g.bezierCurveTo(-13*s,-2*s,-9*s,-18*s,0,-12*s);g.bezierCurveTo(9*s,-18*s,13*s,-2*s,0,4*s);g.fill();ln(shade(c,-0.2),1,0,3*s,0,-11*s);g.restore();});}
+/* heliconia: red lobster-claw flowers with yellow tips */
+function jheli(x,y,s){ln('#3A7A32',2,x,y,x+2*s,y-34*s);ell(x-8*s,y-14*s,10*s,3*s,'#3E9A45');ell(x+9*s,y-20*s,10*s,3*s,'#4CAF50');
+  for(let k=0;k<4;k++){const yy=y-34*s+k*7*s,d=k%2?1:-1;poly('#E8443A',x+1*s,yy,x+d*11*s,yy-3*s,x+1*s,yy+5*s);poly('#FFD23F',x+d*8*s,yy-2.2*s,x+d*11*s,yy-3*s,x+d*8*s,yy+0.2*s);}}
+/* trees: a back row under the canopy edge, and the big ones in front */
+const BACK=[[1745,532,0.85,'#2F7A38'],[1890,522,0.8,'#2E7535'],[2036,530,0.8,'#2F7A38'],[2488,520,0.8,'#2E7535'],[2700,528,0.8,'#327E3A'],[2770,560,0.7,'#2E7535']];
 BACK.forEach(([x,y,s,c])=>S(y,[x-40,y-120,x+40,y+4],()=>jtree(x,y,s,c)));
-[[1790,700,0.8],[2050,705,0.7],[2460,700,0.75],[2675,705,0.8],[2760,690,0.7]].forEach(([x,y,s])=>S(y,[x-30,y-70,x+30,y+4],()=>jpalm(x,y,s)));
-[[1730,760],[1880,740],[2000,762],[2330,762],[2440,735],[2545,760],[2700,742],[2765,760],[1940,700],[2300,690]].forEach(([x,y])=>S(y,[x-16,y-14,x+16,y+2],()=>fernJ(x,y,1)));
-/* the canopy along the top edge, with vines hanging down */
+/* the tree over the pool, where the sloth likes to hang (js/city-events.js) */
+S(652,[2510,560,2600,656],()=>{jtree(2552,652,0.8,'#2F8A3A');});
+[[1740,702,0.8],[1936,702,0.7],[2078,662,0.8],[2675,705,0.8],[2760,690,0.7]].forEach(([x,y,s])=>S(y,[x-30,y-70,x+30,y+4],()=>jpalm(x,y,s)));
+[[2040,616,0.95],[2748,610,0.9],[1826,572,0.8],[2404,744,0.75]].forEach(([x,y,s])=>S(y,[x-30,y-62,x+30,y+4],()=>jbanana(x,y,s)));
+[[1905,610,1],[2290,636,0.9],[2526,598,0.9],[2668,652,0.85],[1720,760,0.8],[2020,764,0.85]].forEach(([x,y,s])=>S(y,[x-24,y-36,x+24,y+4],()=>jleaves(x,y,s)));
+[[1812,640,1],[2052,728,0.9],[2662,722,0.9],[2112,560,0.8]].forEach(([x,y,s])=>S(y,[x-14,y-38,x+14,y+2],()=>jheli(x,y,s)));
+/* ferns fill the floor wherever nothing else stands */
+const KEEP=[[1735,590,1812,640],[1800,600,1930,762],[1950,540,2030,622],[2056,598,2306,766],[2446,696,2560,760],[2548,456,2672,592],[2578,592,2642,766],
+  [2686,650,2762,766],[2680,560,2748,600],[2084,488,2196,542],[2150,448,2332,502],[2380,552,2480,660]];
+const FERNS=[];for(let i=0;i<600&&FERNS.length<46;i++){const x=JX0+14+rn()*(JX1-JX0-28),y=JY0+34+rn()*(JY1-JY0-44);
+  if(KEEP.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])||onTrail(x,y,26)||(y>742&&y<762)||FERNS.some(f=>Math.hypot(f[0]-x,f[1]-y)<34))continue;FERNS.push([x,y,0.8+rn()*0.5]);}
+FERNS.forEach(([x,y,s])=>S(y,[x-16*s,y-14*s,x+16*s,y+2],()=>fernJ(x,y,s)));
+[[2395,700,0.9],[1730,760,1],[2545,760,1],[2765,760,1],[2330,762,1]].forEach(([x,y,s])=>S(y,[x-16,y-14,x+16,y+2],()=>fernJ(x,y,s)));
+/* the canopy along the top edge, with vines hanging down, and lianas draped between the trees */
 const VINES=[[1770,60],[1850,90],[1990,70],[2110,50],[2200,0],[2350,0],[2420,0],[2520,80],[2680,60],[2740,90]];
-S(JY0+16,[JX0,JY0-24,JX1,JY0+100],()=>{const T=ST.T;
+const LIANA=[[1745,470,1890,466,60],[1890,462,2036,470,54],[2488,460,2552,578,40],[2700,468,2770,500,36]];
+S(JY0+16,[JX0,JY0-24,JX1,JY0+130],()=>{const T=ST.T;
   for(const [vx,len] of VINES)if(len){g.strokeStyle='#2F6E2A';g.lineWidth=2;g.beginPath();g.moveTo(vx,JY0);g.quadraticCurveTo(vx+Math.sin(T+vx)*6,JY0+len*0.6,vx+Math.sin(T*0.8+vx)*4,JY0+len);g.stroke();
     for(let k=1;k<4;k++)ell(vx+Math.sin(T*0.8+vx)*4*k/4,JY0+len*k/4,3.5,2,'#3E9A45');}
+  for(const [x0,y0,x1,y1,sag] of LIANA){const mx=(x0+x1)/2,my=Math.max(y0,y1)+sag+Math.sin(T*0.7+x0)*2;g.strokeStyle='#2F6E2A';g.lineWidth=2.2;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(mx,my,x1,y1);g.stroke();
+    for(let k=1;k<6;k++){const u=k/6,v=1-u,lx=v*v*x0+2*v*u*mx+u*u*x1,ly=v*v*y0+2*v*u*my+u*u*y1;ell(lx,ly+2,3.4,2,k%2?'#3E9A45':'#4CAF50');}}
   for(let x=JX0+6;x<JX1;x+=34){if(Math.abs(x-GTX)<56||Math.abs(x+16-GTX)<44)continue;   // an opening for the trail
     const w=Math.sin(x*0.7)*6,edge=Math.abs(x-GTX)<110?0.7:1;circ(x,JY0+4+w*0.3,(22+w)*edge,'#2E7A36');circ(x+16,JY0+10,16*edge,'#3A8E40');}});
 /* palms and bushes frame the park gate, so the jungle grows up to it */
-[[2132,606,0.75],[2350,608,0.8]].forEach(([x,y,s])=>S(y,[x-30,y-70,x+30,y+4],()=>jpalm(x,y,s)));
-[[2160,612,1.3],[2322,614,1.3],[2110,600,1.1],[2378,602,1.1],[2200,628,0.9],[2395,700,0.9]].forEach(([x,y,s])=>S(y,[x-18,y-16,x+18,y+2],()=>{fernJ(x,y,s);}));
-[[2098,596],[2392,598]].forEach(([x,y])=>S(y,[x-20,y-24,x+20,y+2],()=>{circ(x-8,y-8,10,'#2E7A36');circ(x+8,y-9,11,'#3A8E40');circ(x,y-16,9,'#45A04B');[[x-6,y-14],[x+7,y-12],[x+1,y-20]].forEach(([fx2,fy])=>circ(fx2,fy,2.2,'#FF7AA8'));}));
+[[2132,JY0+16,0.75],[2350,JY0+18,0.8]].forEach(([x,y,s])=>S(y,[x-30,y-70,x+30,y+4],()=>jpalm(x,y,s)));
+[[2160,JY0+22,1.3],[2322,JY0+24,1.3],[2110,JY0+10,1.1],[2378,JY0+12,1.1],[2200,JY0+38,0.9]].forEach(([x,y,s])=>S(y,[x-18,y-16,x+18,y+2],()=>{fernJ(x,y,s);}));
+[[2098,JY0+6],[2392,JY0+8]].forEach(([x,y])=>S(y,[x-20,y-24,x+20,y+2],()=>{circ(x-8,y-8,10,'#2E7A36');circ(x+8,y-9,11,'#3A8E40');circ(x,y-16,9,'#45A04B');[[x-6,y-14],[x+7,y-12],[x+1,y-20]].forEach(([fx2,fy])=>circ(fx2,fy,2.2,'#FF7AA8'));}));
+
+/* ---------- the waterfall: it tumbles over mossy rocks into the pool where the stream starts ---------- */
+ent('jfall','💦',K.ENT.waterfall?K.ENT.waterfall.n:['der Wasserfall','the waterfall','la cascada','fossen'],K.ENT.waterfall?K.ENT.waterfall.l:null);
+const ROCKS=[[-44,26,26,20,'#7E7A6C'],[42,30,24,18,'#8A8676'],[-22,10,30,16,'#948F7E'],[20,8,28,14,'#8A8676'],[-56,82,18,12,'#7E7A6C'],[56,78,16,11,'#948F7E']];
+S(FALL.pool-2,[STX-76,FALL.top-6,STX+76,FALL.pool+8],()=>{const T=ST.T,x=STX,y0=FALL.top,y1=FALL.pool-6,t=fx('jfall'),big=t<2?1.5:1;
+  for(const [dx,dy,rw,rh,c] of ROCKS){const rx=x+dx,ry=y0+dy;ell(rx,ry,rw,rh,c);ell(rx-rw*0.25,ry-rh*0.35,rw*0.5,rh*0.35,shade(c,0.12));ell(rx+rw*0.2,ry-rh*0.75,rw*0.6,rh*0.25,'#5E8F3E');}
+  g.fillStyle='#6CC0E0';g.beginPath();g.moveTo(x-16,y0+12);g.lineTo(x+16,y0+12);g.lineTo(x+22,y1);g.lineTo(x-22,y1);g.closePath();g.fill();
+  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=2;g.setLineDash([12,10]);for(let k=0;k<6;k++){const lx=x-13+k*5.2;g.lineDashOffset=-T*90*big-k*7;g.beginPath();g.moveTo(lx,y0+12);g.lineTo(lx+(lx-x)*0.35,y1);g.stroke();}g.setLineDash([]);
+  ell(x,y0+12,18,4,'#8ED4EE');
+  for(let k=0;k<5;k++)circ(x-18+k*9,y1+2+Math.sin(T*8+k)*1.5,(5+Math.sin(T*6+k*2)*1.2)*big,'rgba(255,255,255,.85)');
+  if(Math.random()<(t<2?0.5:0.08))puff(x+rnd(-16,16),y1,{c:'rgba(235,250,255,.6)',r:5,vy:-10,max:1.2});
+  hit('jfall',x-28,y0,x+28,y1+12,{small:1});});
+
+/* ---------- blue butterflies flutter over the pool and the flowers ---------- */
+const MORPHO=[[2660,560,0],[2572,610,2.1],[1790,606,4.2]];
+K.DYN.push(L=>{const T=ST.T,t=fx('butterfly'),sc=t<3?1+(3-t)*0.6:1;for(const [cx,cy,ph] of MORPHO){const a=T*0.7*sc+ph,x=cx+Math.cos(a)*34*sc,y=cy+Math.sin(a*1.7)*16-(t<3?(3-t)*12:0);
+  if(!inV(x-12,y-12,x+12,y+12))continue;L.push({y:y+30,f:()=>{const w=Math.abs(Math.sin(T*16+ph));
+    [-1,1].forEach(sd=>{ell(x+sd*5*w,y-2,6*w+1,5,'#2E8BE8');ell(x+sd*4*w,y+3,4*w+0.8,3.4,'#1E6FC8');ell(x+sd*6*w,y-3,2.4*w,1.6,'#9AD8FF');});
+    ln('#1E1E28',1.4,x,y-4,x,y+5);hit('butterfly',x-10,y-9,x+10,y+8,{moving:1,small:1});}});}});
 
 /* ---------- the giant stinking flower ---------- */
-const RFX=1745,RFY=712;
+const RFX=1772,RFY=628;
 S(RFY,[RFX-34,RFY-30,RFX+34,RFY+8],()=>{const t=fx('rafflesia'),T=ST.T,x=RFX,y=RFY,puffUp=t<0.4?1+Math.sin(t/0.4*Math.PI)*0.15:1;
   ell(x,y+2,30,8,'rgba(0,30,0,.25)');g.save();g.translate(x,y-8);g.scale(puffUp,puffUp);
   for(let k=0;k<5;k++){const a=k/5*TAU-Math.PI/2;g.save();g.rotate(a);ell(0,-15,12,16,'#C0392B');for(let d=0;d<4;d++)circ((d%2?4:-4),-10-d*4,1.6,'#F2D7C9');g.restore();}
@@ -97,7 +159,7 @@ S(RFY,[RFX-34,RFY-30,RFX+34,RFY+8],()=>{const t=fx('rafflesia'),T=ST.T,x=RFX,y=R
   hit('rafflesia',x-30,y-30,x+30,y+6,{small:1});});
 
 /* ---------- the giant snake on a branch of the big tree ---------- */
-const SNX=1840,SNY=760;
+const SNX=1862,SNY=750;
 S(SNY,[SNX-60,SNY-170,SNX+90,SNY+6],()=>{const T=ST.T,t=fx('bigsnake'),x=SNX,y=SNY;
   jtree(x,y,1.25,'#2F8A3A');
   ln('#6E4A2E',8,x+2,y-70,x+78,y-84);ln('#6E4A2E',4,x+60,y-80,x+76,y-96);   // the branch
@@ -112,7 +174,7 @@ S(SNY,[SNX-60,SNY-170,SNX+90,SNY+6],()=>{const T=ST.T,t=fx('bigsnake'),x=SNX,y=S
   hit('bigsnake',x+14,y-96,hx+12,Math.max(hy+20,y-60),{small:1});});
 
 /* ---------- the gorilla: sits and chews, stands up and drums on its chest ---------- */
-const GOX=1965,GOY=756;
+const GOX=1990,GOY=616;
 S(GOY,[GOX-36,GOY-70,GOX+36,GOY+4],()=>{const T=ST.T,t=fx('gorilla'),x=GOX,y=GOY,up=t<3.2?Math.min(1,t/0.4)*(t>2.8?(3.2-t)/0.4:1):0,c='#3A3A42',cl='#5A5A66',face='#7A6A72';
   ell(x,y+1,26,6,'rgba(0,30,0,.25)');const by=y-18-up*12;
   rr(x-16,y-14,12,14,5,c);rr(x+4,y-14,12,14,5,c);
@@ -173,8 +235,9 @@ K.UPDATE.push(()=>{const u=fx('temple');
   if(u>13)K._t1=K._t2=K._t3=K._t4=0;});
 
 /* ---------- monkey swinging on the vines ---------- */
-const MKP=[2385,JY0+4],MKL=96;
-K.DYN.push(L=>{if(!inV(2280,JY0,2500,JY0+140))return;const T=ST.T,t=fx('monkey'),big=t<3?Math.sin(t/3*Math.PI):0,a=Math.sin(T*1.6)*(0.35+big*0.55),hx=MKP[0]+Math.sin(a)*MKL,hy=MKP[1]+Math.cos(a)*MKL;
+const MKP=[2420,566],MKL=84;   // it hangs from a branch of the big tree east of the trail
+S(652,[2390,520,2510,656],()=>{jtree(2452,652,1.2,'#2F8A3A');ln('#6E4A2E',6,2450,590,MKP[0]-2,MKP[1]);ln('#6E4A2E',3,2436,578,2426,560);});
+K.DYN.push(L=>{if(!inV(2320,MKP[1]-10,2520,MKP[1]+140))return;const T=ST.T,t=fx('monkey'),big=t<3?Math.sin(t/3*Math.PI):0,a=Math.sin(T*1.6)*(0.35+big*0.55),hx=MKP[0]+Math.sin(a)*MKL,hy=MKP[1]+Math.cos(a)*MKL;
   L.push({y:hy+20,f:()=>{g.strokeStyle='#2F6E2A';g.lineWidth=2.4;g.beginPath();g.moveTo(MKP[0],MKP[1]);g.lineTo(hx,hy);g.stroke();
     const c='#8A5A30',f=Math.cos(T*1.6)>0?1:-1;
     flip(hx,hy,f,()=>{ln(c,3,0,0,2,10);ell(4,16,8,9,c);ell(5,18,5,6,'#D9A97A');circ(9,6,6,c);ell(11,7,4,4,'#D9A97A');circ(10,5,1,'#111');circ(12.5,5,1,'#111');ln('#5A3A22',0.8,10,9,13,9);
@@ -218,7 +281,7 @@ K.DYN.push(L=>{const t=fx('toucan'),T=ST.T;let x=TCX,y=TCY,f=-1,flap=0;
   L.push({y:JY1+1,f:()=>{toucanFig(x,y,f,flap);hit('toucan',x-12,y-18,x+20,y+16,{small:1,moving:t<5?1:0});}});});
 
 /* ---------- the chameleon on a big leaf: it changes colour and catches a fly ---------- */
-const CMX=2752,CMY=728;
+const CMX=2712,CMY=594;
 S(CMY,[CMX-30,CMY-30,CMX+30,CMY+8],()=>{const T=ST.T,t=fx('chameleon'),x=CMX,y=CMY;
   ell(x,y-2,26,8,'#3E9A45');ln('#2F7F37',1.4,x-24,y-2,x+24,y-2);ell(x+4,y-6,18,4,'#4CAF50');
   const cols=['#5DAE5A','#F2A33A','#E8443A','#B78CFF','#3CC8F5','#FFD23F'],c=t<3?cols[(Math.floor(t*4)%cols.length)]:'#54A84C',cd=shade(c,-0.2);
@@ -232,7 +295,7 @@ S(CMY,[CMX-30,CMY-30,CMX+30,CMY+8],()=>{const T=ST.T,t=fx('chameleon'),x=CMX,y=C
 /* ---------- mist, fireflies at night, and the jungle's own drums now and then ---------- */
 K.UPDATE.push(dt=>{if(!inV(JX0,JY0,JX1,JY1))return;
   if(Math.random()<dt*0.5)puff(JX0+Math.random()*(JX1-JX0),JY1-6,{c:'rgba(230,255,240,.35)',r:6,vy:-3,vx:rnd(2,6),max:3});
-  if(ST.NIGHT>0.3&&Math.random()<dt*2)PARTS.push({x:JX0+Math.random()*(JX1-JX0),y:JY0+30+Math.random()*120,vx:rnd(-8,8),vy:rnd(-6,6),life:0,max:4,k:'firefly',r:2,c:'#FFF27A',gr:0});
+  if(ST.NIGHT>0.3&&Math.random()<dt*2)PARTS.push({x:JX0+Math.random()*(JX1-JX0),y:JY0+30+Math.random()*(JY1-JY0-60),vx:rnd(-8,8),vy:rnd(-6,6),life:0,max:4,k:'firefly',r:2,c:'#FFF27A',gr:0});
   if(K._jdrum===undefined)K._jdrum=ST.T+20;if(ST.T>K._jdrum){K._jdrum=ST.T+35+Math.random()*30;S7.drums();}});
 
 /* ---------- taps, zone ---------- */
@@ -247,6 +310,7 @@ Object.assign(TAP,{
   toucan:()=>{if(fx('toucan')>5)act('toucan');S7.toucan();textP(TCX,TCY-30,L3(SAY.krah),'#FFFFFF',14);},
   chameleon:()=>{act('chameleon');later(0.8,S7.zap);},
   ropebridge:()=>{act('ropebridge');S7.creak();plankFall={k:Math.floor(Math.random()*7)};later(0.9,()=>{SND.splash();burst(STX,TPY,'drop',8,'#FFFFFF',0.5);});},
+  jfall:(r,x,y)=>{act('jfall');SND.splash();burst(STX,FALL.pool-10,'drop',14,'#FFFFFF',0.8);},
   rafflesia:()=>{act('rafflesia');S7.buzz();textP(RFX,RFY-50,L3(SAY.stink),'#C6F07A',15);}});
 K.ZONES.unshift((x,y)=>x>JX0&&x<JX1&&y>JY0&&y<JY1?'jungle':null);
 ent('jungle','🌴',K.ENT.jungle.n,K.ENT.jungle.l,{find:1,at:[JX0,JY0,JX1,JY1]});

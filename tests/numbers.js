@@ -125,6 +125,11 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
   await page.evaluate(() => [...document.querySelectorAll('#numModes .seg')][4].click());
   await page.waitForTimeout(300);
   check(await page.evaluate(() => activeTab === 'trace' && mode === '123'), 'Write opens number tracing');
+  await page.evaluate(() => document.getElementById('traceBack').click()); await page.waitForTimeout(300);
+  check(await page.evaluate(() => activeTab === 'nums'), 'Back from number writing goes back to Numbers & Time');
+  await page.evaluate(() => showTab('trace')); await page.waitForTimeout(200);
+  await page.evaluate(() => document.getElementById('traceBack').click()); await page.waitForTimeout(200);
+  check(await page.evaluate(() => activeTab === 'trace'), 'opened from the home screen, back stays in Writing');
 
   // the daily adventure can stop at Numbers, and a stop there counts
   const adv = await page.evaluate(() => {

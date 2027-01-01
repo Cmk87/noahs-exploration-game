@@ -105,7 +105,7 @@ function showTab(id, opt){
   ALLVIEWS.forEach(v=>document.getElementById('v-'+v).classList.toggle('on',v===id));
   if(id==='adv'){renderAdv();}
   if(id==='dig'&&pane==='roadPlay'&&typeof playKick==='function')playKick();
-  if(id==='trace'){if(opt&&opt.traceMode)enterTrace(opt.traceMode);else showTrace(true);}
+  if(id==='trace'){traceFrom=opt&&opt.from||null;if(opt&&opt.traceMode)enterTrace(opt.traceMode);else showTrace(true);}
   if(id==='read'){showRead();}
   if(id==='jobs'){showJobs();}
   if(id==='words'){buildChips();if(!target||wordsLang!==lang)newRound();else sayPrompt();wordsLang=lang;}

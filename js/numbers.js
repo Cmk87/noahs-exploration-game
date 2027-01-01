@@ -114,7 +114,7 @@ function buildNumModes(){
   [['count','🔢'],['clock','🕐'],['week','📅'],['year','🗓️'],['write','✍️']].forEach(([k,ic])=>{
     const b=document.createElement('button');b.type='button';b.className='seg'+(numMode===k?' on':'');
     b.textContent=ic+' '+NUM_TXT.modes[k][lang];
-    b.onclick=()=>{ac();if(k==='write'){showTab('trace',{traceMode:'123'});return;}numMode=k;buildNumModes();numRound();};
+    b.onclick=()=>{ac();if(k==='write'){showTab('trace',{traceMode:'123',from:'nums'});return;}numMode=k;buildNumModes();numRound();};
     box.appendChild(b);});
 }
 function showNums(){
