@@ -298,7 +298,8 @@ K.DYN.push(L=>{if(!inV(-1000,-900,-480,-300))return;const T=TT(),t=fx('skier');
     L.push({y,f:()=>{flip(x,y,f,()=>{g.scale(1.7,1.7);ln('#2B2233',2.4,-12,0,12,-3);rr(-4,-14,8,10,3,i?'#E8443A':'#3B7DE2');circ(0,-18,4,SKIN0[i]);rr(-4.5,-23,9,4,2,i?'#FFC928':'#FFFFFF');ln('#7E889C',1.4,4,-10,10,0);ln('#7E889C',1.4,-4,-10,-8,0);});
       if(Math.random()<0.2)PARTS.push({x:x-f*8,y:y,vx:-f*20,vy:-10,life:0,max:0.6,k:'smoke',r:3,c:'#FFFFFF'});hit('skier',x-24,y-44,x+24,y+5,{moving:1,small:1});}});});});
 // a paraglider drifting over the peaks
-K.TOP.push(()=>{const T=TT(),t=fx('paraglider'),x=2700+((T*(t<4?60:25))%2700),y=-1000+Math.sin(T*0.5)*50;if(!inV(x-60,y-50,x+60,y+70))return;
+const PGL={d:0,T:0};   // distance flown so far: a tap speeds him up from where he is instead of jumping elsewhere
+K.TOP.push(()=>{const T=TT(),t=fx('paraglider');PGL.d+=Math.max(0,Math.min(0.5,T-PGL.T))*(t<4?60:25);PGL.T=T;const x=2700+PGL.d%2700,y=-1000+Math.sin(T*0.5)*50;if(!inV(x-60,y-50,x+60,y+70))return;
   g.save();g.translate(x,y);g.fillStyle='#FF5A8A';g.beginPath();g.ellipse(0,0,48,16,0,Math.PI,TAU);g.fill();for(let k=0;k<5;k++){g.fillStyle=['#FFC928','#3CC8F5','#7ED957','#FF8A3D','#B78CFF'][k];g.beginPath();g.ellipse(-38+k*19,-2,8,12,0,Math.PI,TAU);g.fill();}
   g.strokeStyle='rgba(60,60,80,.6)';g.lineWidth=0.8;[-44,-20,20,44].forEach(dx=>{g.beginPath();g.moveTo(dx,0);g.lineTo(0,40);g.stroke();});
   rr(-5,38,10,12,3,'#3B7DE2');circ(0,34,4.5,SKIN0[0]);rr(-5,29,10,4,2,'#FFFFFF');g.restore();hit('paraglider',x-50,y-20,x+50,y+54,{moving:1,small:1});});

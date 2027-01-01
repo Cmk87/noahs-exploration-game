@@ -3,7 +3,7 @@
    also fetches the newest files in the background, so an update shows up at the next
    launch. A new CACHE version downloads the whole new set at once. */
 importScripts('./flags/catalog.js');
-const CACHE='explorer-v111';
+const CACHE='explorer-v112';
 const TOWN_AUDIO='explorer-town-audio-1';
 const VOICE_PACK='explorer-voice-pack-1';
 const BUNDLES='explorer-voice-bundles-1';   // many recordings in one file, from "Download everything" (js/lock.js)
