@@ -33,6 +33,18 @@ const server = http.createServer((q, r) => {
       return { before, mode, after: $('offInfo').textContent, ms: Math.round(performance.now() - t), files: (await (await caches.open('explorer-voice-bundles-1')).keys()).length, missing: (await offMissing()).length };
     }, !!process.env.BACKGROUND);
     console.log(JSON.stringify(first));
+    // A stuck background download (paused by the phone, or left from an earlier try) must not stay at 0: the app takes over.
+    const stuck = await page.evaluate(async () => {
+      for (const c of ['explorer-voice-bundles-1', 'explorer-voice-pack-1']) await caches.delete(c);
+      let aborted = false; const fake = { downloaded: 0, downloadTotal: 1e8, result: '', addEventListener() {}, abort: async () => { aborted = true; fake.result = 'failure'; fake.failureReason = 'aborted'; return true; } };
+      OFF_STALL = 2; const reg = await navigator.serviceWorker.ready;
+      Object.defineProperty(reg, 'backgroundFetch', { configurable: true, value: { fetch: async () => fake, getIds: async () => [], get: async () => null } });
+      $('offInfo').textContent = ''; offStart(); const t = performance.now();
+      for (let i = 0; i < 300 && (offRun || !/^✅/.test($('offInfo').textContent)); i++) await new Promise(r => setTimeout(r, 100));
+      return { aborted, after: $('offInfo').textContent, missing: (await offMissing()).length, s: Math.round((performance.now() - t) / 1000) };
+    });
+    console.log(JSON.stringify(stuck));
+    assert.ok(stuck.aborted, 'the stuck background download is cancelled'); assert.equal(stuck.missing, 0); assert.match(stuck.after, /^✅/);
     assert.equal(first.missing, 0); assert.equal(first.files, 68); assert.match(first.after, /^✅/);
     const names = JSON.parse(await page.evaluate(() => JSON.stringify([...Object.values(voicePack.de).filter((_, i) => i % 400 === 0).map(n => 'voice-pack/' + n), ...Object.values(voicePack.nb).filter((_, i) => i % 400 === 0).map(n => 'voice-pack/' + n), ...Object.values(CITY_DE_CLIPS).filter((_, i) => i % 100 === 0).map(n => 'town-audio/' + n + '.mp3')])));
     hits = 0; await context.setOffline(true); await page.reload(); await page.waitForTimeout(500);

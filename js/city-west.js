@@ -32,6 +32,7 @@ ent('spooky','🎃',['die Gruselecke','the spooky corner','el rincón del miedo'
 ent('vampcastle','🏰',['das Vampirschloss','the vampire castle','el castillo del vampiro','vampyrslottet'],['Das Vampirschloss! Wer wohnt da wohl?','The vampire castle! Who lives there?','¡El castillo del vampiro! ¿Quién vivirá ahí?','Vampyrslottet! Hvem bor der, mon tro?'],{find:1});
 ent('vampire','🧛',['Graf Dracula','Count Dracula','el conde Drácula','grev Dracula'],['Graf Dracula! Er sagt: Guten Abend! Und schwupp, wird er zur Fledermaus!','Count Dracula! He says: Good evening! And whoosh, he turns into a bat!','¡El conde Drácula! Dice: ¡Buenas noches! ¡Y zas, se convierte en murciélago!','Grev Dracula! Han sier: God kveld! Og vips, blir han til en flaggermus!'],{find:1});
 ent('graveyard','🪦',['der Friedhof','the graveyard','el cementerio','kirkegården'],['Der Friedhof! Da kommen Gespenster heraus! Buuh!','The graveyard! Ghosts are coming out! Boo!','¡El cementerio! ¡Salen fantasmas! ¡Buu!','Kirkegården! Spøkelsene kommer ut! Bø!'],{find:1});
+ent('zombie','🧟',['der Zombie','the zombie','el zombi','zombien'],['Ein Zombie! Er schlurft ganz langsam. Uuuuh!','A zombie! It shuffles very slowly. Uuuuh!','¡Un zombi! Camina muy despacio. ¡Uuuuh!','En zombie! Den subber seg fram helt sakte. Uuuuh!']);
 ent('ghost','👻',['das Gespenst','the ghost','el fantasma','spøkelset'],['Das Gespenst! Buuuh!','The ghost! Booooo!','¡El fantasma! ¡Buuuu!','Spøkelset! Bøøø!'],{find:1});
 ent('skeleton','💀',['das Skelett','the skeleton','el esqueleto','skjelettet'],['Das Skelett! Klapper, klapper!','The skeleton! Rattle, rattle!','¡El esqueleto! ¡Cloc, cloc!','Skjelettet! Skrangle, skrangle!'],{find:1});
 ent('witch','🧙',['die Hexe','the witch','la bruja','heksa'],['Die Hexe! Sie fliegt auf ihrem Besen. Hihihi!','The witch! She flies on her broom. Hee hee hee!','¡La bruja! Vuela en su escoba. ¡Jijiji!','Heksa! Hun flyr på kosten sin. Hihihi!'],{find:1});
@@ -316,12 +317,42 @@ function ghost(x,y,s,a){const T=TT();g.globalAlpha=Math.max(0,Math.min(1,a))*0.9
   ell(x-4*s,y-8*s,2.4*s,3.4*s,'#2B2233');ell(x+4*s,y-8*s,2.4*s,3.4*s,'#2B2233');ell(x,y,3*s,3.6*s,'#2B2233');g.globalAlpha=1;}
 K.TOP.push(()=>{const T=TT(),x=-480+Math.sin(T*0.4)*160,y=1230+Math.sin(T*0.9)*30,t=fx('ghost');if(!inV(x-30,y-40,x+30,y+30))return;
   ghost(x,y-(t<2?Math.sin(t/2*Math.PI)*40:0),1.4,0.85);hit('ghost',x-18,y-26,x+18,y+20,{moving:1,small:1});});
-S(1342,[-380,1300,-330,1346],()=>{const T=TT(),t=fx('skeleton'),up=t<4?Math.min(1,t*2)*(t>3.5?(4-t)*2:1):0,x=-354,y=1340;
-  if(up>0.05){g.save();g.beginPath();g.rect(x-30,y-80,60,78);g.clip();g.translate(x,y+(1-up)*40);
-    circ(0,-46,8,'#F2EDE4');circ(-3,-47,2.2,'#2B2233');circ(3,-47,2.2,'#2B2233');rr(-4,-41,8,3,1,'#2B2233');
-    rr(-1.2,-38,2.4,22,1,'#F2EDE4');for(let k=0;k<4;k++)rr(-7,-34+k*5,14,2,1,'#F2EDE4');const wv=Math.sin(T*10)*0.6;
-    g.save();g.translate(6,-34);g.rotate(-1.4+wv);rr(0,-1.2,14,2.4,1,'#F2EDE4');circ(14,0,2.4,'#F2EDE4');g.restore();ln('#F2EDE4',2.4,-6,-34,-12,-22);g.restore();}
-  ell(x,y+2,14,4,'#3E3852');hit('skeleton',x-14,y-56,x+14,y+4,{small:1});});
+/* the skeleton: only its skull peeks out of the hole until someone taps it; then it climbs out and stays out, dancing when tapped */
+let SKOUT=0;
+function skel(x,y,T,dance){const B='#F2EDE4',D='#2B2233',sw=dance?Math.sin(T*9)*0.5:Math.sin(T*1.6)*0.08;
+  g.save();g.translate(x,y);g.scale(1.3,1.3);g.rotate(sw*0.3);
+  ln(B,2.6,-3,-16,-5+(dance?Math.sin(T*9)*3:0),0);ln(B,2.6,3,-16,5-(dance?Math.sin(T*9)*3:0),0);rr(-8,-1,6,2.4,1,B);rr(2,-1,6,2.4,1,B);
+  rr(-6,-19,12,4,2,B);rr(-1.2,-38,2.4,22,1,B);for(let k=0;k<4;k++)rr(-7,-34+k*5,14,2,1,B);
+  const a1=dance?-1.9+Math.sin(T*9)*0.6:-0.6+Math.sin(T*2)*0.15,a2=dance?-1.2-Math.sin(T*9)*0.6:-2.4;
+  g.save();g.translate(6,-34);g.rotate(a1);rr(0,-1.2,14,2.4,1,B);circ(14,0,2.4,B);g.restore();
+  g.save();g.translate(-6,-34);g.rotate(a2);rr(0,-1.2,14,2.4,1,B);circ(14,0,2.4,B);g.restore();
+  circ(0,-46,8,B);circ(-3,-47,2.2,D);circ(3,-47,2.2,D);rr(-4,-41,8,3,1,D);g.restore();}
+S(1342,[-390,1290,-320,1346],()=>{const T=TT(),t=fx('skeleton'),x=-354,y=1340;
+  ell(x,y+2,14,4,'#3E3852');
+  if(SKOUT){const u=Math.min(1,SKOUT===1?Math.max(0,t)/1.2:1);
+    if(u<1){g.save();g.beginPath();g.rect(x-40,y-90,80,88);g.clip();skel(x,y+(1-u)*56,T,0);g.restore();}
+    else skel(x+16,y+2,T,t<3.5);
+    hit('skeleton',x-8,y-58,x+30,y+4,{small:1});return;}
+  g.save();g.beginPath();g.rect(x-30,y-80,60,78);g.clip();const pk=Math.sin(T*0.9)>0.2?2:0;
+  circ(x,y-9-pk,8,'#F2EDE4');circ(x-3,y-10-pk,2.2,'#2B2233');circ(x+3,y-10-pk,2.2,'#2B2233');
+  if(Math.sin(T*2.3)>0.9){circ(x-3,y-10-pk,2.2,'#F2EDE4');circ(x+3,y-10-pk,2.2,'#2B2233');}
+  g.restore();ell(x,y+1,12,3,'#3E3852');
+  hit('skeleton',x-16,y-24,x+16,y+4,{small:1});});
+/* two friendly zombies shuffle back and forth; a tap makes one dance */
+const ZOMB=[{x0:-1010,x1:-540,y:1585,sp:9,sh:'#7A5C9E',ph:0},{x0:-300,x1:-110,y:1470,sp:7,sh:'#5C7E4A',ph:2.1}];
+function zombie(x,y,dir,T,dance,sh){const s=1.5,G='#9CC28A',Gd='#7EA46C',step=Math.sin(T*3),bob=Math.abs(step)*1.5;
+  ell(x,y+1,9*s,3*s,'rgba(0,0,0,.25)');g.save();g.translate(x,y-bob);g.scale(dir*s,s);if(dance)g.rotate(Math.sin(T*8)*0.18);
+  ln('#4A4060',3.4,-2,-12,-3+step*3,0);ln('#4A4060',3.4,2,-12,3-step*3,0);rr(-6,-1.5,5,2.6,1,'#2B2233');rr(1,-1.5,5,2.6,1,'#2B2233');
+  rr(-5,-25,10,14,3,sh);poly(shade(sh,-0.25),-5,-13,-2,-11,1,-13,5,-11,5,-13,-5,-13);rr(-5,-13,10,2,0,'#4A4060');
+  const a=dance?Math.sin(T*8)*1.2:0;
+  g.save();g.translate(3,-22);g.rotate(-0.1+a);rr(0,-1.6,13,3.2,1.5,G);g.restore();
+  g.save();g.translate(-1,-21);g.rotate(0.08-a);rr(0,-1.6,12,3.2,1.5,Gd);g.restore();
+  circ(0,-31,6.5,G);rr(-6,-38,12,4,2,'#4A6A3A');circ(2,-32,1.6,'#FFFFFF');circ(2.3,-32,0.8,'#2B2233');circ(-2,-32.5,1.3,'#FFFFFF');
+  ln('#2B2233',1,-1,-27.5,4,-28);g.restore();}
+ZOMB.forEach((z,i)=>K.DYN.push(LL=>{const T=TT(),L=z.x1-z.x0,p=(T*z.sp/L+z.ph)%2,dir=p<1?1:-1,x=z.x0+(p<1?p:2-p)*L;
+  if(inV(x-30,z.y-70,x+30,z.y+10))LL.push({y:z.y,f:()=>{const t=fx('zombie'),dance=t<3&&z.tap;if(!(t<3))z.tap=0;
+  zombie(x,z.y,dir,T,dance,z.sh);if(dance&&(t*2|0)%2===0&&t<0.6)textP(x,z.y-70,'Uuuh!','#C8F0B0',13);
+  hit('zombie',x-16,z.y-62,x+16,z.y+4,{moving:1,small:1,ref:i});}});}));
 /* dead trees, a raven and a spider */
 function deadTree(x,y,s){g.strokeStyle='#2B2233';g.lineCap='round';g.lineWidth=7*s;g.beginPath();g.moveTo(x,y);g.lineTo(x+2*s,y-50*s);g.stroke();g.lineWidth=3.4*s;g.beginPath();
   g.moveTo(x+1*s,y-30*s);g.lineTo(x-18*s,y-50*s);g.lineTo(x-24*s,y-48*s);g.moveTo(x+2*s,y-44*s);g.lineTo(x+20*s,y-62*s);g.lineTo(x+28*s,y-60*s);g.moveTo(x+2*s,y-50*s);g.lineTo(x-4*s,y-70*s);g.moveTo(x+20*s,y-62*s);g.lineTo(x+22*s,y-74*s);g.stroke();g.lineCap='butt';
@@ -435,8 +466,8 @@ Object.assign(TAP,{
     return ref.i===0?L3(['Das ist Rudolph mit der roten Nase!','This is Rudolph, the red-nosed reindeer!','¡Este es Rodolfo, el reno de la nariz roja!','Dette er Rudolf med den røde nesen!'])
       :L3([`Das ist ${rdName(r)}!`,`This is ${rdName(r)}!`,`¡Este es ${rdName(r)}!`,`Dette er ${rdName(r)}!`]);},polarbear:()=>{act('polarbear');S4.growl();},arcticfox:()=>{act('arcticfox');SND.squeak();},snowyowl:()=>{act('snowyowl');SND.hoot();},
   penguin:()=>{act('penguin');SND.squeak();},
-  spooky:()=>S4.organ(),vampcastle:()=>{act('vampire');S4.organ();},vampire:()=>{act('vampire');S4.cackle();},graveyard:()=>{act('graveyard');S4.boo();},ghost:()=>{act('ghost');S4.boo();},
-  skeleton:()=>{act('skeleton');S4.bones();},witch:()=>{act('witch');S4.cackle();},cauldron:()=>{act('cauldron');S4.bubble();},pumpkin:()=>{act('pumpkin');S4.boo();},moon:()=>S4.organ(),
+  spooky:()=>S4.organ(),vampcastle:()=>{act('vampire');S4.organ();},vampire:()=>{act('vampire');S4.cackle();},graveyard:()=>{act('graveyard');S4.boo();},ghost:()=>{act('ghost');S4.boo();},zombie:r=>{act('zombie');ZOMB.forEach(z=>z.tap=0);if(ZOMB[r])ZOMB[r].tap=1;swp(140,90,1.2,'sawtooth',0.07);swp(150,95,1.2,'sine',0.1);},
+  skeleton:()=>{act('skeleton');S4.bones();if(!SKOUT){SKOUT=1;later(1.3,()=>{SKOUT=2;});burst(-354,1336,'leaf',10,'#4C4562');}},witch:()=>{act('witch');S4.cackle();},cauldron:()=>{act('cauldron');S4.bubble();},pumpkin:()=>{act('pumpkin');S4.boo();},moon:()=>S4.organ(),
   bat:()=>{act('bat');S4.squeak();},raven:()=>{act('raven');S4.caw();},spider:()=>{act('spider');SND.squeak();},blackcat:()=>{act('blackcat');S4.hiss();},
   ferry:boatTap(S4.horn),fishing:boatTap(S4.toot),cargo:boatTap(S4.horn),cruise:boatTap(S4.horn),speedboat:boatTap(S4.vroom),
   boat:(r,x,y)=>{if(typeof r==='string'&&r[0]==='#')act('boat'+r);oldBoat&&oldBoat(r,x,y);},

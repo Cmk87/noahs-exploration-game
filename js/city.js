@@ -94,6 +94,7 @@ ent('station','🚉',['der Bahnhof','the train station','la estación de tren','
 ent('train','🚂',['der Zug','the train','el tren','toget'],['Der Zug! Tschu-tschu!','The train! Choo choo!','¡El tren! ¡Chu chu!','Toget! Tsjo-tsjo!']);
 ent('rail','🛤️',['das Gleis','the railway','la vía del tren','togskinnene'],['Das Gleis! Hier fährt der Zug.','The railway! The train runs here.','¡La vía! Por aquí pasa el tren.','Togskinnene! Her kjører toget.']);
 ent('power','⚡',['das Kraftwerk','the power station','la central eléctrica','kraftverket'],['Das Kraftwerk! Es macht Strom für die Lampen.','The power station! It makes electricity for the lights.','¡La central eléctrica! Hace la luz para las casas.','Kraftverket! Det lager strøm til lampene.'],{find:1});
+ent('solar','🔆',['die Solaranlage','the solar panels','los paneles solares','solcellepanelene'],['Die Solaranlage! Sie macht Strom aus Sonnenlicht.','The solar panels! They make electricity from sunlight.','¡Los paneles solares! Hacen electricidad con la luz del sol.','Solcellepanelene! De lager strøm av sollys.']);
 ent('turbine','🌬️',['das Windrad','the wind turbine','el molino de viento','vindmølla'],['Das Windrad! Der Wind dreht es.','The wind turbine! The wind turns it.','¡El molino de viento! El viento lo mueve.','Vindmølla! Vinden snurrer den rundt.'],{find:1});
 ent('harbour','⚓',['der Hafen','the harbour','el puerto','havna'],['Der Hafen! Hier legen die Schiffe an.','The harbour! Boats stop here.','¡El puerto! Aquí llegan los barcos.','Havna! Her legger båtene til.'],{find:1});
 ent('ship','🚢',['das Schiff','the ship','el barco','skipet'],['Das Schiff! Tuuut!','The ship! Toot toot!','¡El barco! ¡Tuuut!','Skipet! Tuuut!'],{find:1});
@@ -640,8 +641,9 @@ S(1560,[24,1430,236,1566],()=>{
   for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=30+c*50,y=1450+r*38;
     rr(x+18,y+20,3,12,1,'#7E889C');poly('#2F5FA8',x,y+22,x+44,y+22,x+38,y,x+6,y);
     g.strokeStyle='rgba(180,210,255,.55)';g.lineWidth=0.8;g.beginPath();g.moveTo(x+22,y);g.lineTo(x+22,y+22);g.moveTo(x+3,y+11);g.lineTo(x+41,y+11);g.stroke();
-    poly('rgba(255,255,255,.25)',x+8,y+2,x+16,y+2,x+12,y+10,x+5,y+10);}
-  hit('power',24,1440,236,1566);
+    poly('rgba(255,255,255,.25)',x+8,y+2,x+16,y+2,x+12,y+10,x+5,y+10);
+    const st=fx('solar');if(st<2.4){const k=Math.max(0,1-Math.abs(st*1.6-(r+c)*0.35-0.2)*2.2);if(k>0)poly('rgba(255,240,160,'+(k*0.8).toFixed(2)+')',x,y+22,x+44,y+22,x+38,y,x+6,y);}}
+  hit('solar',24,1440,236,1566);
 });
 [[300,1520,1],[400,1585,1.15],[455,1440,0.9]].forEach(([x,y,s],i)=>S(y,[x-55*s,y-180*s,x+55*s,y+5],()=>{
   const tt=fx('turbine'),H=120*s,hy=y-H,rot=SPIN.turbine+i*1.3;
@@ -1105,7 +1107,7 @@ const TAP={
   balloon:()=>{for(let i=0;i<5;i++)if(fx('balloon'+i)>=9){act('balloon'+i);PARTS.push({x:515-14+i*7,y:1104-56-(i%2)*10,vx:rnd(-8,8),vy:-38,life:0,max:7,k:'balloon',r:9,c:BALC[i]});SND.pop();break;}},
   crane:()=>{act('crane');SND.motor();},digger:()=>{act('digger');SND.motor();},site:()=>{act('digger');act('crane');SND.motor();},
   station:()=>rideTrain(STOP_TOWN),train:()=>{SND.whistle();},rail:()=>{SND.whistle();},
-  power:()=>{act('power');SND.zap();zapStart();},turbine:()=>{act('turbine');SND.whoosh();},
+  power:()=>{act('power');SND.zap();zapStart();},turbine:()=>{act('turbine');SND.whoosh();},solar:()=>{act('solar');SND.zap&&SND.zap();burst(80,1480,'star',6,'#FFD84A');burst(180,1530,'star',6,'#FFD84A');},
   harbour:()=>{if(TUG.t<0){TUG.t=0;SND.ship();}},ship:()=>{if(TUG.t<0)TUG.t=0;SND.ship();},boat:()=>{SND.whoosh();},
   lighthouse:()=>{act('lighthouse');SND.ship();},
   river:(r,x,y)=>fishJump(x,y),lake:(r,x,y)=>fishJump(x,y),
@@ -1181,8 +1183,8 @@ function placeBubble(){const el=$('cityBub');if(!BUB)return;if(T-BUB.t>BUB.life)
   {const ob=BUB.b,ox=(ob[0]+ob[2])/2,oy=(ob[1]+ob[3])/2;let best=null,bd=400;       // follow it if it moves
     for(const h of HITS){if(h.id!==BUB.e.id||(BUB.label&&h.ref&&h.ref.label!==BUB.label))continue;const d=Math.hypot((h.b[0]+h.b[2])/2-ox,(h.b[1]+h.b[3])/2-oy);if(d<bd){bd=d;best=h.b;}}
     if(best)BUB.b=best;}
-  const b=BUB.b,sx=((b[0]+b[2])/2-CAM.x)*CAM.k,sy=(b[1]-CAM.y)*CAM.k-10,w=el.offsetWidth/2+6;
-  el.style.left=Math.max(w,Math.min(VW-w,sx))+'px';el.style.top=Math.max(el.offsetHeight+4,sy)+'px';}
+  const q=$('cityQ'),top=q&&q.classList.contains('on')?q.offsetTop+q.offsetHeight+8:10;   // a banner across the top, out of the way of the picture
+  if(el.style.top!==top+'px')el.style.top=top+'px';}
 
 /* =============================================================
    FIND IT: "Where is …?"

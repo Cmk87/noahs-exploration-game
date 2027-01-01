@@ -150,7 +150,7 @@ K.GROUND0.push(()=>{
     g.lineCap='butt';
     ell(VX,VTOP,82,16,'#4A3030');ell(VX,VTOP+2,64,10,`rgba(255,${110+60*glow|0},40,1)`);LIGHTS.push(VX,VTOP,hot?160:80,'#FF6A2A');
     // jungle floor of the dinosaur valley
-    rr(1700,-10,1500,600,24,'#7CC25A');for(const [x,y,r] of JUNGLEBLOB)ell(x,y,r,r*0.4,'#70B44E');
+    rr(1700,-10,1500,VFS+20,24,'#7CC25A');for(const [x,y,r] of JUNGLEBLOB)ell(x,VY(y),r,r*0.4,'#70B44E');
   }
   // forest floor east, campsite, airport, castle meadow
   if(inV(1190,-300,1720,800)){rr(1190,-280,520,1070,30,'#8BCC6A');}
@@ -188,6 +188,9 @@ K.GROUND1.push(()=>{
   rr(858,1748,114,3,1,'#8A5E3A');
 });
 /* scenery seeds */
+/* the dino park's south fence is at VFS (js/city-valley.js); its plants and grass patches were laid out for a taller
+   valley (down to y 580), so their seeded spots are squeezed into the smaller park with VY (the seeds stay the same) */
+const VFS=450,VY=y=>40+(y-40)*0.75;
 const ALPFL=[],JUNGLEBLOB=[],WAVES=[],SHELLS=[];
 for(let i=0;i<160;i++)ALPFL.push([sr()*1950,-300+sr()*290,['#FFFFFF','#FFE14D','#B78CFF','#FF8FB1','#5DA9FF'][sr()*5|0]]);
 for(let i=0;i<30;i++)JUNGLEBLOB.push([1720+sr()*1060,10+sr()*560,20+sr()*50]);
@@ -282,13 +285,14 @@ function cycad(x,y,s){if(ST.zoom<0.75){rr(x-3*s,y-26*s,6*s,26*s,2,'#8A6A3A');ell
   rr(x-3*s,y-26*s,6*s,26*s,3,'#8A6A3A');for(let k=0;k<4;k++)ln('#6E522E',1,x-3*s,y-6*s-k*6*s,x+3*s,y-8*s-k*6*s);
   for(let k=0;k<7;k++){const a=-Math.PI+k/6*Math.PI;g.save();g.translate(x,y-26*s);g.rotate(a+sw*0.02);ell(14*s,0,15*s,4*s,k%2?'#3E9A45':'#4CAF50');g.restore();}}
 function fern(x,y,s){if(ST.zoom<0.75){ell(x,y-6*s,13*s,7*s,'#4C9E3E');return;}ell(x,y+1,14*s,4*s,'rgba(20,60,20,.2)');for(let k=0;k<5;k++){const a=-Math.PI*0.85+k/4*Math.PI*0.7;g.save();g.translate(x,y);g.rotate(a);ell(12*s,0,13*s,3.5*s,k%2?'#5DB04A':'#4C9E3E');g.restore();}}
-const CLEAR=[[1885,262,60],[2590,236,110],[2440,500,62],[2300,260,40],[1890,100,135]];
-JUNGLE.filter(([x,y])=>!near(x,y,CLEAR,0)&&!(y>515&&x>1775)).forEach(([x,y,s,k])=>S(y,[x-30,y-60,x+30,y+5],()=>k?cycad(x,y,s):fern(x,y,s)));
+const CLEAR=[[1872,236,58],[2010,286,70],[2590,196,112],[2452,398,66],[2300,212,34],[1890,100,120],[2050,398,56],[1820,346,60],[2420,300,70],[2622,350,40],[2240,380,60]];
+JUNGLE.map(([x,y,s,k])=>[x,VY(y),s,k]).filter(([x,y])=>y>64&&!near(x,y,CLEAR,0)&&!(y>VFS-42&&x>1775)).forEach(([x,y,s,k])=>S(y,[x-30,y-60,x+30,y+5],()=>k?cycad(x,y,s):fern(x,y,s)));
 /* the entrance sign became the park gate (js/city-valley.js) */
 /* Brachiosaurus eating from a tall tree */
-S(332,[1900,110,2150,340],()=>{const T=TT(),t=fx('brachio'),x=2010,y=330,c='#86A9D6',cd=shade(c,-0.15);
+const BRY=286;
+S(BRY+2,[1900,BRY-220,2150,BRY+10],()=>{const T=TT(),t=fx('brachio'),x=2010,y=BRY,c='#86A9D6',cd=shade(c,-0.15);
   // tall tree
-  rr(2101,180,10,150,3,'#7A4E33');circ(2106,170,30,'#3E9A45');circ(2088,182,20,'#4CAF50');circ(2124,182,20,'#4CAF50');circ(2100,160,12,'#69C45A');
+  rr(2101,y-150,10,150,3,'#7A4E33');circ(2106,y-160,30,'#3E9A45');circ(2088,y-148,20,'#4CAF50');circ(2124,y-148,20,'#4CAF50');circ(2100,y-170,12,'#69C45A');
   ell(x-4,y+1,60,8,'rgba(20,60,20,.2)');
   g.fillStyle=c;g.beginPath();g.moveTo(x-40,y-62);g.quadraticCurveTo(x-80,y-50,x-112,y-20+Math.sin(T*1.5)*4);g.quadraticCurveTo(x-78,y-36,x-36,y-40);g.fill();
   [[-28,cd],[18,cd]].forEach(([lx,cc])=>rr(x+lx+6,y-46,13,46,5,cc));
@@ -302,7 +306,7 @@ S(332,[1900,110,2150,340],()=>{const T=TT(),t=fx('brachio'),x=2010,y=330,c='#86A
   if(Math.random()<0.02)PARTS.push({x:hx+22,y:hy,vx:rnd(-8,8),vy:rnd(-5,5),life:0,max:1.6,k:'leaf',r:3,c:'#4CAF50',gr:40});
   hit('brachio',x-90,hy-14,hx+28,y,{small:1});});
 /* Stegosaurus */
-S(505,[1990,450,2240,515],()=>{const T=TT(),t=fx('stego'),x=2050+K.SCARE()*120,y=505,c='#9A86D6',cd=shade(c,-0.18),sw=t<2?Math.sin(t*10)*0.5:Math.sin(T)*0.1;
+S(398,[1990,343,2240,408],()=>{const T=TT(),t=fx('stego'),x=2050+K.SCARE()*120,y=398,c='#9A86D6',cd=shade(c,-0.18),sw=t<2?Math.sin(t*10)*0.5:Math.sin(T)*0.1;
   ell(x,y+1,40,5,'rgba(20,60,20,.2)');
   flip(x,y,-1,()=>{g.save();g.translate(-28,-22);g.rotate(sw);poly(c,0,-6,-40,2,0,6);poly('#F2E6C9',-30,-1,-38,-12,-33,0);poly('#F2E6C9',-34,1,-44,-6,-37,2);poly('#F2E6C9',-30,3,-36,12,-33,3);g.restore();
     [-18,-8,12,22].forEach((lx,i)=>rr(lx-4,-16,9,16,3,i%2?c:cd));
@@ -317,14 +321,14 @@ K.TOP.push(()=>{const T=TT(),t=fx('ptera'),sc=K.SCARE(),a=T*(t<4||sc?0.8:0.4),x=
   ell(0,0,10,5,'#D9734A');circ(10,-4,5,'#D9734A');poly('#D9734A',8,-8,-6,-14,6,-4);poly('#F2C24A',13,-5,28,-2,13,-1);circ(11,-5,1,'#222');g.restore();
   hit('ptera',x-40,y-22,x+40,y+12,{moving:1,small:1});});
 /* nest with eggs; one hatches */
-S(450,[2590,410,2660,460],()=>{const T=TT(),t=fx('babydino'),open=t<9;
-  ell(2622,448,30,10,'#8A6A3A');ell(2622,445,24,7,'#6E522E');
-  [[2610,438],[2634,438]].forEach(([ex,ey])=>{ell(ex,ey,7,9,'#F4ECD8');circ(ex-2,ey-3,1.4,'#D9C7AE');circ(ex+2,ey+2,1.2,'#D9C7AE');});
-  if(open){const up=Math.min(1,t*2);ell(2622,442,8,5,'#F4ECD8');poly('#F4ECD8',2614,436,2617,430,2620,435,2624,429,2627,435,2630,431,2630,438);
-    g.save();g.translate(2622,436-up*8);circ(0,-4,7,'#7ED957');circ(3,-6,1.8,'#FFF');circ(3.4,-6,1,'#222');ln('#2B2233',0.9,2,-1,6,-1);poly('#F4ECD8',-6,-10,0,-14,6,-10,4,-7,-4,-7);g.restore();
-    hit('babydino',2610,420,2636,446,{small:1,moving:1});}
-  else{ell(2622,436,7,9,'#F4ECD8');circ(2620,433,1.4,'#D9C7AE');const wob=Math.sin(T*9)*(Math.sin(T*0.9)>0.8?0.2:0);g.save();g.translate(2622,436);g.rotate(wob);g.restore();}
-  hit('nest',2592,422,2652,458);});
+S(352,[2590,312,2660,362],()=>{const T=TT(),t=fx('babydino'),open=t<9;
+  ell(2622,350,30,10,'#8A6A3A');ell(2622,347,24,7,'#6E522E');
+  [[2610,340],[2634,340]].forEach(([ex,ey])=>{ell(ex,ey,7,9,'#F4ECD8');circ(ex-2,ey-3,1.4,'#D9C7AE');circ(ex+2,ey+2,1.2,'#D9C7AE');});
+  if(open){const up=Math.min(1,t*2);ell(2622,344,8,5,'#F4ECD8');poly('#F4ECD8',2614,338,2617,332,2620,337,2624,331,2627,337,2630,333,2630,340);
+    g.save();g.translate(2622,338-up*8);circ(0,-4,7,'#7ED957');circ(3,-6,1.8,'#FFF');circ(3.4,-6,1,'#222');ln('#2B2233',0.9,2,-1,6,-1);poly('#F4ECD8',-6,-10,0,-14,6,-10,4,-7,-4,-7);g.restore();
+    hit('babydino',2610,322,2636,348,{small:1,moving:1});}
+  else{ell(2622,338,7,9,'#F4ECD8');circ(2620,335,1.4,'#D9C7AE');const wob=Math.sin(T*9)*(Math.sin(T*0.9)>0.8?0.2:0);g.save();g.translate(2622,338);g.rotate(wob);g.restore();}
+  hit('nest',2592,324,2652,360);});
 
 /* =============================================================
    EAST: deep forest
@@ -652,14 +656,14 @@ K.ZONES.push((x,y)=>{
   if(y>sandY(x)&&!(x>866&&x<964&&y<1910))return 'beach';
   if(y<-236&&x<2010)return 'mountain';
   if(x>1980&&y<0&&y>-620&&Math.abs(x-VX)<(y-VTOP)*0.68+80)return 'volcano';
-  if(x>1700&&y>-20&&y<590)return 'dinovalley';
+  if(x>1700&&y>-20&&y<VFS+10)return 'dinovalley';
   if(y<0&&x<1990)return 'alp';
   if(x>1190&&x<1710&&y>-290&&y<776)return 'forest';
   if(x>1246&&x<1886&&y>836&&y<1230)return 'campsite';
   if(x>1960&&y>830&&y<1225)return 'airport';
   if(((x-2160)/270)**2+((y-1520)/120)**2<1)return 'castle';
   return null;});
-at('sea',[1200,1950,1700,2300]);at('beach',[100,1730,800,1880]);at('volcano',[2150,-600,2560,-60]);at('dinovalley',[1800,100,2700,550]);
+at('sea',[1200,1950,1700,2300]);at('beach',[100,1730,800,1880]);at('volcano',[2150,-600,2560,-60]);at('dinovalley',[1800,90,2700,VFS-20]);
 /* =============================================================
    A LITTLE CHURCH on the meadow above the town: tap it and the bells
    ring, the doors open and a bride and groom come out under confetti

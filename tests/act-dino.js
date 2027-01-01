@@ -31,7 +31,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     await wait(2200);
     const C = CITY.CAM, cx = C.x + innerWidth / 2 / C.k, cy = C.y + innerHeight / 2 / C.k;
     out.cam = [Math.round(cx), Math.round(cy)];
-    out.camOk = cx > 2080 && cx < 2600 && cy > 280 && cy < 720;
+    out.camOk = cx > 2080 && cx < 2600 && cy > 150 && cy < 720;
     out.oneRex = CITY.HITS().filter(h => h.id === 'trex' && h.ref !== 'near').length === 1;
     out.noJeepHit = !CITY.HITS().some(h => h.id === 'dinojeep');
     // the gate opens, the T. rex goes out into the jungle, the camera follows it

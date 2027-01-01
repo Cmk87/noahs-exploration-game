@@ -21,15 +21,9 @@ const CATS=[
 ];
 let activeCat='*';
 const catPool=()=>activeCat==='*'?VOCAB:VOCAB.filter(v=>v.c===activeCat);
+/* Noah doesn't pick a topic: Words always mixes all of them (the chips row stays hidden; CATS still names the topics) */
 function buildChips(){
-  const box=document.getElementById('catChips');box.innerHTML='';
-  CATS.forEach(c=>{
-    const b=document.createElement('button');
-    b.className='chip'+(activeCat===c.k?' on':'');
-    b.textContent=c.icon+' '+c[lang];
-    b.onclick=()=>{ac();activeCat=c.k;recent=[];buildChips();newRound();};
-    box.appendChild(b);
-  });
+  const box=document.getElementById('catChips');box.innerHTML='';activeCat='*';box.style.display='none';
 }
 /* =============================================================
    ADAPTIVE DIFFICULTY — one engine for every quiz.
@@ -115,8 +109,9 @@ let PJ={};try{PJ=JSON.parse(localStorage.getItem('sl_journal')||'{}')||{};}catch
 const PJ_DAY=864e5;
 function pjSave(){
   try{const now=Date.now(),keys=Object.keys(PJ);
-    if(keys.length>900)keys.sort((a,b)=>(PJ[a].at||0)-(PJ[b].at||0)).slice(0,keys.length-900).forEach(k=>delete PJ[k]);
-    keys.forEach(k=>{const r=PJ[k];if(r&&r.ms)r.ms=r.ms.filter(t=>now-t<60*PJ_DAY);});
+    // kept small, because it syncs with the family (at most 400 kB in all): the 350 most recent things, the last 5 misses of each
+    if(keys.length>350)keys.sort((a,b)=>(PJ[a].at||0)-(PJ[b].at||0)).slice(0,keys.length-350).forEach(k=>delete PJ[k]);
+    Object.keys(PJ).forEach(k=>{const r=PJ[k];if(r&&r.ms)r.ms=r.ms.filter(t=>now-t<60*PJ_DAY).slice(-5);});
     localStorage.setItem('sl_journal',JSON.stringify(PJ));}catch(e){}
 }
 const CB={},CB_TAKEN={},CB_SEEDED={};

@@ -394,4 +394,5 @@ function writeFresh(speak){
   loadItem(playlist[0],false);
   if(speak) say(writeCur[lang]);
 }
-document.getElementById('traceBack').onclick=()=>{ac();showTrace(false);};
+let traceFrom=null;   // opened from another screen (numbers ✍️): back goes straight back there
+document.getElementById('traceBack').onclick=()=>{ac();if(traceFrom){const f=traceFrom;traceFrom=null;showTrace(false);showTab(f);return;}showTrace(false);};

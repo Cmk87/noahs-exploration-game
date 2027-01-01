@@ -145,7 +145,7 @@ const OFF_T={
    a clip in either. Android Chrome downloads in the background, also with the app closed or the phone locked. Elsewhere
    (iPhone) the app has to stay open: the screen is kept on, and what has arrived is never fetched again. */
 const OFF_CACHE='explorer-voice-bundles-1',OFF_LOOSE='explorer-voice-pack-1',OFF_TOWN='explorer-town-audio-1';   // the same names as in sw.js
-let offRun=null;
+let offRun=null,OFF_STALL=45;   // seconds without progress before the phone's own downloader is given up on
 const offUrl=f=>new URL(f,location.href).href;
 const offLangs=()=>[...new Set([...LANGS_ON,...BRIDGE])].filter(l=>voicePack[l]);
 /* What is still needed: [url, bytes, cache] */
@@ -189,12 +189,18 @@ function offShow(done,total,note){
   $('offInfo').textContent=(OFF_T[lang]||OFF_T.en).run(Math.round(done/1e6),Math.round(total/1e6))+' '+note;
 }
 function offButtonStop(stop){const go=$('offGo');go.style.display='';go.textContent='⏸ '+(OFF_T[lang]||OFF_T.en).stop;go.onclick=()=>{ac();stop();};}
-function offFollow(f){   // the browser does the work; this only shows how far it is
-  const run=offRun={f};offButtonStop(()=>f.abort());
-  const note=()=>(OFF_T[lang]||OFF_T.en).close,show=()=>offShow(f.downloaded,f.downloadTotal||1,note());show();
+function offFollow(f,total){   // the browser does the work; this only shows how far it is
+  const run=offRun={f};offButtonStop(()=>{run.stopped=true;f.abort();});
+  const note=()=>(OFF_T[lang]||OFF_T.en).close,show=()=>offShow(f.downloaded,total||(f.downloadTotal>2e6?(f.downloadTotal-2e6)/1.3:f.downloadTotal||1),note());show();
   f.addEventListener('progress',show);
+  let seen=f.downloaded,still=0;
   const timer=setInterval(async()=>{
-    if(f.result==='')return show();
+    if(f.result===''){show();
+      if(f.downloaded>seen){seen=f.downloaded;still=0;}
+      else if(++still>=OFF_STALL&&!run.stopped){   // the phone's own downloader has not moved for 45 s (paused, or left over from an earlier try):
+        run.stopped=true;clearInterval(timer);try{await f.abort();}catch(e){}   // then fetch with the app open instead, where progress is visible
+        offRun=null;offStart(true);}
+      return;}
     clearInterval(timer);const bad=f.result!=='success'&&f.failureReason!=='aborted';
     $('offGo').style.display='none';
     if(!run.stored)await new Promise(done=>{run.done=done;setTimeout(done,120000);});   // sw.js is storing the files now and says when it is ready
@@ -219,7 +225,7 @@ async function offTidy(){   // drop big files of an older version, and single cl
     await caches.delete(name);const fresh=await caches.open(name);for(const [u,r] of kept)await fresh.put(u,r);
   }
 }
-async function offStart(){
+async function offStart(noBg){
   if(offRun)return;const run=offRun={stop:false},T=()=>OFF_T[lang]||OFF_T.en;
   let failed=false,wake=null;
   try{
@@ -228,9 +234,9 @@ async function offStart(){
     if(!need.length){offRun=null;return renderOffline();}
     try{
       const reg=navigator.serviceWorker.controller&&await navigator.serviceWorker.ready;
-      if(reg&&reg.backgroundFetch){
-        const f=await reg.backgroundFetch.fetch('voices-'+Date.now(),need.map(x=>x[0]),{title:T().t.replace('📥 ','')+' · The Little Explorer',icons:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png'}],downloadTotal:Math.round(total*1.02)});
-        return offFollow(f);
+      if(reg&&reg.backgroundFetch&&!noBg){
+        const f=await reg.backgroundFetch.fetch('voices-'+Date.now(),need.map(x=>x[0]),{title:T().t.replace('📥 ','')+' · The Little Explorer',icons:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png'}],downloadTotal:Math.round(total*1.3)+2e6});
+        return offFollow(f,total);
       }
     }catch(e){}   // not allowed or not possible here: then with the app open
     let done=0,next=0,errors=0;const note=T().open;

@@ -61,6 +61,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
       const req = route.request(), name = req.url().split('/rpc/')[1], b = JSON.parse(req.postData() || '{}');
       let out;
       if (name === 'sync_pull') { const r = rows[b.p_id]; out = { rev: r ? r.rev : 0, keys: r ? r.doc : {} }; }
+      else if (JSON.stringify(b.p_keys).length > 400000) { await route.fulfill({ status: 400, contentType: 'application/json', body: '{"message":"too big"}' }); return; }   // as the real function
       else {
         const r = rows[b.p_id];
         if (b.p_rev === 0 && !r) { rows[b.p_id] = { rev: 1, doc: b.p_keys }; out = { conflict: false, rev: 1, keys: b.p_keys }; }
@@ -81,7 +82,10 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
       return p;
     };
     const A = await dev(10), B = await dev(10);
-    await A.evaluate(() => { localStorage.setItem('sl_city', JSON.stringify({ found: ['fox'], stars: 1 })); });
+    if (process.env.NOJ) await A.evaluate(() => { window.NOJ = 1; });
+    await A.evaluate(() => { localStorage.setItem('sl_city', JSON.stringify({ found: ['fox'], stars: 1 }));
+      const J = {}; for (let i = 0; i < 2800; i++) J['words|de|w' + i] = { m: 'words', l: 'de', k: 'word' + i, t: 'Das Wort ' + i, at: Date.now(), ms: [1, 2, 3, 4, 5, 6].map(x => Date.now() - x), seen: 9, miss: 6 };
+      if (!window.NOJ) localStorage.setItem('sl_journal', JSON.stringify(J)); });   // a busy child's practice journal: far more than the server takes
     await A.waitForTimeout(2500);   // pushed a moment later
     await A.evaluate(() => { showTab('parent'); parentPart = 'data'; renderParts(); syncRender(); });
     check(await A.evaluate(() => !!document.getElementById('syncShorten')), 'a family on an old long code is offered a shorter one');
@@ -93,7 +97,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     check(!!newRow && /fox/.test(newRow.doc.sl_city.v), 'all progress is in the new place');
     check(!!oldRow && oldRow.doc.nx_moved.v === a.code, 'the old place points to the new code');
     await B.evaluate(() => syncPull());
-    await B.waitForTimeout(500);
+    await B.waitForTimeout(1500); await B.waitForFunction(() => typeof syncState === 'function');
     const b = await B.evaluate(() => ({ code: syncState().code, msg: syncMsg, city: localStorage.getItem('sl_city') }));
     check(b.code === a.code, 'the other device follows to the new code by itself');
     check(/fox/.test(b.city || ''), 'and gets the progress from there');
@@ -103,6 +107,8 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
     check(oldRow.doc.nx_moved && oldRow.doc.nx_moved.v === a.code, 'if an older app wipes the forwarding note, it is put back');
     // a third device, still on the old code, presses "shorter code" too: it joins the same short code instead of a new one
     const C = await dev(3);
+    { let nav = 0; C.on('framenavigated', f => { if (f === C.mainFrame()) nav++; }); await C.waitForTimeout(8000); check(nav <= 3, 'a device joining a family with a big journal settles down (' + nav + ' reloads)'); }
+    await C.waitForTimeout(1500); await C.waitForFunction(() => typeof syncState === 'function');
     await C.evaluate(() => { const s = syncState(); syncSaveState(s); });
     await C.evaluate(() => syncShorten()); await C.waitForTimeout(500);
     check(await C.evaluate(c => syncState().code === c, a.code), 'pressing “shorter code” on another device joins the same short code');
