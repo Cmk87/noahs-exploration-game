@@ -639,6 +639,7 @@ const check = (ok, what) => { console.log((ok ? '  ✓ ' : '  ✗ ') + what); if
      const lazy = [...document.querySelectorAll('#v-king .phHab img')].every(img => img.getAttribute('loading') === 'lazy');
      document.querySelector('#v-king .phHab[data-id="farm"]').click();
      const farmN = document.querySelectorAll('#v-king .phAn').length;
+     for (const k in factN) delete factN[k];   // the quiz before may have picked the cow and moved it on to its next fact
      document.querySelector('#v-king .phAn[data-id="cow"]').click();
      const cow = PHOTO_PACK.animals.find(a => a.id === 'cow');
      const root = document.getElementById('v-king');
