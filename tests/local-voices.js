@@ -89,10 +89,11 @@ const { chromium, webkit } = require('playwright');
     assert.equal(await page.locator('#voiceSel').isDisabled(),true);
     await home();
     await page.locator('#homeGrid [data-id="king"]').tap();
-    await page.locator('#v-king [data-act="babies"]').tap();
-    assert.equal(await page.locator('#v-baby').isVisible(),true);
+    assert.equal(await page.locator('#v-king [data-act="babies"]').count(),0);   // no separate baby section any more
+    await page.locator('#v-king [data-act="gallery"]').tap();await page.locator('#v-king [data-act="hab"][data-id="farm"]').tap();
+    assert.equal(await page.locator('#v-king .phAn[data-id="baby-cow"]').count(),1);
     assert.deepEqual(errors,[]);
-    console.log('Three local voices, quick Vehicle and Thing cards, home icons, sticker art, and nested baby animals passed.');
+    console.log('Three local voices, quick Vehicle and Thing cards, home icons, sticker art, and baby animals among the animals passed.');
   } finally {
     await browser.close();
   }
