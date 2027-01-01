@@ -690,8 +690,8 @@ function findRound(){
 }
 function renderFind(){
   const opts=PUZ.opts.map(it=>`<button type="button" class="phChoice" data-act="find" data-id="${it.id}"><img src="${it.image}" alt="" draggable="false"></button>`).join('');
-  const gal=(PH.kind==='a'||PH.kind==='t'||PH.kind==='v')?'<button type="button" class="phFindSay" data-act="gallery" aria-label="pictures">🖼️</button>':'';
-  photoRoot().innerHTML=`${barHTML('👂')}<div class="phFindTop">${gal}<button type="button" class="phFindSay" data-act="findSay" aria-label="again">🔊</button>${animalFamilyLink()}<span class="phFindDots">${'●'.repeat(PUZ.got)}${'○'.repeat(Math.max(0,5-PUZ.got))}</span></div><div class="phChoices phFind${PUZ.opts.length>4?' six':''}">${opts}</div>`;
+  const gal=(PH.kind==='a'||PH.kind==='t')?'<button type="button" class="phFindSay" data-act="gallery" aria-label="pictures">🖼️</button>':'';
+  photoRoot().innerHTML=`${barHTML('👂')}<div class="phFindTop">${gal}<button type="button" class="phFindSay" data-act="findSay" aria-label="again">🔊</button>${animalFamilyLink()}</div><div class="phChoices phFind${PUZ.opts.length>4?' six':''}">${opts}</div>`;
 }
 function findAnswer(id,btn){
   if(!PUZ||PUZ.locked||PH.screen!=='hide')return;
@@ -712,7 +712,8 @@ function findAnswer(id,btn){
   const item=PUZ.item,got=PUZ.got,f=photoFact(item),name=partNames(item)[lang].full;
   const label=(typeof recordedClips==='function'&&!recordedClips(name,lang).length&&recordedClips(findThat(item),lang).length)?findThat(item):name+'!';
   const answer=photoYay()+' '+label;
-  photoSeq(item.quick?[answer+' '+item.quick[lang]]:[answer,f&&f[lang]],lang,()=>{
+  const snd=PH.kind==='v'&&item.sound&&item.sound[lang];   // vehicles: their sound too (the overview that had the sound button is gone)
+  photoSeq(item.quick?[answer+' '+item.quick[lang],snd]:[answer,f&&f[lang]],lang,()=>{
     if(!PUZ)return;
     PUZ.got=got+1;
     if(PUZ.got>=5)photoCheer('🙈');
